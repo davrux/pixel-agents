@@ -87,7 +87,7 @@ import { getCharacterSize, getCharacterTemplates, getPetRoster, getSkinSpec, ups
   type LoadedCharacterData } from '@pixel/shared/office/sprites/spriteData.js';
 import { posePlaybackLength } from '@pixel/shared/office/sprites/poseFrames.js';
 import { sheetColumns } from '../art/sheetStore';
-import type { CharacterPose } from '@pixel/shared/office/types.js';
+import { PetState, type CharacterPose } from '@pixel/shared/office/types.js';
 import { PhaserRenderer, type RenderSource } from '../render/PhaserRenderer.js';
 import { frameFailures } from '../render/frameGuard.js';
 import { CharacterEditor, AGENT_TRACKS, PET_TRACKS, skinLabel } from '../editor/CharacterEditor.js';
@@ -225,6 +225,26 @@ const DEFAULT_ZOOM = 1.5;
 const OVERLAY_INTERVAL_MS = 50;
 const IDLE_GRACE_FRAMES = 6;
 /**
+ * The frame rate while only slow cosmetic frames change (see sceneActivity). The fastest of
+ * those today is a piece of furniture at 200 ms per frame, so 10 fps draws each one at most
+ * 100 ms late — invisible on pixel art, and a sixth of the work of 60.
+ */
+const AMBIENT_FPS = 10;
+/** A pose faster than this (two ambient intervals) counts as motion: the walk, not typing. */
+const AMBIENT_MIN_FRAME_MS = 2000 / AMBIENT_FPS;
+/** A GIF on a television may raise the ambient cap to its own frame rate, up to this. */
+const AMBIENT_GIF_MAX_FPS = 30;
+/** The frame rate while the only thing moving on screen is a pet (see sceneActivity). */
+const SLOW_FPS = 30;
+/** How far outside the camera an entity still counts as visible: a tile of slack for a sprite's
+ *  width and for detecting a walk into view a frame early. A kart is four tiles long. */
+const OFFSCREEN_MARGIN_PX = 2 * TILE_SIZE;
+const KART_OFFSCREEN_MARGIN_PX = 4 * TILE_SIZE;
+/** How much the screen is changing; see OfficeScene.sceneActivity. */
+type SceneActivity = 'motion' | 'slow' | 'ambient' | 'idle';
+/** For this long after real input the scene is drawn at the full rate (camera drag, hover). */
+const INPUT_HOT_MS = 750;
+/**
  * How long the loading phase waits for the two websocket messages before giving up and
  * showing the world anyway. Generous, because the alternative to waiting is a world
  * drawn from half its art — but bounded, because a panel that never goes away is worse
@@ -319,10 +339,20 @@ export class OfficeScene extends Phaser.Scene {
   private idleFrames = 0;
   private wasBusy = true;
   private loopAsleep = false;
+  /** The frame-rate cap currently set on the loop (0 = none); see sceneActivity(). */
+  private fpsCap = 0;
+  /** performance.now() of the last real user input, for INPUT_HOT_MS. */
+  private lastInputAt = -Infinity;
   private lastOverlayAt = 0;
   private perfEnabled = false;
   private perfEl: HTMLDivElement | null = null;
   private updateMsAvg = 0;
+  /** Frames the scene actually ran in the current one-second window, and the last full count —
+   *  the overlay's fps. Phaser's `actualFps` counts browser rAF ticks, including the ones an FPS
+   *  limit skips, so under the ambient cap it kept saying 60 while 10 were drawn. */
+  private perfFrames = 0;
+  private perfWindowStart = 0;
+  private perfFps = 0;
   /** The loading phase: resolved when the catalog / the layout has arrived once, so
    *  the world is only shown when its art is actually in hand (see startLoading). */
   private catalogArrived!: Promise<void>;
@@ -2649,7 +2679,13 @@ export class OfficeScene extends Phaser.Scene {
     // applied it, the patch woke the loop — and the number on screen only caught up during the
     // few frames of grace before it slept again. Reported as menus that react late.
     this.updateRaceOverlay();
-    const busy = this.sceneBusy(_time) || furnitureRebuilt || tvChanged;
+    this.settleOffscreen();
+    const activity = this.sceneActivity(_time);
+    const busy = activity !== 'idle' || furnitureRebuilt || tvChanged;
+    // Idle keeps the cap off so the grace and sleep counts below stay measured in 60 Hz frames.
+    this.setFpsCap(
+      activity === 'slow' ? Math.max(SLOW_FPS, this.ambientFps()) : activity === 'ambient' ? this.ambientFps() : 0,
+    );
     if (busy) this.idleFrames = 0;
     else this.idleFrames++;
     const justStopped = !busy && this.wasBusy;
@@ -2745,35 +2781,125 @@ export class OfficeScene extends Phaser.Scene {
   /** Whether anything needs redrawing this frame: a moving/animating entity, an
    *  active bubble/tooltip, or an interactive mode. When false for a while the
    *  loop idles (skips work, then sleeps) until something wakes it. */
-  private sceneBusy(now: number): boolean {
-    // NOT furnitureDirty: update() clears it before calling this, so checking it
-    // here can never fire. update() ORs the rebuild in directly instead.
-    if (this.portalPickerTile) return true;
-    // An animated piece of furniture is motion on screen, and its clock is now local (see
-    // PhaserRenderer.syncFurnitureAnimation) — nothing else would keep the loop awake for it.
-    if (this.view.hasAnimatedFurniture()) return true;
-    // A GIF on a television is the same: motion whose clock is local (render/tvScreens.ts).
-    if (this.tvLayer.animating()) return true;
-    if (this.tip && this.tip.style.display !== 'none') return true; // hover tooltip
-    for (const b of this.chatBubbles.values()) if (b.until > now) return true;
-    for (const ch of this.characters.values()) {
-      if (Math.abs((ch.x ?? ch.tx) - ch.tx) > 0.4 || Math.abs((ch.y ?? ch.ty) - ch.ty) > 0.4) return true;
-      if (ch.matrixEffect || ch.bubbleType) return true;
-      if (poseFrameMs(ch.pose ?? 'idle', 'character') > 0) return true; // animating pose
-    }
-    for (const p of this.pets.values()) {
-      if (Math.abs((p.x ?? p.tx) - p.tx) > 0.4 || Math.abs((p.y ?? p.ty) - p.ty) > 0.4) return true;
-    }
+  /**
+   * How much the screen is changing, which decides how often it is drawn.
+   *
+   * - `motion`: something moves (a walk, a kart, a race, the Matrix sweep, a pet fight) or the
+   *   viewer is using the mouse or keys right now — full frame rate. Only what is on screen
+   *   counts: settleOffscreen() runs first.
+   * - `slow`: the only thing moving on screen is a pet — capped at SLOW_FPS.
+   * - `ambient`: only slow, cosmetic frames change (an animated piece of furniture, a typing
+   *   or coffee pose, a waiting bubble fading in, a tooltip or picker standing open) — the loop is
+   *   capped at AMBIENT_FPS, or up to AMBIENT_GIF_MAX_FPS for a GIF on a television.
+   * - `idle`: nothing changes — the grace frames, then the loop sleeps (see update()).
+   *
+   * The middle tier is the one that matters for CPU: before it existed, one typing agent or one
+   * fountain kept the whole scene drawn sixty times a second, and measured in a real browser
+   * (GPU raster, uponu, one viewer standing still) that was 59.4 frames/s and 28 % of the main
+   * thread in Phaser's batch path, to show pictures that change every 200-500 ms.
+   */
+  private sceneActivity(now: number): SceneActivity {
     // A race is motion on screen even for a viewer standing still: the lamps come on one at a
     // time, the clock runs, the board appears. Without this the idle throttle freezes the
     // countdown for anybody not driving — seen live, with the lights stuck on one lamp.
-    if (this.racePhaseIndex() !== 0) return true;
+    if (this.racePhaseIndex() !== 0) return 'motion';
+    // Off-screen entities were settled onto their targets by settleOffscreen(), so a position
+    // that still differs from its target is one somebody can see.
     for (const kt of this.karts.values()) {
-      if (Math.abs((kt.x ?? kt.tx) - kt.tx) > 0.4 || Math.abs((kt.y ?? kt.ty) - kt.ty) > 0.4) return true;
+      if (Math.abs((kt.x ?? kt.tx) - kt.tx) > 0.4 || Math.abs((kt.y ?? kt.ty) - kt.ty) > 0.4) return 'motion';
       // A kart that is only TURNING is still motion, and the position test would sleep through it.
-      if (Math.abs((kt.drawHeading ?? kt.heading) - kt.heading) > 0.02) return true;
+      if (Math.abs((kt.drawHeading ?? kt.heading) - kt.heading) > 0.02) return 'motion';
     }
-    return false;
+    let slow = false;
+    let ambient = false;
+    for (const ch of this.characters.values()) {
+      if (Math.abs((ch.x ?? ch.tx) - ch.tx) > 0.4 || Math.abs((ch.y ?? ch.ty) - ch.ty) > 0.4) return 'motion';
+      if (!this.inView(ch.x ?? ch.tx, ch.y ?? ch.ty, OFFSCREEN_MARGIN_PX)) continue;
+      if (ch.matrixEffect) return 'motion';
+      // A pose whose frames change faster than twice the ambient interval (the walk, at 75 ms)
+      // would visibly stutter under the cap; typing (300 ms) and coffee (500 ms) do not.
+      const poseMs = poseFrameMs(ch.pose ?? 'idle', 'character');
+      if (poseMs > 0 && poseMs < AMBIENT_MIN_FRAME_MS) return 'motion';
+      if (poseMs > 0 || ch.bubbleType) ambient = true;
+    }
+    for (const p of this.pets.values()) {
+      // A pet walks at 40 px/s, under half a character's pace: at SLOW_FPS that is a step of
+      // about two screen pixels at the default zoom, which still reads as smooth on pixel art.
+      if (Math.abs((p.x ?? p.tx) - p.tx) > 0.4 || Math.abs((p.y ?? p.ty) - p.ty) > 0.4) slow = true;
+      // The scuffle cloud cycles every 90 ms on the scene clock (PhaserRenderer.syncScuffleClouds).
+      else if (p.state === PetState.SCUFFLE && this.inView(p.x ?? p.tx, p.y ?? p.ty, OFFSCREEN_MARGIN_PX)) slow = true;
+    }
+    // NOT furnitureDirty: update() clears it before calling this, so checking it
+    // here can never fire. update() ORs the rebuild in directly instead.
+    if (this.portalPickerTile) ambient = true;
+    // An animated piece of furniture is on-screen change, and its clock is local (see
+    // PhaserRenderer.syncFurnitureAnimation) — nothing else would keep the loop awake for it.
+    if (this.view.hasAnimatedFurniture()) ambient = true;
+    // A GIF on a television is the same: change whose clock is local (render/tvScreens.ts).
+    if (this.tvLayer.animating()) ambient = true;
+    if (this.tip && this.tip.style.display !== 'none') ambient = true; // hover tooltip
+    for (const b of this.chatBubbles.values()) if (b.until > now) ambient = true;
+    if (!slow && !ambient) return 'idle';
+    // A viewer dragging the camera or hovering expects the full rate, whatever the world does.
+    if (performance.now() - this.lastInputAt < INPUT_HOT_MS) return 'motion';
+    return slow ? 'slow' : 'ambient';
+  }
+
+  /**
+   * Put every entity nobody can see onto its synced target, so that walking out of view costs no
+   * frames. Without this an animal wandering behind the edge of the screen held the whole scene at
+   * full rate. Settling rather than skipping is what keeps the re-entry clean: an entity that was
+   * left where it was last drawn would, on walking back into view, slide in from that stale spot.
+   * Only entities whose drawn position AND target are both out of view are settled, so one that
+   * is walking INTO view keeps its interpolation.
+   */
+  private settleOffscreen(): void {
+    const settle = (e: { x?: number; y?: number; tx: number; ty: number }, margin: number): void => {
+      const x = e.x ?? e.tx;
+      const y = e.y ?? e.ty;
+      if (x === e.tx && y === e.ty) return;
+      if (this.inView(x, y, margin) || this.inView(e.tx, e.ty, margin)) return;
+      e.x = e.tx;
+      e.y = e.ty;
+    };
+    for (const ch of this.characters.values()) settle(ch, OFFSCREEN_MARGIN_PX);
+    for (const p of this.pets.values()) settle(p, OFFSCREEN_MARGIN_PX);
+    if (this.racePhaseIndex() !== 0) return; // a race is drawn at full rate anyway
+    for (const kt of this.karts.values()) {
+      const before = kt.x;
+      settle(kt, KART_OFFSCREEN_MARGIN_PX);
+      if (kt.x !== before) kt.drawHeading = kt.heading;
+    }
+  }
+
+  /** Could something standing (feet) at world (x, y) be on screen? Generous on purpose: a sprite
+   *  rises up to 64 px above its feet, and `worldView` is last frame's camera. */
+  private inView(x: number, y: number, margin: number): boolean {
+    const v = this.cameras.main.worldView;
+    return x >= v.x - margin && x <= v.right + margin && y >= v.y - margin && y <= v.bottom + margin + 64;
+  }
+
+  /** The frame-rate cap for the `ambient` tier: AMBIENT_FPS, raised for a GIF that needs it. */
+  private ambientFps(): number {
+    const gifMs = this.tvLayer.fastestDelayMs();
+    if (!Number.isFinite(gifMs) || gifMs <= 0) return AMBIENT_FPS;
+    return Math.max(AMBIENT_FPS, Math.min(AMBIENT_GIF_MAX_FPS, Math.ceil(1000 / gifMs)));
+  }
+
+  /**
+   * Apply a frame-rate cap (0 = none). `setFPSLimit` restarts the rAF loop, so only on change —
+   * and never synchronously: update() runs INSIDE Phaser's rAF step, which schedules its next
+   * frame after the callback returns, so a restart from in here leaves the restarted loop AND the
+   * step's own request running. Measured: two loops, 120 rAF callbacks a second. A microtask runs
+   * once the step has returned, and reads the latest cap, so several changes in one frame cost one
+   * restart.
+   */
+  private setFpsCap(fps: number): void {
+    if (fps === this.fpsCap) return;
+    this.fpsCap = fps;
+    queueMicrotask(() => {
+      if (this.game.loop.fpsLimit !== this.fpsCap) this.game.loop.setFPSLimit(this.fpsCap);
+    });
   }
 
   /** Wire everything that must wake the idle/slept render loop: any input, tab
@@ -2814,13 +2940,20 @@ export class OfficeScene extends Phaser.Scene {
    *  awake, whether to stay active is decided by sceneBusy() (actual on-screen
    *  motion), so idle bookkeeping patches don't peg the loop active. */
   private wake(userInput = false): void {
+    if (userInput) this.lastInputAt = performance.now();
     if (this.loopAsleep) {
       this.loopAsleep = false;
       this.idleFrames = 0;
+      // Whatever woke a sleeping world should show on the next frame, not up to 100 ms later.
+      this.setFpsCap(0);
       this.game.loop.wake();
       return;
     }
-    if (userInput) this.idleFrames = 0;
+    if (userInput) {
+      this.idleFrames = 0;
+      // Input under the ambient cap: lift it now; sceneActivity keeps it off while input is hot.
+      this.setFpsCap(0);
+    }
   }
 
   private sleepLoop(): void {
@@ -2832,13 +2965,27 @@ export class OfficeScene extends Phaser.Scene {
   /** Rolling average of the per-frame update() cost, shown in the perf overlay. */
   private recordPerf(frameMs: number): void {
     this.updateMsAvg += (frameMs - this.updateMsAvg) * 0.1;
+    const now = performance.now();
+    this.perfFrames++;
+    if (now - this.perfWindowStart >= 1000) {
+      this.perfFps = (this.perfFrames * 1000) / (now - this.perfWindowStart);
+      this.perfFrames = 0;
+      this.perfWindowStart = now;
+    }
     const el = this.perfEl;
     if (!el) return;
     // Fixed-width fields (padded + tabular-nums) so the centred box doesn't wobble.
-    const fps = String(Math.round(this.game.loop.actualFps)).padStart(3);
+    const fps = String(Math.round(this.perfFps)).padStart(3);
     const ms = this.updateMsAvg.toFixed(2).padStart(5);
     const chars = String(this.characters.size).padStart(2);
-    const stateTxt = (this.loopAsleep ? 'asleep' : this.idleFrames > IDLE_GRACE_FRAMES ? 'idle' : 'active').padEnd(6);
+    const stateTxt = (this.loopAsleep
+      ? 'asleep'
+      : this.idleFrames > IDLE_GRACE_FRAMES
+        ? 'idle'
+        : this.fpsCap > 0
+          ? `cap${this.fpsCap}` // the ambient tier (see sceneActivity)
+          : 'active'
+    ).padEnd(6);
     // Texture count and atlas pages: the number that says whether sprite batching
     // is actually happening. Before the runtime atlas (see render/sprites.ts) this
     // grew by one per distinct sprite, and every one of them is a texture bind the

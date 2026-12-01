@@ -85,6 +85,17 @@ export class TvScreenLayer {
     return false;
   }
 
+  /** The shortest frame delay of any animating picture, in ms (Infinity when none animates):
+   *  what the scene's ambient frame-rate cap has to keep up with. */
+  fastestDelayMs(): number {
+    let min = Infinity;
+    for (const s of this.shown.values()) {
+      if (s.delays.length < 2) continue;
+      for (const d of s.delays) if (d > 0 && d < min) min = d;
+    }
+    return min;
+  }
+
   /** Advance the animated pictures. A frame is set only when it changes. */
   update(nowMs: number): void {
     for (const s of this.shown.values()) {
