@@ -39,8 +39,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@master
         with: { toolchain: "1.100", components: "clippy" }
+      # Saved after a failed job too: the release build of the dependencies is most of an hour
+      # here (83 minutes on the macOS runners), and a run that fails in a test would otherwise
+      # throw it away and pay for it again on the next push.
       - uses: Swatinem/rust-cache@v2
-        with: { workspaces: native }
+        with: { workspaces: native, cache-on-failure: true }
       # The repository installs with pnpm (the version in package.json's `packageManager`), exactly
       # as desktop.yml does; there is no package-lock.json for `npm ci` to read.
       - run: corepack enable
@@ -94,8 +97,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@master
         with: { toolchain: "1.100", components: "clippy" }
+      # Saved after a failed job too: the release build of the dependencies is most of an hour
+      # here (83 minutes on the macOS runners), and a run that fails in a test would otherwise
+      # throw it away and pay for it again on the next push.
       - uses: Swatinem/rust-cache@v2
-        with: { workspaces: native }
+        with: { workspaces: native, cache-on-failure: true }
       # The repository installs with pnpm (the version in package.json's `packageManager`), exactly
       # as desktop.yml does; there is no package-lock.json for `npm ci` to read.
       - run: corepack enable
