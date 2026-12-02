@@ -152,7 +152,7 @@ fn main() {
                 egui::vec2(w, h),
             ));
             picture(out, name, cut, |ctx| {
-                pa_ui_hud::tooltip::show_tooltip(ctx, &tip)
+                pa_ui_hud::tooltip::show_tooltip(ctx, &tip, 0.0)
             })
         }),
         ("perf", &mut |out, name| {

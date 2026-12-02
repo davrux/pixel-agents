@@ -381,6 +381,35 @@ fn ui_64_scene_34_tooltip_shows_activity_name_channel_work_and_fuel() {
     assert!(h.query_by_label("Needs approval").is_none());
 }
 
+/// The world is drawn to the right of the left docked window, so what hangs over a character
+/// moves with it: reported as a tooltip standing far left of its character with Matrix docked.
+#[test]
+fn ui_64_the_tooltip_follows_the_world_past_the_left_dock() {
+    let mut h = app();
+    h.state_mut().tip = Some(Tooltip {
+        id: 3,
+        world: (100.0, 100.0),
+        screen: (300, 400),
+        act: None,
+        name: "Ada".into(),
+        dot: None,
+        voice: None,
+        work: None,
+        fuel: None,
+    });
+    h.run();
+    let free = h.get_by_label("Ada").rect().center().x;
+    assert!((free - 300.0).abs() < 2.0, "no dock: over the anchor, {free}");
+    h.state_mut().hud.dock_l = 520.0;
+    h.run();
+    h.run();
+    let docked = h.get_by_label("Ada").rect().center().x;
+    assert!(
+        (docked - 820.0).abs() < 2.0,
+        "the dock's width to the right, {docked}"
+    );
+}
+
 fn click_at(h: &mut Harness<'_, App>, p: egui::Pos2) {
     h.hover_at(p);
     for pressed in [true, false] {

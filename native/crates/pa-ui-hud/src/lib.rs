@@ -261,7 +261,7 @@ impl Hud {
         ));
 
         if let Some(tip) = &view.overlays.tooltip {
-            tooltip::show_tooltip(ctx, tip);
+            tooltip::show_tooltip(ctx, tip, state.dock_l);
         }
         if let Some(p) = &view.portal_picker {
             out.extend(portal::show_portal(ctx, p));

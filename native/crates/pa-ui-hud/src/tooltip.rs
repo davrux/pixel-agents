@@ -19,13 +19,20 @@ pub fn hex(s: &str) -> Option<Color32> {
     Color32::from_hex(s).ok()
 }
 
-/// Draws the tooltip anchored at its screen position (bottom centre of the box).
-pub fn show_tooltip(ctx: &Context, tip: &Tooltip) {
+/// Draws the tooltip anchored at its position (bottom centre of the box).
+///
+/// `tip.screen` is a position in the WORLD's own picture, and the world is drawn to the right of
+/// the left docked window: `dock_l` is that window's width, the same shift the world's blit takes.
+/// Without it the tooltip stood that far to the left of its character whenever Matrix was docked.
+pub fn show_tooltip(ctx: &Context, tip: &Tooltip, dock_l: f32) {
     Area::new(Id::unique("pa-ui-hud/tooltip"))
         .order(Order::Middle)
         .interactable(false)
         .pivot(Align2::CENTER_BOTTOM)
-        .fixed_pos(egui::pos2(tip.screen.0 as f32, tip.screen.1 as f32))
+        .fixed_pos(egui::pos2(
+            tip.screen.0 as f32 + dock_l,
+            tip.screen.1 as f32,
+        ))
         .show(ctx, |ui| body(ui, tip));
 }
 
