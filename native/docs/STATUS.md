@@ -164,8 +164,8 @@ because no window can be opened.
   hint; M does not toggle while a call is still connecting.
 - The user's Mumble settings (`mumble.json`) are not imported from the Electron profile.
 - Quit does not upload an arcade save (the same as Electron, but DEV-AR-5 overstates it).
-- Matrix pictures are first-frame only; the media overview "Load older" is a no-op toast; the user
-  card opens at a fixed position; `DEV-APP-22` and the `matrix_host.rs` header are stale (the code now
+- Matrix pictures are first-frame only; the user card opens at a fixed position (the media
+  overview's "Load older messages" loads a page since 2026-12-02); `DEV-APP-22` and the `matrix_host.rs` header are stale (the code now
   runs encryption, attachments and downloads).
 - `iframe` URL check accepts `HTTPS://`; the TS prefix test does not. No fixture, no DEV row.
 - Flaky tests: `pa-ui-menus/tests/live.rs` failed 1 of 5 runs on a decode report (OPEN-NET-1, a server
@@ -219,7 +219,10 @@ Electron profile for the import.
    rasteriser tie-breaks.
 7. **The video player and file drop for Matrix**: build them, or record them as deviations.
 8. **Vendor the EmulatorJS engine and a pixel-webhost** in the packages (the helper is found only next
-   to the executable or via `PIXEL_WEBHOST`).
+   to the executable or via `PIXEL_WEBHOST`). Since 2026-12-02 (owner decision) the ordinary build
+   does both: `scripts/build-native.sh` builds `pixel-webhost`, puts it next to the client binary and
+   fetches the engine; `scripts/run-native.sh` builds a missing helper and points it at the engine.
+   `--no-webhost` builds without. The helper's window has still never been opened by the author.
 9. **Ownership of the 133 open IDs and the defects in section 5**: fix, or promote to DEV rows.
 
 ## 8. Every entry of OPEN.md

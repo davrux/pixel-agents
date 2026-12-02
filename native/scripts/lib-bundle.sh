@@ -4,6 +4,8 @@
 #
 #   stage_resources <dest-dir>      copies the client-bundle resources the native client needs
 #   build_webhost <release|debug>   builds pixel-webhost from ITS OWN manifest and prints the path
+#   install_webhost <release|debug> builds it and puts it NEXT TO the client binary (target/<profile>),
+#                                   which is the one place the client looks for it
 #
 # Resources come from the repository's `client/public` (read-only reference): the pixel font, the
 # character-generator part sheets, the DeepFilterNet3 model archive, the selfie segmenter model, the
@@ -45,8 +47,36 @@ build_webhost() {
   local profile="${1:-release}" flag=""
   [ "$profile" = release ] && flag="--release"
   # Its own manifest, its own lock, its own target dir (A2): wry's GTK tree never meets the main lock.
-  (cd "$NATIVE/crates/pa-webhost" && cargo build $flag --locked >&2)
+  (cd "$NATIVE/crates/pa-webhost" && cargo build $flag --locked >&2) || return 1
   echo "$NATIVE/crates/pa-webhost/target/$profile/pixel-webhost"
+}
+
+# What the helper needs before it can be built, said in words instead of a page of pkg-config
+# errors from a build script. Linux only: macOS and Windows use the system web view.
+webhost_prerequisites() {
+  [ "$(uname -s)" = Linux ] || return 0
+  if ! command -v pkg-config >/dev/null || ! pkg-config --exists webkit2gtk-4.1; then
+    echo "the arcade helper (pixel-webhost) needs the WebKitGTK 4.1 development files (pkg-config: webkit2gtk-4.1)." >&2
+    echo "install them (Arch: webkit2gtk-4.1, Debian/Ubuntu: libwebkit2gtk-4.1-dev), or build without the helper: --no-webhost" >&2
+    return 1
+  fi
+}
+
+# The helper as part of an ordinary build: built from its own manifest and copied next to the client
+# binary, because the client finds it there and nowhere else (pa-arcade `Webhost::locate`; a package
+# has it in the same place). Copied to a temporary name and renamed, so a helper that is running
+# while this builds is replaced rather than "text file busy".
+install_webhost() {
+  local profile="${1:-release}" built dest
+  # Every step is checked by hand: a caller that goes on without the helper (`install_webhost … ||
+  # warn`) switches `set -e` off for the whole function, and a failed build must not end in "ok".
+  webhost_prerequisites || return 1
+  built="$(build_webhost "$profile")" || return 1
+  dest="$NATIVE/target/$profile"
+  mkdir -p "$dest" || return 1
+  cp "$built" "$dest/pixel-webhost.new" || return 1
+  mv -f "$dest/pixel-webhost.new" "$dest/pixel-webhost" || return 1
+  echo "$dest/pixel-webhost"
 }
 
 # Prints the version of the main crate.

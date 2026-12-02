@@ -13,7 +13,7 @@ What is proven and what is not is in [OPEN.md](OPEN.md): `OPEN-APP-1` (no window
 no compositor on the development machine), `DEV-APP-22` (what the Matrix host does not execute) and
 `OPEN-APP-7` (calls are in the default build, and what that costs).
 
-Front doors, from the repository root: `scripts/build-native.sh` (`--check`, `--package`, `--no-calls`)
+Front doors, from the repository root: `scripts/build-native.sh` (`--check`, `--package`, `--no-calls`, `--no-webhost`; the arcade helper `pixel-webhost` is built with it and put next to the binary)
 and `scripts/run-native.sh` (`--smoke` for the headless proof). The checks they run:
 `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace --no-fail-fast`,
 `native/scripts/check-tls.sh` (one TLS provider, no GTK), `native/scripts/smoke.sh` (an isolated server,

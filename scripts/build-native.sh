@@ -9,6 +9,7 @@
 #   scripts/build-native.sh --check        # clippy -D warnings, the whole test suite, the TLS/GTK check
 #   scripts/build-native.sh --package      # AppImage on Linux, .app + .dmg on macOS (native/target/package)
 #   scripts/build-native.sh --no-calls     # without the LiveKit engine: no libwebrtc, no glib
+#   scripts/build-native.sh --no-webhost   # without the arcade helper: no WebKitGTK headers needed
 #
 # Calls are part of the build (owner decision 2026-12-02, native/docs/OPEN.md OPEN-APP-7). The call
 # engine links libwebrtc: about 150 MB of archive, fetched ONCE and hash-pinned by
@@ -20,13 +21,23 @@
 #   --calls       accepted and ignored: it is the default now.
 #   --check       run the checks instead of only building
 #   --package     build the package for this OS after the release build
-#   --no-webhost  with --package on Linux: skip the arcade helper (a machine without WebKitGTK headers)
+#   --no-webhost  build without the arcade helper, and with --package leave it out of the package. An
+#                 arcade cabinet or an in-world web page then says "the web helper is not installed".
 #   --debug       a debug build instead of a release one
+#
+# The arcade helper is part of the build too (owner decision 2026-12-02): `pixel-webhost`, the separate
+# process that shows arcade cabinets and in-world web pages. It is built from its own manifest
+# (native/crates/pa-webhost) and put next to the client binary, where the client looks for it. On
+# Linux it needs the WebKitGTK 4.1 development files at build time and WebKitGTK at run time; a
+# machine without them builds with --no-webhost. The EmulatorJS engine the helper runs console games
+# with is fetched once and hash-pinned by native/scripts/vendor-emulatorjs.sh (19 MB, a no-op when
+# it is in place).
 #
 # The server and the Electron client are untouched by all of this; the native client talks to the
 # unchanged server (PROTOCOL_VERSION is the contract).
 set -e
 
+self="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")" # --help reads this file after the cd below
 cd "$(dirname "$0")/../native"
 
 check=0 package=0 calls=1 debug=0 webhost=()
@@ -38,7 +49,7 @@ for a in "$@"; do
     --no-calls) calls=0 ;;
     --debug) debug=1 ;;
     --no-webhost) webhost=(--no-webhost) ;;
-    -h|--help) sed -n '2,/^set -e/p' "$0" | sed '$d' | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,/^set -e/p' "$self" | sed '$d' | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "unknown option $a (see: scripts/build-native.sh --help)" >&2; exit 2 ;;
   esac
 done
@@ -75,9 +86,17 @@ if [ "$check" = 1 ]; then
 fi
 
 if [ "$debug" = 1 ]; then
+  profile=debug
   cargo build -p pa-app "${app[@]}"
 else
+  profile=release
   cargo build --release -p pa-app "${app[@]}"
+fi
+
+if [ "${#webhost[@]}" = 0 ]; then
+  # In a subshell: lib-bundle.sh is written to be sourced and sets its own shell options.
+  (. scripts/lib-bundle.sh && install_webhost "$profile" >/dev/null)
+  scripts/vendor-emulatorjs.sh
 fi
 
 if [ "$package" = 1 ]; then

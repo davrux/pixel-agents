@@ -20,6 +20,7 @@
 # pixel-agents-native (its own, never the Electron client's).
 set -e
 
+self="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")" # --help reads this file after the cd below
 cd "$(dirname "$0")/../native"
 
 smoke=0 seconds=30 port=27130 gl=() rest=()
@@ -29,7 +30,7 @@ while [ $# -gt 0 ]; do
     --seconds) seconds="$2"; shift ;;
     --port) port="$2"; shift ;;
     --gl) gl=(--gl) ;;
-    -h|--help) sed -n '2,/^set -e/p' "$0" | sed '$d' | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,/^set -e/p' "$self" | sed '$d' | sed 's/^# \{0,1\}//'; exit 0 ;;
     --) shift; rest=("$@"); break ;;
     *) echo "unknown option $1 (see: scripts/run-native.sh --help)" >&2; exit 2 ;;
   esac
@@ -47,6 +48,20 @@ fi
 
 if [ "$smoke" = 1 ]; then
   SMOKE_SECONDS="$seconds" SKIP_CORRUPT=1 BIN="$PWD/$bin" exec scripts/smoke.sh "$port"
+fi
+
+# The arcade helper (cabinets and in-world web pages) is found next to the binary and nowhere else.
+# A checkout that was built before the helper was part of the build, or with cargo alone, has none:
+# build it now. A machine that cannot (no WebKitGTK headers) still gets its window.
+if [ -z "${PIXEL_WEBHOST:-}" ] && [ ! -x "${bin%/*}/pixel-webhost" ]; then
+  echo "building the arcade helper first…" >&2
+  (. scripts/lib-bundle.sh && install_webhost release >/dev/null) \
+    || echo "warning: no arcade helper: a cabinet will say \"the web helper is not installed\"" >&2
+fi
+# The engine console games run on is downloaded, not committed (scripts/build-native.sh fetches it).
+# A package has it under resources/; from a checkout the helper is told where it is.
+if [ -z "${PIXEL_WEBHOST_EMULATORJS:-}" ] && [ ! -d "${bin%/*}/resources/emulatorjs" ] && [ -d target/tools/emulatorjs/data ]; then
+  export PIXEL_WEBHOST_EMULATORJS="$PWD/target/tools/emulatorjs"
 fi
 
 # A release binary looks for its resource bundle (fonts, character parts, the audio and segmenter
