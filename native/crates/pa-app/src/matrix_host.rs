@@ -291,6 +291,11 @@ mod real {
         threads: Option<pa_matrix_model::ThreadsVm>,
         /// The attention last handed to the session (MATRIX-90); sent again only on a change.
         sent_attention: Option<pa_matrix_session::notify::Attention>,
+        /// The window's width as it was last dragged or read from the prefs (`pa-mx-win-w`), so
+        /// closing and reopening keeps it and so does a restart.
+        pub(crate) width: Option<f32>,
+        /// A dragged width that is not written yet (the grip is still held).
+        width_unsaved: bool,
         /// Where the session's token is kept, when it is not the OS keyring (tests: the real
         /// keyring belongs to the person at the machine).
         pub(crate) secrets: Option<Arc<dyn pa_platform::SecretStore>>,
@@ -323,6 +328,8 @@ mod real {
                 own_resolving: false,
                 threads: None,
                 sent_attention: None,
+                width: None,
+                width_unsaved: false,
                 secrets: None,
             }
         }
@@ -364,6 +371,20 @@ mod real {
         pub fn unread(&self) -> u32 {
             self.panel.unread()
         }
+    }
+
+    /// The prefs key of the Matrix window's width, as the original's `localStorage` named it.
+    const MX_WIN_W: &str = "pa-mx-win-w";
+
+    /// A stored window width (`"512px"`; the original wrote the bare number): positive and
+    /// finite, or nothing. The dock clamps it to the window when it is drawn.
+    pub(crate) fn stored_dock_width(text: Option<&str>) -> Option<f32> {
+        let t = text?.trim();
+        t.strip_suffix("px")
+            .unwrap_or(t)
+            .parse::<f32>()
+            .ok()
+            .filter(|w| w.is_finite() && *w > 0.0)
     }
 
     impl App {
@@ -534,6 +555,8 @@ mod real {
 
         /// Quit: the sync stops cleanly.
         pub(crate) fn matrix_shutdown(&mut self) {
+            // A quit while the grip is held still keeps the width.
+            self.matrix_save_width();
             if let Some(s) = self.matrix.session.take() {
                 self.rt.block_on(async {
                     let _ =
@@ -1068,10 +1091,17 @@ mod real {
                 dock.left = None;
                 return Vec::new();
             }
+            // The width the reader gave it: this run's, else the stored one, else the default.
+            // It was the default on every start and after every close, since nothing kept it.
+            if self.matrix.width.is_none() {
+                self.matrix.width = stored_dock_width(self.prefs.get_str(MX_WIN_W));
+            }
             dock.left = Some(
                 dock.left
+                    .or(self.matrix.width)
                     .unwrap_or(pa_kit::MATRIX_DOCK.default_rem * pa_kit::tokens::REM),
             );
+            let width_before = dock.left;
             let env_clock = pa_matrix_timeline::fmt::SystemClock::new();
             self.matrix.media.upload_textures(ctx);
             let request = self.avatar_requester();
@@ -1110,7 +1140,30 @@ mod real {
                     out.push(PanelIntent::Close);
                 }
             });
+            // A drag moves the width on every frame it moves and on none after it: remember
+            // that it changed, and write it once the grip is let go.
+            if dock.left != width_before {
+                self.matrix.width = dock.left;
+                self.matrix.width_unsaved = true;
+            }
+            if self.matrix.width_unsaved && !dock.dragging {
+                self.matrix_save_width();
+            }
             out
+        }
+
+        /// Writes a dragged width to the prefs (`pa-mx-win-w`, whole pixels).
+        pub(crate) fn matrix_save_width(&mut self) {
+            if !std::mem::take(&mut self.matrix.width_unsaved) {
+                return;
+            }
+            if let Some(w) = self.matrix.width {
+                self.prefs.set(
+                    MX_WIN_W,
+                    serde_json::Value::String(format!("{}px", w.round())),
+                );
+                let _ = self.prefs.save_if_dirty(&self.paths);
+            }
         }
 
         /// Executes what the panel asked for.
@@ -2004,6 +2057,8 @@ mod real {
 pub(crate) use real::pasted_files;
 #[cfg(feature = "matrix")]
 pub use real::{Intents, MatrixAnswer, MatrixHost};
+#[cfg(all(feature = "matrix", test))]
+pub(crate) use real::stored_dock_width;
 
 #[cfg(not(feature = "matrix"))]
 mod stub {

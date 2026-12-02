@@ -1138,3 +1138,118 @@ fn matrix_02_a_stored_login_starts_without_the_game_server() {
     assert!(app.menus.bar.matrix_ready);
     app.matrix_shutdown();
 }
+
+// ---- the docked windows keep their width ---------------------------------------------------------
+
+/// Presses at `from`, moves to `to` and lets go, a frame for each step.
+#[cfg(any(feature = "matrix", feature = "voice"))]
+fn drag(h: &mut Harness<'_, App>, from: egui::Pos2, to: egui::Pos2) {
+    let button = |pos, pressed| egui::Event::PointerButton {
+        pos,
+        button: egui::PointerButton::Primary,
+        pressed,
+        modifiers: egui::Modifiers::NONE,
+    };
+    h.hover_at(from);
+    h.run();
+    h.event(button(from, true));
+    h.run();
+    h.event(egui::Event::PointerMoved(to));
+    h.run();
+    h.event(button(to, false));
+    h.run();
+    h.run();
+}
+
+/// The Matrix window is dragged narrower: the width is written when the grip is let go, it is
+/// still there after the window was closed and opened, and a fresh start reads it back. It used
+/// to be the default again on every start and after every close, because nothing kept it.
+#[cfg(feature = "matrix")]
+#[test]
+fn a_dragged_matrix_window_keeps_its_width_over_a_close_and_a_restart() {
+    const W: f32 = 1600.0;
+    let mut app = make_app("matrix-width");
+    app.matrix_toggle(None);
+    let mut h = harness_state((W, 600.0), app, |ui, app| frame(&ui.ctx().clone(), app));
+    h.run();
+    h.run();
+    let (before, _) = h.state().dock.effective(W);
+    assert!(h.state().prefs.get_str("pa-mx-win-w").is_none());
+    // The grip is the window's inner edge.
+    drag(
+        &mut h,
+        egui::pos2(before - 3.0, 300.0),
+        egui::pos2(before - 53.0, 300.0),
+    );
+    let (after, _) = h.state().dock.effective(W);
+    assert!(
+        (before - after - 50.0).abs() < 2.0,
+        "dragged 50 px narrower: {before} to {after}"
+    );
+    let stored = h.state().prefs.get_str("pa-mx-win-w").map(str::to_owned);
+    assert_eq!(stored, Some(format!("{}px", after.round())), "written on release");
+    assert_eq!(
+        pa_shell::Prefs::load(&h.state().paths).get_str("pa-mx-win-w"),
+        stored.as_deref(),
+        "and it is on disk"
+    );
+    // Closed and opened again.
+    h.state_mut().matrix_toggle(None);
+    h.run();
+    assert_eq!(h.state().dock.left, None);
+    h.state_mut().matrix_toggle(None);
+    h.run();
+    assert_eq!(h.state().dock.effective(W).0, after);
+    // A fresh start knows nothing but the prefs.
+    h.state_mut().matrix_toggle(None);
+    h.run();
+    h.state_mut().matrix.width = None;
+    h.state_mut().matrix_toggle(None);
+    h.run();
+    assert_eq!(h.state().dock.effective(W).0.round(), after.round());
+}
+
+#[cfg(feature = "matrix")]
+#[test]
+fn a_stored_window_width_is_read_with_or_without_its_unit() {
+    use crate::matrix_host::stored_dock_width as w;
+    assert_eq!(w(Some("512px")), Some(512.0));
+    assert_eq!(w(Some("512")), Some(512.0), "the original wrote the bare number");
+    assert_eq!(w(Some("0px")), None);
+    assert_eq!(w(Some("wide")), None);
+    assert_eq!(w(None), None);
+}
+
+/// The same for the Mumble window: a dragged width is in its prefs file once the grip is let go.
+/// It was written only when the window was next closed with its button, so a quit lost it.
+#[cfg(feature = "voice")]
+#[test]
+fn a_dragged_mumble_window_is_saved_when_the_grip_is_let_go() {
+    const W: f32 = 1600.0;
+    let mut app = make_app("mumble-width");
+    app.voice_toggle_panel();
+    let mut h = harness_state((W, 600.0), app, |ui, app| frame(&ui.ctx().clone(), app));
+    h.run();
+    h.run();
+    let (_, before) = h.state().dock.effective(W);
+    let stored = |h: &Harness<'_, App>| {
+        let file = h.state().paths.data_dir.join(crate::voice::PREFS_FILE);
+        pa_mumble::PrefStore::get(&crate::voice::FilePrefs::open(Some(file)), "pa-mb-win-w")
+    };
+    let was = stored(&h);
+    // The grip is the window's inner edge, its left one: moving right makes it narrower.
+    let edge = W - before;
+    drag(
+        &mut h,
+        egui::pos2(edge + 3.0, 300.0),
+        egui::pos2(edge + 43.0, 300.0),
+    );
+    let (_, after) = h.state().dock.effective(W);
+    assert!(
+        (before - after - 40.0).abs() < 2.0,
+        "dragged 40 px narrower: {before} to {after}"
+    );
+    assert_ne!(stored(&h), was, "nothing was written on release");
+    assert_eq!(stored(&h), Some(format!("{}", after.round())));
+    h.state_mut().voice_shutdown();
+}

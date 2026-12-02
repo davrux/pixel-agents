@@ -85,6 +85,8 @@ pub struct DockPrefs {
     pub open: bool,
     /// Its desired width, px, if one was stored.
     pub width: Option<f32>,
+    /// A change the owner has not been told to save yet (a drag in progress).
+    unsaved: bool,
 }
 
 impl DockPrefs {
@@ -97,6 +99,16 @@ impl DockPrefs {
         Self {
             open: store.get("pa-mb-win-open").as_deref() == Some("1"),
             width,
+            unsaved: false,
+        }
+    }
+
+    /// Prefs with these values and nothing to save.
+    pub fn new(open: bool, width: Option<f32>) -> Self {
+        Self {
+            open,
+            width,
+            unsaved: false,
         }
     }
 
@@ -117,16 +129,25 @@ impl DockPrefs {
             .then(|| self.width.unwrap_or(MUMBLE_DOCK.default_rem * REM))
     }
 
-    /// Takes the open flag and the width back from a dock after a frame; true if they changed
-    /// and the owner should [`save`](Self::save) (do it when no grip is being dragged).
+    /// Takes the open flag and the width back from a dock after a frame; true when the owner
+    /// should [`save`](Self::save): something changed, and no grip is being dragged any more.
+    ///
+    /// A drag changes the width on every frame it moves and on none after it, so "changed in
+    /// this frame and not dragging" was never true for one: the change is remembered until the
+    /// grip is let go. Without that a resized window was only saved by accident, when the
+    /// window was next closed with its button, and a quit lost it.
     pub fn update_from(&mut self, dock: &Dock) -> bool {
-        let new = Self {
-            open: dock.right.is_some(),
-            width: dock.right.or(self.width),
-        };
-        let changed = new != *self;
-        *self = new;
-        changed && !dock.dragging
+        let (open, width) = (dock.right.is_some(), dock.right.or(self.width));
+        if open != self.open || width != self.width {
+            self.open = open;
+            self.width = width;
+            self.unsaved = true;
+        }
+        if self.unsaved && !dock.dragging {
+            self.unsaved = false;
+            return true;
+        }
+        false
     }
 }
 
@@ -1618,20 +1639,37 @@ mod tests {
         let store = pa_mumble::MemoryPrefs::new();
         assert_eq!(DockPrefs::load(&store), DockPrefs::default());
         assert_eq!(DockPrefs::default().right(), None);
-        DockPrefs {
-            open: true,
-            width: Some(512.0),
-        }
-        .save(&store);
+        DockPrefs::new(true, Some(512.0)).save(&store);
         let p = DockPrefs::load(&store);
         assert_eq!(p.right(), Some(512.0));
-        let p = DockPrefs {
-            open: true,
-            width: None,
-        };
+        let p = DockPrefs::new(true, None);
         assert_eq!(p.right(), Some(MUMBLE_DOCK.default_rem * REM));
         store.set("pa-mb-win-w", "garbage");
         assert_eq!(DockPrefs::load(&store).width, None);
+    }
+
+    /// A drag of the grip: the width moves while the grip is held and stands still afterwards.
+    /// The save is owed once, on the first frame the grip is free, with the last width.
+    #[test]
+    fn mumble_51_a_dragged_width_is_saved_when_the_grip_is_let_go() {
+        let mut p = DockPrefs::new(true, Some(400.0));
+        let mut dock = Dock {
+            right: Some(400.0),
+            ..Dock::default()
+        };
+        assert!(!p.update_from(&dock), "nothing changed");
+        for w in [410.0, 430.0, 455.0] {
+            dock.right = Some(w);
+            dock.dragging = true;
+            assert!(!p.update_from(&dock), "not while the grip is held");
+        }
+        dock.dragging = false;
+        assert!(p.update_from(&dock), "the frame after the release");
+        assert_eq!(p.width, Some(455.0));
+        assert!(!p.update_from(&dock), "and once only");
+        let store = pa_mumble::MemoryPrefs::new();
+        p.save(&store);
+        assert_eq!(DockPrefs::load(&store).right(), Some(455.0));
     }
 
     #[test]
