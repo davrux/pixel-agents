@@ -21,8 +21,15 @@ data="$NATIVE/target/test-data/$port"
 pidfile="$data/server.pid"
 
 port_owner() {
-  # The PID listening on the port, if any.
-  ss -ltnpH "sport = :$port" 2>/dev/null | sed -n 's/.*pid=\([0-9]*\).*/\1/p' | head -n1
+  # The PID listening on the port, if any. `ss` is Linux's; macOS has `lsof`. It never fails: an
+  # empty answer means nobody listens. Under `set -e -o pipefail` a missing `ss` used to end the
+  # script inside `owner="$(port_owner)"`, right after the server had come up, with nothing said
+  # (that is how `start` failed on the macOS runners).
+  if command -v ss >/dev/null 2>&1; then
+    ss -ltnpH "sport = :$port" 2>/dev/null | sed -n 's/.*pid=\([0-9]*\).*/\1/p' | head -n1 || true
+  else
+    lsof -nP -iTCP:"$port" -sTCP:LISTEN -t 2>/dev/null | head -n1 || true
+  fi
 }
 
 case "$cmd" in
