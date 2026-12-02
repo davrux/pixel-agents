@@ -1,0 +1,106 @@
+# The native client on macOS (native/docs/ARCHITECTURE.md section 10, gate G5), plus the Linux jobs that
+# prove what can be proven without a Mac.
+#
+# Installed from native/ci/macos.yml, which is the file to edit (copy it over this one afterwards).
+# It runs only when something under native/ changes (the `paths` filters below), from the repository
+# root: every `run` step executes in native/ (`defaults.run.working-directory`), and the only step
+# that needs the root, `npm ci` for the isolated test server, says so with `cd ..`. The two existing
+# workflows (deploy.yml, desktop.yml) are not touched by it.
+#
+# Until the macos jobs below have run GREEN and native/docs/MACOS-CHECKLIST.md has been walked through
+# once on a real Mac, macOS is reported UNVERIFIED in every result: nothing in this repository had been
+# compiled for it before this workflow.
+name: native macos
+
+on:
+  push:
+    branches: [master]
+    paths: ["native/**", ".github/workflows/native-macos.yml"]
+  pull_request:
+    paths: ["native/**", ".github/workflows/native-macos.yml"]
+  workflow_dispatch: {}
+
+concurrency:
+  group: native-macos-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  PIXEL_SMOKE_PORT: "27130"
+
+jobs:
+  # What is provable on Linux, with lavapipe (software Vulkan) so a GPU-less runner has an adapter (A12).
+  linux:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with: { toolchain: "1.100", components: "clippy" }
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: native }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update && sudo apt-get install -y mesa-vulkan-drivers libasound2-dev libopus-dev libdbus-1-dev libglib2.0-dev pkg-config cmake
+      - run: (cd .. && npm ci --ignore-scripts) # the isolated test server runs from server/
+      - run: scripts/fetch-webrtc.sh
+      # Calls are in the default build: the default check allows glib through libwebrtc only, and the
+      # build without the engine must stay free of it.
+      - run: scripts/check-tls.sh --selftest && scripts/check-tls.sh pa-app && scripts/check-tls.sh --no-calls pa-app
+      - run: CARGO_NET_OFFLINE=true cargo build -p pa-app
+      - run: cargo clippy -p pa-app --all-targets -- -D warnings
+      - run: PA_RENDER_ADAPTER=llvmpipe cargo test -p pa-app --release
+      - run: PA_RENDER_ADAPTER=llvmpipe cargo build --release -p pa-app --no-default-features
+      - run: PA_RENDER_ADAPTER=llvmpipe scripts/smoke.sh "$PIXEL_SMOKE_PORT"
+      - run: WINDOW_SECONDS=30 PA_RENDER_ADAPTER=llvmpipe scripts/resource-check.sh "$PIXEL_SMOKE_PORT"
+        continue-on-error: true # software rasterisation: the CPU numbers are not the budget's (OPEN.md)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: linux-smoke
+          path: |
+            native/target/smoke/*.png
+            native/target/resource-check.jsonl
+
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15] # arm64 runners
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with: { toolchain: "1.100", components: "clippy" }
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: native }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      # opusic-sys builds its own libopus here (A6): cmake is on the runner image, installed if missing.
+      - run: command -v cmake || brew install cmake
+      - run: (cd .. && npm ci --ignore-scripts)
+      - run: scripts/fetch-webrtc.sh # picks mac-arm64-release
+      - run: cargo clippy -p pa-app --all-targets -- -D warnings
+      - run: cargo test --release -p pa-render -p pa-drawlist -p pa-app # the render oracle on Metal
+      - run: cargo build --release -p pa-app
+      - name: smoke on Metal
+        run: scripts/smoke.sh "$PIXEL_SMOKE_PORT"
+      - name: package (ad-hoc signed .app and .dmg, pixel-webhost inside)
+        run: scripts/package-macos.sh --no-build
+      - name: smoke the packaged app
+        run: |
+          APP="target/package/Pixel Agents Native.app/Contents/MacOS/pixel-agents-native"
+          test -x "$(dirname "$APP")/pixel-webhost"
+          BIN="$APP" scripts/smoke.sh 27131
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: macos-${{ matrix.os }}
+          path: |
+            native/target/package/*.dmg
+            native/target/smoke/*.png
