@@ -13,7 +13,8 @@
 
 use crate::{Attention, Badge};
 
-/// Application URI the launcher entry is published under.
+/// Application URI the launcher entry is published under. Only Linux publishes one.
+#[cfg(any(target_os = "linux", test))]
 pub fn launcher_uri() -> String {
     format!("application://{}.desktop", crate::identity::APP_ID)
 }

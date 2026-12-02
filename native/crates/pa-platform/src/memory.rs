@@ -17,6 +17,7 @@ use std::time::{Duration, Instant};
 /// 55.2 MB with it against 56.1 MB without, i.e. under the 2 MB it had to earn, and the probe
 /// holds only about 2 MB of huge pages (the owner's process has 61 MB, which the probe cannot
 /// show). Left off; flip the constant to try it on a real session.
+#[cfg(all(target_os = "linux", target_env = "gnu"))]
 const DISABLE_THP: bool = false;
 
 /// Call first thing in `main`, before any thread exists (it sets an environment variable and

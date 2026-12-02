@@ -47,6 +47,15 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: sudo apt-get update && sudo apt-get install -y mesa-vulkan-drivers libasound2-dev libopus-dev libdbus-1-dev libglib2.0-dev pkg-config cmake
+      # The call engine's C++ bridge (webrtc-sys) is compiled with `clang++` against the libc++ that
+      # ships with libwebrtc, and that libc++ needs clang 21 or later; the runner image has 18. The
+      # newer one is installed from apt.llvm.org and made the `clang++` on the PATH.
+      - run: |
+          wget -qO /tmp/llvm.sh https://apt.llvm.org/llvm.sh
+          sudo bash /tmp/llvm.sh 21
+          sudo ln -sf /usr/bin/clang-21 /usr/local/bin/clang
+          sudo ln -sf /usr/bin/clang++-21 /usr/local/bin/clang++
+          clang++ --version
       - run: (cd .. && pnpm install --frozen-lockfile) # the isolated test server runs from server/
       - run: scripts/fetch-webrtc.sh
       # Everything below that says "offline" (check-tls.sh, the CARGO_NET_OFFLINE build) needs the
@@ -56,7 +65,7 @@ jobs:
       # build without the engine must stay free of it.
       - run: scripts/check-tls.sh --selftest && scripts/check-tls.sh pa-app && scripts/check-tls.sh --no-calls pa-app
       - run: CARGO_NET_OFFLINE=true cargo build -p pa-app
-      - run: cargo clippy -p pa-app --all-targets -- -D warnings
+      - run: cargo clippy -p pa-app --all-targets --keep-going -- -D warnings # every failing crate in one run
       - run: PA_RENDER_ADAPTER=llvmpipe cargo test -p pa-app --release
       - run: PA_RENDER_ADAPTER=llvmpipe cargo build --release -p pa-app --no-default-features
       - run: PA_RENDER_ADAPTER=llvmpipe scripts/smoke.sh "$PIXEL_SMOKE_PORT"
@@ -74,7 +83,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-14, macos-15] # arm64 runners
+        # arm64 runners. macos-14 was here first: its jobs were cancelled the moment they
+        # started in every run, which is what a retired image looks like.
+        os: [macos-15, macos-26]
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -94,7 +105,7 @@ jobs:
       - run: command -v cmake || brew install cmake
       - run: (cd .. && pnpm install --frozen-lockfile)
       - run: scripts/fetch-webrtc.sh # picks mac-arm64-release
-      - run: cargo clippy -p pa-app --all-targets -- -D warnings
+      - run: cargo clippy -p pa-app --all-targets --keep-going -- -D warnings # every failing crate in one run
       - run: cargo test --release -p pa-render -p pa-drawlist -p pa-app # the render oracle on Metal
       - run: cargo build --release -p pa-app
       - name: smoke on Metal
