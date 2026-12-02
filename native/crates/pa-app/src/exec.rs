@@ -230,6 +230,12 @@ impl App {
         self.origin.as_deref().and_then(|o| self.http_for(o))
     }
 
+    /// A client for what needs this application's TLS settings and no game server (the Matrix
+    /// session takes only those from it). Its origin is never called.
+    pub(crate) fn tls_only_http(&self) -> Option<Http> {
+        self.http_for("https://localhost")
+    }
+
     fn post_boot(&self, ev: BootEvent) {
         self.out.post(AppEvent::Answer(Answer::Boot(ev)));
     }

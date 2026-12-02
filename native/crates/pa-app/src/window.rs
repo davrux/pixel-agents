@@ -698,6 +698,16 @@ fn gpu_max_texture(engine: &Engine) -> usize {
         .max_texture_dimension_2d as usize
 }
 
+/// The part of the window the game has between two docks of `dl` and `dr` pixels (never empty).
+pub fn game_column(screen: egui::Rect, dl: f32, dr: f32) -> egui::Rect {
+    let left = (screen.left() + dl).min(screen.right() - 1.0);
+    let right = (screen.right() - dr).max(left + 1.0);
+    egui::Rect::from_min_max(
+        egui::pos2(left, screen.top()),
+        egui::pos2(right, screen.bottom()),
+    )
+}
+
 /// The world's width between two docks of `dl` and `dr` CSS pixels in a window `cw` wide (never 0).
 pub fn world_width(cw: u32, dl: f32, dr: f32) -> u32 {
     ((cw as f32 - dl - dr).round().max(1.0)) as u32
@@ -775,6 +785,9 @@ impl ApplicationHandler<Wake> for App {
                     self.voice_start();
                 }
                 self.boot_start();
+                // After the boot flow has read the saved server (its TLS settings are the
+                // session's), and without waiting for that server to answer.
+                self.matrix_start_stored();
                 self.wake_cycle(el);
             }
             Err(e) => {
@@ -1212,6 +1225,16 @@ impl App {
         changed
     }
 
+    /// The boot screens. The loading overlay and the reconnect curtain cover the game column and
+    /// not the docked windows: Matrix and Mumble do not depend on the game server, so they stay
+    /// usable while it is down. They used to be handed the whole window, which put a click-eating
+    /// layer over both docks for as long as the server was away.
+    pub(crate) fn show_boot(&mut self, ctx: &egui::Context) -> Vec<pa_ui_boot::Action> {
+        let screen = ctx.content_rect();
+        let (dl, dr) = self.dock.effective(screen.width());
+        pa_ui_boot::views::show(ctx, &mut self.boot, game_column(screen, dl, dr))
+    }
+
     /// The chrome of one egui frame: the boot screens always, and the in-world chrome once the
     /// world is shown. Views are pure; what they ask for comes back in `out`.
     fn draw_ui(
@@ -1222,8 +1245,7 @@ impl App {
         out: &mut UiIntents,
     ) {
         let screen = ctx.content_rect();
-        out.boot
-            .extend(pa_ui_boot::views::show(ctx, &mut self.boot, screen));
+        out.boot.extend(self.show_boot(ctx));
         if self.boot.screen == pa_ui_boot::Screen::World {
             self.hud.now = pa_ui_hud::chat::Now {
                 mono_ms: 0.0,

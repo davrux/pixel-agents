@@ -291,6 +291,9 @@ mod real {
         threads: Option<pa_matrix_model::ThreadsVm>,
         /// The attention last handed to the session (MATRIX-90); sent again only on a change.
         sent_attention: Option<pa_matrix_session::notify::Attention>,
+        /// Where the session's token is kept, when it is not the OS keyring (tests: the real
+        /// keyring belongs to the person at the machine).
+        pub(crate) secrets: Option<Arc<dyn pa_platform::SecretStore>>,
     }
 
     impl Default for MatrixHost {
@@ -320,6 +323,7 @@ mod real {
                 own_resolving: false,
                 threads: None,
                 sent_attention: None,
+                secrets: None,
             }
         }
     }
@@ -378,14 +382,11 @@ mod real {
             // MATRIX-03: nothing Matrix starts before there is a stored session, or until the person
             // opens the panel to sign in. A viewer who never uses Matrix pays for none of it (the
             // idle budget), and one who does is synced and notified with the panel closed.
-            let auto_start = !self.matrix.open;
             if self.matrix.session.is_none() && !self.matrix.open {
-                let secrets: Arc<dyn pa_platform::SecretStore> =
-                    Arc::new(pa_platform::KeyringSecretStore::new());
                 let paths = StorePaths {
                     dir: self.paths.data_dir.join("matrix"),
                 };
-                if MatrixSession::stored_identity(&paths, secrets).is_none() {
+                if MatrixSession::stored_identity(&paths, self.matrix_secrets()).is_none() {
                     return;
                 }
             }
@@ -395,9 +396,48 @@ mod real {
                 self.matrix.identity = Some(user_id.to_owned());
                 return;
             }
-            let Some(http) = self.http() else { return };
+            self.matrix_begin(user_id);
+        }
+
+        /// The session's secret store: the OS keyring.
+        fn matrix_secrets(&self) -> Arc<dyn pa_platform::SecretStore> {
+            self.matrix
+                .secrets
+                .clone()
+                .unwrap_or_else(|| Arc::new(pa_platform::KeyringSecretStore::new()))
+        }
+
+        /// MATRIX-02: Matrix does not wait for the game server. At launch the one login stored on
+        /// this device starts its session, so the rooms, the unread count and the notifications
+        /// are there while the server is down or still answering; when the server says who the
+        /// viewer is, [`matrix_identity`](Self::matrix_identity) keeps the session if it is the
+        /// same account and restarts it under the right one if not. With no stored login, or with
+        /// more than one, nothing starts here.
+        ///
+        /// It used to start only from the room's `viewerIdentity`, so a server that answered 502
+        /// took Matrix down with it, which is a homeserver the game server has no part in.
+        pub(crate) fn matrix_start_stored(&mut self) {
+            if self.matrix.session.is_some() {
+                return;
+            }
+            let paths = StorePaths {
+                dir: self.paths.data_dir.join("matrix"),
+            };
+            if let Some(id) = MatrixSession::stored_identity(&paths, self.matrix_secrets()) {
+                self.matrix_begin(&id);
+            }
+        }
+
+        /// Starts the session under `user_id` and puts the window back the way it was left.
+        fn matrix_begin(&mut self, user_id: &str) {
+            let auto_start = !self.matrix.open;
+            // Only the TLS settings are taken from it, so with no server chosen yet any origin
+            // does.
+            let Some(http) = self.http().or_else(|| self.tls_only_http()) else {
+                return;
+            };
             let services = SessionServices {
-                secrets: Arc::new(pa_platform::KeyringSecretStore::new()),
+                secrets: self.matrix_secrets(),
                 notifier: Arc::new(pa_platform::DesktopNotifier::new()),
                 attention: {
                     let out = self.out.clone();
@@ -1989,6 +2029,7 @@ mod stub {
 
     impl App {
         pub(crate) fn matrix_follow_identity(&mut self) {}
+        pub(crate) fn matrix_start_stored(&mut self) {}
         pub(crate) fn matrix_sync_attention(&mut self, _: bool) {}
         pub(crate) fn matrix_toggle(&mut self, _: Option<&str>) {
             self.say_status("This build has no Matrix client.");

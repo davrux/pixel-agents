@@ -1052,3 +1052,89 @@ fn a_pasted_picture_or_copied_file_becomes_an_attachment_offer() {
         "the Send this picture? dialog is open"
     );
 }
+
+// ---- Matrix and Mumble do not depend on the game server -----------------------------------------
+
+/// The reconnect curtain covers the game and leaves the docked windows alone. It was laid over
+/// the whole window, in a layer above the docks, so a server that was away also took the clicks
+/// meant for Matrix and Mumble.
+#[cfg(feature = "matrix")]
+#[test]
+fn the_reconnect_curtain_leaves_the_docked_windows_usable() {
+    let mut app = make_app("curtain-docks");
+    app.matrix_toggle(None);
+    app.boot.screen = pa_ui_boot::Screen::Lost;
+    let mut h = harness_state((1000.0, 600.0), app, |ui, app| {
+        let ctx = ui.ctx().clone();
+        let _ = app.show_boot(&ctx);
+        frame(&ctx, app);
+    });
+    h.run();
+    h.run();
+    let (dl, _) = h.state().dock.effective(1000.0);
+    assert!(dl > 100.0, "the Matrix window is docked, {dl}");
+    let order_at = |h: &Harness<'_, App>, x: f32| {
+        h.ctx
+            .layer_id_at(egui::pos2(x, 300.0))
+            .map(|l| l.order)
+    };
+    assert_eq!(
+        order_at(&h, dl / 2.0),
+        Some(egui::Order::Middle),
+        "a click on the Matrix window reaches it"
+    );
+    assert_eq!(
+        order_at(&h, dl + (1000.0 - dl) / 2.0),
+        Some(egui::Order::Foreground),
+        "and the game column is behind the curtain"
+    );
+}
+
+#[test]
+fn the_game_column_is_what_the_docks_leave() {
+    let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1000.0, 600.0));
+    let c = crate::window::game_column(screen, 300.0, 200.0);
+    assert_eq!((c.left(), c.right(), c.height()), (300.0, 800.0, 600.0));
+    assert_eq!(crate::window::game_column(screen, 0.0, 0.0), screen);
+    // Docks wider than the window leave a sliver, never a negative or empty rectangle.
+    assert!(crate::window::game_column(screen, 900.0, 900.0).width() >= 1.0);
+}
+
+/// A login stored on this device starts its session at launch, with no game server in the
+/// picture: no origin, no join, nobody has said who the viewer is. A server answering 502 used
+/// to mean no Matrix, because the session waited for the room's `viewerIdentity`.
+#[cfg(feature = "matrix")]
+#[test]
+fn matrix_02_a_stored_login_starts_without_the_game_server() {
+    use pa_matrix_session::storage::{LocalState, StoredSession};
+    let mut app = make_app("matrix-stored");
+    let secrets: Arc<dyn pa_platform::SecretStore> = Arc::new(Mem::default());
+    app.matrix.secrets = Some(secrets.clone());
+    app.matrix_start_stored();
+    assert!(
+        app.matrix.session.is_none(),
+        "nothing stored: nothing starts"
+    );
+    let local = LocalState::new(app.paths.data_dir.join("matrix"), secrets);
+    // A homeserver that refuses the connection at once, on this machine.
+    assert!(local.save_session(
+        "ada",
+        &StoredSession {
+            hs_base_url: "http://127.0.0.1:1".into(),
+            hs_origin: "http://127.0.0.1:1".into(),
+            user_id: "@ada:hs.test".into(),
+            device_id: "DEV".into(),
+            access_token: "token".into(),
+            saved_at: 1,
+        },
+    ));
+    assert!(app.origin.is_none(), "no game server was ever chosen");
+    app.matrix_start_stored();
+    let s = app.matrix.session.clone().expect("the session started");
+    assert_eq!(s.identity(), "ada");
+    // The server comes back and names the same account: the session is kept, not restarted.
+    app.matrix_identity("ada");
+    assert_eq!(app.matrix.session.as_ref().map(|s| s.identity()), Some("ada".to_owned()));
+    assert!(app.menus.bar.matrix_ready);
+    app.matrix_shutdown();
+}
