@@ -1,0 +1,27 @@
+@font-face{font-family:'FS Pixel Sans';src:url('/vendor/fonts/FSPixelSansUnicode-Regular.ttf');}
+/* ArcadeUI's CSS (client/src/arcade/ArcadeUI.ts), with the overlay filling the helper's window:
+   the window is the box `min(94vw,64rem) x min(90vh,44rem)` was, and "fullscreen" is the window. */
+html,body{margin:0;height:100%;background:#000;overflow:hidden;}
+#pa-arc{display:none;width:100%;height:100%;flex-direction:column;background:#1c1a19;border:0;
+  color:#f1efec;font-family:'FS Pixel Sans',ui-monospace,monospace;overflow:hidden;box-sizing:border-box;
+  box-shadow:inset 0 2px 0 #292725,inset 0 -3px 0 #030303;}
+#pa-arc .pa-arc-head{display:flex;align-items:center;gap:0.6rem;padding:0.6rem 0.85rem;background:#1c1a19;
+  border-bottom:2px solid #0a0908;box-shadow:inset 0 -1px 0 #2c2a28;}
+#pa-arc .pa-arc-head .title{font-size:1.2rem;color:#f5f3f0;font-weight:600;letter-spacing:.3px;}
+#pa-arc .pa-arc-head .sub{color:#818586;font-size:0.85rem;}
+#pa-arc .pa-arc-head .status{margin-left:auto;font-size:0.85rem;color:#7fbf6a;}
+#pa-arc .pa-arc-head .status.err{color:#f2a1a1;}
+#pa-arc .pa-arc-stage{flex:1;min-height:0;position:relative;background:#000;}
+#pa-arc .pa-arc-dos{position:absolute;inset:0;}
+#pa-arc .pa-arc-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:#adb0b2;font-size:1rem;text-align:center;padding:1rem;white-space:pre-line;}
+#pa-arc .pa-arc-bar{display:flex;align-items:center;justify-content:center;gap:0.5rem;flex-wrap:wrap;
+  padding:0.55rem;background:#1c1a19;border-top:2px solid #0a0908;box-shadow:inset 0 1px 0 #2c2a28;}
+#pa-arc .pa-arc-bar .hint{color:#818586;font-size:0.82rem;margin-right:auto;padding-left:0.35rem;}
+#pa-arc .pa-arc-bar button{cursor:pointer;background:#242220;border:2px solid #0a0908;color:#f1efec;
+  border-radius:0.45rem;font:0.95rem 'FS Pixel Sans',monospace;padding:0.5rem 0.7rem;
+  box-shadow:inset 0 2px 0 #4a4744,inset 0 -3px 0 #050505;}
+#pa-arc .pa-arc-bar button:hover{background:#2e2b28;}
+#pa-arc .pa-arc-bar button.leave{background:#7c2634;border-color:#0a0908;color:#f1d0d6;
+  box-shadow:inset 0 2px 0 #b34a5a,inset 0 -3px 0 #45111a;}
+#pa-arc.fs{border:0;}

@@ -1,0 +1,104 @@
+[package]
+name = "pa-app"
+description = "The pixel-agents-native binary: loop, surface, intents, updater, --smoke"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+default-run = "pixel-agents-native"
+
+[lints]
+workspace = true
+
+[lib]
+name = "pa_app"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pixel-agents-native"
+path = "src/main.rs"
+
+[dependencies]
+pa-shared.workspace = true
+pa-media.workspace = true
+pa-platform.workspace = true
+pa-audio.workspace = true
+pa-text.workspace = true
+pa-render.workspace = true
+pa-wire.workspace = true
+pa-kit.workspace = true
+pa-motion.workspace = true
+pa-net.workspace = true
+pa-scene.workspace = true
+pa-assets.workspace = true
+pa-shell.workspace = true
+pa-ui-boot.workspace = true
+pa-admin.workspace = true
+pa-ui-hud.workspace = true
+pa-drawlist.workspace = true
+pa-ui-menus.workspace = true
+pa-editor.workspace = true
+# Heavy subsystems are features (ARCHITECTURE.md §11), so
+# `cargo build -p pa-app --no-default-features` is the inner-loop world + chrome + room build.
+pa-arcade = { workspace = true, optional = true }
+pa-mumble = { workspace = true, optional = true }
+pa-voice-ui = { workspace = true, optional = true }
+pa-conference = { workspace = true, optional = true }
+pa-call = { workspace = true, optional = true }
+pa-matrix-session = { workspace = true, optional = true }
+pa-matrix-model = { workspace = true, optional = true }
+pa-matrix-timeline = { workspace = true, optional = true }
+pa-matrix-ui = { workspace = true, optional = true }
+# pa-webhost is a contract, not a dependency: the packaging scripts build it from
+# crates/pa-webhost/Cargo.toml and place `pixel-webhost` next to this binary.
+winit.workspace = true
+wgpu.workspace = true
+egui.workspace = true
+egui-winit.workspace = true
+egui-wgpu.workspace = true
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "sync", "time", "macros", "net", "io-util"] }
+self_update.workspace = true
+rustls.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+thiserror.workspace = true
+url.workspace = true
+sha2.workspace = true
+png.workspace = true
+futures-util.workspace = true
+base64.workspace = true
+image = { workspace = true, features = ["jpeg"], optional = true }
+jiff.workspace = true
+
+[features]
+# Calls are in the default build since 2026-12-02 (owner decision, native/docs/OPEN.md OPEN-APP-7).
+# What that costs, so nobody has to find it again: `livekit` links the prebuilt libwebrtc, which a
+# build finds through LK_CUSTOM_WEBRTC and never downloads, so `native/scripts/fetch-webrtc.sh` has to
+# have run once (the front doors `scripts/build-native.sh` and `scripts/run-native.sh` do it); and on
+# Linux libwebrtc is built with `glib-main-loop` (its portal screen capturer needs a GLib main loop),
+# so glib, glib-sys, gobject-sys and gio-sys enter this binary's graph. `scripts/check-tls.sh` allows
+# exactly those four, and only while libwebrtc is what brings them.
+default = ["matrix", "conference", "voice", "webhost", "livekit"]
+matrix = ["dep:pa-matrix-session", "dep:pa-matrix-model", "dep:pa-matrix-timeline", "dep:pa-matrix-ui"]
+# The call controller and windows. WITHOUT `livekit` they compile with no engine linked: a call then
+# connects to nothing and says so (`scripts/build-native.sh --no-calls`, which has no glib at all).
+conference = ["dep:pa-conference", "dep:pa-call", "dep:image"]
+# The LiveKit engine itself, with the prebuilt libwebrtc.
+livekit = ["conference", "pa-conference/livekit", "pa-conference/transports", "pa-conference/camera", "pa-conference/bgfilter"]
+voice = ["dep:pa-mumble", "dep:pa-voice-ui"]
+webhost = ["dep:pa-arcade"]
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6.5"
+
+[dev-dependencies]
+rcgen.workspace = true
+yawc.workspace = true
+futures-util = { workspace = true, features = ["sink"] }
+sha1.workspace = true
+tokio-rustls.workspace = true
+egui_kittest.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "net", "io-util", "time", "sync", "process"] }

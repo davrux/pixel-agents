@@ -1,0 +1,2525 @@
+{
+ "source": "desktop/src/timetracking/client.ts",
+ "zones": [
+  {
+   "zone": "Europe/Berlin",
+   "source": "desktop/src/timetracking/{client,service,settings}.ts",
+   "helpers": [
+    {
+     "ms": 0,
+     "offsetTimestamp": "1970-01-01T01:00:00+01:00",
+     "zonedTimestamp": "1970-01-01T01:00:00+01:00[Europe/Berlin]",
+     "localDay": "1970-01-01",
+     "offsetMinutes": 60,
+     "startOfDay": -3600000,
+     "endOfDay": 82799000
+    },
+    {
+     "ms": 1,
+     "offsetTimestamp": "1970-01-01T01:00:00+01:00",
+     "zonedTimestamp": "1970-01-01T01:00:00+01:00[Europe/Berlin]",
+     "localDay": "1970-01-01",
+     "offsetMinutes": 60,
+     "startOfDay": -3600000,
+     "endOfDay": 82799000
+    },
+    {
+     "ms": 86399999,
+     "offsetTimestamp": "1970-01-02T00:59:59+01:00",
+     "zonedTimestamp": "1970-01-02T00:59:59+01:00[Europe/Berlin]",
+     "localDay": "1970-01-02",
+     "offsetMinutes": 60,
+     "startOfDay": 82800000,
+     "endOfDay": 169199000
+    },
+    {
+     "ms": 1000000000000,
+     "offsetTimestamp": "2001-09-09T03:46:40+02:00",
+     "zonedTimestamp": "2001-09-09T03:46:40+02:00[Europe/Berlin]",
+     "localDay": "2001-09-09",
+     "offsetMinutes": 120,
+     "startOfDay": 999986400000,
+     "endOfDay": 1000072799000
+    },
+    {
+     "ms": 951782400000,
+     "offsetTimestamp": "2000-02-29T01:00:00+01:00",
+     "zonedTimestamp": "2000-02-29T01:00:00+01:00[Europe/Berlin]",
+     "localDay": "2000-02-29",
+     "offsetMinutes": 60,
+     "startOfDay": 951778800000,
+     "endOfDay": 951865199000
+    },
+    {
+     "ms": 1709164799999,
+     "offsetTimestamp": "2024-02-29T00:59:59+01:00",
+     "zonedTimestamp": "2024-02-29T00:59:59+01:00[Europe/Berlin]",
+     "localDay": "2024-02-29",
+     "offsetMinutes": 60,
+     "startOfDay": 1709161200000,
+     "endOfDay": 1709247599000
+    },
+    {
+     "ms": 1711846799000,
+     "offsetTimestamp": "2024-03-31T01:59:59+01:00",
+     "zonedTimestamp": "2024-03-31T01:59:59+01:00[Europe/Berlin]",
+     "localDay": "2024-03-31",
+     "offsetMinutes": 60,
+     "startOfDay": 1711839600000,
+     "endOfDay": 1711922399000
+    },
+    {
+     "ms": 1711846800000,
+     "offsetTimestamp": "2024-03-31T03:00:00+02:00",
+     "zonedTimestamp": "2024-03-31T03:00:00+02:00[Europe/Berlin]",
+     "localDay": "2024-03-31",
+     "offsetMinutes": 120,
+     "startOfDay": 1711839600000,
+     "endOfDay": 1711922399000
+    },
+    {
+     "ms": 1711850399000,
+     "offsetTimestamp": "2024-03-31T03:59:59+02:00",
+     "zonedTimestamp": "2024-03-31T03:59:59+02:00[Europe/Berlin]",
+     "localDay": "2024-03-31",
+     "offsetMinutes": 120,
+     "startOfDay": 1711839600000,
+     "endOfDay": 1711922399000
+    },
+    {
+     "ms": 1711850400000,
+     "offsetTimestamp": "2024-03-31T04:00:00+02:00",
+     "zonedTimestamp": "2024-03-31T04:00:00+02:00[Europe/Berlin]",
+     "localDay": "2024-03-31",
+     "offsetMinutes": 120,
+     "startOfDay": 1711839600000,
+     "endOfDay": 1711922399000
+    },
+    {
+     "ms": 1730074799000,
+     "offsetTimestamp": "2024-10-28T01:19:59+01:00",
+     "zonedTimestamp": "2024-10-28T01:19:59+01:00[Europe/Berlin]",
+     "localDay": "2024-10-28",
+     "offsetMinutes": 60,
+     "startOfDay": 1730070000000,
+     "endOfDay": 1730156399000
+    },
+    {
+     "ms": 1730074800000,
+     "offsetTimestamp": "2024-10-28T01:20:00+01:00",
+     "zonedTimestamp": "2024-10-28T01:20:00+01:00[Europe/Berlin]",
+     "localDay": "2024-10-28",
+     "offsetMinutes": 60,
+     "startOfDay": 1730070000000,
+     "endOfDay": 1730156399000
+    },
+    {
+     "ms": 1730078399000,
+     "offsetTimestamp": "2024-10-28T02:19:59+01:00",
+     "zonedTimestamp": "2024-10-28T02:19:59+01:00[Europe/Berlin]",
+     "localDay": "2024-10-28",
+     "offsetMinutes": 60,
+     "startOfDay": 1730070000000,
+     "endOfDay": 1730156399000
+    },
+    {
+     "ms": 1730078400000,
+     "offsetTimestamp": "2024-10-28T02:20:00+01:00",
+     "zonedTimestamp": "2024-10-28T02:20:00+01:00[Europe/Berlin]",
+     "localDay": "2024-10-28",
+     "offsetMinutes": 60,
+     "startOfDay": 1730070000000,
+     "endOfDay": 1730156399000
+    },
+    {
+     "ms": 1718454896789,
+     "offsetTimestamp": "2024-06-15T14:34:56+02:00",
+     "zonedTimestamp": "2024-06-15T14:34:56+02:00[Europe/Berlin]",
+     "localDay": "2024-06-15",
+     "offsetMinutes": 120,
+     "startOfDay": 1718402400000,
+     "endOfDay": 1718488799000
+    },
+    {
+     "ms": 946684799000,
+     "offsetTimestamp": "2000-01-01T00:59:59+01:00",
+     "zonedTimestamp": "2000-01-01T00:59:59+01:00[Europe/Berlin]",
+     "localDay": "2000-01-01",
+     "offsetMinutes": 60,
+     "startOfDay": 946681200000,
+     "endOfDay": 946767599000
+    },
+    {
+     "ms": 2147483648000,
+     "offsetTimestamp": "2038-01-19T04:14:08+01:00",
+     "zonedTimestamp": "2038-01-19T04:14:08+01:00[Europe/Berlin]",
+     "localDay": "2038-01-19",
+     "offsetMinutes": 60,
+     "startOfDay": 2147468400000,
+     "endOfDay": 2147554799000
+    },
+    {
+     "ms": 1700000000000,
+     "offsetTimestamp": "2023-11-14T23:13:20+01:00",
+     "zonedTimestamp": "2023-11-14T23:13:20+01:00[Europe/Berlin]",
+     "localDay": "2023-11-14",
+     "offsetMinutes": 60,
+     "startOfDay": 1699916400000,
+     "endOfDay": 1700002799000
+    },
+    {
+     "ms": 1704067199999,
+     "offsetTimestamp": "2024-01-01T00:59:59+01:00",
+     "zonedTimestamp": "2024-01-01T00:59:59+01:00[Europe/Berlin]",
+     "localDay": "2024-01-01",
+     "offsetMinutes": 60,
+     "startOfDay": 1704063600000,
+     "endOfDay": 1704149999000
+    },
+    {
+     "ms": 1704067200000,
+     "offsetTimestamp": "2024-01-01T01:00:00+01:00",
+     "zonedTimestamp": "2024-01-01T01:00:00+01:00[Europe/Berlin]",
+     "localDay": "2024-01-01",
+     "offsetMinutes": 60,
+     "startOfDay": 1704063600000,
+     "endOfDay": 1704149999000
+    },
+    {
+     "ms": 1735689599999,
+     "offsetTimestamp": "2025-01-01T00:59:59+01:00",
+     "zonedTimestamp": "2025-01-01T00:59:59+01:00[Europe/Berlin]",
+     "localDay": "2025-01-01",
+     "offsetMinutes": 60,
+     "startOfDay": 1735686000000,
+     "endOfDay": 1735772399000
+    },
+    {
+     "ms": 1719792000000,
+     "offsetTimestamp": "2024-07-01T02:00:00+02:00",
+     "zonedTimestamp": "2024-07-01T02:00:00+02:00[Europe/Berlin]",
+     "localDay": "2024-07-01",
+     "offsetMinutes": 120,
+     "startOfDay": 1719784800000,
+     "endOfDay": 1719871199000
+    },
+    {
+     "ms": 1742000000000,
+     "offsetTimestamp": "2025-03-15T01:53:20+01:00",
+     "zonedTimestamp": "2025-03-15T01:53:20+01:00[Europe/Berlin]",
+     "localDay": "2025-03-15",
+     "offsetMinutes": 60,
+     "startOfDay": 1741993200000,
+     "endOfDay": 1742079599000
+    },
+    {
+     "ms": 1750000000000,
+     "offsetTimestamp": "2025-06-15T17:06:40+02:00",
+     "zonedTimestamp": "2025-06-15T17:06:40+02:00[Europe/Berlin]",
+     "localDay": "2025-06-15",
+     "offsetMinutes": 120,
+     "startOfDay": 1749938400000,
+     "endOfDay": 1750024799000
+    }
+   ],
+   "parse": [
+    {
+     "input": "2017-01-08T17:00:00+01:00",
+     "ms": 1483891200000
+    },
+    {
+     "input": "2017-01-08T17:00:00Z",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08T17:00:00z",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08t17:00:00Z",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08T17:00:00.123+01:00",
+     "ms": 1483891200123
+    },
+    {
+     "input": "2017-01-08T17:00:00.1Z",
+     "ms": 1483894800100
+    },
+    {
+     "input": "2017-01-08T17:00:00.1234567Z",
+     "ms": 1483894800123
+    },
+    {
+     "input": "2017-01-08T17:00:00",
+     "ms": 1483891200000
+    },
+    {
+     "input": "2017-01-08T17:00",
+     "ms": 1483891200000
+    },
+    {
+     "input": "2017-01-08",
+     "ms": 1483833600000
+    },
+    {
+     "input": "2017-01",
+     "ms": 1483228800000
+    },
+    {
+     "input": "2017",
+     "ms": 1483228800000
+    },
+    {
+     "input": "2017-01-08 17:00:00",
+     "ms": 1483891200000
+    },
+    {
+     "input": "2017-01-08T17:00:00+0100",
+     "ms": 1483891200000
+    },
+    {
+     "input": "2017-01-08T17:00:00-03:30",
+     "ms": 1483907400000
+    },
+    {
+     "input": "2017-01-08T17:00:00+05:30",
+     "ms": 1483875000000
+    },
+    {
+     "input": "+002017-01-08T17:00:00Z",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08T24:00:00Z",
+     "ms": 1483920000000
+    },
+    {
+     "input": "2017-01-08T24:00:01Z",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T25:00:00Z",
+     "ms": null
+    },
+    {
+     "input": "2017-02-30T00:00:00Z",
+     "ms": 1488412800000
+    },
+    {
+     "input": "2017-02-31T10:00:00Z",
+     "ms": 1488535200000
+    },
+    {
+     "input": "2017-04-31T00:00:00Z",
+     "ms": 1493596800000
+    },
+    {
+     "input": "2017-13-01",
+     "ms": null
+    },
+    {
+     "input": "2017-00-10",
+     "ms": null
+    },
+    {
+     "input": "2017-01-32",
+     "ms": null
+    },
+    {
+     "input": "2017-01-00",
+     "ms": null
+    },
+    {
+     "input": "garbage",
+     "ms": null
+    },
+    {
+     "input": "",
+     "ms": null
+    },
+    {
+     "input": " ",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:00 +01:00",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:00+01",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:60:00Z",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:60Z",
+     "ms": null
+    },
+    {
+     "input": "2024-03-31T02:30:00",
+     "ms": 1711848600000
+    },
+    {
+     "input": "2024-03-31T03:30:00",
+     "ms": 1711848600000
+    },
+    {
+     "input": "2024-10-27T02:30:00",
+     "ms": 1729989000000
+    },
+    {
+     "input": "2024-10-27T01:30:00",
+     "ms": 1729985400000
+    },
+    {
+     "input": "2017-01-08T17:00:00+24:00",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:00+23:59",
+     "ms": 1483808460000
+    },
+    {
+     "input": "2017-01-08T17:00:00.Z",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:00,5Z",
+     "ms": null
+    },
+    {
+     "input": "-000001-01-01T00:00:00Z",
+     "ms": -62198755200000
+    },
+    {
+     "input": "-000000-01-01T00:00:00Z",
+     "ms": null
+    },
+    {
+     "input": "2017-1-8",
+     "ms": 1483830000000
+    },
+    {
+     "input": "2017-01-8T17:00:00Z",
+     "ms": null
+    },
+    {
+     "input": "0001-01-01T00:00:00Z",
+     "ms": -62135596800000
+    },
+    {
+     "input": "9999-12-31T23:59:59Z",
+     "ms": 253402300799000
+    },
+    {
+     "input": "2017-01-08T7:00:00Z",
+     "ms": null
+    }
+   ]
+  },
+  {
+   "zone": "America/St_Johns",
+   "source": "desktop/src/timetracking/{client,service,settings}.ts",
+   "helpers": [
+    {
+     "ms": 0,
+     "offsetTimestamp": "1969-12-31T20:30:00-03:30",
+     "zonedTimestamp": "1969-12-31T20:30:00-03:30[America/St_Johns]",
+     "localDay": "1969-12-31",
+     "offsetMinutes": -210,
+     "startOfDay": -73800000,
+     "endOfDay": 12599000
+    },
+    {
+     "ms": 1,
+     "offsetTimestamp": "1969-12-31T20:30:00-03:30",
+     "zonedTimestamp": "1969-12-31T20:30:00-03:30[America/St_Johns]",
+     "localDay": "1969-12-31",
+     "offsetMinutes": -210,
+     "startOfDay": -73800000,
+     "endOfDay": 12599000
+    },
+    {
+     "ms": 86399999,
+     "offsetTimestamp": "1970-01-01T20:29:59-03:30",
+     "zonedTimestamp": "1970-01-01T20:29:59-03:30[America/St_Johns]",
+     "localDay": "1970-01-01",
+     "offsetMinutes": -210,
+     "startOfDay": 12600000,
+     "endOfDay": 98999000
+    },
+    {
+     "ms": 1000000000000,
+     "offsetTimestamp": "2001-09-08T23:16:40-02:30",
+     "zonedTimestamp": "2001-09-08T23:16:40-02:30[America/St_Johns]",
+     "localDay": "2001-09-08",
+     "offsetMinutes": -150,
+     "startOfDay": 999916200000,
+     "endOfDay": 1000002599000
+    },
+    {
+     "ms": 951782400000,
+     "offsetTimestamp": "2000-02-28T20:30:00-03:30",
+     "zonedTimestamp": "2000-02-28T20:30:00-03:30[America/St_Johns]",
+     "localDay": "2000-02-28",
+     "offsetMinutes": -210,
+     "startOfDay": 951708600000,
+     "endOfDay": 951794999000
+    },
+    {
+     "ms": 1709164799999,
+     "offsetTimestamp": "2024-02-28T20:29:59-03:30",
+     "zonedTimestamp": "2024-02-28T20:29:59-03:30[America/St_Johns]",
+     "localDay": "2024-02-28",
+     "offsetMinutes": -210,
+     "startOfDay": 1709091000000,
+     "endOfDay": 1709177399000
+    },
+    {
+     "ms": 1711846799000,
+     "offsetTimestamp": "2024-03-30T22:29:59-02:30",
+     "zonedTimestamp": "2024-03-30T22:29:59-02:30[America/St_Johns]",
+     "localDay": "2024-03-30",
+     "offsetMinutes": -150,
+     "startOfDay": 1711765800000,
+     "endOfDay": 1711852199000
+    },
+    {
+     "ms": 1711846800000,
+     "offsetTimestamp": "2024-03-30T22:30:00-02:30",
+     "zonedTimestamp": "2024-03-30T22:30:00-02:30[America/St_Johns]",
+     "localDay": "2024-03-30",
+     "offsetMinutes": -150,
+     "startOfDay": 1711765800000,
+     "endOfDay": 1711852199000
+    },
+    {
+     "ms": 1711850399000,
+     "offsetTimestamp": "2024-03-30T23:29:59-02:30",
+     "zonedTimestamp": "2024-03-30T23:29:59-02:30[America/St_Johns]",
+     "localDay": "2024-03-30",
+     "offsetMinutes": -150,
+     "startOfDay": 1711765800000,
+     "endOfDay": 1711852199000
+    },
+    {
+     "ms": 1711850400000,
+     "offsetTimestamp": "2024-03-30T23:30:00-02:30",
+     "zonedTimestamp": "2024-03-30T23:30:00-02:30[America/St_Johns]",
+     "localDay": "2024-03-30",
+     "offsetMinutes": -150,
+     "startOfDay": 1711765800000,
+     "endOfDay": 1711852199000
+    },
+    {
+     "ms": 1730074799000,
+     "offsetTimestamp": "2024-10-27T21:49:59-02:30",
+     "zonedTimestamp": "2024-10-27T21:49:59-02:30[America/St_Johns]",
+     "localDay": "2024-10-27",
+     "offsetMinutes": -150,
+     "startOfDay": 1729996200000,
+     "endOfDay": 1730082599000
+    },
+    {
+     "ms": 1730074800000,
+     "offsetTimestamp": "2024-10-27T21:50:00-02:30",
+     "zonedTimestamp": "2024-10-27T21:50:00-02:30[America/St_Johns]",
+     "localDay": "2024-10-27",
+     "offsetMinutes": -150,
+     "startOfDay": 1729996200000,
+     "endOfDay": 1730082599000
+    },
+    {
+     "ms": 1730078399000,
+     "offsetTimestamp": "2024-10-27T22:49:59-02:30",
+     "zonedTimestamp": "2024-10-27T22:49:59-02:30[America/St_Johns]",
+     "localDay": "2024-10-27",
+     "offsetMinutes": -150,
+     "startOfDay": 1729996200000,
+     "endOfDay": 1730082599000
+    },
+    {
+     "ms": 1730078400000,
+     "offsetTimestamp": "2024-10-27T22:50:00-02:30",
+     "zonedTimestamp": "2024-10-27T22:50:00-02:30[America/St_Johns]",
+     "localDay": "2024-10-27",
+     "offsetMinutes": -150,
+     "startOfDay": 1729996200000,
+     "endOfDay": 1730082599000
+    },
+    {
+     "ms": 1718454896789,
+     "offsetTimestamp": "2024-06-15T10:04:56-02:30",
+     "zonedTimestamp": "2024-06-15T10:04:56-02:30[America/St_Johns]",
+     "localDay": "2024-06-15",
+     "offsetMinutes": -150,
+     "startOfDay": 1718418600000,
+     "endOfDay": 1718504999000
+    },
+    {
+     "ms": 946684799000,
+     "offsetTimestamp": "1999-12-31T20:29:59-03:30",
+     "zonedTimestamp": "1999-12-31T20:29:59-03:30[America/St_Johns]",
+     "localDay": "1999-12-31",
+     "offsetMinutes": -210,
+     "startOfDay": 946611000000,
+     "endOfDay": 946697399000
+    },
+    {
+     "ms": 2147483648000,
+     "offsetTimestamp": "2038-01-18T23:44:08-03:30",
+     "zonedTimestamp": "2038-01-18T23:44:08-03:30[America/St_Johns]",
+     "localDay": "2038-01-18",
+     "offsetMinutes": -210,
+     "startOfDay": 2147398200000,
+     "endOfDay": 2147484599000
+    },
+    {
+     "ms": 1700000000000,
+     "offsetTimestamp": "2023-11-14T18:43:20-03:30",
+     "zonedTimestamp": "2023-11-14T18:43:20-03:30[America/St_Johns]",
+     "localDay": "2023-11-14",
+     "offsetMinutes": -210,
+     "startOfDay": 1699932600000,
+     "endOfDay": 1700018999000
+    },
+    {
+     "ms": 1704067199999,
+     "offsetTimestamp": "2023-12-31T20:29:59-03:30",
+     "zonedTimestamp": "2023-12-31T20:29:59-03:30[America/St_Johns]",
+     "localDay": "2023-12-31",
+     "offsetMinutes": -210,
+     "startOfDay": 1703993400000,
+     "endOfDay": 1704079799000
+    },
+    {
+     "ms": 1704067200000,
+     "offsetTimestamp": "2023-12-31T20:30:00-03:30",
+     "zonedTimestamp": "2023-12-31T20:30:00-03:30[America/St_Johns]",
+     "localDay": "2023-12-31",
+     "offsetMinutes": -210,
+     "startOfDay": 1703993400000,
+     "endOfDay": 1704079799000
+    },
+    {
+     "ms": 1735689599999,
+     "offsetTimestamp": "2024-12-31T20:29:59-03:30",
+     "zonedTimestamp": "2024-12-31T20:29:59-03:30[America/St_Johns]",
+     "localDay": "2024-12-31",
+     "offsetMinutes": -210,
+     "startOfDay": 1735615800000,
+     "endOfDay": 1735702199000
+    },
+    {
+     "ms": 1719792000000,
+     "offsetTimestamp": "2024-06-30T21:30:00-02:30",
+     "zonedTimestamp": "2024-06-30T21:30:00-02:30[America/St_Johns]",
+     "localDay": "2024-06-30",
+     "offsetMinutes": -150,
+     "startOfDay": 1719714600000,
+     "endOfDay": 1719800999000
+    },
+    {
+     "ms": 1742000000000,
+     "offsetTimestamp": "2025-03-14T22:23:20-02:30",
+     "zonedTimestamp": "2025-03-14T22:23:20-02:30[America/St_Johns]",
+     "localDay": "2025-03-14",
+     "offsetMinutes": -150,
+     "startOfDay": 1741919400000,
+     "endOfDay": 1742005799000
+    },
+    {
+     "ms": 1750000000000,
+     "offsetTimestamp": "2025-06-15T12:36:40-02:30",
+     "zonedTimestamp": "2025-06-15T12:36:40-02:30[America/St_Johns]",
+     "localDay": "2025-06-15",
+     "offsetMinutes": -150,
+     "startOfDay": 1749954600000,
+     "endOfDay": 1750040999000
+    }
+   ],
+   "parse": [
+    {
+     "input": "2017-01-08T17:00:00+01:00",
+     "ms": 1483891200000
+    },
+    {
+     "input": "2017-01-08T17:00:00Z",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08T17:00:00z",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08t17:00:00Z",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08T17:00:00.123+01:00",
+     "ms": 1483891200123
+    },
+    {
+     "input": "2017-01-08T17:00:00.1Z",
+     "ms": 1483894800100
+    },
+    {
+     "input": "2017-01-08T17:00:00.1234567Z",
+     "ms": 1483894800123
+    },
+    {
+     "input": "2017-01-08T17:00:00",
+     "ms": 1483907400000
+    },
+    {
+     "input": "2017-01-08T17:00",
+     "ms": 1483907400000
+    },
+    {
+     "input": "2017-01-08",
+     "ms": 1483833600000
+    },
+    {
+     "input": "2017-01",
+     "ms": 1483228800000
+    },
+    {
+     "input": "2017",
+     "ms": 1483228800000
+    },
+    {
+     "input": "2017-01-08 17:00:00",
+     "ms": 1483907400000
+    },
+    {
+     "input": "2017-01-08T17:00:00+0100",
+     "ms": 1483891200000
+    },
+    {
+     "input": "2017-01-08T17:00:00-03:30",
+     "ms": 1483907400000
+    },
+    {
+     "input": "2017-01-08T17:00:00+05:30",
+     "ms": 1483875000000
+    },
+    {
+     "input": "+002017-01-08T17:00:00Z",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08T24:00:00Z",
+     "ms": 1483920000000
+    },
+    {
+     "input": "2017-01-08T24:00:01Z",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T25:00:00Z",
+     "ms": null
+    },
+    {
+     "input": "2017-02-30T00:00:00Z",
+     "ms": 1488412800000
+    },
+    {
+     "input": "2017-02-31T10:00:00Z",
+     "ms": 1488535200000
+    },
+    {
+     "input": "2017-04-31T00:00:00Z",
+     "ms": 1493596800000
+    },
+    {
+     "input": "2017-13-01",
+     "ms": null
+    },
+    {
+     "input": "2017-00-10",
+     "ms": null
+    },
+    {
+     "input": "2017-01-32",
+     "ms": null
+    },
+    {
+     "input": "2017-01-00",
+     "ms": null
+    },
+    {
+     "input": "garbage",
+     "ms": null
+    },
+    {
+     "input": "",
+     "ms": null
+    },
+    {
+     "input": " ",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:00 +01:00",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:00+01",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:60:00Z",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:60Z",
+     "ms": null
+    },
+    {
+     "input": "2024-03-31T02:30:00",
+     "ms": 1711861200000
+    },
+    {
+     "input": "2024-03-31T03:30:00",
+     "ms": 1711864800000
+    },
+    {
+     "input": "2024-10-27T02:30:00",
+     "ms": 1730005200000
+    },
+    {
+     "input": "2024-10-27T01:30:00",
+     "ms": 1730001600000
+    },
+    {
+     "input": "2017-01-08T17:00:00+24:00",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:00+23:59",
+     "ms": 1483808460000
+    },
+    {
+     "input": "2017-01-08T17:00:00.Z",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:00,5Z",
+     "ms": null
+    },
+    {
+     "input": "-000001-01-01T00:00:00Z",
+     "ms": -62198755200000
+    },
+    {
+     "input": "-000000-01-01T00:00:00Z",
+     "ms": null
+    },
+    {
+     "input": "2017-1-8",
+     "ms": 1483846200000
+    },
+    {
+     "input": "2017-01-8T17:00:00Z",
+     "ms": null
+    },
+    {
+     "input": "0001-01-01T00:00:00Z",
+     "ms": -62135596800000
+    },
+    {
+     "input": "9999-12-31T23:59:59Z",
+     "ms": 253402300799000
+    },
+    {
+     "input": "2017-01-08T7:00:00Z",
+     "ms": null
+    }
+   ]
+  },
+  {
+   "zone": "Asia/Kolkata",
+   "source": "desktop/src/timetracking/{client,service,settings}.ts",
+   "helpers": [
+    {
+     "ms": 0,
+     "offsetTimestamp": "1970-01-01T05:30:00+05:30",
+     "zonedTimestamp": "1970-01-01T05:30:00+05:30[Asia/Calcutta]",
+     "localDay": "1970-01-01",
+     "offsetMinutes": 330,
+     "startOfDay": -19800000,
+     "endOfDay": 66599000
+    },
+    {
+     "ms": 1,
+     "offsetTimestamp": "1970-01-01T05:30:00+05:30",
+     "zonedTimestamp": "1970-01-01T05:30:00+05:30[Asia/Calcutta]",
+     "localDay": "1970-01-01",
+     "offsetMinutes": 330,
+     "startOfDay": -19800000,
+     "endOfDay": 66599000
+    },
+    {
+     "ms": 86399999,
+     "offsetTimestamp": "1970-01-02T05:29:59+05:30",
+     "zonedTimestamp": "1970-01-02T05:29:59+05:30[Asia/Calcutta]",
+     "localDay": "1970-01-02",
+     "offsetMinutes": 330,
+     "startOfDay": 66600000,
+     "endOfDay": 152999000
+    },
+    {
+     "ms": 1000000000000,
+     "offsetTimestamp": "2001-09-09T07:16:40+05:30",
+     "zonedTimestamp": "2001-09-09T07:16:40+05:30[Asia/Calcutta]",
+     "localDay": "2001-09-09",
+     "offsetMinutes": 330,
+     "startOfDay": 999973800000,
+     "endOfDay": 1000060199000
+    },
+    {
+     "ms": 951782400000,
+     "offsetTimestamp": "2000-02-29T05:30:00+05:30",
+     "zonedTimestamp": "2000-02-29T05:30:00+05:30[Asia/Calcutta]",
+     "localDay": "2000-02-29",
+     "offsetMinutes": 330,
+     "startOfDay": 951762600000,
+     "endOfDay": 951848999000
+    },
+    {
+     "ms": 1709164799999,
+     "offsetTimestamp": "2024-02-29T05:29:59+05:30",
+     "zonedTimestamp": "2024-02-29T05:29:59+05:30[Asia/Calcutta]",
+     "localDay": "2024-02-29",
+     "offsetMinutes": 330,
+     "startOfDay": 1709145000000,
+     "endOfDay": 1709231399000
+    },
+    {
+     "ms": 1711846799000,
+     "offsetTimestamp": "2024-03-31T06:29:59+05:30",
+     "zonedTimestamp": "2024-03-31T06:29:59+05:30[Asia/Calcutta]",
+     "localDay": "2024-03-31",
+     "offsetMinutes": 330,
+     "startOfDay": 1711823400000,
+     "endOfDay": 1711909799000
+    },
+    {
+     "ms": 1711846800000,
+     "offsetTimestamp": "2024-03-31T06:30:00+05:30",
+     "zonedTimestamp": "2024-03-31T06:30:00+05:30[Asia/Calcutta]",
+     "localDay": "2024-03-31",
+     "offsetMinutes": 330,
+     "startOfDay": 1711823400000,
+     "endOfDay": 1711909799000
+    },
+    {
+     "ms": 1711850399000,
+     "offsetTimestamp": "2024-03-31T07:29:59+05:30",
+     "zonedTimestamp": "2024-03-31T07:29:59+05:30[Asia/Calcutta]",
+     "localDay": "2024-03-31",
+     "offsetMinutes": 330,
+     "startOfDay": 1711823400000,
+     "endOfDay": 1711909799000
+    },
+    {
+     "ms": 1711850400000,
+     "offsetTimestamp": "2024-03-31T07:30:00+05:30",
+     "zonedTimestamp": "2024-03-31T07:30:00+05:30[Asia/Calcutta]",
+     "localDay": "2024-03-31",
+     "offsetMinutes": 330,
+     "startOfDay": 1711823400000,
+     "endOfDay": 1711909799000
+    },
+    {
+     "ms": 1730074799000,
+     "offsetTimestamp": "2024-10-28T05:49:59+05:30",
+     "zonedTimestamp": "2024-10-28T05:49:59+05:30[Asia/Calcutta]",
+     "localDay": "2024-10-28",
+     "offsetMinutes": 330,
+     "startOfDay": 1730053800000,
+     "endOfDay": 1730140199000
+    },
+    {
+     "ms": 1730074800000,
+     "offsetTimestamp": "2024-10-28T05:50:00+05:30",
+     "zonedTimestamp": "2024-10-28T05:50:00+05:30[Asia/Calcutta]",
+     "localDay": "2024-10-28",
+     "offsetMinutes": 330,
+     "startOfDay": 1730053800000,
+     "endOfDay": 1730140199000
+    },
+    {
+     "ms": 1730078399000,
+     "offsetTimestamp": "2024-10-28T06:49:59+05:30",
+     "zonedTimestamp": "2024-10-28T06:49:59+05:30[Asia/Calcutta]",
+     "localDay": "2024-10-28",
+     "offsetMinutes": 330,
+     "startOfDay": 1730053800000,
+     "endOfDay": 1730140199000
+    },
+    {
+     "ms": 1730078400000,
+     "offsetTimestamp": "2024-10-28T06:50:00+05:30",
+     "zonedTimestamp": "2024-10-28T06:50:00+05:30[Asia/Calcutta]",
+     "localDay": "2024-10-28",
+     "offsetMinutes": 330,
+     "startOfDay": 1730053800000,
+     "endOfDay": 1730140199000
+    },
+    {
+     "ms": 1718454896789,
+     "offsetTimestamp": "2024-06-15T18:04:56+05:30",
+     "zonedTimestamp": "2024-06-15T18:04:56+05:30[Asia/Calcutta]",
+     "localDay": "2024-06-15",
+     "offsetMinutes": 330,
+     "startOfDay": 1718389800000,
+     "endOfDay": 1718476199000
+    },
+    {
+     "ms": 946684799000,
+     "offsetTimestamp": "2000-01-01T05:29:59+05:30",
+     "zonedTimestamp": "2000-01-01T05:29:59+05:30[Asia/Calcutta]",
+     "localDay": "2000-01-01",
+     "offsetMinutes": 330,
+     "startOfDay": 946665000000,
+     "endOfDay": 946751399000
+    },
+    {
+     "ms": 2147483648000,
+     "offsetTimestamp": "2038-01-19T08:44:08+05:30",
+     "zonedTimestamp": "2038-01-19T08:44:08+05:30[Asia/Calcutta]",
+     "localDay": "2038-01-19",
+     "offsetMinutes": 330,
+     "startOfDay": 2147452200000,
+     "endOfDay": 2147538599000
+    },
+    {
+     "ms": 1700000000000,
+     "offsetTimestamp": "2023-11-15T03:43:20+05:30",
+     "zonedTimestamp": "2023-11-15T03:43:20+05:30[Asia/Calcutta]",
+     "localDay": "2023-11-15",
+     "offsetMinutes": 330,
+     "startOfDay": 1699986600000,
+     "endOfDay": 1700072999000
+    },
+    {
+     "ms": 1704067199999,
+     "offsetTimestamp": "2024-01-01T05:29:59+05:30",
+     "zonedTimestamp": "2024-01-01T05:29:59+05:30[Asia/Calcutta]",
+     "localDay": "2024-01-01",
+     "offsetMinutes": 330,
+     "startOfDay": 1704047400000,
+     "endOfDay": 1704133799000
+    },
+    {
+     "ms": 1704067200000,
+     "offsetTimestamp": "2024-01-01T05:30:00+05:30",
+     "zonedTimestamp": "2024-01-01T05:30:00+05:30[Asia/Calcutta]",
+     "localDay": "2024-01-01",
+     "offsetMinutes": 330,
+     "startOfDay": 1704047400000,
+     "endOfDay": 1704133799000
+    },
+    {
+     "ms": 1735689599999,
+     "offsetTimestamp": "2025-01-01T05:29:59+05:30",
+     "zonedTimestamp": "2025-01-01T05:29:59+05:30[Asia/Calcutta]",
+     "localDay": "2025-01-01",
+     "offsetMinutes": 330,
+     "startOfDay": 1735669800000,
+     "endOfDay": 1735756199000
+    },
+    {
+     "ms": 1719792000000,
+     "offsetTimestamp": "2024-07-01T05:30:00+05:30",
+     "zonedTimestamp": "2024-07-01T05:30:00+05:30[Asia/Calcutta]",
+     "localDay": "2024-07-01",
+     "offsetMinutes": 330,
+     "startOfDay": 1719772200000,
+     "endOfDay": 1719858599000
+    },
+    {
+     "ms": 1742000000000,
+     "offsetTimestamp": "2025-03-15T06:23:20+05:30",
+     "zonedTimestamp": "2025-03-15T06:23:20+05:30[Asia/Calcutta]",
+     "localDay": "2025-03-15",
+     "offsetMinutes": 330,
+     "startOfDay": 1741977000000,
+     "endOfDay": 1742063399000
+    },
+    {
+     "ms": 1750000000000,
+     "offsetTimestamp": "2025-06-15T20:36:40+05:30",
+     "zonedTimestamp": "2025-06-15T20:36:40+05:30[Asia/Calcutta]",
+     "localDay": "2025-06-15",
+     "offsetMinutes": 330,
+     "startOfDay": 1749925800000,
+     "endOfDay": 1750012199000
+    }
+   ],
+   "parse": [
+    {
+     "input": "2017-01-08T17:00:00+01:00",
+     "ms": 1483891200000
+    },
+    {
+     "input": "2017-01-08T17:00:00Z",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08T17:00:00z",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08t17:00:00Z",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08T17:00:00.123+01:00",
+     "ms": 1483891200123
+    },
+    {
+     "input": "2017-01-08T17:00:00.1Z",
+     "ms": 1483894800100
+    },
+    {
+     "input": "2017-01-08T17:00:00.1234567Z",
+     "ms": 1483894800123
+    },
+    {
+     "input": "2017-01-08T17:00:00",
+     "ms": 1483875000000
+    },
+    {
+     "input": "2017-01-08T17:00",
+     "ms": 1483875000000
+    },
+    {
+     "input": "2017-01-08",
+     "ms": 1483833600000
+    },
+    {
+     "input": "2017-01",
+     "ms": 1483228800000
+    },
+    {
+     "input": "2017",
+     "ms": 1483228800000
+    },
+    {
+     "input": "2017-01-08 17:00:00",
+     "ms": 1483875000000
+    },
+    {
+     "input": "2017-01-08T17:00:00+0100",
+     "ms": 1483891200000
+    },
+    {
+     "input": "2017-01-08T17:00:00-03:30",
+     "ms": 1483907400000
+    },
+    {
+     "input": "2017-01-08T17:00:00+05:30",
+     "ms": 1483875000000
+    },
+    {
+     "input": "+002017-01-08T17:00:00Z",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08T24:00:00Z",
+     "ms": 1483920000000
+    },
+    {
+     "input": "2017-01-08T24:00:01Z",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T25:00:00Z",
+     "ms": null
+    },
+    {
+     "input": "2017-02-30T00:00:00Z",
+     "ms": 1488412800000
+    },
+    {
+     "input": "2017-02-31T10:00:00Z",
+     "ms": 1488535200000
+    },
+    {
+     "input": "2017-04-31T00:00:00Z",
+     "ms": 1493596800000
+    },
+    {
+     "input": "2017-13-01",
+     "ms": null
+    },
+    {
+     "input": "2017-00-10",
+     "ms": null
+    },
+    {
+     "input": "2017-01-32",
+     "ms": null
+    },
+    {
+     "input": "2017-01-00",
+     "ms": null
+    },
+    {
+     "input": "garbage",
+     "ms": null
+    },
+    {
+     "input": "",
+     "ms": null
+    },
+    {
+     "input": " ",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:00 +01:00",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:00+01",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:60:00Z",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:60Z",
+     "ms": null
+    },
+    {
+     "input": "2024-03-31T02:30:00",
+     "ms": 1711832400000
+    },
+    {
+     "input": "2024-03-31T03:30:00",
+     "ms": 1711836000000
+    },
+    {
+     "input": "2024-10-27T02:30:00",
+     "ms": 1729976400000
+    },
+    {
+     "input": "2024-10-27T01:30:00",
+     "ms": 1729972800000
+    },
+    {
+     "input": "2017-01-08T17:00:00+24:00",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:00+23:59",
+     "ms": 1483808460000
+    },
+    {
+     "input": "2017-01-08T17:00:00.Z",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:00,5Z",
+     "ms": null
+    },
+    {
+     "input": "-000001-01-01T00:00:00Z",
+     "ms": -62198755200000
+    },
+    {
+     "input": "-000000-01-01T00:00:00Z",
+     "ms": null
+    },
+    {
+     "input": "2017-1-8",
+     "ms": 1483813800000
+    },
+    {
+     "input": "2017-01-8T17:00:00Z",
+     "ms": null
+    },
+    {
+     "input": "0001-01-01T00:00:00Z",
+     "ms": -62135596800000
+    },
+    {
+     "input": "9999-12-31T23:59:59Z",
+     "ms": 253402300799000
+    },
+    {
+     "input": "2017-01-08T7:00:00Z",
+     "ms": null
+    }
+   ]
+  },
+  {
+   "zone": "UTC",
+   "source": "desktop/src/timetracking/{client,service,settings}.ts",
+   "helpers": [
+    {
+     "ms": 0,
+     "offsetTimestamp": "1970-01-01T00:00:00+00:00",
+     "zonedTimestamp": "1970-01-01T00:00:00+00:00[UTC]",
+     "localDay": "1970-01-01",
+     "offsetMinutes": 0,
+     "startOfDay": 0,
+     "endOfDay": 86399000
+    },
+    {
+     "ms": 1,
+     "offsetTimestamp": "1970-01-01T00:00:00+00:00",
+     "zonedTimestamp": "1970-01-01T00:00:00+00:00[UTC]",
+     "localDay": "1970-01-01",
+     "offsetMinutes": 0,
+     "startOfDay": 0,
+     "endOfDay": 86399000
+    },
+    {
+     "ms": 86399999,
+     "offsetTimestamp": "1970-01-01T23:59:59+00:00",
+     "zonedTimestamp": "1970-01-01T23:59:59+00:00[UTC]",
+     "localDay": "1970-01-01",
+     "offsetMinutes": 0,
+     "startOfDay": 0,
+     "endOfDay": 86399000
+    },
+    {
+     "ms": 1000000000000,
+     "offsetTimestamp": "2001-09-09T01:46:40+00:00",
+     "zonedTimestamp": "2001-09-09T01:46:40+00:00[UTC]",
+     "localDay": "2001-09-09",
+     "offsetMinutes": 0,
+     "startOfDay": 999993600000,
+     "endOfDay": 1000079999000
+    },
+    {
+     "ms": 951782400000,
+     "offsetTimestamp": "2000-02-29T00:00:00+00:00",
+     "zonedTimestamp": "2000-02-29T00:00:00+00:00[UTC]",
+     "localDay": "2000-02-29",
+     "offsetMinutes": 0,
+     "startOfDay": 951782400000,
+     "endOfDay": 951868799000
+    },
+    {
+     "ms": 1709164799999,
+     "offsetTimestamp": "2024-02-28T23:59:59+00:00",
+     "zonedTimestamp": "2024-02-28T23:59:59+00:00[UTC]",
+     "localDay": "2024-02-28",
+     "offsetMinutes": 0,
+     "startOfDay": 1709078400000,
+     "endOfDay": 1709164799000
+    },
+    {
+     "ms": 1711846799000,
+     "offsetTimestamp": "2024-03-31T00:59:59+00:00",
+     "zonedTimestamp": "2024-03-31T00:59:59+00:00[UTC]",
+     "localDay": "2024-03-31",
+     "offsetMinutes": 0,
+     "startOfDay": 1711843200000,
+     "endOfDay": 1711929599000
+    },
+    {
+     "ms": 1711846800000,
+     "offsetTimestamp": "2024-03-31T01:00:00+00:00",
+     "zonedTimestamp": "2024-03-31T01:00:00+00:00[UTC]",
+     "localDay": "2024-03-31",
+     "offsetMinutes": 0,
+     "startOfDay": 1711843200000,
+     "endOfDay": 1711929599000
+    },
+    {
+     "ms": 1711850399000,
+     "offsetTimestamp": "2024-03-31T01:59:59+00:00",
+     "zonedTimestamp": "2024-03-31T01:59:59+00:00[UTC]",
+     "localDay": "2024-03-31",
+     "offsetMinutes": 0,
+     "startOfDay": 1711843200000,
+     "endOfDay": 1711929599000
+    },
+    {
+     "ms": 1711850400000,
+     "offsetTimestamp": "2024-03-31T02:00:00+00:00",
+     "zonedTimestamp": "2024-03-31T02:00:00+00:00[UTC]",
+     "localDay": "2024-03-31",
+     "offsetMinutes": 0,
+     "startOfDay": 1711843200000,
+     "endOfDay": 1711929599000
+    },
+    {
+     "ms": 1730074799000,
+     "offsetTimestamp": "2024-10-28T00:19:59+00:00",
+     "zonedTimestamp": "2024-10-28T00:19:59+00:00[UTC]",
+     "localDay": "2024-10-28",
+     "offsetMinutes": 0,
+     "startOfDay": 1730073600000,
+     "endOfDay": 1730159999000
+    },
+    {
+     "ms": 1730074800000,
+     "offsetTimestamp": "2024-10-28T00:20:00+00:00",
+     "zonedTimestamp": "2024-10-28T00:20:00+00:00[UTC]",
+     "localDay": "2024-10-28",
+     "offsetMinutes": 0,
+     "startOfDay": 1730073600000,
+     "endOfDay": 1730159999000
+    },
+    {
+     "ms": 1730078399000,
+     "offsetTimestamp": "2024-10-28T01:19:59+00:00",
+     "zonedTimestamp": "2024-10-28T01:19:59+00:00[UTC]",
+     "localDay": "2024-10-28",
+     "offsetMinutes": 0,
+     "startOfDay": 1730073600000,
+     "endOfDay": 1730159999000
+    },
+    {
+     "ms": 1730078400000,
+     "offsetTimestamp": "2024-10-28T01:20:00+00:00",
+     "zonedTimestamp": "2024-10-28T01:20:00+00:00[UTC]",
+     "localDay": "2024-10-28",
+     "offsetMinutes": 0,
+     "startOfDay": 1730073600000,
+     "endOfDay": 1730159999000
+    },
+    {
+     "ms": 1718454896789,
+     "offsetTimestamp": "2024-06-15T12:34:56+00:00",
+     "zonedTimestamp": "2024-06-15T12:34:56+00:00[UTC]",
+     "localDay": "2024-06-15",
+     "offsetMinutes": 0,
+     "startOfDay": 1718409600000,
+     "endOfDay": 1718495999000
+    },
+    {
+     "ms": 946684799000,
+     "offsetTimestamp": "1999-12-31T23:59:59+00:00",
+     "zonedTimestamp": "1999-12-31T23:59:59+00:00[UTC]",
+     "localDay": "1999-12-31",
+     "offsetMinutes": 0,
+     "startOfDay": 946598400000,
+     "endOfDay": 946684799000
+    },
+    {
+     "ms": 2147483648000,
+     "offsetTimestamp": "2038-01-19T03:14:08+00:00",
+     "zonedTimestamp": "2038-01-19T03:14:08+00:00[UTC]",
+     "localDay": "2038-01-19",
+     "offsetMinutes": 0,
+     "startOfDay": 2147472000000,
+     "endOfDay": 2147558399000
+    },
+    {
+     "ms": 1700000000000,
+     "offsetTimestamp": "2023-11-14T22:13:20+00:00",
+     "zonedTimestamp": "2023-11-14T22:13:20+00:00[UTC]",
+     "localDay": "2023-11-14",
+     "offsetMinutes": 0,
+     "startOfDay": 1699920000000,
+     "endOfDay": 1700006399000
+    },
+    {
+     "ms": 1704067199999,
+     "offsetTimestamp": "2023-12-31T23:59:59+00:00",
+     "zonedTimestamp": "2023-12-31T23:59:59+00:00[UTC]",
+     "localDay": "2023-12-31",
+     "offsetMinutes": 0,
+     "startOfDay": 1703980800000,
+     "endOfDay": 1704067199000
+    },
+    {
+     "ms": 1704067200000,
+     "offsetTimestamp": "2024-01-01T00:00:00+00:00",
+     "zonedTimestamp": "2024-01-01T00:00:00+00:00[UTC]",
+     "localDay": "2024-01-01",
+     "offsetMinutes": 0,
+     "startOfDay": 1704067200000,
+     "endOfDay": 1704153599000
+    },
+    {
+     "ms": 1735689599999,
+     "offsetTimestamp": "2024-12-31T23:59:59+00:00",
+     "zonedTimestamp": "2024-12-31T23:59:59+00:00[UTC]",
+     "localDay": "2024-12-31",
+     "offsetMinutes": 0,
+     "startOfDay": 1735603200000,
+     "endOfDay": 1735689599000
+    },
+    {
+     "ms": 1719792000000,
+     "offsetTimestamp": "2024-07-01T00:00:00+00:00",
+     "zonedTimestamp": "2024-07-01T00:00:00+00:00[UTC]",
+     "localDay": "2024-07-01",
+     "offsetMinutes": 0,
+     "startOfDay": 1719792000000,
+     "endOfDay": 1719878399000
+    },
+    {
+     "ms": 1742000000000,
+     "offsetTimestamp": "2025-03-15T00:53:20+00:00",
+     "zonedTimestamp": "2025-03-15T00:53:20+00:00[UTC]",
+     "localDay": "2025-03-15",
+     "offsetMinutes": 0,
+     "startOfDay": 1741996800000,
+     "endOfDay": 1742083199000
+    },
+    {
+     "ms": 1750000000000,
+     "offsetTimestamp": "2025-06-15T15:06:40+00:00",
+     "zonedTimestamp": "2025-06-15T15:06:40+00:00[UTC]",
+     "localDay": "2025-06-15",
+     "offsetMinutes": 0,
+     "startOfDay": 1749945600000,
+     "endOfDay": 1750031999000
+    }
+   ],
+   "parse": [
+    {
+     "input": "2017-01-08T17:00:00+01:00",
+     "ms": 1483891200000
+    },
+    {
+     "input": "2017-01-08T17:00:00Z",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08T17:00:00z",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08t17:00:00Z",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08T17:00:00.123+01:00",
+     "ms": 1483891200123
+    },
+    {
+     "input": "2017-01-08T17:00:00.1Z",
+     "ms": 1483894800100
+    },
+    {
+     "input": "2017-01-08T17:00:00.1234567Z",
+     "ms": 1483894800123
+    },
+    {
+     "input": "2017-01-08T17:00:00",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08T17:00",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08",
+     "ms": 1483833600000
+    },
+    {
+     "input": "2017-01",
+     "ms": 1483228800000
+    },
+    {
+     "input": "2017",
+     "ms": 1483228800000
+    },
+    {
+     "input": "2017-01-08 17:00:00",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08T17:00:00+0100",
+     "ms": 1483891200000
+    },
+    {
+     "input": "2017-01-08T17:00:00-03:30",
+     "ms": 1483907400000
+    },
+    {
+     "input": "2017-01-08T17:00:00+05:30",
+     "ms": 1483875000000
+    },
+    {
+     "input": "+002017-01-08T17:00:00Z",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08T24:00:00Z",
+     "ms": 1483920000000
+    },
+    {
+     "input": "2017-01-08T24:00:01Z",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T25:00:00Z",
+     "ms": null
+    },
+    {
+     "input": "2017-02-30T00:00:00Z",
+     "ms": 1488412800000
+    },
+    {
+     "input": "2017-02-31T10:00:00Z",
+     "ms": 1488535200000
+    },
+    {
+     "input": "2017-04-31T00:00:00Z",
+     "ms": 1493596800000
+    },
+    {
+     "input": "2017-13-01",
+     "ms": null
+    },
+    {
+     "input": "2017-00-10",
+     "ms": null
+    },
+    {
+     "input": "2017-01-32",
+     "ms": null
+    },
+    {
+     "input": "2017-01-00",
+     "ms": null
+    },
+    {
+     "input": "garbage",
+     "ms": null
+    },
+    {
+     "input": "",
+     "ms": null
+    },
+    {
+     "input": " ",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:00 +01:00",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:00+01",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:60:00Z",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:60Z",
+     "ms": null
+    },
+    {
+     "input": "2024-03-31T02:30:00",
+     "ms": 1711852200000
+    },
+    {
+     "input": "2024-03-31T03:30:00",
+     "ms": 1711855800000
+    },
+    {
+     "input": "2024-10-27T02:30:00",
+     "ms": 1729996200000
+    },
+    {
+     "input": "2024-10-27T01:30:00",
+     "ms": 1729992600000
+    },
+    {
+     "input": "2017-01-08T17:00:00+24:00",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:00+23:59",
+     "ms": 1483808460000
+    },
+    {
+     "input": "2017-01-08T17:00:00.Z",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:00,5Z",
+     "ms": null
+    },
+    {
+     "input": "-000001-01-01T00:00:00Z",
+     "ms": -62198755200000
+    },
+    {
+     "input": "-000000-01-01T00:00:00Z",
+     "ms": null
+    },
+    {
+     "input": "2017-1-8",
+     "ms": 1483833600000
+    },
+    {
+     "input": "2017-01-8T17:00:00Z",
+     "ms": null
+    },
+    {
+     "input": "0001-01-01T00:00:00Z",
+     "ms": -62135596800000
+    },
+    {
+     "input": "9999-12-31T23:59:59Z",
+     "ms": 253402300799000
+    },
+    {
+     "input": "2017-01-08T7:00:00Z",
+     "ms": null
+    }
+   ]
+  },
+  {
+   "zone": "Pacific/Auckland",
+   "source": "desktop/src/timetracking/{client,service,settings}.ts",
+   "helpers": [
+    {
+     "ms": 0,
+     "offsetTimestamp": "1970-01-01T12:00:00+12:00",
+     "zonedTimestamp": "1970-01-01T12:00:00+12:00[Pacific/Auckland]",
+     "localDay": "1970-01-01",
+     "offsetMinutes": 720,
+     "startOfDay": -43200000,
+     "endOfDay": 43199000
+    },
+    {
+     "ms": 1,
+     "offsetTimestamp": "1970-01-01T12:00:00+12:00",
+     "zonedTimestamp": "1970-01-01T12:00:00+12:00[Pacific/Auckland]",
+     "localDay": "1970-01-01",
+     "offsetMinutes": 720,
+     "startOfDay": -43200000,
+     "endOfDay": 43199000
+    },
+    {
+     "ms": 86399999,
+     "offsetTimestamp": "1970-01-02T11:59:59+12:00",
+     "zonedTimestamp": "1970-01-02T11:59:59+12:00[Pacific/Auckland]",
+     "localDay": "1970-01-02",
+     "offsetMinutes": 720,
+     "startOfDay": 43200000,
+     "endOfDay": 129599000
+    },
+    {
+     "ms": 1000000000000,
+     "offsetTimestamp": "2001-09-09T13:46:40+12:00",
+     "zonedTimestamp": "2001-09-09T13:46:40+12:00[Pacific/Auckland]",
+     "localDay": "2001-09-09",
+     "offsetMinutes": 720,
+     "startOfDay": 999950400000,
+     "endOfDay": 1000036799000
+    },
+    {
+     "ms": 951782400000,
+     "offsetTimestamp": "2000-02-29T13:00:00+13:00",
+     "zonedTimestamp": "2000-02-29T13:00:00+13:00[Pacific/Auckland]",
+     "localDay": "2000-02-29",
+     "offsetMinutes": 780,
+     "startOfDay": 951735600000,
+     "endOfDay": 951821999000
+    },
+    {
+     "ms": 1709164799999,
+     "offsetTimestamp": "2024-02-29T12:59:59+13:00",
+     "zonedTimestamp": "2024-02-29T12:59:59+13:00[Pacific/Auckland]",
+     "localDay": "2024-02-29",
+     "offsetMinutes": 780,
+     "startOfDay": 1709118000000,
+     "endOfDay": 1709204399000
+    },
+    {
+     "ms": 1711846799000,
+     "offsetTimestamp": "2024-03-31T13:59:59+13:00",
+     "zonedTimestamp": "2024-03-31T13:59:59+13:00[Pacific/Auckland]",
+     "localDay": "2024-03-31",
+     "offsetMinutes": 780,
+     "startOfDay": 1711796400000,
+     "endOfDay": 1711882799000
+    },
+    {
+     "ms": 1711846800000,
+     "offsetTimestamp": "2024-03-31T14:00:00+13:00",
+     "zonedTimestamp": "2024-03-31T14:00:00+13:00[Pacific/Auckland]",
+     "localDay": "2024-03-31",
+     "offsetMinutes": 780,
+     "startOfDay": 1711796400000,
+     "endOfDay": 1711882799000
+    },
+    {
+     "ms": 1711850399000,
+     "offsetTimestamp": "2024-03-31T14:59:59+13:00",
+     "zonedTimestamp": "2024-03-31T14:59:59+13:00[Pacific/Auckland]",
+     "localDay": "2024-03-31",
+     "offsetMinutes": 780,
+     "startOfDay": 1711796400000,
+     "endOfDay": 1711882799000
+    },
+    {
+     "ms": 1711850400000,
+     "offsetTimestamp": "2024-03-31T15:00:00+13:00",
+     "zonedTimestamp": "2024-03-31T15:00:00+13:00[Pacific/Auckland]",
+     "localDay": "2024-03-31",
+     "offsetMinutes": 780,
+     "startOfDay": 1711796400000,
+     "endOfDay": 1711882799000
+    },
+    {
+     "ms": 1730074799000,
+     "offsetTimestamp": "2024-10-28T13:19:59+13:00",
+     "zonedTimestamp": "2024-10-28T13:19:59+13:00[Pacific/Auckland]",
+     "localDay": "2024-10-28",
+     "offsetMinutes": 780,
+     "startOfDay": 1730026800000,
+     "endOfDay": 1730113199000
+    },
+    {
+     "ms": 1730074800000,
+     "offsetTimestamp": "2024-10-28T13:20:00+13:00",
+     "zonedTimestamp": "2024-10-28T13:20:00+13:00[Pacific/Auckland]",
+     "localDay": "2024-10-28",
+     "offsetMinutes": 780,
+     "startOfDay": 1730026800000,
+     "endOfDay": 1730113199000
+    },
+    {
+     "ms": 1730078399000,
+     "offsetTimestamp": "2024-10-28T14:19:59+13:00",
+     "zonedTimestamp": "2024-10-28T14:19:59+13:00[Pacific/Auckland]",
+     "localDay": "2024-10-28",
+     "offsetMinutes": 780,
+     "startOfDay": 1730026800000,
+     "endOfDay": 1730113199000
+    },
+    {
+     "ms": 1730078400000,
+     "offsetTimestamp": "2024-10-28T14:20:00+13:00",
+     "zonedTimestamp": "2024-10-28T14:20:00+13:00[Pacific/Auckland]",
+     "localDay": "2024-10-28",
+     "offsetMinutes": 780,
+     "startOfDay": 1730026800000,
+     "endOfDay": 1730113199000
+    },
+    {
+     "ms": 1718454896789,
+     "offsetTimestamp": "2024-06-16T00:34:56+12:00",
+     "zonedTimestamp": "2024-06-16T00:34:56+12:00[Pacific/Auckland]",
+     "localDay": "2024-06-16",
+     "offsetMinutes": 720,
+     "startOfDay": 1718452800000,
+     "endOfDay": 1718539199000
+    },
+    {
+     "ms": 946684799000,
+     "offsetTimestamp": "2000-01-01T12:59:59+13:00",
+     "zonedTimestamp": "2000-01-01T12:59:59+13:00[Pacific/Auckland]",
+     "localDay": "2000-01-01",
+     "offsetMinutes": 780,
+     "startOfDay": 946638000000,
+     "endOfDay": 946724399000
+    },
+    {
+     "ms": 2147483648000,
+     "offsetTimestamp": "2038-01-19T16:14:08+13:00",
+     "zonedTimestamp": "2038-01-19T16:14:08+13:00[Pacific/Auckland]",
+     "localDay": "2038-01-19",
+     "offsetMinutes": 780,
+     "startOfDay": 2147425200000,
+     "endOfDay": 2147511599000
+    },
+    {
+     "ms": 1700000000000,
+     "offsetTimestamp": "2023-11-15T11:13:20+13:00",
+     "zonedTimestamp": "2023-11-15T11:13:20+13:00[Pacific/Auckland]",
+     "localDay": "2023-11-15",
+     "offsetMinutes": 780,
+     "startOfDay": 1699959600000,
+     "endOfDay": 1700045999000
+    },
+    {
+     "ms": 1704067199999,
+     "offsetTimestamp": "2024-01-01T12:59:59+13:00",
+     "zonedTimestamp": "2024-01-01T12:59:59+13:00[Pacific/Auckland]",
+     "localDay": "2024-01-01",
+     "offsetMinutes": 780,
+     "startOfDay": 1704020400000,
+     "endOfDay": 1704106799000
+    },
+    {
+     "ms": 1704067200000,
+     "offsetTimestamp": "2024-01-01T13:00:00+13:00",
+     "zonedTimestamp": "2024-01-01T13:00:00+13:00[Pacific/Auckland]",
+     "localDay": "2024-01-01",
+     "offsetMinutes": 780,
+     "startOfDay": 1704020400000,
+     "endOfDay": 1704106799000
+    },
+    {
+     "ms": 1735689599999,
+     "offsetTimestamp": "2025-01-01T12:59:59+13:00",
+     "zonedTimestamp": "2025-01-01T12:59:59+13:00[Pacific/Auckland]",
+     "localDay": "2025-01-01",
+     "offsetMinutes": 780,
+     "startOfDay": 1735642800000,
+     "endOfDay": 1735729199000
+    },
+    {
+     "ms": 1719792000000,
+     "offsetTimestamp": "2024-07-01T12:00:00+12:00",
+     "zonedTimestamp": "2024-07-01T12:00:00+12:00[Pacific/Auckland]",
+     "localDay": "2024-07-01",
+     "offsetMinutes": 720,
+     "startOfDay": 1719748800000,
+     "endOfDay": 1719835199000
+    },
+    {
+     "ms": 1742000000000,
+     "offsetTimestamp": "2025-03-15T13:53:20+13:00",
+     "zonedTimestamp": "2025-03-15T13:53:20+13:00[Pacific/Auckland]",
+     "localDay": "2025-03-15",
+     "offsetMinutes": 780,
+     "startOfDay": 1741950000000,
+     "endOfDay": 1742036399000
+    },
+    {
+     "ms": 1750000000000,
+     "offsetTimestamp": "2025-06-16T03:06:40+12:00",
+     "zonedTimestamp": "2025-06-16T03:06:40+12:00[Pacific/Auckland]",
+     "localDay": "2025-06-16",
+     "offsetMinutes": 720,
+     "startOfDay": 1749988800000,
+     "endOfDay": 1750075199000
+    }
+   ],
+   "parse": [
+    {
+     "input": "2017-01-08T17:00:00+01:00",
+     "ms": 1483891200000
+    },
+    {
+     "input": "2017-01-08T17:00:00Z",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08T17:00:00z",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08t17:00:00Z",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08T17:00:00.123+01:00",
+     "ms": 1483891200123
+    },
+    {
+     "input": "2017-01-08T17:00:00.1Z",
+     "ms": 1483894800100
+    },
+    {
+     "input": "2017-01-08T17:00:00.1234567Z",
+     "ms": 1483894800123
+    },
+    {
+     "input": "2017-01-08T17:00:00",
+     "ms": 1483848000000
+    },
+    {
+     "input": "2017-01-08T17:00",
+     "ms": 1483848000000
+    },
+    {
+     "input": "2017-01-08",
+     "ms": 1483833600000
+    },
+    {
+     "input": "2017-01",
+     "ms": 1483228800000
+    },
+    {
+     "input": "2017",
+     "ms": 1483228800000
+    },
+    {
+     "input": "2017-01-08 17:00:00",
+     "ms": 1483848000000
+    },
+    {
+     "input": "2017-01-08T17:00:00+0100",
+     "ms": 1483891200000
+    },
+    {
+     "input": "2017-01-08T17:00:00-03:30",
+     "ms": 1483907400000
+    },
+    {
+     "input": "2017-01-08T17:00:00+05:30",
+     "ms": 1483875000000
+    },
+    {
+     "input": "+002017-01-08T17:00:00Z",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08T24:00:00Z",
+     "ms": 1483920000000
+    },
+    {
+     "input": "2017-01-08T24:00:01Z",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T25:00:00Z",
+     "ms": null
+    },
+    {
+     "input": "2017-02-30T00:00:00Z",
+     "ms": 1488412800000
+    },
+    {
+     "input": "2017-02-31T10:00:00Z",
+     "ms": 1488535200000
+    },
+    {
+     "input": "2017-04-31T00:00:00Z",
+     "ms": 1493596800000
+    },
+    {
+     "input": "2017-13-01",
+     "ms": null
+    },
+    {
+     "input": "2017-00-10",
+     "ms": null
+    },
+    {
+     "input": "2017-01-32",
+     "ms": null
+    },
+    {
+     "input": "2017-01-00",
+     "ms": null
+    },
+    {
+     "input": "garbage",
+     "ms": null
+    },
+    {
+     "input": "",
+     "ms": null
+    },
+    {
+     "input": " ",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:00 +01:00",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:00+01",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:60:00Z",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:60Z",
+     "ms": null
+    },
+    {
+     "input": "2024-03-31T02:30:00",
+     "ms": 1711805400000
+    },
+    {
+     "input": "2024-03-31T03:30:00",
+     "ms": 1711809000000
+    },
+    {
+     "input": "2024-10-27T02:30:00",
+     "ms": 1729949400000
+    },
+    {
+     "input": "2024-10-27T01:30:00",
+     "ms": 1729945800000
+    },
+    {
+     "input": "2017-01-08T17:00:00+24:00",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:00+23:59",
+     "ms": 1483808460000
+    },
+    {
+     "input": "2017-01-08T17:00:00.Z",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:00,5Z",
+     "ms": null
+    },
+    {
+     "input": "-000001-01-01T00:00:00Z",
+     "ms": -62198755200000
+    },
+    {
+     "input": "-000000-01-01T00:00:00Z",
+     "ms": null
+    },
+    {
+     "input": "2017-1-8",
+     "ms": 1483786800000
+    },
+    {
+     "input": "2017-01-8T17:00:00Z",
+     "ms": null
+    },
+    {
+     "input": "0001-01-01T00:00:00Z",
+     "ms": -62135596800000
+    },
+    {
+     "input": "9999-12-31T23:59:59Z",
+     "ms": 253402300799000
+    },
+    {
+     "input": "2017-01-08T7:00:00Z",
+     "ms": null
+    }
+   ]
+  },
+  {
+   "zone": "America/Los_Angeles",
+   "source": "desktop/src/timetracking/{client,service,settings}.ts",
+   "helpers": [
+    {
+     "ms": 0,
+     "offsetTimestamp": "1969-12-31T16:00:00-08:00",
+     "zonedTimestamp": "1969-12-31T16:00:00-08:00[America/Los_Angeles]",
+     "localDay": "1969-12-31",
+     "offsetMinutes": -480,
+     "startOfDay": -57600000,
+     "endOfDay": 28799000
+    },
+    {
+     "ms": 1,
+     "offsetTimestamp": "1969-12-31T16:00:00-08:00",
+     "zonedTimestamp": "1969-12-31T16:00:00-08:00[America/Los_Angeles]",
+     "localDay": "1969-12-31",
+     "offsetMinutes": -480,
+     "startOfDay": -57600000,
+     "endOfDay": 28799000
+    },
+    {
+     "ms": 86399999,
+     "offsetTimestamp": "1970-01-01T15:59:59-08:00",
+     "zonedTimestamp": "1970-01-01T15:59:59-08:00[America/Los_Angeles]",
+     "localDay": "1970-01-01",
+     "offsetMinutes": -480,
+     "startOfDay": 28800000,
+     "endOfDay": 115199000
+    },
+    {
+     "ms": 1000000000000,
+     "offsetTimestamp": "2001-09-08T18:46:40-07:00",
+     "zonedTimestamp": "2001-09-08T18:46:40-07:00[America/Los_Angeles]",
+     "localDay": "2001-09-08",
+     "offsetMinutes": -420,
+     "startOfDay": 999932400000,
+     "endOfDay": 1000018799000
+    },
+    {
+     "ms": 951782400000,
+     "offsetTimestamp": "2000-02-28T16:00:00-08:00",
+     "zonedTimestamp": "2000-02-28T16:00:00-08:00[America/Los_Angeles]",
+     "localDay": "2000-02-28",
+     "offsetMinutes": -480,
+     "startOfDay": 951724800000,
+     "endOfDay": 951811199000
+    },
+    {
+     "ms": 1709164799999,
+     "offsetTimestamp": "2024-02-28T15:59:59-08:00",
+     "zonedTimestamp": "2024-02-28T15:59:59-08:00[America/Los_Angeles]",
+     "localDay": "2024-02-28",
+     "offsetMinutes": -480,
+     "startOfDay": 1709107200000,
+     "endOfDay": 1709193599000
+    },
+    {
+     "ms": 1711846799000,
+     "offsetTimestamp": "2024-03-30T17:59:59-07:00",
+     "zonedTimestamp": "2024-03-30T17:59:59-07:00[America/Los_Angeles]",
+     "localDay": "2024-03-30",
+     "offsetMinutes": -420,
+     "startOfDay": 1711782000000,
+     "endOfDay": 1711868399000
+    },
+    {
+     "ms": 1711846800000,
+     "offsetTimestamp": "2024-03-30T18:00:00-07:00",
+     "zonedTimestamp": "2024-03-30T18:00:00-07:00[America/Los_Angeles]",
+     "localDay": "2024-03-30",
+     "offsetMinutes": -420,
+     "startOfDay": 1711782000000,
+     "endOfDay": 1711868399000
+    },
+    {
+     "ms": 1711850399000,
+     "offsetTimestamp": "2024-03-30T18:59:59-07:00",
+     "zonedTimestamp": "2024-03-30T18:59:59-07:00[America/Los_Angeles]",
+     "localDay": "2024-03-30",
+     "offsetMinutes": -420,
+     "startOfDay": 1711782000000,
+     "endOfDay": 1711868399000
+    },
+    {
+     "ms": 1711850400000,
+     "offsetTimestamp": "2024-03-30T19:00:00-07:00",
+     "zonedTimestamp": "2024-03-30T19:00:00-07:00[America/Los_Angeles]",
+     "localDay": "2024-03-30",
+     "offsetMinutes": -420,
+     "startOfDay": 1711782000000,
+     "endOfDay": 1711868399000
+    },
+    {
+     "ms": 1730074799000,
+     "offsetTimestamp": "2024-10-27T17:19:59-07:00",
+     "zonedTimestamp": "2024-10-27T17:19:59-07:00[America/Los_Angeles]",
+     "localDay": "2024-10-27",
+     "offsetMinutes": -420,
+     "startOfDay": 1730012400000,
+     "endOfDay": 1730098799000
+    },
+    {
+     "ms": 1730074800000,
+     "offsetTimestamp": "2024-10-27T17:20:00-07:00",
+     "zonedTimestamp": "2024-10-27T17:20:00-07:00[America/Los_Angeles]",
+     "localDay": "2024-10-27",
+     "offsetMinutes": -420,
+     "startOfDay": 1730012400000,
+     "endOfDay": 1730098799000
+    },
+    {
+     "ms": 1730078399000,
+     "offsetTimestamp": "2024-10-27T18:19:59-07:00",
+     "zonedTimestamp": "2024-10-27T18:19:59-07:00[America/Los_Angeles]",
+     "localDay": "2024-10-27",
+     "offsetMinutes": -420,
+     "startOfDay": 1730012400000,
+     "endOfDay": 1730098799000
+    },
+    {
+     "ms": 1730078400000,
+     "offsetTimestamp": "2024-10-27T18:20:00-07:00",
+     "zonedTimestamp": "2024-10-27T18:20:00-07:00[America/Los_Angeles]",
+     "localDay": "2024-10-27",
+     "offsetMinutes": -420,
+     "startOfDay": 1730012400000,
+     "endOfDay": 1730098799000
+    },
+    {
+     "ms": 1718454896789,
+     "offsetTimestamp": "2024-06-15T05:34:56-07:00",
+     "zonedTimestamp": "2024-06-15T05:34:56-07:00[America/Los_Angeles]",
+     "localDay": "2024-06-15",
+     "offsetMinutes": -420,
+     "startOfDay": 1718434800000,
+     "endOfDay": 1718521199000
+    },
+    {
+     "ms": 946684799000,
+     "offsetTimestamp": "1999-12-31T15:59:59-08:00",
+     "zonedTimestamp": "1999-12-31T15:59:59-08:00[America/Los_Angeles]",
+     "localDay": "1999-12-31",
+     "offsetMinutes": -480,
+     "startOfDay": 946627200000,
+     "endOfDay": 946713599000
+    },
+    {
+     "ms": 2147483648000,
+     "offsetTimestamp": "2038-01-18T19:14:08-08:00",
+     "zonedTimestamp": "2038-01-18T19:14:08-08:00[America/Los_Angeles]",
+     "localDay": "2038-01-18",
+     "offsetMinutes": -480,
+     "startOfDay": 2147414400000,
+     "endOfDay": 2147500799000
+    },
+    {
+     "ms": 1700000000000,
+     "offsetTimestamp": "2023-11-14T14:13:20-08:00",
+     "zonedTimestamp": "2023-11-14T14:13:20-08:00[America/Los_Angeles]",
+     "localDay": "2023-11-14",
+     "offsetMinutes": -480,
+     "startOfDay": 1699948800000,
+     "endOfDay": 1700035199000
+    },
+    {
+     "ms": 1704067199999,
+     "offsetTimestamp": "2023-12-31T15:59:59-08:00",
+     "zonedTimestamp": "2023-12-31T15:59:59-08:00[America/Los_Angeles]",
+     "localDay": "2023-12-31",
+     "offsetMinutes": -480,
+     "startOfDay": 1704009600000,
+     "endOfDay": 1704095999000
+    },
+    {
+     "ms": 1704067200000,
+     "offsetTimestamp": "2023-12-31T16:00:00-08:00",
+     "zonedTimestamp": "2023-12-31T16:00:00-08:00[America/Los_Angeles]",
+     "localDay": "2023-12-31",
+     "offsetMinutes": -480,
+     "startOfDay": 1704009600000,
+     "endOfDay": 1704095999000
+    },
+    {
+     "ms": 1735689599999,
+     "offsetTimestamp": "2024-12-31T15:59:59-08:00",
+     "zonedTimestamp": "2024-12-31T15:59:59-08:00[America/Los_Angeles]",
+     "localDay": "2024-12-31",
+     "offsetMinutes": -480,
+     "startOfDay": 1735632000000,
+     "endOfDay": 1735718399000
+    },
+    {
+     "ms": 1719792000000,
+     "offsetTimestamp": "2024-06-30T17:00:00-07:00",
+     "zonedTimestamp": "2024-06-30T17:00:00-07:00[America/Los_Angeles]",
+     "localDay": "2024-06-30",
+     "offsetMinutes": -420,
+     "startOfDay": 1719730800000,
+     "endOfDay": 1719817199000
+    },
+    {
+     "ms": 1742000000000,
+     "offsetTimestamp": "2025-03-14T17:53:20-07:00",
+     "zonedTimestamp": "2025-03-14T17:53:20-07:00[America/Los_Angeles]",
+     "localDay": "2025-03-14",
+     "offsetMinutes": -420,
+     "startOfDay": 1741935600000,
+     "endOfDay": 1742021999000
+    },
+    {
+     "ms": 1750000000000,
+     "offsetTimestamp": "2025-06-15T08:06:40-07:00",
+     "zonedTimestamp": "2025-06-15T08:06:40-07:00[America/Los_Angeles]",
+     "localDay": "2025-06-15",
+     "offsetMinutes": -420,
+     "startOfDay": 1749970800000,
+     "endOfDay": 1750057199000
+    }
+   ],
+   "parse": [
+    {
+     "input": "2017-01-08T17:00:00+01:00",
+     "ms": 1483891200000
+    },
+    {
+     "input": "2017-01-08T17:00:00Z",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08T17:00:00z",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08t17:00:00Z",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08T17:00:00.123+01:00",
+     "ms": 1483891200123
+    },
+    {
+     "input": "2017-01-08T17:00:00.1Z",
+     "ms": 1483894800100
+    },
+    {
+     "input": "2017-01-08T17:00:00.1234567Z",
+     "ms": 1483894800123
+    },
+    {
+     "input": "2017-01-08T17:00:00",
+     "ms": 1483923600000
+    },
+    {
+     "input": "2017-01-08T17:00",
+     "ms": 1483923600000
+    },
+    {
+     "input": "2017-01-08",
+     "ms": 1483833600000
+    },
+    {
+     "input": "2017-01",
+     "ms": 1483228800000
+    },
+    {
+     "input": "2017",
+     "ms": 1483228800000
+    },
+    {
+     "input": "2017-01-08 17:00:00",
+     "ms": 1483923600000
+    },
+    {
+     "input": "2017-01-08T17:00:00+0100",
+     "ms": 1483891200000
+    },
+    {
+     "input": "2017-01-08T17:00:00-03:30",
+     "ms": 1483907400000
+    },
+    {
+     "input": "2017-01-08T17:00:00+05:30",
+     "ms": 1483875000000
+    },
+    {
+     "input": "+002017-01-08T17:00:00Z",
+     "ms": 1483894800000
+    },
+    {
+     "input": "2017-01-08T24:00:00Z",
+     "ms": 1483920000000
+    },
+    {
+     "input": "2017-01-08T24:00:01Z",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T25:00:00Z",
+     "ms": null
+    },
+    {
+     "input": "2017-02-30T00:00:00Z",
+     "ms": 1488412800000
+    },
+    {
+     "input": "2017-02-31T10:00:00Z",
+     "ms": 1488535200000
+    },
+    {
+     "input": "2017-04-31T00:00:00Z",
+     "ms": 1493596800000
+    },
+    {
+     "input": "2017-13-01",
+     "ms": null
+    },
+    {
+     "input": "2017-00-10",
+     "ms": null
+    },
+    {
+     "input": "2017-01-32",
+     "ms": null
+    },
+    {
+     "input": "2017-01-00",
+     "ms": null
+    },
+    {
+     "input": "garbage",
+     "ms": null
+    },
+    {
+     "input": "",
+     "ms": null
+    },
+    {
+     "input": " ",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:00 +01:00",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:00+01",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:60:00Z",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:60Z",
+     "ms": null
+    },
+    {
+     "input": "2024-03-31T02:30:00",
+     "ms": 1711877400000
+    },
+    {
+     "input": "2024-03-31T03:30:00",
+     "ms": 1711881000000
+    },
+    {
+     "input": "2024-10-27T02:30:00",
+     "ms": 1730021400000
+    },
+    {
+     "input": "2024-10-27T01:30:00",
+     "ms": 1730017800000
+    },
+    {
+     "input": "2017-01-08T17:00:00+24:00",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:00+23:59",
+     "ms": 1483808460000
+    },
+    {
+     "input": "2017-01-08T17:00:00.Z",
+     "ms": null
+    },
+    {
+     "input": "2017-01-08T17:00:00,5Z",
+     "ms": null
+    },
+    {
+     "input": "-000001-01-01T00:00:00Z",
+     "ms": -62198755200000
+    },
+    {
+     "input": "-000000-01-01T00:00:00Z",
+     "ms": null
+    },
+    {
+     "input": "2017-1-8",
+     "ms": 1483862400000
+    },
+    {
+     "input": "2017-01-8T17:00:00Z",
+     "ms": null
+    },
+    {
+     "input": "0001-01-01T00:00:00Z",
+     "ms": -62135596800000
+    },
+    {
+     "input": "9999-12-31T23:59:59Z",
+     "ms": 253402300799000
+    },
+    {
+     "input": "2017-01-08T7:00:00Z",
+     "ms": null
+    }
+   ]
+  }
+ ]
+}

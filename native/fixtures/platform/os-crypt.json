@@ -1,0 +1,169 @@
+{
+ "source": "Chromium os_crypt, documented algorithm (shell.md 5.3) run with node:crypto: PBKDF2-HMAC-SHA1(password, 'saltysalt', iterations, 16), AES-128-CBC, IV 16 x 0x20, PKCS#7, 3-byte prefix",
+ "vectors": [
+  {
+   "flavor": "linux",
+   "prefix": "v10",
+   "password": "peanuts",
+   "iterations": 1,
+   "plain": "",
+   "blob": "djEwK7xxe29GDDor0ALcseSKlw=="
+  },
+  {
+   "flavor": "linux",
+   "prefix": "v11",
+   "password": "kR8s1vTq3Zp0yWc9Nn4b2g==",
+   "iterations": 1,
+   "plain": "",
+   "blob": "djExL2caaILzgemilAKuXVYhIg=="
+  },
+  {
+   "flavor": "mac",
+   "prefix": "v10",
+   "password": "Zm9vYmFyYmF6cXV4MTIzNA==",
+   "iterations": 1003,
+   "plain": "",
+   "blob": "djEweKau/+dRetqWaC3Vy/qo/A=="
+  },
+  {
+   "flavor": "linux",
+   "prefix": "v10",
+   "password": "peanuts",
+   "iterations": 1,
+   "plain": "a",
+   "blob": "djEwmFokN7ERjvj/nXmiCCYMIg=="
+  },
+  {
+   "flavor": "linux",
+   "prefix": "v11",
+   "password": "kR8s1vTq3Zp0yWc9Nn4b2g==",
+   "iterations": 1,
+   "plain": "a",
+   "blob": "djExgenIaQ4S+9dm0lh6zc360A=="
+  },
+  {
+   "flavor": "mac",
+   "prefix": "v10",
+   "password": "Zm9vYmFyYmF6cXV4MTIzNA==",
+   "iterations": 1003,
+   "plain": "a",
+   "blob": "djEw3yPkMVCBYH2tYKjFl4JUBA=="
+  },
+  {
+   "flavor": "linux",
+   "prefix": "v10",
+   "password": "peanuts",
+   "iterations": 1,
+   "plain": "sixteen-byte-key",
+   "blob": "djEwMe45GjrilaKtL62vfGuGUo2sTvtfCxABywFBx4Zg/a0="
+  },
+  {
+   "flavor": "linux",
+   "prefix": "v11",
+   "password": "kR8s1vTq3Zp0yWc9Nn4b2g==",
+   "iterations": 1,
+   "plain": "sixteen-byte-key",
+   "blob": "djExI0qLOqdF4JWxbOtEl/owDbSIlADUdoShTxPU45GWjGs="
+  },
+  {
+   "flavor": "mac",
+   "prefix": "v10",
+   "password": "Zm9vYmFyYmF6cXV4MTIzNA==",
+   "iterations": 1003,
+   "plain": "sixteen-byte-key",
+   "blob": "djEwmEVZdKXVlXO+uADMyBaRPoNxR8pyPHg+1hIb7/9BC2c="
+  },
+  {
+   "flavor": "linux",
+   "prefix": "v10",
+   "password": "peanuts",
+   "iterations": 1,
+   "plain": "a bearer token with unicode é 😀 and a fairly long tail a bearer token with unicode é 😀 and a fairly long tail a bearer token with unicode é 😀 and a fairly long tail ",
+   "blob": "djEwwf0Hc1NnMJadT1cSgWDBQcMUeGfW4/1668wiahfnerraZt2oJG9tMXzGQaWN4Iwd6rk/R+XlOXPbh4uzigyxVgR5TjrBmYisbhjpsEZZi+NzbQ9uugQv8721yAZX6knXMWXnv2MLlqhOWJ9o++/0dwx4y+E+RnJt4mbUSFkS6XkAbZr8v24vnwG4tutPLfhZCbxvMct7zhbpmWUauG6r08tZpCfpbvDVdhh4iiM6b2tYWD0C6S9cS3p0EBoWRM+y"
+  },
+  {
+   "flavor": "linux",
+   "prefix": "v11",
+   "password": "kR8s1vTq3Zp0yWc9Nn4b2g==",
+   "iterations": 1,
+   "plain": "a bearer token with unicode é 😀 and a fairly long tail a bearer token with unicode é 😀 and a fairly long tail a bearer token with unicode é 😀 and a fairly long tail ",
+   "blob": "djExRKqwIbSjyggrTl2t6YdfyXCPJp2vPd+msDyBlTnSWAwWUlvj73yaGop4YC6QgW1iZu5J88nwv0iKojiQDwMU0F4JTDo+G2Ls5Rw6+U2sU+l76y2VH3gq2+DyN1SJYmc7wpnNFhuFtRe4BzBqof453c1aP9a7DTkc1a4CeOS1A5+eu76+pyVaAN9ZOBvJjAbbfPXZ8do+T1pN5ThBliHPGUSRPrmjFZIyfMC1QLOC4OzHePkv/iWScAPfD8i1j4zD"
+  },
+  {
+   "flavor": "mac",
+   "prefix": "v10",
+   "password": "Zm9vYmFyYmF6cXV4MTIzNA==",
+   "iterations": 1003,
+   "plain": "a bearer token with unicode é 😀 and a fairly long tail a bearer token with unicode é 😀 and a fairly long tail a bearer token with unicode é 😀 and a fairly long tail ",
+   "blob": "djEwSBfaF2ZUwRczoSnQMPdJwDKVlcdPvJXZ/D7OxPUPhDCMYNl/QUepRBrGbVmIWCe7yFIevVZKVtRJ+Stf+m/eAg4sAFcHDoK2ZoFvuJF0HEyRsFIsGIeT6sXafizLd0sWIBltWmoMVk8qvaSvBCVKjNuMerpyUrmsAk5AESljJXZzRwIC0N4CnW9a2cDUzspEGnHNORpanx/3imfiqkLGy87kh7uIHO6aTVwqfwX+hYpow4dazBbSutSjwA9qGFSA"
+  },
+  {
+   "flavor": "linux",
+   "prefix": "v10",
+   "password": "peanuts",
+   "iterations": 1,
+   "plain": "{\"password\":\"hunter2\"}",
+   "blob": "djEwXLUprR5REOAZvl3aRhIBR7SpLUvgeEew7mBKYyJ/V0M="
+  },
+  {
+   "flavor": "linux",
+   "prefix": "v11",
+   "password": "kR8s1vTq3Zp0yWc9Nn4b2g==",
+   "iterations": 1,
+   "plain": "{\"password\":\"hunter2\"}",
+   "blob": "djExV3P1sYSiBBCF67iSR3WDwGeurAIS5LclaoyyLXgyYhU="
+  },
+  {
+   "flavor": "mac",
+   "prefix": "v10",
+   "password": "Zm9vYmFyYmF6cXV4MTIzNA==",
+   "iterations": 1003,
+   "plain": "{\"password\":\"hunter2\"}",
+   "blob": "djEwE66EykLHLq/q5tHVBWljpiayeDs8+vna4QtWn+GyZcU="
+  }
+ ],
+ "failures": [
+  {
+   "name": "wrong password",
+   "blob": "djExOfTCc2IfxKXkjfq4YGtPeg==",
+   "password": "not the password",
+   "flavor": "linux"
+  },
+  {
+   "name": "unknown prefix v12",
+   "blob": "djEyOfTCc2IfxKXkjfq4YGtPeg==",
+   "password": "kR8s1vTq3Zp0yWc9Nn4b2g==",
+   "flavor": "linux"
+  },
+  {
+   "name": "no prefix",
+   "blob": "OfTCc2IfxKXkjfq4YGtPeg==",
+   "password": "kR8s1vTq3Zp0yWc9Nn4b2g==",
+   "flavor": "linux"
+  },
+  {
+   "name": "truncated block",
+   "blob": "djExOfTCc2IfxKXkjfq4YA==",
+   "password": "kR8s1vTq3Zp0yWc9Nn4b2g==",
+   "flavor": "linux"
+  },
+  {
+   "name": "empty",
+   "blob": "",
+   "password": "x",
+   "flavor": "linux"
+  },
+  {
+   "name": "prefix only",
+   "blob": "djEx",
+   "password": "x",
+   "flavor": "linux"
+  },
+  {
+   "name": "v10 on mac with the linux key",
+   "blob": "djEw/HjCKrXcqQwKXPckDkhrsQ==",
+   "password": "Zm9vYmFyYmF6cXV4MTIzNA==",
+   "flavor": "mac"
+  }
+ ]
+}

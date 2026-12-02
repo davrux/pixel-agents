@@ -1,0 +1,31 @@
+[package]
+name = "pa-mumble"
+description = "Mumble client: TLS TOFU, framing, roster, voice packets, jitter ring, settings"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pa-audio.workspace = true
+pa-net.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+tokio = { workspace = true, features = ["sync", "rt", "net", "time", "macros", "io-util"] }
+# One TLS provider (aws-lc-rs, D15). The Mumble socket accepts any chain and pins the leaf by
+# fingerprint (the TS contract), so it builds its own `ClientConfig` instead of pa-net's.
+rustls.workspace = true
+tokio-rustls.workspace = true
+p12-keystore.workspace = true
+futures-util.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "test-util", "io-util", "net", "time", "sync"] }
+rcgen.workspace = true
+pa-audio = { workspace = true, features = ["rt-check"] }

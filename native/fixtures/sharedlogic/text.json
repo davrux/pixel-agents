@@ -1,0 +1,2143 @@
+{
+ "meta": {
+  "functions": [
+   "cleanName",
+   "meetingSlug",
+   "conferenceKey",
+   "conferenceLabel",
+   "isPlayerAvatarSkin",
+   "playerAvatarSkinId",
+   "agentCount",
+   "clampTextLabelFontSize",
+   "sanitizeTextLabelFontFamily"
+  ]
+ },
+ "cleanName": [
+  {
+   "input": "  a   b  ",
+   "expect": "a b"
+  },
+  {
+   "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+   "expect": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+  },
+  {
+   "input": 5,
+   "expect": ""
+  },
+  {
+   "input": null,
+   "expect": ""
+  },
+  {
+   "input": {
+    "$undefined": true
+   },
+   "expect": ""
+  },
+  {
+   "input": "a\t\nb",
+   "expect": "a b"
+  },
+  {
+   "input": "",
+   "expect": ""
+  },
+  {
+   "input": "   ",
+   "expect": ""
+  },
+  {
+   "input": "ab",
+   "expect": "ab"
+  },
+  {
+   "input": "a﻿b",
+   "expect": "a b"
+  },
+  {
+   "input": "﻿a",
+   "expect": "a"
+  },
+  {
+   "input": "a b",
+   "expect": "a b"
+  },
+  {
+   "input": "a b",
+   "expect": "a b"
+  },
+  {
+   "input": "a　b",
+   "expect": "a b"
+  },
+  {
+   "input": "a᠎b",
+   "expect": "a᠎b"
+  },
+  {
+   "input": "a​b",
+   "expect": "a​b"
+  },
+  {
+   "input": "éééééééééééééééééééé",
+   "expect": "éééééééééééééééé"
+  },
+  {
+   "input": "\ud83d",
+   "expect": ""
+  },
+  {
+   "input": "abc\ud83d",
+   "expect": "abc"
+  },
+  {
+   "input": "a\ud83dd",
+   "expect": "a\ud83dd"
+  },
+  {
+   "input": {},
+   "expect": ""
+  },
+  {
+   "input": [],
+   "expect": ""
+  },
+  {
+   "input": "line1\r\nline2",
+   "expect": "line1 line2"
+  },
+  {
+   "input": "ÄÖÜ ß",
+   "expect": "ÄÖÜ ß"
+  },
+  {
+   "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyy"
+  },
+  {
+   "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx😀"
+  },
+  {
+   "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yy"
+  },
+  {
+   "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀"
+  },
+  {
+   "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀y"
+  },
+  {
+   "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀"
+  },
+  {
+   "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀"
+  },
+  {
+   "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "  a   b  ",
+    "max": 16
+   },
+   "expect": "a b"
+  },
+  {
+   "input": {
+    "s": "  a   b  ",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "  a   b  ",
+    "max": 1
+   },
+   "expect": "a"
+  },
+  {
+   "input": {
+    "s": "  a   b  ",
+    "max": 2
+   },
+   "expect": "a "
+  },
+  {
+   "input": {
+    "s": "  a   b  ",
+    "max": 32
+   },
+   "expect": "a b"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "max": 16
+   },
+   "expect": "xxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "max": 1
+   },
+   "expect": "x"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "max": 2
+   },
+   "expect": "xx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "max": 32
+   },
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+    "max": 16
+   },
+   "expect": "😀😀😀😀😀😀😀😀"
+  },
+  {
+   "input": {
+    "s": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+    "max": 1
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+    "max": 2
+   },
+   "expect": "😀"
+  },
+  {
+   "input": {
+    "s": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+    "max": 32
+   },
+   "expect": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+  },
+  {
+   "input": {
+    "s": 5,
+    "max": 16
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": 5,
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": 5,
+    "max": 1
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": 5,
+    "max": 2
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": 5,
+    "max": 32
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": null,
+    "max": 16
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": null,
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": null,
+    "max": 1
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": null,
+    "max": 2
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": null,
+    "max": 32
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": {
+     "$undefined": true
+    },
+    "max": 16
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": {
+     "$undefined": true
+    },
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": {
+     "$undefined": true
+    },
+    "max": 1
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": {
+     "$undefined": true
+    },
+    "max": 2
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": {
+     "$undefined": true
+    },
+    "max": 32
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "a\t\nb",
+    "max": 16
+   },
+   "expect": "a b"
+  },
+  {
+   "input": {
+    "s": "a\t\nb",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "a\t\nb",
+    "max": 1
+   },
+   "expect": "a"
+  },
+  {
+   "input": {
+    "s": "a\t\nb",
+    "max": 2
+   },
+   "expect": "a "
+  },
+  {
+   "input": {
+    "s": "a\t\nb",
+    "max": 32
+   },
+   "expect": "a b"
+  },
+  {
+   "input": {
+    "s": "",
+    "max": 16
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "",
+    "max": 1
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "",
+    "max": 2
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "",
+    "max": 32
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "   ",
+    "max": 16
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "   ",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "   ",
+    "max": 1
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "   ",
+    "max": 2
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "   ",
+    "max": 32
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "ab",
+    "max": 16
+   },
+   "expect": "ab"
+  },
+  {
+   "input": {
+    "s": "ab",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "ab",
+    "max": 1
+   },
+   "expect": "a"
+  },
+  {
+   "input": {
+    "s": "ab",
+    "max": 2
+   },
+   "expect": "a"
+  },
+  {
+   "input": {
+    "s": "ab",
+    "max": 32
+   },
+   "expect": "ab"
+  },
+  {
+   "input": {
+    "s": "a﻿b",
+    "max": 16
+   },
+   "expect": "a b"
+  },
+  {
+   "input": {
+    "s": "a﻿b",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "a﻿b",
+    "max": 1
+   },
+   "expect": "a"
+  },
+  {
+   "input": {
+    "s": "a﻿b",
+    "max": 2
+   },
+   "expect": "a "
+  },
+  {
+   "input": {
+    "s": "a﻿b",
+    "max": 32
+   },
+   "expect": "a b"
+  },
+  {
+   "input": {
+    "s": "﻿a",
+    "max": 16
+   },
+   "expect": "a"
+  },
+  {
+   "input": {
+    "s": "﻿a",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "﻿a",
+    "max": 1
+   },
+   "expect": "a"
+  },
+  {
+   "input": {
+    "s": "﻿a",
+    "max": 2
+   },
+   "expect": "a"
+  },
+  {
+   "input": {
+    "s": "﻿a",
+    "max": 32
+   },
+   "expect": "a"
+  },
+  {
+   "input": {
+    "s": "a b",
+    "max": 16
+   },
+   "expect": "a b"
+  },
+  {
+   "input": {
+    "s": "a b",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "a b",
+    "max": 1
+   },
+   "expect": "a"
+  },
+  {
+   "input": {
+    "s": "a b",
+    "max": 2
+   },
+   "expect": "a "
+  },
+  {
+   "input": {
+    "s": "a b",
+    "max": 32
+   },
+   "expect": "a b"
+  },
+  {
+   "input": {
+    "s": "a b",
+    "max": 16
+   },
+   "expect": "a b"
+  },
+  {
+   "input": {
+    "s": "a b",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "a b",
+    "max": 1
+   },
+   "expect": "a"
+  },
+  {
+   "input": {
+    "s": "a b",
+    "max": 2
+   },
+   "expect": "a "
+  },
+  {
+   "input": {
+    "s": "a b",
+    "max": 32
+   },
+   "expect": "a b"
+  },
+  {
+   "input": {
+    "s": "a　b",
+    "max": 16
+   },
+   "expect": "a b"
+  },
+  {
+   "input": {
+    "s": "a　b",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "a　b",
+    "max": 1
+   },
+   "expect": "a"
+  },
+  {
+   "input": {
+    "s": "a　b",
+    "max": 2
+   },
+   "expect": "a "
+  },
+  {
+   "input": {
+    "s": "a　b",
+    "max": 32
+   },
+   "expect": "a b"
+  },
+  {
+   "input": {
+    "s": "a᠎b",
+    "max": 16
+   },
+   "expect": "a᠎b"
+  },
+  {
+   "input": {
+    "s": "a᠎b",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "a᠎b",
+    "max": 1
+   },
+   "expect": "a"
+  },
+  {
+   "input": {
+    "s": "a᠎b",
+    "max": 2
+   },
+   "expect": "a᠎"
+  },
+  {
+   "input": {
+    "s": "a᠎b",
+    "max": 32
+   },
+   "expect": "a᠎b"
+  },
+  {
+   "input": {
+    "s": "a​b",
+    "max": 16
+   },
+   "expect": "a​b"
+  },
+  {
+   "input": {
+    "s": "a​b",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "a​b",
+    "max": 1
+   },
+   "expect": "a"
+  },
+  {
+   "input": {
+    "s": "a​b",
+    "max": 2
+   },
+   "expect": "a​"
+  },
+  {
+   "input": {
+    "s": "a​b",
+    "max": 32
+   },
+   "expect": "a​b"
+  },
+  {
+   "input": {
+    "s": "éééééééééééééééééééé",
+    "max": 16
+   },
+   "expect": "éééééééé"
+  },
+  {
+   "input": {
+    "s": "éééééééééééééééééééé",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "éééééééééééééééééééé",
+    "max": 1
+   },
+   "expect": "e"
+  },
+  {
+   "input": {
+    "s": "éééééééééééééééééééé",
+    "max": 2
+   },
+   "expect": "é"
+  },
+  {
+   "input": {
+    "s": "éééééééééééééééééééé",
+    "max": 32
+   },
+   "expect": "éééééééééééééééé"
+  },
+  {
+   "input": {
+    "s": "\ud83d",
+    "max": 16
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "\ud83d",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "\ud83d",
+    "max": 1
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "\ud83d",
+    "max": 2
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "\ud83d",
+    "max": 32
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "abc\ud83d",
+    "max": 16
+   },
+   "expect": "abc"
+  },
+  {
+   "input": {
+    "s": "abc\ud83d",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "abc\ud83d",
+    "max": 1
+   },
+   "expect": "a"
+  },
+  {
+   "input": {
+    "s": "abc\ud83d",
+    "max": 2
+   },
+   "expect": "ab"
+  },
+  {
+   "input": {
+    "s": "abc\ud83d",
+    "max": 32
+   },
+   "expect": "abc"
+  },
+  {
+   "input": {
+    "s": "a\ud83dd",
+    "max": 16
+   },
+   "expect": "a\ud83dd"
+  },
+  {
+   "input": {
+    "s": "a\ud83dd",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "a\ud83dd",
+    "max": 1
+   },
+   "expect": "a"
+  },
+  {
+   "input": {
+    "s": "a\ud83dd",
+    "max": 2
+   },
+   "expect": "a"
+  },
+  {
+   "input": {
+    "s": "a\ud83dd",
+    "max": 32
+   },
+   "expect": "a\ud83dd"
+  },
+  {
+   "input": {
+    "s": {},
+    "max": 16
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": {},
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": {},
+    "max": 1
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": {},
+    "max": 2
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": {},
+    "max": 32
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": [],
+    "max": 16
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": [],
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": [],
+    "max": 1
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": [],
+    "max": 2
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": [],
+    "max": 32
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "line1\r\nline2",
+    "max": 16
+   },
+   "expect": "line1 line2"
+  },
+  {
+   "input": {
+    "s": "line1\r\nline2",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "line1\r\nline2",
+    "max": 1
+   },
+   "expect": "l"
+  },
+  {
+   "input": {
+    "s": "line1\r\nline2",
+    "max": 2
+   },
+   "expect": "li"
+  },
+  {
+   "input": {
+    "s": "line1\r\nline2",
+    "max": 32
+   },
+   "expect": "line1 line2"
+  },
+  {
+   "input": {
+    "s": "ÄÖÜ ß",
+    "max": 16
+   },
+   "expect": "ÄÖÜ ß"
+  },
+  {
+   "input": {
+    "s": "ÄÖÜ ß",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "ÄÖÜ ß",
+    "max": 1
+   },
+   "expect": "Ä"
+  },
+  {
+   "input": {
+    "s": "ÄÖÜ ß",
+    "max": 2
+   },
+   "expect": "ÄÖ"
+  },
+  {
+   "input": {
+    "s": "ÄÖÜ ß",
+    "max": 32
+   },
+   "expect": "ÄÖÜ ß"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 16
+   },
+   "expect": "xxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 1
+   },
+   "expect": "x"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 2
+   },
+   "expect": "xx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 32
+   },
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 16
+   },
+   "expect": "xxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 1
+   },
+   "expect": "x"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 2
+   },
+   "expect": "xx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 32
+   },
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "max": 16
+   },
+   "expect": "xxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "max": 1
+   },
+   "expect": "x"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "max": 2
+   },
+   "expect": "xx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "max": 32
+   },
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 16
+   },
+   "expect": "xxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 1
+   },
+   "expect": "x"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 2
+   },
+   "expect": "xx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 32
+   },
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyy"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 16
+   },
+   "expect": "xxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 1
+   },
+   "expect": "x"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 2
+   },
+   "expect": "xx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 32
+   },
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx😀"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 16
+   },
+   "expect": "xxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 1
+   },
+   "expect": "x"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 2
+   },
+   "expect": "xx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 32
+   },
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yy"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 16
+   },
+   "expect": "xxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 1
+   },
+   "expect": "x"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 2
+   },
+   "expect": "xx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 32
+   },
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 16
+   },
+   "expect": "xxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 1
+   },
+   "expect": "x"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 2
+   },
+   "expect": "xx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 32
+   },
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀y"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 16
+   },
+   "expect": "xxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 1
+   },
+   "expect": "x"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 2
+   },
+   "expect": "xx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 32
+   },
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 16
+   },
+   "expect": "xxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 1
+   },
+   "expect": "x"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 2
+   },
+   "expect": "xx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 32
+   },
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 16
+   },
+   "expect": "xxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 1
+   },
+   "expect": "x"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 2
+   },
+   "expect": "xx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 32
+   },
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 16
+   },
+   "expect": "xxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 1
+   },
+   "expect": "x"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 2
+   },
+   "expect": "xx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 32
+   },
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 16
+   },
+   "expect": "xxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 1
+   },
+   "expect": "x"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 2
+   },
+   "expect": "xx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 32
+   },
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 16
+   },
+   "expect": "xxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 1
+   },
+   "expect": "x"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 2
+   },
+   "expect": "xx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 32
+   },
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 16
+   },
+   "expect": "xxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 1
+   },
+   "expect": "x"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 2
+   },
+   "expect": "xx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 32
+   },
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 16
+   },
+   "expect": "xxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 1
+   },
+   "expect": "x"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 2
+   },
+   "expect": "xx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀yyyyy",
+    "max": 32
+   },
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 16
+   },
+   "expect": "xxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 0
+   },
+   "expect": ""
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 1
+   },
+   "expect": "x"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 2
+   },
+   "expect": "xx"
+  },
+  {
+   "input": {
+    "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "max": 32
+   },
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  }
+ ],
+ "meetingSlug": [
+  {
+   "input": "Standup Room!",
+   "expect": "standup-room"
+  },
+  {
+   "input": "  --A--B-- ",
+   "expect": "a-b"
+  },
+  {
+   "input": "",
+   "expect": ""
+  },
+  {
+   "input": "ÄÖ",
+   "expect": ""
+  },
+  {
+   "input": {
+    "$undefined": true
+   },
+   "expect": ""
+  },
+  {
+   "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": "A_B C",
+   "expect": "a-b-c"
+  },
+  {
+   "input": "  ",
+   "expect": ""
+  },
+  {
+   "input": "--",
+   "expect": ""
+  },
+  {
+   "input": "room 1",
+   "expect": "room-1"
+  },
+  {
+   "input": "ROOM-ONE",
+   "expect": "room-one"
+  },
+  {
+   "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-b",
+   "expect": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+   "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa--b",
+   "expect": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-"
+  },
+  {
+   "input": "日本",
+   "expect": ""
+  },
+  {
+   "input": "a.b.c",
+   "expect": "a-b-c"
+  },
+  {
+   "input": null,
+   "expect": ""
+  }
+ ],
+ "conferenceKey": [
+  {
+   "input": {
+    "name": "Stand Up",
+    "col": 1,
+    "row": 2
+   },
+   "expect": "n:stand-up"
+  },
+  {
+   "input": {
+    "name": "",
+    "col": 1,
+    "row": 2
+   },
+   "expect": "p:1,2"
+  },
+  {
+   "input": {
+    "name": {
+     "$undefined": true
+    },
+    "col": 3,
+    "row": 4
+   },
+   "expect": "p:3,4"
+  },
+  {
+   "input": {
+    "name": "  ",
+    "col": 3,
+    "row": 4
+   },
+   "expect": "p:3,4"
+  },
+  {
+   "input": {
+    "name": " Foo ",
+    "col": 3,
+    "row": 4
+   },
+   "expect": "n:foo"
+  },
+  {
+   "input": {
+    "name": "Ünï",
+    "col": 0,
+    "row": 0
+   },
+   "expect": "n:n"
+  },
+  {
+   "input": {
+    "name": "a b",
+    "col": -1,
+    "row": 7
+   },
+   "expect": "n:a-b"
+  },
+  {
+   "input": {
+    "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "col": 1,
+    "row": 1
+   },
+   "expect": "n:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  }
+ ],
+ "conferenceLabel": [
+  {
+   "input": {
+    "name": "Stand Up",
+    "col": 1,
+    "row": 2
+   },
+   "expect": "Stand Up"
+  },
+  {
+   "input": {
+    "name": "",
+    "col": 1,
+    "row": 2
+   },
+   "expect": "Monitor (1, 2)"
+  },
+  {
+   "input": {
+    "name": {
+     "$undefined": true
+    },
+    "col": 3,
+    "row": 4
+   },
+   "expect": "Monitor (3, 4)"
+  },
+  {
+   "input": {
+    "name": "  ",
+    "col": 3,
+    "row": 4
+   },
+   "expect": "Monitor (3, 4)"
+  },
+  {
+   "input": {
+    "name": " Foo ",
+    "col": 3,
+    "row": 4
+   },
+   "expect": "Foo"
+  },
+  {
+   "input": {
+    "name": "Ünï",
+    "col": 0,
+    "row": 0
+   },
+   "expect": "Ünï"
+  },
+  {
+   "input": {
+    "name": "a b",
+    "col": -1,
+    "row": 7
+   },
+   "expect": "a b"
+  },
+  {
+   "input": {
+    "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "col": 1,
+    "row": 1
+   },
+   "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  }
+ ],
+ "isPlayerAvatarSkin": [
+  {
+   "input": "pa:x",
+   "expect": true
+  },
+  {
+   "input": "pa:",
+   "expect": true
+  },
+  {
+   "input": "PA:x",
+   "expect": false
+  },
+  {
+   "input": "char_0",
+   "expect": false
+  },
+  {
+   "input": "",
+   "expect": false
+  },
+  {
+   "input": "pa",
+   "expect": false
+  },
+  {
+   "input": " pa:x",
+   "expect": false
+  }
+ ],
+ "playerAvatarSkinId": [
+  {
+   "input": "alice",
+   "expect": "pa:alice"
+  },
+  {
+   "input": "Alice",
+   "expect": "pa:Alice"
+  },
+  {
+   "input": "",
+   "expect": "pa:"
+  },
+  {
+   "input": "a b",
+   "expect": "pa:a b"
+  }
+ ],
+ "agentCount": [
+  {
+   "input": 0,
+   "expect": 0
+  },
+  {
+   "input": 1,
+   "expect": 1
+  },
+  {
+   "input": -1,
+   "expect": 0
+  },
+  {
+   "input": 1.9,
+   "expect": 1
+  },
+  {
+   "input": "99999",
+   "expect": 99999
+  },
+  {
+   "input": " 5 ",
+   "expect": 5
+  },
+  {
+   "input": "",
+   "expect": null
+  },
+  {
+   "input": "x",
+   "expect": null
+  },
+  {
+   "input": {
+    "$num": "NaN"
+   },
+   "expect": null
+  },
+  {
+   "input": {
+    "$num": "Infinity"
+   },
+   "expect": null
+  },
+  {
+   "input": {
+    "$num": "-Infinity"
+   },
+   "expect": null
+  },
+  {
+   "input": 4294967296,
+   "expect": 4294967295
+  },
+  {
+   "input": 4294967295,
+   "expect": 4294967295
+  },
+  {
+   "input": 100000000000000000000,
+   "expect": 4294967295
+  },
+  {
+   "input": null,
+   "expect": null
+  },
+  {
+   "input": {
+    "$undefined": true
+   },
+   "expect": null
+  },
+  {
+   "input": true,
+   "expect": null
+  },
+  {
+   "input": [],
+   "expect": null
+  },
+  {
+   "input": {},
+   "expect": null
+  },
+  {
+   "input": "1e3",
+   "expect": 1000
+  },
+  {
+   "input": "0x10",
+   "expect": 16
+  },
+  {
+   "input": "-5",
+   "expect": 0
+  }
+ ],
+ "clampTextLabelFontSize": [
+  {
+   "input": 8,
+   "expect": 8
+  },
+  {
+   "input": 5,
+   "expect": 6
+  },
+  {
+   "input": 6,
+   "expect": 6
+  },
+  {
+   "input": 32,
+   "expect": 32
+  },
+  {
+   "input": 33,
+   "expect": 32
+  },
+  {
+   "input": 7.5,
+   "expect": 8
+  },
+  {
+   "input": 7.4,
+   "expect": 7
+  },
+  {
+   "input": {
+    "$num": "NaN"
+   },
+   "expect": 8
+  },
+  {
+   "input": "x",
+   "expect": 8
+  },
+  {
+   "input": "12",
+   "expect": 12
+  },
+  {
+   "input": null,
+   "expect": 6
+  },
+  {
+   "input": {
+    "$undefined": true
+   },
+   "expect": 8
+  },
+  {
+   "input": {
+    "$num": "Infinity"
+   },
+   "expect": 8
+  },
+  {
+   "input": {
+    "$num": "-Infinity"
+   },
+   "expect": 8
+  },
+  {
+   "input": "",
+   "expect": 6
+  },
+  {
+   "input": true,
+   "expect": 6
+  }
+ ],
+ "sanitizeTextLabelFontFamily": [
+  {
+   "input": "'FS Pixel Sans', monospace",
+   "expect": {
+    "$undefined": true
+   }
+  },
+  {
+   "input": "monospace",
+   "expect": "monospace"
+  },
+  {
+   "input": "sans-serif",
+   "expect": "sans-serif"
+  },
+  {
+   "input": "serif",
+   "expect": "serif"
+  },
+  {
+   "input": "Comic Sans",
+   "expect": {
+    "$undefined": true
+   }
+  },
+  {
+   "input": "",
+   "expect": {
+    "$undefined": true
+   }
+  },
+  {
+   "input": 5,
+   "expect": {
+    "$undefined": true
+   }
+  },
+  {
+   "input": null,
+   "expect": {
+    "$undefined": true
+   }
+  },
+  {
+   "input": {
+    "$undefined": true
+   },
+   "expect": {
+    "$undefined": true
+   }
+  }
+ ]
+}

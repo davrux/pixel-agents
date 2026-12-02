@@ -1,0 +1,15 @@
+{
+ "generatedAt": "by native/tools/gen-sharedlogic.mts",
+ "server": "isolated instance (see fixtures/README.md)",
+ "importFailures": [],
+ "inputs": {
+  "sets": "0f7a4e746f3b3363549fb53a8c16e8ab8b94d1cfa2c2f5b4dc34b8b7f2d83d30",
+  "sheetGrids": "e20996e4fbdb4669d6bbe51e4f0f63650ff4a9f3a4365e95003413d98ca35d94",
+  "catalog": "1db55f734def83500c43f8f8125ed20838cb910abb1b0d7adecfd1ef34014706",
+  "layouts": {
+   "uponu": "01786c870e4633f8bef7f4473872c510ed35f54ca901a22965136cf7dfb3174c",
+   "raceway": "7a83d2c29df2287e8592cfeb18e8c97b0b727a1834b70cff3ccb92e28126b3cf",
+   "monza": "ee40d3e47729f7a034f146a67d258b5c4e6cfcb60686e1c9941c0097ece50724"
+  }
+ }
+}

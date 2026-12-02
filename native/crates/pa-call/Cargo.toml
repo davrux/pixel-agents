@@ -1,0 +1,38 @@
+[package]
+name = "pa-call"
+description = "Call control and call UI: rosters, meeting kiosk, call window, mini popup"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pa-kit.workspace = true
+pa-conference.workspace = true
+pa-wire.workspace = true
+pa-shared.workspace = true
+pa-platform.workspace = true
+pa-text.workspace = true
+egui.workspace = true
+serde_json.workspace = true
+jiff.workspace = true
+
+[dev-dependencies]
+egui_kittest.workspace = true
+pa-net.workspace = true
+pa-audio.workspace = true
+base64.workspace = true
+tokio = { workspace = true, features = ["sync", "rt", "rt-multi-thread", "time", "macros"] }
+
+[features]
+# The live acceptance (tests/live.rs): two real LiveKit participants through pa-conference. Needs
+# the pre-fetched libwebrtc (LK_CUSTOM_WEBRTC), run it through tools/live.sh.
+livekit = ["pa-conference/livekit"]
+
+[[test]]
+name = "live"
+required-features = ["livekit"]

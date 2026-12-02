@@ -1,0 +1,41 @@
+# cargo-fuzz targets of pa-wire (wire.md 8.3, PLAN: "cargo-fuzz 10 min: no panic").
+#
+#   cargo install cargo-fuzz --root native/target/tools/cargo-fuzz --locked
+#   cd native/crates/pa-wire
+#   RUSTC_BOOTSTRAP=1 native/target/tools/cargo-fuzz/bin/cargo-fuzz run schema_patch -- -max_total_time=600
+#
+# `RUSTC_BOOTSTRAP=1` lets the stable toolchain this repo builds with take the nightly-only
+# sanitizer flags cargo-fuzz passes (no rustup here, so no nightly). Its own workspace: it must not
+# join native/Cargo.toml, whose members all build with the stable profile and no sanitizer.
+[package]
+name = "pa-wire-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4.13"
+pa-wire = { path = ".." }
+
+[workspace]
+
+[[bin]]
+name = "frame"
+path = "fuzz_targets/frame.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "schema_patch"
+path = "fuzz_targets/schema_patch.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "handshake"
+path = "fuzz_targets/handshake.rs"
+test = false
+doc = false

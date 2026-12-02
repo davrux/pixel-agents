@@ -1,0 +1,30 @@
+[package]
+name = "pa-render"
+description = "The wgpu GPU core: atlas pages, one pipeline, display list, cull, snapping, offscreen target"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# wgpu buffer mapping may need unsafe; every block carries a SAFETY comment. (None is needed
+# today: `bytemuck` does the casts and wgpu's safe mapping API does the readback.)
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+[lints.clippy]
+dbg_macro = "warn"
+undocumented_unsafe_blocks = "warn"
+
+[dependencies]
+thiserror.workspace = true
+wgpu.workspace = true
+bytemuck.workspace = true
+pollster.workspace = true
+png.workspace = true
+tracing.workspace = true
+# etagere is NOT used here: packing decisions are CPU-side in pa-assets; this crate only owns the
+# GPU side of a page (a texture and a sub-rect upload).
+
+[dev-dependencies]
+serde_json.workspace = true

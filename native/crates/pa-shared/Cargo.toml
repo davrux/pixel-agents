@@ -1,0 +1,24 @@
+[package]
+name = "pa-shared"
+description = "Pure, I/O-free port of the shared/ modules the client uses (incl. the layout tree)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde.workspace = true
+# float_roundtrip: without it serde_json may parse a decimal one ULP off, and the fixtures are bit-exact.
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[features]
+# Differential tests against a long-lived Node sidecar (native/scripts/oracle.sh --diff).
+oracle = []

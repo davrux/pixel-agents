@@ -1,0 +1,24 @@
+{
+ "browser": "156.0.8078.4",
+ "source": "@livekit/track-processors 0.7.2 src/webgl (updateMask, applyBlur, composite shader), client/src/conference/videoFilters.ts",
+ "frames": [
+  "00",
+  "02",
+  "05",
+  "10",
+  "13",
+  "17"
+ ],
+ "size": {
+  "w": 640,
+  "h": 360
+ },
+ "variants": [
+  "blur",
+  "blur-strong",
+  "bg-blue",
+  "bg-office",
+  "bg-space"
+ ],
+ "maskSource": "pa-media tests/fixtures/segment cat_NN.png (MediaPipe category mask, 0 = person)"
+}

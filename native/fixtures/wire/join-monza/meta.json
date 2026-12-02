@@ -1,0 +1,20 @@
+{
+ "session": "join-monza",
+ "server": "http://127.0.0.1:2700",
+ "frameCount": 59,
+ "framesByCode": {
+  "s2c:JOIN_ROOM": 1,
+  "c2s:JOIN_ROOM": 1,
+  "s2c:ROOM_STATE": 1,
+  "s2c:ROOM_DATA": 13,
+  "s2c:ROOM_STATE_PATCH": 43
+ },
+ "roomDataTypes": {
+  "s2c:m": 13
+ },
+ "zone": "monza",
+ "patches": 43,
+ "fulls": 1,
+ "agentTokenRedactions": 1,
+ "redactionNote": "agentToken in viewerIdentity replaced by same-length R-run in raw bytes and decoded"
+}

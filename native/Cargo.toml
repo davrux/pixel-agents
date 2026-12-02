@@ -1,0 +1,239 @@
+# Cargo workspace of the native client (ARCHITECTURE.md §11, PLAN.md).
+#
+# Every version is pinned HERE and nowhere else: a crate names a dependency as
+# `foo.workspace = true` (adding features locally if it must). `Cargo.lock` is committed.
+#
+# `crates/pa-webhost` is deliberately NOT a member (amendment A2): it is built from its own
+# manifest with its own lock, because wry's GTK tree must never meet tray-icon's in one
+# resolution. `spikes/*` are throwaway workspaces of their own.
+
+[workspace]
+resolver = "3"
+members = [
+    # wave 1
+    "crates/pa-audio",
+    "crates/pa-media",
+    "crates/pa-platform",
+    "crates/pa-render",
+    "crates/pa-shared",
+    "crates/pa-text",
+    # wave 2
+    "crates/pa-kit",
+    "crates/pa-motion",
+    "crates/pa-wire",
+    # wave 3
+    "crates/pa-net",
+    "crates/pa-scene",
+    # wave 4
+    "crates/pa-admin",
+    "crates/pa-arcade",
+    "crates/pa-assets",
+    "crates/pa-conference",
+    "crates/pa-matrix-session",
+    "crates/pa-mumble",
+    "crates/pa-shell",
+    "crates/pa-ui-boot",
+    "crates/pa-ui-hud",
+    # wave 5
+    "crates/pa-call",
+    "crates/pa-drawlist",
+    "crates/pa-editor",
+    "crates/pa-matrix-model",
+    "crates/pa-ui-menus",
+    "crates/pa-voice-ui",
+    # wave 6
+    "crates/pa-matrix-timeline",
+    # wave 7
+    "crates/pa-matrix-ui",
+    # wave 8
+    "crates/pa-app",
+]
+exclude = ["crates/pa-webhost", "spikes"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+unused_must_use = "deny"
+
+[workspace.lints.cargo]
+# Versions for every package are pinned here before their owner adds the dependency.
+unused_workspace_dependencies = "allow"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+print_stderr = "warn"
+undocumented_unsafe_blocks = "warn"
+# `todo!()` bodies are the scaffold's contract; each owner removes them (a stub is not "done").
+
+[workspace.dependencies]
+# ---- workspace crates -------------------------------------------------------------------------
+pa-audio = { path = "crates/pa-audio" }
+pa-media = { path = "crates/pa-media" }
+pa-platform = { path = "crates/pa-platform" }
+pa-render = { path = "crates/pa-render" }
+pa-shared = { path = "crates/pa-shared" }
+pa-text = { path = "crates/pa-text" }
+pa-kit = { path = "crates/pa-kit" }
+pa-motion = { path = "crates/pa-motion" }
+pa-wire = { path = "crates/pa-wire" }
+pa-net = { path = "crates/pa-net" }
+pa-scene = { path = "crates/pa-scene" }
+pa-admin = { path = "crates/pa-admin" }
+pa-arcade = { path = "crates/pa-arcade" }
+pa-assets = { path = "crates/pa-assets" }
+pa-conference = { path = "crates/pa-conference" }
+pa-matrix-session = { path = "crates/pa-matrix-session" }
+pa-mumble = { path = "crates/pa-mumble" }
+pa-shell = { path = "crates/pa-shell" }
+pa-ui-boot = { path = "crates/pa-ui-boot" }
+pa-ui-hud = { path = "crates/pa-ui-hud" }
+pa-call = { path = "crates/pa-call" }
+pa-drawlist = { path = "crates/pa-drawlist" }
+pa-editor = { path = "crates/pa-editor" }
+pa-matrix-model = { path = "crates/pa-matrix-model" }
+pa-ui-menus = { path = "crates/pa-ui-menus" }
+pa-voice-ui = { path = "crates/pa-voice-ui" }
+pa-matrix-timeline = { path = "crates/pa-matrix-timeline" }
+pa-matrix-ui = { path = "crates/pa-matrix-ui" }
+# pa-webhost is NOT listed: nothing may depend on it through Cargo (A2).
+
+# ---- foundations --------------------------------------------------------------------------------
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+thiserror = "2.0.21"
+tracing = "0.1.44"
+libc = "0.2.191" # pa-platform memory hygiene (mallopt, madvise); the version Cargo.lock already holds
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+bytes = "1.12.2"
+url = "2.5.9"
+futures-core = "0.3.34"
+futures-util = "0.3.34"
+tokio = { version = "1.54.1", default-features = false }
+tokio-stream = "0.1.19"
+pollster = "1.0.3"
+bytemuck = { version = "1.25.2", features = ["derive"] }
+sha1 = "0.11.0"
+sha2 = "0.11.2"
+base64 = "0.23.1"
+getrandom = "0.4.3"
+rand = "0.10.4"
+# pa-shell: local time zones for the TimeTracking date helpers (system zone, IANA names, DST-correct local midnight).
+jiff = "1.0.3"
+
+# ---- window, GPU, UI, text (D1-D5) ----------------------------------------------------------------
+winit = "=0.30.13"
+wgpu = { version = "30.0.2", default-features = false, features = ["std", "parking_lot", "vulkan", "metal", "dx12", "gles", "wgsl"] }
+egui = "0.37.0"
+# `clipboard` is what connects Ctrl+C/X/V and middle-click paste in a text field to the system clipboard
+# (smithay-clipboard on Wayland, arboard elsewhere). Without it egui-winit keeps a private string, so
+# nothing copied in another program could be pasted here and nothing copied here left the app.
+egui-winit = { version = "0.37.0", default-features = false, features = ["wayland", "x11", "accesskit", "clipboard"] }
+egui-wgpu = { version = "0.37.0", features = ["winit"] }
+egui_kittest = { version = "0.37.0", features = ["wgpu", "snapshot"] }
+etagere = "0.3.0"
+parley = "0.13.0"
+fontique = "0.13.0"
+swash = "0.2.10"
+qrcode = "0.15.0"
+html5ever = "0.40.1"
+
+# ---- network and trust (D14-D17): one TLS provider, aws-lc-rs --------------------------------------
+rustls = { version = "0.23.46", default-features = false, features = ["aws-lc-rs", "std", "tls12"] }
+rustls-platform-verifier = "0.7.1"
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["aws-lc-rs", "tls12"] }
+yawc = { version = "0.5.0", default-features = false, features = ["tls", "zlib"] }
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "http2", "system-proxy", "charset", "json", "stream"] }
+rmpv = "1.3.1"
+prost = "0.14.6"
+p12-keystore = "0.4.1"
+# aws-lc-rs backend only: the default `ring` feature would put a second TLS provider in the test tree (D15).
+rcgen = { version = "0.14.10", default-features = false, features = ["crypto", "pem", "aws_lc_rs"] }
+zip = { version = "9.8.2", default-features = false, features = ["deflate"] }
+self_update = { version = "1.3.3", default-features = false, features = ["github", "reqwest", "rustls", "archive-tar", "compression-tar-gz"] }
+
+# ---- platform (D23, D24, D26, D32) ------------------------------------------------------------------
+interprocess = { version = "2.4.10", features = ["tokio"] }
+keyring = "4.2.0"
+notify-rust = "4.19.0"
+rfd = { version = "0.18.0", default-features = false, features = ["xdg-portal"] }
+arboard = "3.7.0"
+global-hotkey = "0.10.0"
+# Linux only (target-split in pa-platform's manifest, A8):
+ksni = "0.3.8"
+ashpd = { version = "0.14.3", default-features = false, features = ["tokio", "global_shortcuts"] }
+zbus = "5.19.0" # the version ksni resolves to, so the SNI probe shares one zbus
+# macOS / Windows only (never an unconditional dependency: it refuses to build on Linux):
+tray-icon = { version = "0.27.0", default-features = false }
+pbkdf2 = "0.13.0"
+aes = "0.9.4"
+cbc = "0.2.1"
+
+# ---- audio (D19-D21) -----------------------------------------------------------------------------------
+cpal = "0.18.2"
+rtrb = "0.4.1"
+rubato = "5.1.0"
+# Target-split in pa-audio (A6): `default-features = false` on Linux, `features = ["bundled"]`
+# on macOS and Windows.
+opusic-sys = { version = "0.7.7", default-features = false }
+sonora = "0.3.0"
+tract-onnx = "0.23.10"
+tract-tflite = "0.23.10"
+# DeepFilterNet3 runs its three models as pulsed (streaming) graphs, as libDF does.
+tract-pulse = "0.23.10"
+assert_no_alloc = "1.1.2"
+realfft = "3.5.1"
+# The DeepFilterNet3 model ships as a .tar.gz.
+flate2 = { version = "1.1.11", default-features = false, features = ["rust_backend"] }
+tar = { version = "0.4.46", default-features = false }
+
+# ---- images -------------------------------------------------------------------------------------------
+png = "0.18.1"
+# pa-media: non-PNG stills for the television packer (JPEG, WebP, BMP, ICO) and EXIF orientation.
+image = { version = "0.25.10", default-features = false }
+# pa-media: the iCCP profile of a PNG, applied as createImageBitmap does (pure Rust, already in the lock via image).
+moxcms = "0.8.1"
+unicode-bidi = "0.3.18"
+flatbuffers = "25.12.19"
+
+# ---- Matrix (D18, A7) -------------------------------------------------------------------------------------
+matrix-sdk = { version = "0.20.0", default-features = false, features = ["e2e-encryption", "sqlite", "bundled-sqlite", "rustls-aws-lc-rs", "automatic-room-key-forwarding"] }
+matrix-sdk-ui = { version = "0.20.0", default-features = false }
+# pa-matrix-session dev-dependency: SyncResponseBuilder / EventFactory for MatrixMockServer scenarios.
+matrix-sdk-test = "0.20.0"
+
+# ---- LiveKit (A5): libwebrtc comes from LK_CUSTOM_WEBRTC, never from a build-script download ----------
+livekit = { version = "0.12.1", default-features = false }
+livekit-net = { version = "0.2.0", default-features = false }
+# pa-net implements livekit-net's async traits (A5/D17).
+async-trait = "0.1.92"
+libwebrtc = "0.4.2"
+# No `decoding` (nokhwa's default): it pulls mozjpeg, whose libjpeg symbols collide with the libjpeg-turbo
+# inside libwebrtc ("duplicate symbol: jpeg_natural_order") the moment `livekit` and `camera` are both on.
+# pa-conference decodes MJPEG itself with the pure-Rust decoder of `image`.
+nokhwa = { version = "0.10.11", default-features = false }
+
+# ---- tests ---------------------------------------------------------------------------------------------------
+proptest = "1.12.0"
+
+[profile.dev]
+# Line tables only: backtraces keep file and line, but the full DWARF is gone. With full debug info
+# every test binary that links matrix-sdk or livekit was 1.7 GB, and target/debug reached 420 GB
+# (317 GB of it test executables) before the last wave. Do not raise this without measuring disk.
+debug = "line-tables-only"
+# Dependencies optimised so headless render and audio tests run at a useful speed, and without
+# debug info, which is where most of those 1.7 GB came from.
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+debug = "line-tables-only"

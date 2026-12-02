@@ -1,0 +1,129 @@
+{
+ "cases": [
+  {
+   "kind": "marker",
+   "id": "coffee-r3",
+   "text": "☕",
+   "size": 7.5,
+   "res": 3,
+   "color": "#efeeea",
+   "w": 37,
+   "h": 31,
+   "textW": 28.073394775390625
+  },
+  {
+   "kind": "marker",
+   "id": "coffee-r1",
+   "text": "☕",
+   "size": 7.5,
+   "res": 1,
+   "color": "#efeeea",
+   "w": 14,
+   "h": 12,
+   "textW": 9.3577880859375
+  },
+  {
+   "kind": "marker",
+   "id": "drink-r3",
+   "text": "💧",
+   "size": 7.5,
+   "res": 3,
+   "color": "#efeeea",
+   "w": 37,
+   "h": 31,
+   "textW": 28.073394775390625
+  },
+  {
+   "kind": "marker",
+   "id": "afk-r4",
+   "text": "💤 afk",
+   "size": 6,
+   "res": 4,
+   "color": "#ffd98a",
+   "w": 68,
+   "h": 32,
+   "textW": 59.1949462890625
+  },
+  {
+   "kind": "marker",
+   "id": "afk-r2",
+   "text": "💤 afk",
+   "size": 6,
+   "res": 2,
+   "color": "#ffd98a",
+   "w": 34,
+   "h": 16,
+   "textW": 29.59747314453125
+  },
+  {
+   "kind": "marker",
+   "id": "win-r3",
+   "text": "🏆",
+   "size": 6.5,
+   "res": 3,
+   "color": "#efeeea",
+   "w": 33,
+   "h": 28,
+   "textW": 24.33026123046875
+  },
+  {
+   "kind": "marker",
+   "id": "lose-r3",
+   "text": "💫",
+   "size": 6.5,
+   "res": 3,
+   "color": "#efeeea",
+   "w": 33,
+   "h": 28,
+   "textW": 24.33026123046875
+  },
+  {
+   "kind": "label",
+   "id": "label-meeting-16",
+   "text": "Meeting room",
+   "size": 16,
+   "color": "#f1efec",
+   "w": 66,
+   "h": 18,
+   "textW": 63.5,
+   "asc": 13,
+   "desc": 3
+  },
+  {
+   "kind": "label",
+   "id": "label-meeting-12",
+   "text": "Meeting room",
+   "size": 12,
+   "color": "#e7da00",
+   "w": 50,
+   "h": 14,
+   "textW": 47.625,
+   "asc": 10,
+   "desc": 2
+  },
+  {
+   "kind": "label",
+   "id": "label-mixed-24",
+   "text": "Hello שלום ☕",
+   "size": 24,
+   "color": "#ffffff",
+   "w": 103,
+   "h": 27,
+   "textW": 100.4449462890625,
+   "asc": 20,
+   "desc": 5
+  },
+  {
+   "kind": "label",
+   "id": "label-digits-14",
+   "text": "Room 12: 09:30",
+   "size": 14,
+   "color": "#f1efec",
+   "w": 64,
+   "h": 16,
+   "textW": 61.25,
+   "asc": 11,
+   "desc": 3
+  }
+ ]
+}

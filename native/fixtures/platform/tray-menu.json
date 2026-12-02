@@ -1,0 +1,3535 @@
+{
+ "source": "desktop/src/tray.ts",
+ "cases": [
+  {
+   "unread": 0,
+   "voice": {
+    "connected": false,
+    "micOn": false,
+    "deafened": false
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "No new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 0,
+   "voice": {
+    "connected": false,
+    "micOn": false,
+    "deafened": false
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "No new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 0,
+   "voice": {
+    "connected": false,
+    "micOn": false,
+    "deafened": true
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "No new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 0,
+   "voice": {
+    "connected": false,
+    "micOn": false,
+    "deafened": true
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "No new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 0,
+   "voice": {
+    "connected": false,
+    "micOn": true,
+    "deafened": false
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "No new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 0,
+   "voice": {
+    "connected": false,
+    "micOn": true,
+    "deafened": false
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "No new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 0,
+   "voice": {
+    "connected": false,
+    "micOn": true,
+    "deafened": true
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "No new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 0,
+   "voice": {
+    "connected": false,
+    "micOn": true,
+    "deafened": true
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "No new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 0,
+   "voice": {
+    "connected": true,
+    "micOn": false,
+    "deafened": false
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "No new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 0,
+   "voice": {
+    "connected": true,
+    "micOn": false,
+    "deafened": false
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "No new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 0,
+   "voice": {
+    "connected": true,
+    "micOn": false,
+    "deafened": true
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "No new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 0,
+   "voice": {
+    "connected": true,
+    "micOn": false,
+    "deafened": true
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "No new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 0,
+   "voice": {
+    "connected": true,
+    "micOn": true,
+    "deafened": false
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "No new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 0,
+   "voice": {
+    "connected": true,
+    "micOn": true,
+    "deafened": false
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "No new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 0,
+   "voice": {
+    "connected": true,
+    "micOn": true,
+    "deafened": true
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "No new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 0,
+   "voice": {
+    "connected": true,
+    "micOn": true,
+    "deafened": true
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "No new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 1,
+   "voice": {
+    "connected": false,
+    "micOn": false,
+    "deafened": false
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "1 new message",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 1,
+   "voice": {
+    "connected": false,
+    "micOn": false,
+    "deafened": false
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "1 new message",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 1,
+   "voice": {
+    "connected": false,
+    "micOn": false,
+    "deafened": true
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "1 new message",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 1,
+   "voice": {
+    "connected": false,
+    "micOn": false,
+    "deafened": true
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "1 new message",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 1,
+   "voice": {
+    "connected": false,
+    "micOn": true,
+    "deafened": false
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "1 new message",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 1,
+   "voice": {
+    "connected": false,
+    "micOn": true,
+    "deafened": false
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "1 new message",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 1,
+   "voice": {
+    "connected": false,
+    "micOn": true,
+    "deafened": true
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "1 new message",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 1,
+   "voice": {
+    "connected": false,
+    "micOn": true,
+    "deafened": true
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "1 new message",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 1,
+   "voice": {
+    "connected": true,
+    "micOn": false,
+    "deafened": false
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "1 new message",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 1,
+   "voice": {
+    "connected": true,
+    "micOn": false,
+    "deafened": false
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "1 new message",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 1,
+   "voice": {
+    "connected": true,
+    "micOn": false,
+    "deafened": true
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "1 new message",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 1,
+   "voice": {
+    "connected": true,
+    "micOn": false,
+    "deafened": true
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "1 new message",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 1,
+   "voice": {
+    "connected": true,
+    "micOn": true,
+    "deafened": false
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "1 new message",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 1,
+   "voice": {
+    "connected": true,
+    "micOn": true,
+    "deafened": false
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "1 new message",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 1,
+   "voice": {
+    "connected": true,
+    "micOn": true,
+    "deafened": true
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "1 new message",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 1,
+   "voice": {
+    "connected": true,
+    "micOn": true,
+    "deafened": true
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "1 new message",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 2,
+   "voice": {
+    "connected": false,
+    "micOn": false,
+    "deafened": false
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "2 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 2,
+   "voice": {
+    "connected": false,
+    "micOn": false,
+    "deafened": false
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "2 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 2,
+   "voice": {
+    "connected": false,
+    "micOn": false,
+    "deafened": true
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "2 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 2,
+   "voice": {
+    "connected": false,
+    "micOn": false,
+    "deafened": true
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "2 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 2,
+   "voice": {
+    "connected": false,
+    "micOn": true,
+    "deafened": false
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "2 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 2,
+   "voice": {
+    "connected": false,
+    "micOn": true,
+    "deafened": false
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "2 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 2,
+   "voice": {
+    "connected": false,
+    "micOn": true,
+    "deafened": true
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "2 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 2,
+   "voice": {
+    "connected": false,
+    "micOn": true,
+    "deafened": true
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "2 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 2,
+   "voice": {
+    "connected": true,
+    "micOn": false,
+    "deafened": false
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "2 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 2,
+   "voice": {
+    "connected": true,
+    "micOn": false,
+    "deafened": false
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "2 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 2,
+   "voice": {
+    "connected": true,
+    "micOn": false,
+    "deafened": true
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "2 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 2,
+   "voice": {
+    "connected": true,
+    "micOn": false,
+    "deafened": true
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "2 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 2,
+   "voice": {
+    "connected": true,
+    "micOn": true,
+    "deafened": false
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "2 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 2,
+   "voice": {
+    "connected": true,
+    "micOn": true,
+    "deafened": false
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "2 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 2,
+   "voice": {
+    "connected": true,
+    "micOn": true,
+    "deafened": true
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "2 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 2,
+   "voice": {
+    "connected": true,
+    "micOn": true,
+    "deafened": true
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "2 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 100,
+   "voice": {
+    "connected": false,
+    "micOn": false,
+    "deafened": false
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "100 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 100,
+   "voice": {
+    "connected": false,
+    "micOn": false,
+    "deafened": false
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "100 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 100,
+   "voice": {
+    "connected": false,
+    "micOn": false,
+    "deafened": true
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "100 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 100,
+   "voice": {
+    "connected": false,
+    "micOn": false,
+    "deafened": true
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "100 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 100,
+   "voice": {
+    "connected": false,
+    "micOn": true,
+    "deafened": false
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "100 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 100,
+   "voice": {
+    "connected": false,
+    "micOn": true,
+    "deafened": false
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "100 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 100,
+   "voice": {
+    "connected": false,
+    "micOn": true,
+    "deafened": true
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "100 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 100,
+   "voice": {
+    "connected": false,
+    "micOn": true,
+    "deafened": true
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "100 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 100,
+   "voice": {
+    "connected": true,
+    "micOn": false,
+    "deafened": false
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "100 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 100,
+   "voice": {
+    "connected": true,
+    "micOn": false,
+    "deafened": false
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "100 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 100,
+   "voice": {
+    "connected": true,
+    "micOn": false,
+    "deafened": true
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "100 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 100,
+   "voice": {
+    "connected": true,
+    "micOn": false,
+    "deafened": true
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "100 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 100,
+   "voice": {
+    "connected": true,
+    "micOn": true,
+    "deafened": false
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "100 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 100,
+   "voice": {
+    "connected": true,
+    "micOn": true,
+    "deafened": false
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "100 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 100,
+   "voice": {
+    "connected": true,
+    "micOn": true,
+    "deafened": true
+   },
+   "closeToTray": false,
+   "items": [
+    {
+     "label": "100 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "unread": 100,
+   "voice": {
+    "connected": true,
+    "micOn": true,
+    "deafened": true
+   },
+   "closeToTray": true,
+   "items": [
+    {
+     "label": "100 new messages",
+     "enabled": false
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Mute microphone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": false
+    },
+    {
+     "label": "Silence everyone",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Show Pixel Agents",
+     "enabled": true
+    },
+    {
+     "label": "Hide to tray",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Check for updates…",
+     "enabled": true
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Close button hides to tray",
+     "enabled": true,
+     "type": "checkbox",
+     "checked": true
+    },
+    {
+     "label": "Quit",
+     "enabled": true
+    }
+   ]
+  }
+ ],
+ "unread": [
+  {
+   "input": "0",
+   "unread": 0,
+   "badge": 0,
+   "tooltip": "Pixel Agents",
+   "label": "No new messages",
+   "rendered": true
+  },
+  {
+   "input": "1",
+   "unread": 1,
+   "badge": 1,
+   "tooltip": "Pixel Agents — 1 new message",
+   "label": "1 new message",
+   "rendered": true
+  },
+  {
+   "input": "2.9",
+   "unread": 2,
+   "badge": 2,
+   "tooltip": "Pixel Agents — 2 new messages",
+   "label": "2 new messages",
+   "rendered": true
+  },
+  {
+   "input": "-1",
+   "unread": 0,
+   "badge": 0,
+   "tooltip": "Pixel Agents",
+   "label": "No new messages",
+   "rendered": true
+  },
+  {
+   "input": "-0.5",
+   "unread": 0,
+   "badge": 0,
+   "tooltip": "Pixel Agents",
+   "label": "No new messages",
+   "rendered": true
+  },
+  {
+   "input": "NaN",
+   "unread": 0,
+   "badge": 0,
+   "tooltip": "Pixel Agents",
+   "label": "No new messages",
+   "rendered": true
+  },
+  {
+   "input": "Infinity",
+   "unread": 0,
+   "badge": 0,
+   "tooltip": "Pixel Agents",
+   "label": "No new messages",
+   "rendered": true
+  },
+  {
+   "input": "-Infinity",
+   "unread": 0,
+   "badge": 0,
+   "tooltip": "Pixel Agents",
+   "label": "No new messages",
+   "rendered": true
+  },
+  {
+   "input": "100",
+   "unread": 100,
+   "badge": 100,
+   "tooltip": "Pixel Agents — 100 new messages",
+   "label": "100 new messages",
+   "rendered": true
+  },
+  {
+   "input": "99.999",
+   "unread": 99,
+   "badge": 99,
+   "tooltip": "Pixel Agents — 99 new messages",
+   "label": "99 new messages",
+   "rendered": true
+  },
+  {
+   "input": "4294967295",
+   "unread": 4294967295,
+   "badge": 4294967295,
+   "tooltip": "Pixel Agents — 4294967295 new messages",
+   "label": "4294967295 new messages",
+   "rendered": true
+  },
+  {
+   "input": "0.1",
+   "unread": 0,
+   "badge": 0,
+   "tooltip": "Pixel Agents",
+   "label": "No new messages",
+   "rendered": true
+  },
+  {
+   "input": "7",
+   "unread": 7,
+   "badge": 7,
+   "tooltip": "Pixel Agents — 7 new messages",
+   "label": "7 new messages",
+   "rendered": true
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "session": "join-uponu",
+ "server": "http://127.0.0.1:2700",
+ "frameCount": 284,
+ "framesByCode": {
+  "s2c:JOIN_ROOM": 1,
+  "c2s:JOIN_ROOM": 1,
+  "s2c:ROOM_STATE": 1,
+  "s2c:ROOM_DATA": 14,
+  "s2c:ROOM_STATE_PATCH": 261,
+  "c2s:ROOM_DATA": 6
+ },
+ "roomDataTypes": {
+  "s2c:m": 14,
+  "c2s:playerMove": 5,
+  "c2s:chat": 1
+ },
+ "zone": "uponu",
+ "patches": 261,
+ "fulls": 1,
+ "ownSessionId": "II-bcwHWQ",
+ "mock": "MOCK=8",
+ "agentTokenRedactions": 1,
+ "redactionNote": "agentToken in viewerIdentity replaced by same-length R-run in raw bytes and decoded"
+}

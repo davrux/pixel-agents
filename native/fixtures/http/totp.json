@@ -1,0 +1,1035 @@
+[
+ {
+  "name": "setup: sign in totpuser",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "totpuser",
+    "password": "<REDACTED>",
+    "token": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "55",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"37-CuHdso6NLTEVJa4z0FgCbo3Iy6s\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "token": "<REDACTED>"
+    }
+   },
+   "elapsedMs": 58
+  }
+ },
+ {
+  "name": "totp setup",
+  "request": {
+   "method": "POST",
+   "path": "/account/totp/setup",
+   "headers": {
+    "authorization": "Bearer <REDACTED>",
+    "content-type": "application/json"
+   },
+   "body": {}
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "no-store",
+    "connection": "keep-alive",
+    "content-length": "4227",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"1083-80zUGUFCFxZeU6SuyQT/FD8hg/A\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "secret": "<REDACTED>",
+     "uri": "otpauth://totp/pixel-agents%3Atotpuser%40127.0.0.1?secret=5KN4O2VTFFWW6VB4HZ5E2QKUYK72QGSX&issuer=pixel-agents&algorithm=SHA1&digits=6&period=30",
+     "qrSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 53 53\" shape-rendering=\"crispEdges\"><path fill=\"#ffffff\" d=\"M0 0h53v53H0z\"/><path stroke=\"#000000\" d=\"M2 2.5h7m2 0h5m1 0h2m1 0h3m2 0h1m7 0h1m1 0h2m2 0h1m2 0h1m1 0h7M2 3.5h1m5 0h1m4 0h2m2 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h5m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m1 0h3m2 0h1m2 0h1m1 0h3m1 0h4m4 0h4m1 0h1m3 0h2m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m4 0h1m2 0h1m1 0h2m1 0h4m1 0h2m3 0h1m1 0h1m2 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h3m3 0h2m2 0h1m3 0h5m2 0h2m1 0h1m4 0h1m4 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h1m3 0h1m1 0h2m1 0h3m1 0h2m3 0h3m2 0h1m1 0h3m1 0h2m3 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h3m2 0h4m1 0h1m2 0h2m3 0h3m1 0h1m2 0h1m6 0h1M2 10.5h1m1 0h5m10 0h1m1 0h1m2 0h6m2 0h1m3 0h3m3 0h1m1 0h5M3 11.5h2m1 0h1m2 0h1m2 0h2m1 0h1m1 0h2m1 0h1m1 0h1m2 0h2m2 0h1m1 0h1m1 0h1m3 0h2m2 0h1m2 0h1m1 0h2m1 0h1M3 12.5h9m2 0h1m1 0h4m2 0h1m1 0h1m1 0h6m4 0h3m1 0h4m3 0h1m2 0h1M3 13.5h2m4 0h1m2 0h2m1 0h3m3 0h1m1 0h3m2 0h3m1 0h1m1 0h4m2 0h5m1 0h1m1 0h3M2 14.5h1m3 0h1m1 0h1m1 0h2m6 0h3m3 0h1m2 0h3m2 0h2m1 0h1m1 0h3m2 0h1m1 0h2m1 0h4M3 15.5h1m9 0h3m5 0h2m1 0h2m4 0h1m2 0h1m1 0h1m1 0h1m2 0h5m4 0h1M2 16.5h2m2 0h1m1 0h1m1 0h1m6 0h2m3 0h3m1 0h1m1 0h2m1 0h1m1 0h2m1 0h2m1 0h3m4 0h2m1 0h2M3 17.5h5m2 0h1m1 0h1m3 0h2m2 0h3m1 0h1m1 0h1m2 0h1m3 0h1m1 0h3m2 0h1m2 0h5m1 0h1M3 18.5h1m2 0h1m1 0h1m4 0h2m1 0h1m1 0h2m1 0h3m1 0h4m1 0h1m1 0h1m1 0h1m3 0h2m2 0h2m3 0h3M4 19.5h1m1 0h2m3 0h1m1 0h2m2 0h1m1 0h2m4 0h1m3 0h2m1 0h1m1 0h2m2 0h1m1 0h2m2 0h1m1 0h1M3 20.5h2m1 0h3m2 0h1m1 0h2m8 0h1m3 0h2m1 0h1m1 0h3m1 0h1m2 0h1m1 0h2m4 0h1M3 21.5h2m4 0h1m3 0h1m1 0h3m3 0h1m5 0h2m1 0h4m1 0h5m2 0h1m2 0h2m2 0h2M2 22.5h1m1 0h2m1 0h2m2 0h1m2 0h1m1 0h2m2 0h2m2 0h3m1 0h2m1 0h1m6 0h1m2 0h2m2 0h1m2 0h1M4 23.5h4m1 0h2m2 0h2m2 0h1m3 0h4m1 0h7m1 0h1m2 0h3m1 0h1m2 0h2M2 24.5h9m1 0h1m3 0h4m1 0h1m2 0h7m2 0h1m2 0h1m3 0h1m1 0h6m1 0h2M2 25.5h1m2 0h2m3 0h2m3 0h4m1 0h1m3 0h1m3 0h2m1 0h2m1 0h2m3 0h2m1 0h1m3 0h2m1 0h2M5 26.5h2m1 0h1m1 0h2m2 0h1m2 0h2m3 0h3m1 0h1m1 0h1m1 0h3m2 0h4m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1M2 27.5h2m2 0h1m3 0h3m1 0h1m1 0h2m2 0h2m1 0h2m3 0h3m2 0h1m3 0h1m4 0h1m3 0h2M3 28.5h1m2 0h6m2 0h9m1 0h7m1 0h5m1 0h3m1 0h7m1 0h1M6 29.5h1m2 0h1m3 0h2m1 0h1m2 0h1m5 0h2m3 0h1m1 0h1m1 0h1m5 0h1m2 0h3M6 30.5h7m3 0h1m2 0h3m1 0h1m2 0h1m4 0h1m3 0h1m2 0h2m3 0h4m1 0h1m1 0h1M2 31.5h1m2 0h1m1 0h1m8 0h1m3 0h1m2 0h3m1 0h3m5 0h2m1 0h1m1 0h3m1 0h1m2 0h1M2 32.5h4m2 0h1m1 0h2m1 0h1m1 0h3m1 0h3m5 0h1m3 0h1m1 0h2m1 0h1m1 0h5m2 0h3m1 0h2M3 33.5h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h3m5 0h3m6 0h2m3 0h1m1 0h2m2 0h1m3 0h2M7 34.5h3m1 0h1m2 0h3m2 0h5m1 0h1m2 0h2m2 0h1m2 0h1m2 0h1m1 0h3m3 0h1M2 35.5h1m1 0h4m1 0h1m1 0h1m1 0h5m1 0h1m3 0h2m1 0h3m3 0h1m1 0h4m2 0h1m3 0h1m1 0h2M2 36.5h1m1 0h2m1 0h2m5 0h1m3 0h2m2 0h2m4 0h2m2 0h1m3 0h1m1 0h2m1 0h1m2 0h1m2 0h1M4 37.5h2m3 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h5m3 0h8m1 0h2m2 0h1m2 0h1M2 38.5h2m2 0h3m1 0h1m2 0h2m2 0h1m1 0h2m1 0h2m2 0h1m2 0h1m1 0h2m1 0h2m3 0h3m1 0h1m1 0h5M2 39.5h6m5 0h1m2 0h1m1 0h1m1 0h4m1 0h2m3 0h3m1 0h1m4 0h1m1 0h1m5 0h1m1 0h2M3 40.5h1m3 0h5m2 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m6 0h2m1 0h4m2 0h2m1 0h1m1 0h1M3 41.5h3m4 0h5m1 0h1m4 0h4m1 0h5m1 0h3m2 0h1m5 0h1m3 0h1m1 0h2M2 42.5h3m3 0h3m1 0h2m2 0h1m3 0h9m1 0h3m4 0h3m1 0h6m1 0h1m1 0h1M10 43.5h1m1 0h3m2 0h2m2 0h1m1 0h2m3 0h2m1 0h1m5 0h1m3 0h2m3 0h4M2 44.5h7m2 0h1m1 0h2m2 0h3m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h3M2 45.5h1m5 0h1m1 0h2m2 0h1m1 0h1m4 0h1m1 0h2m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h3m3 0h2m1 0h2M2 46.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m6 0h6m4 0h1m1 0h1m1 0h2m1 0h1m1 0h9M2 47.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h3m2 0h1m3 0h2m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h5M2 48.5h1m1 0h3m1 0h1m1 0h1m4 0h3m4 0h1m2 0h3m2 0h2m1 0h1m2 0h8m1 0h1m1 0h1m2 0h1M2 49.5h1m5 0h1m5 0h1m1 0h1m2 0h5m1 0h2m2 0h1m1 0h1m1 0h2m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1M2 50.5h7m1 0h3m2 0h1m1 0h3m1 0h4m1 0h2m2 0h1m3 0h1m1 0h1m1 0h4m1 0h2m4 0h2\"/></svg>\n"
+    }
+   },
+   "elapsedMs": 22
+  }
+ },
+ {
+  "name": "totp enable, wrong code",
+  "request": {
+   "method": "POST",
+   "path": "/account/totp/enable",
+   "headers": {
+    "authorization": "Bearer <REDACTED>",
+    "content-type": "application/json"
+   },
+   "body": {
+    "code": "<REDACTED>",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 400,
+   "statusText": "Bad Request",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "89",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"59-gm0Bi41y/I3WBMDpgZQFJzSnkkk\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "That code is not right — check the time on your phone and try the next one."
+    }
+   },
+   "elapsedMs": 36
+  }
+ },
+ {
+  "name": "totp enable, wrong password",
+  "request": {
+   "method": "POST",
+   "path": "/account/totp/enable",
+   "headers": {
+    "authorization": "Bearer <REDACTED>",
+    "content-type": "application/json"
+   },
+   "body": {
+    "code": "<REDACTED>",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 403,
+   "statusText": "Forbidden",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "39",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"27-uFvjTUsETtUGnmHEnT7hefMvTp4\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "Your password is not right."
+    }
+   },
+   "elapsedMs": 38
+  }
+ },
+ {
+  "name": "totp enable",
+  "request": {
+   "method": "POST",
+   "path": "/account/totp/enable",
+   "headers": {
+    "authorization": "Bearer <REDACTED>",
+    "content-type": "application/json"
+   },
+   "body": {
+    "code": "<REDACTED>",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "no-store",
+    "connection": "keep-alive",
+    "content-length": "169",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"a9-Im/BsbX3GQ3RvRgYT/2aVgjTx44\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "ok": true,
+     "recoveryCodes": "<REDACTED>"
+    }
+   },
+   "elapsedMs": 49
+  }
+ },
+ {
+  "name": "totp status after enable",
+  "request": {
+   "method": "GET",
+   "path": "/account/totp",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "no-store",
+    "connection": "keep-alive",
+    "content-length": "74",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"4a-j04HM/Oxev0UyrGIO+3o0Im0V0g\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "enabled": true,
+     "pending": false,
+     "recoveryCodesLeft": 10,
+     "hasPassword": true
+    }
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "sign-in with 2FA on: ticket",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "totpuser",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "156",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"9c-Tr7DF9czhTzWDLIopxEGRLmhUdc\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "Two-factor sign-in is on for this account — update the app to enter your code.",
+     "totpRequired": true,
+     "ticket": "<REDACTED>"
+    }
+   },
+   "elapsedMs": 39
+  }
+ },
+ {
+  "name": "totp step, wrong code",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token/totp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "ticket": "<REDACTED>",
+    "code": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "54",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"36-VLUkJp4jeAVIx2Sq+pDjT8b17cU\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "That code is not right.",
+     "ticketAlive": true
+    }
+   },
+   "elapsedMs": 3
+  }
+ },
+ {
+  "name": "totp step, unknown ticket",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token/totp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "ticket": "<REDACTED>",
+    "code": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "83",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"53-YIyc+mWG1NgykMVpc5kKDg3g8R4\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "That sign-in expired — enter your password again.",
+     "ticketAlive": false
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "totp step, right code",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token/totp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "ticket": "<REDACTED>",
+    "code": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "55",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"37-2npmhijoh7JI1uTcrQguK8cPVc0\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "token": "<REDACTED>"
+    }
+   },
+   "elapsedMs": 18
+  }
+ },
+ {
+  "name": "sign-in with 2FA on: second ticket (recovery code path)",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "totpuser",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "156",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"9c-Joxzrn/nHRZiHTzO6o5naCe82oE\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "Two-factor sign-in is on for this account — update the app to enter your code.",
+     "totpRequired": true,
+     "ticket": "<REDACTED>"
+    }
+   },
+   "elapsedMs": 38
+  }
+ },
+ {
+  "name": "totp step, recovery code",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token/totp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "ticket": "<REDACTED>",
+    "code": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "55",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"37-9e/95u+HkQjzB50ZLwT9LkjI2SE\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "token": "<REDACTED>"
+    }
+   },
+   "elapsedMs": 19
+  }
+ },
+ {
+  "name": "sign-in with 2FA on: third ticket (spent by wrong codes)",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "totpuser",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "156",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"9c-ZfolxXQc5mjTJjTRDsFBDzx/2/M\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "Two-factor sign-in is on for this account — update the app to enter your code.",
+     "totpRequired": true,
+     "ticket": "<REDACTED>"
+    }
+   },
+   "elapsedMs": 40
+  }
+ },
+ {
+  "name": "totp step, wrong code #1 on one ticket",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token/totp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "ticket": "<REDACTED>",
+    "code": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "54",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"36-VLUkJp4jeAVIx2Sq+pDjT8b17cU\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "That code is not right.",
+     "ticketAlive": true
+    }
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "totp step, wrong code #2 on one ticket",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token/totp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "ticket": "<REDACTED>",
+    "code": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "54",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"36-VLUkJp4jeAVIx2Sq+pDjT8b17cU\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "That code is not right.",
+     "ticketAlive": true
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "totp step, wrong code #3 on one ticket",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token/totp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "ticket": "<REDACTED>",
+    "code": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "54",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"36-VLUkJp4jeAVIx2Sq+pDjT8b17cU\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "That code is not right.",
+     "ticketAlive": true
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "totp step, wrong code #4 on one ticket",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token/totp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "ticket": "<REDACTED>",
+    "code": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "54",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"36-VLUkJp4jeAVIx2Sq+pDjT8b17cU\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "That code is not right.",
+     "ticketAlive": true
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "totp step, wrong code #5 on one ticket",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token/totp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "ticket": "<REDACTED>",
+    "code": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "55",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"37-v1xqUdU+GdGiWB2I2YH5bzxrqm8\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "That code is not right.",
+     "ticketAlive": false
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "totp recovery regenerate, a code from the future step (refused)",
+  "request": {
+   "method": "POST",
+   "path": "/account/totp/recovery",
+   "headers": {
+    "authorization": "Bearer <REDACTED>",
+    "content-type": "application/json"
+   },
+   "body": {
+    "code": "<REDACTED>",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 403,
+   "statusText": "Forbidden",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "35",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"23-4sHSXyoaKuvUWPfzz9wauyrCYKk\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "That code is not right."
+    }
+   },
+   "elapsedMs": 42
+  }
+ },
+ {
+  "name": "totp recovery regenerate",
+  "request": {
+   "method": "POST",
+   "path": "/account/totp/recovery",
+   "headers": {
+    "authorization": "Bearer <REDACTED>",
+    "content-type": "application/json"
+   },
+   "body": {
+    "code": "<REDACTED>",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "no-store",
+    "connection": "keep-alive",
+    "content-length": "169",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:24:28 GMT",
+    "etag": "W/\"a9-H+aFRK1WNXZERWyeZ/YLY7ZQn5M\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "ok": true,
+     "recoveryCodes": "<REDACTED>"
+    }
+   },
+   "elapsedMs": 58
+  }
+ },
+ {
+  "name": "totp disable, wrong password",
+  "request": {
+   "method": "POST",
+   "path": "/account/totp/disable",
+   "headers": {
+    "authorization": "Bearer <REDACTED>",
+    "content-type": "application/json"
+   },
+   "body": {
+    "code": "<REDACTED>",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 403,
+   "statusText": "Forbidden",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "39",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:24:28 GMT",
+    "etag": "W/\"27-uFvjTUsETtUGnmHEnT7hefMvTp4\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "Your password is not right."
+    }
+   },
+   "elapsedMs": 35
+  }
+ },
+ {
+  "name": "totp disable (with a recovery code)",
+  "request": {
+   "method": "POST",
+   "path": "/account/totp/disable",
+   "headers": {
+    "authorization": "Bearer <REDACTED>",
+    "content-type": "application/json"
+   },
+   "body": {
+    "code": "<REDACTED>",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "11",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:24:28 GMT",
+    "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "ok": true
+    }
+   },
+   "elapsedMs": 54
+  }
+ },
+ {
+  "name": "sign-in after disable",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "totpuser",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "55",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:24:28 GMT",
+    "etag": "W/\"37-GVklV9JJrZWo+QBPxwKxOHIORog\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "token": "<REDACTED>"
+    }
+   },
+   "elapsedMs": 47
+  }
+ },
+ {
+  "name": "totp cancel (nothing pending)",
+  "request": {
+   "method": "POST",
+   "path": "/account/totp/cancel",
+   "headers": {
+    "authorization": "Bearer <REDACTED>",
+    "content-type": "application/json"
+   },
+   "body": {}
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "11",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:24:28 GMT",
+    "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "ok": true
+    }
+   },
+   "elapsedMs": 2
+  }
+ }
+]

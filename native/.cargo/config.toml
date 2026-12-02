@@ -1,0 +1,6 @@
+# Amendment A5: libwebrtc is never downloaded by a build script. `native/scripts/fetch-webrtc.sh`
+# (owned by pa-app) fetches the hash-pinned archive once into
+# native/target/tools/webrtc/<version>-<target>/ and points the `current` link at it. Only the
+# `conference` feature reads this variable; builds without it never look.
+[env]
+LK_CUSTOM_WEBRTC = { value = "target/tools/webrtc/current", relative = true }

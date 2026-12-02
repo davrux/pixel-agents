@@ -1,0 +1,153 @@
+{
+ "source": [
+  "client/src/screens/signin.ts",
+  "server/src/userStore.ts"
+ ],
+ "maxLen": 32,
+ "rows": [
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": " ",
+   "output": ""
+  },
+  {
+   "input": "   ",
+   "output": ""
+  },
+  {
+   "input": "Alice",
+   "output": "alice"
+  },
+  {
+   "input": "  ALICE  ",
+   "output": "alice"
+  },
+  {
+   "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "output": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+   "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "output": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+   "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "output": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+   "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "output": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+   "input": "a b",
+   "output": "ab"
+  },
+  {
+   "input": "a\tb",
+   "output": "ab"
+  },
+  {
+   "input": "a\u0000b",
+   "output": "ab"
+  },
+  {
+   "input": "ab",
+   "output": "ab"
+  },
+  {
+   "input": "é",
+   "output": ""
+  },
+  {
+   "input": "Ünal",
+   "output": "nal"
+  },
+  {
+   "input": "İ",
+   "output": "i"
+  },
+  {
+   "input": "ß",
+   "output": ""
+  },
+  {
+   "input": "日本語",
+   "output": ""
+  },
+  {
+   "input": "😀",
+   "output": ""
+  },
+  {
+   "input": "Kate",
+   "output": "kate"
+  },
+  {
+   "input": "Kate",
+   "output": "kate"
+  },
+  {
+   "input": "ABC DEF",
+   "output": "abcdef"
+  },
+  {
+   "input": "ABC DEF",
+   "output": "abcdef"
+  },
+  {
+   "input": "ABC DEF",
+   "output": "abcdef"
+  },
+  {
+   "input": " eric ",
+   "output": "eric"
+  },
+  {
+   "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bccccc",
+   "output": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabc"
+  },
+  {
+   "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaéb",
+   "output": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab"
+  },
+  {
+   "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa b",
+   "output": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab"
+  },
+  {
+   "input": "MiXeD-Case_123.x",
+   "output": "mixed-case_123.x"
+  },
+  {
+   "input": "!\"#$%&'()*+,-./",
+   "output": "!\"#$%&'()*+,-./"
+  },
+  {
+   "input": "~`",
+   "output": "~`"
+  },
+  {
+   "input": "ΑΣ",
+   "output": ""
+  },
+  {
+   "input": "Σ",
+   "output": ""
+  },
+  {
+   "input": "ǅ",
+   "output": ""
+  },
+  {
+   "input": "İstanbul",
+   "output": "istanbul"
+  },
+  {
+   "input": "user@example.com",
+   "output": "user@example.com"
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "source": "desktop/src/timetracking/settings.ts normalizeBaseUrl",
+ "cases": [
+  {
+   "input": "https://h",
+   "output": "https://h"
+  },
+  {
+   "input": "https://h/",
+   "output": "https://h"
+  },
+  {
+   "input": "https://h/api",
+   "output": "https://h"
+  },
+  {
+   "input": "https://h/api/",
+   "output": "https://h"
+  },
+  {
+   "input": "https://h/x/api",
+   "output": "https://h/x"
+  },
+  {
+   "input": "https://h/foo//api/",
+   "output": "https://h/foo/"
+  },
+  {
+   "input": "https://H.Example.COM:443/Api",
+   "output": "https://h.example.com"
+  },
+  {
+   "input": "http://h:80/",
+   "output": "http://h"
+  },
+  {
+   "input": "http://h:8080/a/",
+   "output": "http://h:8080/a"
+  },
+  {
+   "input": "https://h/?q=1#f",
+   "output": "https://h"
+  },
+  {
+   "input": "ftp://h",
+   "output": ""
+  },
+  {
+   "input": "javascript:alert(1)",
+   "output": ""
+  },
+  {
+   "input": "file:///etc/passwd",
+   "output": ""
+  },
+  {
+   "input": "not a url",
+   "output": ""
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "   ",
+   "output": ""
+  },
+  {
+   "input": "  https://h/api  ",
+   "output": "https://h"
+  },
+  {
+   "input": "https://user:pw@h/api",
+   "output": "https://h"
+  },
+  {
+   "input": "https://münchen.de/api",
+   "output": "https://xn--mnchen-3ya.de"
+  },
+  {
+   "input": "https://h/a%20b/api",
+   "output": "https://h/a%20b"
+  },
+  {
+   "input": "https://h/API",
+   "output": "https://h"
+  },
+  {
+   "input": "https://h/apix",
+   "output": "https://h/apix"
+  },
+  {
+   "input": "https://h/x/y/",
+   "output": "https://h/x/y"
+  },
+  {
+   "input": "HTTPS://h/",
+   "output": "https://h"
+  },
+  {
+   "input": "https://h/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a",
+   "output": ""
+  },
+  {
+   "input": "https://h/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "output": ""
+  },
+  {
+   "input": "//h/api",
+   "output": ""
+  },
+  {
+   "input": "https://[::1]:8443/api",
+   "output": "https://[::1]:8443"
+  },
+  {
+   "input": "https://h:99999/",
+   "output": ""
+  },
+  {
+   "input": "https://h/a/../b/api",
+   "output": "https://h/b"
+  },
+  {
+   "input": "https://h/a/./b",
+   "output": "https://h/a/b"
+  }
+ ]
+}

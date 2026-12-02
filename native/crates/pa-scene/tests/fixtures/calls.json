@@ -1,0 +1,1238 @@
+{
+ "meta": {
+  "source": "OfficeScene.toggleConference / onConferenceMembers / onMeetingAreaMembers / joinMeetingAreaVideo / onConferenceToken / onMeetingAreaToken / leave*Local run from their own source; fx is the media side effect list"
+ },
+ "areaAt": {
+  "col": 13,
+  "row": 2,
+  "name": "M1"
+ },
+ "scripts": [
+  {
+   "steps": [
+    {
+     "op": "toggle",
+     "col": 5,
+     "row": 6,
+     "name": "Standup",
+     "sent": [
+      {
+       "type": "actionApproach",
+       "payload": {
+        "col": 5,
+        "row": 6
+       }
+      }
+     ],
+     "fx": [],
+     "state": {
+      "conf": null,
+      "pending": {
+       "col": 5,
+       "row": 6,
+       "name": "Standup"
+      },
+      "area": null,
+      "areaKey": null
+     }
+    },
+    {
+     "op": "members",
+     "source": "furniture",
+     "col": 5,
+     "row": 6,
+     "ids": [],
+     "sent": [],
+     "fx": [],
+     "state": {
+      "conf": null,
+      "pending": {
+       "col": 5,
+       "row": 6,
+       "name": "Standup"
+      },
+      "area": null,
+      "areaKey": null
+     }
+    },
+    {
+     "op": "members",
+     "source": "furniture",
+     "col": 5,
+     "row": 6,
+     "ids": [
+      2000001
+     ],
+     "sent": [
+      {
+       "type": "meetingRoomToken",
+       "payload": {
+        "col": 5,
+        "row": 6,
+        "name": "Standup",
+        "source": "furniture"
+       }
+      }
+     ],
+     "fx": [],
+     "state": {
+      "conf": {
+       "col": 5,
+       "row": 6,
+       "name": "Standup"
+      },
+      "pending": null,
+      "area": null,
+      "areaKey": null
+     }
+    },
+    {
+     "op": "members",
+     "source": "furniture",
+     "col": 5,
+     "row": 6,
+     "ids": [
+      2000001,
+      7
+     ],
+     "sent": [],
+     "fx": [],
+     "state": {
+      "conf": {
+       "col": 5,
+       "row": 6,
+       "name": "Standup"
+      },
+      "pending": null,
+      "area": null,
+      "areaKey": null
+     }
+    },
+    {
+     "op": "token",
+     "source": "furniture",
+     "col": 5,
+     "row": 6,
+     "url": "wss://x",
+     "token": "t",
+     "video": true,
+     "sent": [],
+     "fx": [
+      [
+       "open",
+       "Standup"
+      ],
+      [
+       "suspend",
+       "conference"
+      ],
+      [
+       "connect",
+       "wss://x",
+       "t",
+       true
+      ]
+     ],
+     "state": {
+      "conf": {
+       "col": 5,
+       "row": 6,
+       "name": "Standup"
+      },
+      "pending": null,
+      "area": null,
+      "areaKey": null
+     }
+    },
+    {
+     "op": "token",
+     "source": "furniture",
+     "col": 9,
+     "row": 9,
+     "url": "wss://x",
+     "token": "t",
+     "sent": [],
+     "fx": [],
+     "state": {
+      "conf": {
+       "col": 5,
+       "row": 6,
+       "name": "Standup"
+      },
+      "pending": null,
+      "area": null,
+      "areaKey": null
+     }
+    },
+    {
+     "op": "toggle",
+     "col": 5,
+     "row": 6,
+     "name": "Standup",
+     "sent": [
+      {
+       "type": "meetingRoomLeave",
+       "payload": {
+        "col": 5,
+        "row": 6
+       }
+      }
+     ],
+     "fx": [
+      [
+       "disconnect"
+      ],
+      [
+       "close"
+      ],
+      [
+       "resume",
+       "conference"
+      ]
+     ],
+     "state": {
+      "conf": null,
+      "pending": null,
+      "area": null,
+      "areaKey": null
+     }
+    },
+    {
+     "op": "members",
+     "source": "furniture",
+     "col": 5,
+     "row": 6,
+     "ids": [
+      2000001
+     ],
+     "sent": [],
+     "fx": [],
+     "state": {
+      "conf": null,
+      "pending": null,
+      "area": null,
+      "areaKey": null
+     }
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "op": "toggle",
+     "col": 1,
+     "row": 1,
+     "sent": [
+      {
+       "type": "actionApproach",
+       "payload": {
+        "col": 1,
+        "row": 1
+       }
+      }
+     ],
+     "fx": [],
+     "state": {
+      "conf": null,
+      "pending": {
+       "col": 1,
+       "row": 1,
+       "name": {
+        "$undefined": true
+       }
+      },
+      "area": null,
+      "areaKey": null
+     }
+    },
+    {
+     "op": "members",
+     "source": "furniture",
+     "col": 1,
+     "row": 1,
+     "ids": [
+      2000001
+     ],
+     "sent": [
+      {
+       "type": "meetingRoomToken",
+       "payload": {
+        "col": 1,
+        "row": 1,
+        "source": "furniture"
+       }
+      }
+     ],
+     "fx": [],
+     "state": {
+      "conf": {
+       "col": 1,
+       "row": 1,
+       "name": {
+        "$undefined": true
+       }
+      },
+      "pending": null,
+      "area": null,
+      "areaKey": null
+     }
+    },
+    {
+     "op": "toggle",
+     "col": 2,
+     "row": 2,
+     "name": "B",
+     "sent": [
+      {
+       "type": "meetingRoomLeave",
+       "payload": {
+        "col": 1,
+        "row": 1
+       }
+      },
+      {
+       "type": "actionApproach",
+       "payload": {
+        "col": 2,
+        "row": 2
+       }
+      }
+     ],
+     "fx": [
+      [
+       "close"
+      ],
+      [
+       "resume",
+       "conference"
+      ]
+     ],
+     "state": {
+      "conf": null,
+      "pending": {
+       "col": 2,
+       "row": 2,
+       "name": "B"
+      },
+      "area": null,
+      "areaKey": null
+     }
+    },
+    {
+     "op": "members",
+     "source": "furniture",
+     "col": 2,
+     "row": 2,
+     "ids": [
+      2000001
+     ],
+     "sent": [
+      {
+       "type": "meetingRoomToken",
+       "payload": {
+        "col": 2,
+        "row": 2,
+        "name": "B",
+        "source": "furniture"
+       }
+      }
+     ],
+     "fx": [],
+     "state": {
+      "conf": {
+       "col": 2,
+       "row": 2,
+       "name": "B"
+      },
+      "pending": null,
+      "area": null,
+      "areaKey": null
+     }
+    },
+    {
+     "op": "token",
+     "source": "furniture",
+     "col": 2,
+     "row": 2,
+     "error": "not-configured",
+     "sent": [],
+     "fx": [
+      [
+       "open",
+       "B"
+      ],
+      [
+       "state",
+       "Video not configured on the server."
+      ]
+     ],
+     "state": {
+      "conf": {
+       "col": 2,
+       "row": 2,
+       "name": "B"
+      },
+      "pending": null,
+      "area": null,
+      "areaKey": null
+     }
+    },
+    {
+     "op": "token",
+     "source": "furniture",
+     "col": 2,
+     "row": 2,
+     "url": "u",
+     "sent": [],
+     "fx": [
+      [
+       "open",
+       "B"
+      ],
+      [
+       "state",
+       "Video not configured on the server."
+      ]
+     ],
+     "state": {
+      "conf": {
+       "col": 2,
+       "row": 2,
+       "name": "B"
+      },
+      "pending": null,
+      "area": null,
+      "areaKey": null
+     }
+    },
+    {
+     "op": "token",
+     "source": "furniture",
+     "col": 2,
+     "row": 2,
+     "url": "u",
+     "token": "k",
+     "video": false,
+     "sent": [],
+     "fx": [
+      [
+       "open",
+       "B"
+      ],
+      [
+       "suspend",
+       "conference"
+      ],
+      [
+       "connect",
+       "u",
+       "k",
+       false
+      ]
+     ],
+     "state": {
+      "conf": {
+       "col": 2,
+       "row": 2,
+       "name": "B"
+      },
+      "pending": null,
+      "area": null,
+      "areaKey": null
+     }
+    },
+    {
+     "op": "members",
+     "source": "furniture",
+     "col": 2,
+     "row": 2,
+     "ids": [
+      7
+     ],
+     "sent": [],
+     "fx": [
+      [
+       "disconnect"
+      ],
+      [
+       "close"
+      ],
+      [
+       "resume",
+       "conference"
+      ]
+     ],
+     "state": {
+      "conf": null,
+      "pending": null,
+      "area": null,
+      "areaKey": null
+     }
+    },
+    {
+     "op": "token",
+     "source": "furniture",
+     "col": 2,
+     "row": 2,
+     "url": "u",
+     "token": "k",
+     "sent": [],
+     "fx": [],
+     "state": {
+      "conf": null,
+      "pending": null,
+      "area": null,
+      "areaKey": null
+     }
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "op": "toggle",
+     "col": 3,
+     "row": 4,
+     "sent": [
+      {
+       "type": "actionApproach",
+       "payload": {
+        "col": 3,
+        "row": 4
+       }
+      }
+     ],
+     "fx": [],
+     "state": {
+      "conf": null,
+      "pending": {
+       "col": 3,
+       "row": 4,
+       "name": {
+        "$undefined": true
+       }
+      },
+      "area": null,
+      "areaKey": null
+     }
+    },
+    {
+     "op": "members",
+     "source": "furniture",
+     "col": 8,
+     "row": 8,
+     "ids": [
+      2000001
+     ],
+     "sent": [],
+     "fx": [],
+     "state": {
+      "conf": null,
+      "pending": {
+       "col": 3,
+       "row": 4,
+       "name": {
+        "$undefined": true
+       }
+      },
+      "area": null,
+      "areaKey": null
+     }
+    },
+    {
+     "op": "members",
+     "source": "furniture",
+     "col": 3,
+     "row": 4,
+     "ids": [
+      2000001
+     ],
+     "sent": [
+      {
+       "type": "meetingRoomToken",
+       "payload": {
+        "col": 3,
+        "row": 4,
+        "source": "furniture"
+       }
+      }
+     ],
+     "fx": [],
+     "state": {
+      "conf": {
+       "col": 3,
+       "row": 4,
+       "name": {
+        "$undefined": true
+       }
+      },
+      "pending": null,
+      "area": null,
+      "areaKey": null
+     }
+    },
+    {
+     "op": "members",
+     "source": "furniture",
+     "col": 3,
+     "row": 4,
+     "ids": [
+      2000001
+     ],
+     "sent": [],
+     "fx": [],
+     "state": {
+      "conf": {
+       "col": 3,
+       "row": 4,
+       "name": {
+        "$undefined": true
+       }
+      },
+      "pending": null,
+      "area": null,
+      "areaKey": null
+     }
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "op": "members",
+     "source": "tile",
+     "col": 10,
+     "row": 10,
+     "members": [
+      {
+       "id": 2000001,
+       "name": "me",
+       "col": 10,
+       "row": 10
+      }
+     ],
+     "sent": [
+      {
+       "type": "meetingRoomToken",
+       "payload": {
+        "col": 10,
+        "row": 10,
+        "source": "tile"
+       }
+      }
+     ],
+     "fx": [
+      [
+       "elsewhere",
+       []
+      ],
+      [
+       "title",
+       null
+      ],
+      [
+       "visible",
+       true
+      ]
+     ],
+     "state": {
+      "conf": null,
+      "pending": null,
+      "area": {
+       "col": 10,
+       "row": 10
+      },
+      "areaKey": "10,10"
+     }
+    },
+    {
+     "op": "token",
+     "source": "tile",
+     "col": 10,
+     "row": 10,
+     "url": "wss://a",
+     "token": "ta",
+     "sent": [],
+     "fx": [
+      [
+       "suspend",
+       "meetingArea"
+      ],
+      [
+       "connect",
+       "wss://a",
+       "ta",
+       true
+      ]
+     ],
+     "state": {
+      "conf": null,
+      "pending": null,
+      "area": {
+       "col": 10,
+       "row": 10
+      },
+      "areaKey": "10,10"
+     }
+    },
+    {
+     "op": "token",
+     "source": "tile",
+     "col": 11,
+     "row": 11,
+     "url": "wss://a",
+     "token": "ta",
+     "sent": [],
+     "fx": [],
+     "state": {
+      "conf": null,
+      "pending": null,
+      "area": {
+       "col": 10,
+       "row": 10
+      },
+      "areaKey": "10,10"
+     }
+    },
+    {
+     "op": "members",
+     "source": "tile",
+     "col": 10,
+     "row": 10,
+     "members": [
+      {
+       "id": 2000001,
+       "name": "me",
+       "col": 10,
+       "row": 10
+      },
+      {
+       "id": 8,
+       "name": "ann",
+       "col": 10,
+       "row": 10
+      },
+      {
+       "id": 9,
+       "name": "bo",
+       "col": 30,
+       "row": 4
+      },
+      {
+       "id": 11,
+       "name": "nocol"
+      }
+     ],
+     "sent": [],
+     "fx": [
+      [
+       "elsewhere",
+       [
+        "bo"
+       ]
+      ]
+     ],
+     "state": {
+      "conf": null,
+      "pending": null,
+      "area": {
+       "col": 10,
+       "row": 10
+      },
+      "areaKey": "10,10"
+     }
+    },
+    {
+     "op": "hangup",
+     "sent": [],
+     "fx": [
+      [
+       "disconnect"
+      ],
+      [
+       "close"
+      ],
+      [
+       "visible",
+       false
+      ],
+      [
+       "areaState",
+       null
+      ],
+      [
+       "resume",
+       "meetingArea"
+      ]
+     ],
+     "state": {
+      "conf": null,
+      "pending": null,
+      "area": null,
+      "areaKey": "10,10"
+     }
+    },
+    {
+     "op": "members",
+     "source": "tile",
+     "col": 10,
+     "row": 10,
+     "members": [
+      {
+       "id": 2000001,
+       "name": "me",
+       "col": 10,
+       "row": 10
+      }
+     ],
+     "sent": [],
+     "fx": [
+      [
+       "elsewhere",
+       []
+      ]
+     ],
+     "state": {
+      "conf": null,
+      "pending": null,
+      "area": null,
+      "areaKey": "10,10"
+     }
+    },
+    {
+     "op": "members",
+     "source": "tile",
+     "col": 10,
+     "row": 10,
+     "members": [],
+     "sent": [],
+     "fx": [],
+     "state": {
+      "conf": null,
+      "pending": null,
+      "area": null,
+      "areaKey": null
+     }
+    },
+    {
+     "op": "members",
+     "source": "tile",
+     "col": 10,
+     "row": 10,
+     "members": [
+      {
+       "id": 2000001,
+       "name": "me",
+       "col": 10,
+       "row": 10
+      }
+     ],
+     "sent": [
+      {
+       "type": "meetingRoomToken",
+       "payload": {
+        "col": 10,
+        "row": 10,
+        "source": "tile"
+       }
+      }
+     ],
+     "fx": [
+      [
+       "elsewhere",
+       []
+      ],
+      [
+       "title",
+       null
+      ],
+      [
+       "visible",
+       true
+      ]
+     ],
+     "state": {
+      "conf": null,
+      "pending": null,
+      "area": {
+       "col": 10,
+       "row": 10
+      },
+      "areaKey": "10,10"
+     }
+    },
+    {
+     "op": "token",
+     "source": "tile",
+     "col": 10,
+     "row": 10,
+     "error": "not-configured",
+     "sent": [],
+     "fx": [
+      [
+       "areaState",
+       "Video not configured on the server."
+      ]
+     ],
+     "state": {
+      "conf": null,
+      "pending": null,
+      "area": {
+       "col": 10,
+       "row": 10
+      },
+      "areaKey": "10,10"
+     }
+    },
+    {
+     "op": "members",
+     "source": "tile",
+     "col": 10,
+     "row": 10,
+     "members": [],
+     "sent": [],
+     "fx": [
+      [
+       "close"
+      ],
+      [
+       "visible",
+       false
+      ],
+      [
+       "areaState",
+       null
+      ],
+      [
+       "resume",
+       "meetingArea"
+      ]
+     ],
+     "state": {
+      "conf": null,
+      "pending": null,
+      "area": null,
+      "areaKey": null
+     }
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "op": "toggle",
+     "col": 5,
+     "row": 6,
+     "sent": [
+      {
+       "type": "actionApproach",
+       "payload": {
+        "col": 5,
+        "row": 6
+       }
+      }
+     ],
+     "fx": [],
+     "state": {
+      "conf": null,
+      "pending": {
+       "col": 5,
+       "row": 6,
+       "name": {
+        "$undefined": true
+       }
+      },
+      "area": null,
+      "areaKey": null
+     }
+    },
+    {
+     "op": "members",
+     "source": "furniture",
+     "col": 5,
+     "row": 6,
+     "ids": [
+      2000001
+     ],
+     "sent": [
+      {
+       "type": "meetingRoomToken",
+       "payload": {
+        "col": 5,
+        "row": 6,
+        "source": "furniture"
+       }
+      }
+     ],
+     "fx": [],
+     "state": {
+      "conf": {
+       "col": 5,
+       "row": 6,
+       "name": {
+        "$undefined": true
+       }
+      },
+      "pending": null,
+      "area": null,
+      "areaKey": null
+     }
+    },
+    {
+     "op": "members",
+     "source": "tile",
+     "col": 10,
+     "row": 10,
+     "members": [
+      {
+       "id": 2000001,
+       "name": "me",
+       "col": 10,
+       "row": 10
+      }
+     ],
+     "sent": [
+      {
+       "type": "meetingRoomLeave",
+       "payload": {
+        "col": 5,
+        "row": 6
+       }
+      },
+      {
+       "type": "meetingRoomToken",
+       "payload": {
+        "col": 10,
+        "row": 10,
+        "source": "tile"
+       }
+      }
+     ],
+     "fx": [
+      [
+       "elsewhere",
+       []
+      ],
+      [
+       "close"
+      ],
+      [
+       "resume",
+       "conference"
+      ],
+      [
+       "title",
+       null
+      ],
+      [
+       "visible",
+       true
+      ]
+     ],
+     "state": {
+      "conf": null,
+      "pending": null,
+      "area": {
+       "col": 10,
+       "row": 10
+      },
+      "areaKey": "10,10"
+     }
+    },
+    {
+     "op": "toggle",
+     "col": 5,
+     "row": 6,
+     "sent": [
+      {
+       "type": "actionApproach",
+       "payload": {
+        "col": 5,
+        "row": 6
+       }
+      }
+     ],
+     "fx": [
+      [
+       "close"
+      ],
+      [
+       "visible",
+       false
+      ],
+      [
+       "areaState",
+       null
+      ],
+      [
+       "resume",
+       "meetingArea"
+      ]
+     ],
+     "state": {
+      "conf": null,
+      "pending": {
+       "col": 5,
+       "row": 6,
+       "name": {
+        "$undefined": true
+       }
+      },
+      "area": null,
+      "areaKey": "10,10"
+     }
+    },
+    {
+     "op": "members",
+     "source": "furniture",
+     "col": 5,
+     "row": 6,
+     "ids": [
+      2000001
+     ],
+     "sent": [
+      {
+       "type": "meetingRoomToken",
+       "payload": {
+        "col": 5,
+        "row": 6,
+        "source": "furniture"
+       }
+      }
+     ],
+     "fx": [],
+     "state": {
+      "conf": {
+       "col": 5,
+       "row": 6,
+       "name": {
+        "$undefined": true
+       }
+      },
+      "pending": null,
+      "area": null,
+      "areaKey": "10,10"
+     }
+    },
+    {
+     "op": "token",
+     "source": "furniture",
+     "col": 5,
+     "row": 6,
+     "url": "a",
+     "token": "b",
+     "sent": [],
+     "fx": [
+      [
+       "open",
+       "Monitor (5, 6)"
+      ],
+      [
+       "suspend",
+       "conference"
+      ],
+      [
+       "connect",
+       "a",
+       "b",
+       true
+      ]
+     ],
+     "state": {
+      "conf": {
+       "col": 5,
+       "row": 6,
+       "name": {
+        "$undefined": true
+       }
+      },
+      "pending": null,
+      "area": null,
+      "areaKey": "10,10"
+     }
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "op": "members",
+     "source": "tile",
+     "col": 13,
+     "row": 2,
+     "members": [
+      {
+       "id": 2000001,
+       "name": "me",
+       "col": 13,
+       "row": 2
+      }
+     ],
+     "sent": [
+      {
+       "type": "meetingRoomToken",
+       "payload": {
+        "col": 13,
+        "row": 2,
+        "source": "tile"
+       }
+      }
+     ],
+     "fx": [
+      [
+       "elsewhere",
+       []
+      ],
+      [
+       "title",
+       "M1"
+      ],
+      [
+       "visible",
+       true
+      ]
+     ],
+     "state": {
+      "conf": null,
+      "pending": null,
+      "area": {
+       "col": 13,
+       "row": 2
+      },
+      "areaKey": "13,2"
+     }
+    },
+    {
+     "op": "token",
+     "source": "tile",
+     "col": 13,
+     "row": 2,
+     "url": "x",
+     "token": "y",
+     "sent": [],
+     "fx": [
+      [
+       "suspend",
+       "meetingArea"
+      ],
+      [
+       "connect",
+       "x",
+       "y",
+       true
+      ]
+     ],
+     "state": {
+      "conf": null,
+      "pending": null,
+      "area": {
+       "col": 13,
+       "row": 2
+      },
+      "areaKey": "13,2"
+     }
+    }
+   ]
+  }
+ ]
+}

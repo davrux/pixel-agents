@@ -1,0 +1,317 @@
+{
+ "source": "client/src/net/room.ts",
+ "rows": [
+  {
+   "origin": "https://h",
+   "path": "/a",
+   "url": "https://h/a",
+   "ws": "wss://h"
+  },
+  {
+   "origin": "https://h",
+   "path": "a",
+   "url": "https://h/a",
+   "ws": "wss://h"
+  },
+  {
+   "origin": "https://h",
+   "path": "/",
+   "url": "https://h/",
+   "ws": "wss://h"
+  },
+  {
+   "origin": "https://h",
+   "path": "",
+   "url": "https://h/",
+   "ws": "wss://h"
+  },
+  {
+   "origin": "https://h",
+   "path": "https://other/x",
+   "url": "https://other/x",
+   "ws": "wss://h"
+  },
+  {
+   "origin": "https://h",
+   "path": "http://o/x",
+   "url": "http://o/x",
+   "ws": "wss://h"
+  },
+  {
+   "origin": "https://h",
+   "path": "HTTP://x",
+   "url": "https://h/HTTP://x",
+   "ws": "wss://h"
+  },
+  {
+   "origin": "https://h",
+   "path": "https://",
+   "url": "https://",
+   "ws": "wss://h"
+  },
+  {
+   "origin": "https://h",
+   "path": "/assets/tiled/png/src/a b.png",
+   "url": "https://h/assets/tiled/png/src/a b.png",
+   "ws": "wss://h"
+  },
+  {
+   "origin": "https://h",
+   "path": "/tv/uponu/3,4/abcdef",
+   "url": "https://h/tv/uponu/3,4/abcdef",
+   "ws": "wss://h"
+  },
+  {
+   "origin": "https://h",
+   "path": "/x?y=1#z",
+   "url": "https://h/x?y=1#z",
+   "ws": "wss://h"
+  },
+  {
+   "origin": "https://h",
+   "path": "//double",
+   "url": "https://h//double",
+   "ws": "wss://h"
+  },
+  {
+   "origin": "https://h",
+   "path": "ftp://x",
+   "url": "https://h/ftp://x",
+   "ws": "wss://h"
+  },
+  {
+   "origin": "http://h:2567",
+   "path": "/a",
+   "url": "http://h:2567/a",
+   "ws": "ws://h:2567"
+  },
+  {
+   "origin": "http://h:2567",
+   "path": "a",
+   "url": "http://h:2567/a",
+   "ws": "ws://h:2567"
+  },
+  {
+   "origin": "http://h:2567",
+   "path": "/",
+   "url": "http://h:2567/",
+   "ws": "ws://h:2567"
+  },
+  {
+   "origin": "http://h:2567",
+   "path": "",
+   "url": "http://h:2567/",
+   "ws": "ws://h:2567"
+  },
+  {
+   "origin": "http://h:2567",
+   "path": "https://other/x",
+   "url": "https://other/x",
+   "ws": "ws://h:2567"
+  },
+  {
+   "origin": "http://h:2567",
+   "path": "http://o/x",
+   "url": "http://o/x",
+   "ws": "ws://h:2567"
+  },
+  {
+   "origin": "http://h:2567",
+   "path": "HTTP://x",
+   "url": "http://h:2567/HTTP://x",
+   "ws": "ws://h:2567"
+  },
+  {
+   "origin": "http://h:2567",
+   "path": "https://",
+   "url": "https://",
+   "ws": "ws://h:2567"
+  },
+  {
+   "origin": "http://h:2567",
+   "path": "/assets/tiled/png/src/a b.png",
+   "url": "http://h:2567/assets/tiled/png/src/a b.png",
+   "ws": "ws://h:2567"
+  },
+  {
+   "origin": "http://h:2567",
+   "path": "/tv/uponu/3,4/abcdef",
+   "url": "http://h:2567/tv/uponu/3,4/abcdef",
+   "ws": "ws://h:2567"
+  },
+  {
+   "origin": "http://h:2567",
+   "path": "/x?y=1#z",
+   "url": "http://h:2567/x?y=1#z",
+   "ws": "ws://h:2567"
+  },
+  {
+   "origin": "http://h:2567",
+   "path": "//double",
+   "url": "http://h:2567//double",
+   "ws": "ws://h:2567"
+  },
+  {
+   "origin": "http://h:2567",
+   "path": "ftp://x",
+   "url": "http://h:2567/ftp://x",
+   "ws": "ws://h:2567"
+  },
+  {
+   "origin": "https://h.example:8443",
+   "path": "/a",
+   "url": "https://h.example:8443/a",
+   "ws": "wss://h.example:8443"
+  },
+  {
+   "origin": "https://h.example:8443",
+   "path": "a",
+   "url": "https://h.example:8443/a",
+   "ws": "wss://h.example:8443"
+  },
+  {
+   "origin": "https://h.example:8443",
+   "path": "/",
+   "url": "https://h.example:8443/",
+   "ws": "wss://h.example:8443"
+  },
+  {
+   "origin": "https://h.example:8443",
+   "path": "",
+   "url": "https://h.example:8443/",
+   "ws": "wss://h.example:8443"
+  },
+  {
+   "origin": "https://h.example:8443",
+   "path": "https://other/x",
+   "url": "https://other/x",
+   "ws": "wss://h.example:8443"
+  },
+  {
+   "origin": "https://h.example:8443",
+   "path": "http://o/x",
+   "url": "http://o/x",
+   "ws": "wss://h.example:8443"
+  },
+  {
+   "origin": "https://h.example:8443",
+   "path": "HTTP://x",
+   "url": "https://h.example:8443/HTTP://x",
+   "ws": "wss://h.example:8443"
+  },
+  {
+   "origin": "https://h.example:8443",
+   "path": "https://",
+   "url": "https://",
+   "ws": "wss://h.example:8443"
+  },
+  {
+   "origin": "https://h.example:8443",
+   "path": "/assets/tiled/png/src/a b.png",
+   "url": "https://h.example:8443/assets/tiled/png/src/a b.png",
+   "ws": "wss://h.example:8443"
+  },
+  {
+   "origin": "https://h.example:8443",
+   "path": "/tv/uponu/3,4/abcdef",
+   "url": "https://h.example:8443/tv/uponu/3,4/abcdef",
+   "ws": "wss://h.example:8443"
+  },
+  {
+   "origin": "https://h.example:8443",
+   "path": "/x?y=1#z",
+   "url": "https://h.example:8443/x?y=1#z",
+   "ws": "wss://h.example:8443"
+  },
+  {
+   "origin": "https://h.example:8443",
+   "path": "//double",
+   "url": "https://h.example:8443//double",
+   "ws": "wss://h.example:8443"
+  },
+  {
+   "origin": "https://h.example:8443",
+   "path": "ftp://x",
+   "url": "https://h.example:8443/ftp://x",
+   "ws": "wss://h.example:8443"
+  },
+  {
+   "origin": "http://[::1]:2567",
+   "path": "/a",
+   "url": "http://[::1]:2567/a",
+   "ws": "ws://[::1]:2567"
+  },
+  {
+   "origin": "http://[::1]:2567",
+   "path": "a",
+   "url": "http://[::1]:2567/a",
+   "ws": "ws://[::1]:2567"
+  },
+  {
+   "origin": "http://[::1]:2567",
+   "path": "/",
+   "url": "http://[::1]:2567/",
+   "ws": "ws://[::1]:2567"
+  },
+  {
+   "origin": "http://[::1]:2567",
+   "path": "",
+   "url": "http://[::1]:2567/",
+   "ws": "ws://[::1]:2567"
+  },
+  {
+   "origin": "http://[::1]:2567",
+   "path": "https://other/x",
+   "url": "https://other/x",
+   "ws": "ws://[::1]:2567"
+  },
+  {
+   "origin": "http://[::1]:2567",
+   "path": "http://o/x",
+   "url": "http://o/x",
+   "ws": "ws://[::1]:2567"
+  },
+  {
+   "origin": "http://[::1]:2567",
+   "path": "HTTP://x",
+   "url": "http://[::1]:2567/HTTP://x",
+   "ws": "ws://[::1]:2567"
+  },
+  {
+   "origin": "http://[::1]:2567",
+   "path": "https://",
+   "url": "https://",
+   "ws": "ws://[::1]:2567"
+  },
+  {
+   "origin": "http://[::1]:2567",
+   "path": "/assets/tiled/png/src/a b.png",
+   "url": "http://[::1]:2567/assets/tiled/png/src/a b.png",
+   "ws": "ws://[::1]:2567"
+  },
+  {
+   "origin": "http://[::1]:2567",
+   "path": "/tv/uponu/3,4/abcdef",
+   "url": "http://[::1]:2567/tv/uponu/3,4/abcdef",
+   "ws": "ws://[::1]:2567"
+  },
+  {
+   "origin": "http://[::1]:2567",
+   "path": "/x?y=1#z",
+   "url": "http://[::1]:2567/x?y=1#z",
+   "ws": "ws://[::1]:2567"
+  },
+  {
+   "origin": "http://[::1]:2567",
+   "path": "//double",
+   "url": "http://[::1]:2567//double",
+   "ws": "ws://[::1]:2567"
+  },
+  {
+   "origin": "http://[::1]:2567",
+   "path": "ftp://x",
+   "url": "http://[::1]:2567/ftp://x",
+   "ws": "ws://[::1]:2567"
+  }
+ ]
+}

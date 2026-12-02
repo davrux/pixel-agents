@@ -1,0 +1,23 @@
+[package]
+name = "pa-voice-ui"
+description = "Mumble panel and the shared audio settings panel"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pa-kit.workspace = true
+pa-mumble.workspace = true
+pa-audio.workspace = true
+pa-platform.workspace = true
+pa-text.workspace = true
+egui.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+egui_kittest.workspace = true

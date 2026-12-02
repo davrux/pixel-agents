@@ -1,0 +1,33 @@
+[
+ {
+  "method": "POST",
+  "url": "http://127.0.0.1:2700/matchmake/joinOrCreate/world",
+  "requestHeaders": {
+   "accept": "application/json",
+   "authorization": "Bearer <REDACTED>",
+   "content-type": "application/json"
+  },
+  "requestBody": {
+   "zone": "uponu"
+  },
+  "status": 200,
+  "responseHeaders": {
+   "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+   "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+   "access-control-allow-origin": "*",
+   "access-control-max-age": "2592000",
+   "connection": "keep-alive",
+   "content-length": "85",
+   "content-type": "application/json",
+   "date": "Fri, 27 Nov 2026 08:25:28 GMT",
+   "keep-alive": "timeout=5"
+  },
+  "responseBody": {
+   "name": "world",
+   "sessionId": "haNwH1mWH",
+   "roomId": "Igx6Y4-GR",
+   "processId": "SaPFQ1lwz"
+  },
+  "tMs": 9
+ }
+]

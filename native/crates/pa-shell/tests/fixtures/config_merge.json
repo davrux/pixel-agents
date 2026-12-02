@@ -1,0 +1,388 @@
+{
+ "source": "desktop/src/main.ts readConfig/writeConfig/mergeConfig",
+ "cases": [
+  {
+   "name": "empty file, set the server",
+   "initial": null,
+   "patches": [
+    {
+     "serverUrl": "https://x.example.com"
+    }
+   ],
+   "bytes": "{\"serverUrl\":\"https://x.example.com\"}",
+   "read": {
+    "serverUrl": "https://x.example.com"
+   }
+  },
+  {
+   "name": "server then close-to-tray",
+   "initial": null,
+   "patches": [
+    {
+     "serverUrl": "https://x"
+    },
+    {
+     "closeToTray": true
+    }
+   ],
+   "bytes": "{\"serverUrl\":\"https://x\",\"closeToTray\":true}",
+   "read": {
+    "serverUrl": "https://x",
+    "closeToTray": true
+   }
+  },
+  {
+   "name": "close-to-tray then server (order of first write kept)",
+   "initial": null,
+   "patches": [
+    {
+     "closeToTray": false
+    },
+    {
+     "serverUrl": "https://y"
+    }
+   ],
+   "bytes": "{\"closeToTray\":false,\"serverUrl\":\"https://y\"}",
+   "read": {
+    "serverUrl": "https://y",
+    "closeToTray": false
+   }
+  },
+  {
+   "name": "overwrite keeps position",
+   "initial": "{\"serverUrl\":\"https://a\",\"closeToTray\":true}",
+   "patches": [
+    {
+     "serverUrl": "https://b"
+    }
+   ],
+   "bytes": "{\"serverUrl\":\"https://b\",\"closeToTray\":true}",
+   "read": {
+    "serverUrl": "https://b",
+    "closeToTray": true
+   }
+  },
+  {
+   "name": "remove the server",
+   "initial": "{\"serverUrl\":\"https://a\",\"closeToTray\":true}",
+   "patches": [
+    {
+     "serverUrl": null
+    }
+   ],
+   "bytes": "{\"closeToTray\":true}",
+   "read": {
+    "closeToTray": true
+   }
+  },
+  {
+   "name": "remove a key that is not there",
+   "initial": "{\"closeToTray\":true}",
+   "patches": [
+    {
+     "serverUrl": null
+    }
+   ],
+   "bytes": "{\"closeToTray\":true}",
+   "read": {
+    "closeToTray": true
+   }
+  },
+  {
+   "name": "remove both",
+   "initial": "{\"serverUrl\":\"https://a\",\"closeToTray\":true}",
+   "patches": [
+    {
+     "serverUrl": null,
+     "closeToTray": null
+    }
+   ],
+   "bytes": "{}",
+   "read": {}
+  },
+  {
+   "name": "initial order differs from the code order",
+   "initial": "{\"closeToTray\":true,\"serverUrl\":\"https://a\"}",
+   "patches": [
+    {
+     "closeToTray": false
+    }
+   ],
+   "bytes": "{\"serverUrl\":\"https://a\",\"closeToTray\":false}",
+   "read": {
+    "serverUrl": "https://a",
+    "closeToTray": false
+   }
+  },
+  {
+   "name": "unknown key in the file is dropped on the next write",
+   "initial": "{\"serverUrl\":\"https://a\",\"theme\":\"dark\",\"closeToTray\":true}",
+   "patches": [
+    {
+     "closeToTray": false
+    }
+   ],
+   "bytes": "{\"serverUrl\":\"https://a\",\"closeToTray\":false}",
+   "read": {
+    "serverUrl": "https://a",
+    "closeToTray": false
+   }
+  },
+  {
+   "name": "unknown key in a patch is written",
+   "initial": "{\"serverUrl\":\"https://a\"}",
+   "patches": [
+    {
+     "theme": "dark"
+    }
+   ],
+   "bytes": "{\"serverUrl\":\"https://a\",\"theme\":\"dark\"}",
+   "read": {
+    "serverUrl": "https://a"
+   }
+  },
+  {
+   "name": "unknown key in a patch is dropped by the next write",
+   "initial": "{\"serverUrl\":\"https://a\"}",
+   "patches": [
+    {
+     "theme": "dark"
+    },
+    {
+     "closeToTray": true
+    }
+   ],
+   "bytes": "{\"serverUrl\":\"https://a\",\"closeToTray\":true}",
+   "read": {
+    "serverUrl": "https://a",
+    "closeToTray": true
+   }
+  },
+  {
+   "name": "corrupt prior content",
+   "initial": "{\"serverUrl\":",
+   "patches": [
+    {
+     "closeToTray": true
+    }
+   ],
+   "bytes": "{\"closeToTray\":true}",
+   "read": {
+    "closeToTray": true
+   }
+  },
+  {
+   "name": "prior content is an array",
+   "initial": "[1,2]",
+   "patches": [
+    {
+     "serverUrl": "https://a"
+    }
+   ],
+   "bytes": "{\"serverUrl\":\"https://a\"}",
+   "read": {
+    "serverUrl": "https://a"
+   }
+  },
+  {
+   "name": "prior content is null",
+   "initial": "null",
+   "patches": [
+    {
+     "serverUrl": "https://a"
+    }
+   ],
+   "bytes": "{\"serverUrl\":\"https://a\"}",
+   "read": {
+    "serverUrl": "https://a"
+   }
+  },
+  {
+   "name": "prior content is a string",
+   "initial": "\"hi\"",
+   "patches": [
+    {
+     "serverUrl": "https://a"
+    }
+   ],
+   "bytes": "{\"serverUrl\":\"https://a\"}",
+   "read": {
+    "serverUrl": "https://a"
+   }
+  },
+  {
+   "name": "bad field types are dropped independently",
+   "initial": "{\"serverUrl\":5,\"closeToTray\":true}",
+   "patches": [
+    {
+     "serverUrl": "https://a"
+    }
+   ],
+   "bytes": "{\"closeToTray\":true,\"serverUrl\":\"https://a\"}",
+   "read": {
+    "serverUrl": "https://a",
+    "closeToTray": true
+   }
+  },
+  {
+   "name": "bad boolean dropped, string kept",
+   "initial": "{\"serverUrl\":\"https://a\",\"closeToTray\":\"yes\"}",
+   "patches": [
+    {
+     "serverUrl": "https://b"
+    }
+   ],
+   "bytes": "{\"serverUrl\":\"https://b\"}",
+   "read": {
+    "serverUrl": "https://b"
+   }
+  },
+  {
+   "name": "special characters",
+   "initial": null,
+   "patches": [
+    {
+     "serverUrl": "https://é.example/ü?q=\"x\"&y=\\\n\t"
+    }
+   ],
+   "bytes": "{\"serverUrl\":\"https://é.example/ü?q=\\\"x\\\"&y=\\\\\\n\\t\"}",
+   "read": {
+    "serverUrl": "https://é.example/ü?q=\"x\"&y=\\\n\t"
+   }
+  },
+  {
+   "name": "unicode separators and emoji",
+   "initial": null,
+   "patches": [
+    {
+     "serverUrl": "a b c😀\u0001"
+    }
+   ],
+   "bytes": "{\"serverUrl\":\"a b c😀\\u0001\"}",
+   "read": {
+    "serverUrl": "a b c😀\u0001"
+   }
+  },
+  {
+   "name": "empty string is kept",
+   "initial": null,
+   "patches": [
+    {
+     "serverUrl": ""
+    }
+   ],
+   "bytes": "{\"serverUrl\":\"\"}",
+   "read": {
+    "serverUrl": ""
+   }
+  },
+  {
+   "name": "two concurrent writes lose nothing",
+   "initial": null,
+   "patches": [
+    {
+     "serverUrl": "https://a"
+    },
+    {
+     "closeToTray": true
+    }
+   ],
+   "concurrent": true,
+   "bytes": "{\"serverUrl\":\"https://a\",\"closeToTray\":true}",
+   "read": {
+    "serverUrl": "https://a",
+    "closeToTray": true
+   }
+  },
+  {
+   "name": "two concurrent writes of one key, the second wins",
+   "initial": "{\"closeToTray\":false}",
+   "patches": [
+    {
+     "closeToTray": true
+    },
+    {
+     "closeToTray": false
+    }
+   ],
+   "concurrent": true,
+   "bytes": "{\"closeToTray\":false}",
+   "read": {
+    "closeToTray": false
+   }
+  },
+  {
+   "name": "three writes in a row",
+   "initial": "{\"serverUrl\":\"https://a\"}",
+   "patches": [
+    {
+     "closeToTray": true
+    },
+    {
+     "serverUrl": null
+    },
+    {
+     "serverUrl": "https://c"
+    }
+   ],
+   "bytes": "{\"closeToTray\":true,\"serverUrl\":\"https://c\"}",
+   "read": {
+    "serverUrl": "https://c",
+    "closeToTray": true
+   }
+  }
+ ],
+ "reads": [
+  {
+   "initial": null,
+   "read": {}
+  },
+  {
+   "initial": "",
+   "read": {}
+  },
+  {
+   "initial": "{}",
+   "read": {}
+  },
+  {
+   "initial": "{\"serverUrl\":\"s\"}",
+   "read": {
+    "serverUrl": "s"
+   }
+  },
+  {
+   "initial": "{\"closeToTray\":false}",
+   "read": {
+    "closeToTray": false
+   }
+  },
+  {
+   "initial": "{\"closeToTray\":\"true\"}",
+   "read": {}
+  },
+  {
+   "initial": "[]",
+   "read": {}
+  },
+  {
+   "initial": "{\"serverUrl\":null}",
+   "read": {}
+  },
+  {
+   "initial": "not json",
+   "read": {}
+  },
+  {
+   "initial": "{\"serverUrl\":\"a\",\"closeToTray\":true,\"x\":1}",
+   "read": {
+    "serverUrl": "a",
+    "closeToTray": true
+   }
+  },
+  {
+   "initial": "﻿{\"serverUrl\":\"a\"}",
+   "read": {}
+  }
+ ]
+}

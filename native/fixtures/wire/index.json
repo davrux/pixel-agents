@@ -1,0 +1,13 @@
+{
+ "sessions": [
+  "join-uponu",
+  "join-raceway",
+  "join-monza",
+  "reconnect-attempt",
+  "rejoin-after-drop",
+  "error-no-token",
+  "error-bad-token",
+  "error-bad-seat"
+ ],
+ "msgpackr": "2.0.6"
+}

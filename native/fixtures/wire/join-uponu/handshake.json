@@ -1,0 +1,527 @@
+[
+ {
+  "id": 0,
+  "name": "_",
+  "fields": [
+   {
+    "index": 0,
+    "name": "characters"
+   },
+   {
+    "index": 1,
+    "name": "pets"
+   },
+   {
+    "index": 2,
+    "name": "karts"
+   },
+   {
+    "index": 3,
+    "type": "_",
+    "name": "race"
+   },
+   {
+    "index": 4,
+    "name": "furnitureOn"
+   },
+   {
+    "index": 5,
+    "name": "slicks"
+   },
+   {
+    "index": 6,
+    "name": "tvScreens"
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "name": "_",
+  "fields": [
+   {
+    "index": 0,
+    "type": "int32",
+    "name": "id"
+   },
+   {
+    "index": 1,
+    "type": "number",
+    "name": "x"
+   },
+   {
+    "index": 2,
+    "type": "number",
+    "name": "y"
+   },
+   {
+    "index": 3,
+    "type": "uint8",
+    "name": "dir"
+   },
+   {
+    "index": 4,
+    "type": "string",
+    "name": "state"
+   },
+   {
+    "index": 5,
+    "type": "uint8",
+    "name": "controller"
+   },
+   {
+    "index": 6,
+    "type": "string",
+    "name": "pose"
+   },
+   {
+    "index": 7,
+    "type": "string",
+    "name": "skin"
+   },
+   {
+    "index": 8,
+    "type": "boolean",
+    "name": "isActive"
+   },
+   {
+    "index": 9,
+    "type": "boolean",
+    "name": "reading"
+   },
+   {
+    "index": 10,
+    "type": "string",
+    "name": "bubble"
+   },
+   {
+    "index": 11,
+    "type": "number",
+    "name": "bubbleTimer"
+   },
+   {
+    "index": 12,
+    "type": "string",
+    "name": "matrixEffect"
+   },
+   {
+    "index": 13,
+    "type": "number",
+    "name": "matrixEffectTimer"
+   },
+   {
+    "index": 14,
+    "type": "string",
+    "name": "warpStyle"
+   },
+   {
+    "index": 15,
+    "type": "string",
+    "name": "helmet"
+   },
+   {
+    "index": 16,
+    "type": "boolean",
+    "name": "isSubagent"
+   },
+   {
+    "index": 17,
+    "type": "string",
+    "name": "folderName"
+   },
+   {
+    "index": 18,
+    "type": "string",
+    "name": "teamName"
+   },
+   {
+    "index": 19,
+    "type": "string",
+    "name": "agentName"
+   },
+   {
+    "index": 20,
+    "type": "boolean",
+    "name": "isTeamLead"
+   },
+   {
+    "index": 21,
+    "type": "string",
+    "name": "activity"
+   },
+   {
+    "index": 22,
+    "type": "uint32",
+    "name": "inputTokens"
+   },
+   {
+    "index": 23,
+    "type": "uint32",
+    "name": "outputTokens"
+   },
+   {
+    "index": 24,
+    "type": "boolean",
+    "name": "afk"
+   },
+   {
+    "index": 25,
+    "type": "string",
+    "name": "workStatus"
+   },
+   {
+    "index": 26,
+    "type": "string",
+    "name": "voiceChannel"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "name": "_",
+  "fields": [
+   {
+    "index": 0,
+    "type": "int32",
+    "name": "id"
+   },
+   {
+    "index": 1,
+    "type": "number",
+    "name": "x"
+   },
+   {
+    "index": 2,
+    "type": "number",
+    "name": "y"
+   },
+   {
+    "index": 3,
+    "type": "uint8",
+    "name": "dir"
+   },
+   {
+    "index": 4,
+    "type": "string",
+    "name": "state"
+   },
+   {
+    "index": 5,
+    "type": "uint8",
+    "name": "controller"
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "name": "_",
+  "fields": [
+   {
+    "index": 0,
+    "type": "int32",
+    "name": "id"
+   },
+   {
+    "index": 1,
+    "type": "number",
+    "name": "x"
+   },
+   {
+    "index": 2,
+    "type": "number",
+    "name": "y"
+   },
+   {
+    "index": 3,
+    "type": "uint8",
+    "name": "dir"
+   },
+   {
+    "index": 4,
+    "type": "string",
+    "name": "state"
+   },
+   {
+    "index": 5,
+    "type": "uint8",
+    "name": "controller"
+   },
+   {
+    "index": 6,
+    "type": "uint8",
+    "name": "kind"
+   },
+   {
+    "index": 7,
+    "type": "uint8",
+    "name": "variant"
+   },
+   {
+    "index": 8,
+    "type": "uint8",
+    "name": "frame"
+   },
+   {
+    "index": 9,
+    "type": "string",
+    "name": "effect"
+   },
+   {
+    "index": 10,
+    "type": "number",
+    "name": "effectTimer"
+   },
+   {
+    "index": 11,
+    "type": "uint16",
+    "name": "restLift"
+   },
+   {
+    "index": 12,
+    "type": "int32",
+    "name": "scufflePartnerId"
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "name": "_",
+  "fields": [
+   {
+    "index": 0,
+    "type": "int32",
+    "name": "id"
+   },
+   {
+    "index": 1,
+    "type": "number",
+    "name": "x"
+   },
+   {
+    "index": 2,
+    "type": "number",
+    "name": "y"
+   },
+   {
+    "index": 3,
+    "type": "uint8",
+    "name": "dir"
+   },
+   {
+    "index": 4,
+    "type": "string",
+    "name": "state"
+   },
+   {
+    "index": 5,
+    "type": "uint8",
+    "name": "controller"
+   },
+   {
+    "index": 6,
+    "type": "uint16",
+    "name": "heading"
+   },
+   {
+    "index": 7,
+    "type": "int32",
+    "name": "driverId"
+   },
+   {
+    "index": 8,
+    "type": "uint8",
+    "name": "lap"
+   },
+   {
+    "index": 9,
+    "type": "uint8",
+    "name": "gate"
+   },
+   {
+    "index": 10,
+    "type": "boolean",
+    "name": "finished"
+   },
+   {
+    "index": 11,
+    "type": "boolean",
+    "name": "sliding"
+   },
+   {
+    "index": 12,
+    "type": "uint8",
+    "name": "place"
+   },
+   {
+    "index": 13,
+    "type": "uint32",
+    "name": "lastLapMs"
+   },
+   {
+    "index": 14,
+    "type": "uint32",
+    "name": "bestLapMs"
+   },
+   {
+    "index": 15,
+    "type": "uint32",
+    "name": "totalMs"
+   },
+   {
+    "index": 16,
+    "type": "uint8",
+    "name": "art"
+   },
+   {
+    "index": 17,
+    "type": "uint16",
+    "name": "progress"
+   },
+   {
+    "index": 18,
+    "type": "boolean",
+    "name": "wrongWay"
+   },
+   {
+    "index": 19,
+    "type": "int16",
+    "name": "vx"
+   },
+   {
+    "index": 20,
+    "type": "int16",
+    "name": "vy"
+   },
+   {
+    "index": 21,
+    "type": "uint8",
+    "name": "item"
+   },
+   {
+    "index": 22,
+    "type": "uint8",
+    "name": "shieldTenths"
+   },
+   {
+    "index": 23,
+    "type": "boolean",
+    "name": "rescued"
+   },
+   {
+    "index": 24,
+    "type": "int32",
+    "name": "ownerId"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "name": "_",
+  "fields": [
+   {
+    "index": 0,
+    "type": "uint8",
+    "name": "phase"
+   },
+   {
+    "index": 1,
+    "type": "uint32",
+    "name": "timerMs"
+   },
+   {
+    "index": 2,
+    "type": "uint8",
+    "name": "laps"
+   },
+   {
+    "index": 3,
+    "type": "boolean",
+    "name": "sprint"
+   },
+   {
+    "index": 4,
+    "type": "uint8",
+    "name": "entries"
+   },
+   {
+    "index": 5,
+    "type": "boolean",
+    "name": "finalLap"
+   },
+   {
+    "index": 6,
+    "type": "uint32",
+    "name": "recordLapMs"
+   },
+   {
+    "index": 7,
+    "type": "uint32",
+    "name": "recordRaceMs"
+   },
+   {
+    "index": 8,
+    "type": "string",
+    "name": "recordLapBy"
+   },
+   {
+    "index": 9,
+    "type": "string",
+    "name": "recordRaceBy"
+   },
+   {
+    "index": 10,
+    "type": "uint8",
+    "name": "setupLaps"
+   },
+   {
+    "index": 11,
+    "type": "uint8",
+    "name": "setupBots"
+   },
+   {
+    "index": 12,
+    "type": "uint8",
+    "name": "setupCountdown"
+   },
+   {
+    "index": 13,
+    "type": "uint8",
+    "name": "setupDifficulty"
+   },
+   {
+    "index": 14,
+    "type": "uint8",
+    "name": "gridSlots"
+   },
+   {
+    "index": 15,
+    "type": "uint8",
+    "name": "setupGadgets"
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "name": "_",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "src"
+   },
+   {
+    "index": 1,
+    "type": "uint16",
+    "name": "frameW"
+   },
+   {
+    "index": 2,
+    "type": "uint16",
+    "name": "frameH"
+   },
+   {
+    "index": 3,
+    "name": "delays"
+   }
+  ]
+ }
+]

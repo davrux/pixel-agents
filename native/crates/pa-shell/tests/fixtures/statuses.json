@@ -1,0 +1,3412 @@
+{
+ "source": "desktop/src/timetracking/protocol.ts",
+ "status": [
+  {
+   "first": "COMING",
+   "last": "COMING",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "COMING",
+   "last": "COMING",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "COMING",
+   "last": "LEAVING",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "COMING",
+   "last": "LEAVING",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "COMING",
+   "last": "BREAK",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "COMING",
+   "last": "BREAK",
+   "running": false,
+   "status": "break"
+  },
+  {
+   "first": "COMING",
+   "last": "HOMEOFFICE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "COMING",
+   "last": "HOMEOFFICE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "COMING",
+   "last": "BUSINESS_TRIP",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "COMING",
+   "last": "BUSINESS_TRIP",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "COMING",
+   "last": "BUSINESS_DRIVE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "COMING",
+   "last": "BUSINESS_DRIVE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "COMING",
+   "last": "ON_COMPANY_GROUND",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "COMING",
+   "last": "ON_COMPANY_GROUND",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "COMING",
+   "last": "CUSTOM_TYPE_1",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "COMING",
+   "last": "CUSTOM_TYPE_1",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "COMING",
+   "last": "CUSTOM_TYPE_2",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "COMING",
+   "last": "CUSTOM_TYPE_2",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "COMING",
+   "last": "CUSTOM_TYPE_3",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "COMING",
+   "last": "CUSTOM_TYPE_3",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "COMING",
+   "last": null,
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "COMING",
+   "last": null,
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "COMING",
+   "last": "SOMETHING_ELSE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "COMING",
+   "last": "SOMETHING_ELSE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "COMING",
+   "last": "coming",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "COMING",
+   "last": "coming",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "LEAVING",
+   "last": "COMING",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "LEAVING",
+   "last": "COMING",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "LEAVING",
+   "last": "LEAVING",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "LEAVING",
+   "last": "LEAVING",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "LEAVING",
+   "last": "BREAK",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "LEAVING",
+   "last": "BREAK",
+   "running": false,
+   "status": "break"
+  },
+  {
+   "first": "LEAVING",
+   "last": "HOMEOFFICE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "LEAVING",
+   "last": "HOMEOFFICE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "LEAVING",
+   "last": "BUSINESS_TRIP",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "LEAVING",
+   "last": "BUSINESS_TRIP",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "LEAVING",
+   "last": "BUSINESS_DRIVE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "LEAVING",
+   "last": "BUSINESS_DRIVE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "LEAVING",
+   "last": "ON_COMPANY_GROUND",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "LEAVING",
+   "last": "ON_COMPANY_GROUND",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "LEAVING",
+   "last": "CUSTOM_TYPE_1",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "LEAVING",
+   "last": "CUSTOM_TYPE_1",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "LEAVING",
+   "last": "CUSTOM_TYPE_2",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "LEAVING",
+   "last": "CUSTOM_TYPE_2",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "LEAVING",
+   "last": "CUSTOM_TYPE_3",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "LEAVING",
+   "last": "CUSTOM_TYPE_3",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "LEAVING",
+   "last": null,
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "LEAVING",
+   "last": null,
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "LEAVING",
+   "last": "SOMETHING_ELSE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "LEAVING",
+   "last": "SOMETHING_ELSE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "LEAVING",
+   "last": "coming",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "LEAVING",
+   "last": "coming",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BREAK",
+   "last": "COMING",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "BREAK",
+   "last": "COMING",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BREAK",
+   "last": "LEAVING",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "BREAK",
+   "last": "LEAVING",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BREAK",
+   "last": "BREAK",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "BREAK",
+   "last": "BREAK",
+   "running": false,
+   "status": "break"
+  },
+  {
+   "first": "BREAK",
+   "last": "HOMEOFFICE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "BREAK",
+   "last": "HOMEOFFICE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BREAK",
+   "last": "BUSINESS_TRIP",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "BREAK",
+   "last": "BUSINESS_TRIP",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BREAK",
+   "last": "BUSINESS_DRIVE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "BREAK",
+   "last": "BUSINESS_DRIVE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BREAK",
+   "last": "ON_COMPANY_GROUND",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "BREAK",
+   "last": "ON_COMPANY_GROUND",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BREAK",
+   "last": "CUSTOM_TYPE_1",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "BREAK",
+   "last": "CUSTOM_TYPE_1",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BREAK",
+   "last": "CUSTOM_TYPE_2",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "BREAK",
+   "last": "CUSTOM_TYPE_2",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BREAK",
+   "last": "CUSTOM_TYPE_3",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "BREAK",
+   "last": "CUSTOM_TYPE_3",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BREAK",
+   "last": null,
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "BREAK",
+   "last": null,
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BREAK",
+   "last": "SOMETHING_ELSE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "BREAK",
+   "last": "SOMETHING_ELSE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BREAK",
+   "last": "coming",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "BREAK",
+   "last": "coming",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "HOMEOFFICE",
+   "last": "COMING",
+   "running": true,
+   "status": "homeoffice"
+  },
+  {
+   "first": "HOMEOFFICE",
+   "last": "COMING",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "HOMEOFFICE",
+   "last": "LEAVING",
+   "running": true,
+   "status": "homeoffice"
+  },
+  {
+   "first": "HOMEOFFICE",
+   "last": "LEAVING",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "HOMEOFFICE",
+   "last": "BREAK",
+   "running": true,
+   "status": "homeoffice"
+  },
+  {
+   "first": "HOMEOFFICE",
+   "last": "BREAK",
+   "running": false,
+   "status": "break"
+  },
+  {
+   "first": "HOMEOFFICE",
+   "last": "HOMEOFFICE",
+   "running": true,
+   "status": "homeoffice"
+  },
+  {
+   "first": "HOMEOFFICE",
+   "last": "HOMEOFFICE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "HOMEOFFICE",
+   "last": "BUSINESS_TRIP",
+   "running": true,
+   "status": "homeoffice"
+  },
+  {
+   "first": "HOMEOFFICE",
+   "last": "BUSINESS_TRIP",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "HOMEOFFICE",
+   "last": "BUSINESS_DRIVE",
+   "running": true,
+   "status": "homeoffice"
+  },
+  {
+   "first": "HOMEOFFICE",
+   "last": "BUSINESS_DRIVE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "HOMEOFFICE",
+   "last": "ON_COMPANY_GROUND",
+   "running": true,
+   "status": "homeoffice"
+  },
+  {
+   "first": "HOMEOFFICE",
+   "last": "ON_COMPANY_GROUND",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "HOMEOFFICE",
+   "last": "CUSTOM_TYPE_1",
+   "running": true,
+   "status": "homeoffice"
+  },
+  {
+   "first": "HOMEOFFICE",
+   "last": "CUSTOM_TYPE_1",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "HOMEOFFICE",
+   "last": "CUSTOM_TYPE_2",
+   "running": true,
+   "status": "homeoffice"
+  },
+  {
+   "first": "HOMEOFFICE",
+   "last": "CUSTOM_TYPE_2",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "HOMEOFFICE",
+   "last": "CUSTOM_TYPE_3",
+   "running": true,
+   "status": "homeoffice"
+  },
+  {
+   "first": "HOMEOFFICE",
+   "last": "CUSTOM_TYPE_3",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "HOMEOFFICE",
+   "last": null,
+   "running": true,
+   "status": "homeoffice"
+  },
+  {
+   "first": "HOMEOFFICE",
+   "last": null,
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "HOMEOFFICE",
+   "last": "SOMETHING_ELSE",
+   "running": true,
+   "status": "homeoffice"
+  },
+  {
+   "first": "HOMEOFFICE",
+   "last": "SOMETHING_ELSE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "HOMEOFFICE",
+   "last": "coming",
+   "running": true,
+   "status": "homeoffice"
+  },
+  {
+   "first": "HOMEOFFICE",
+   "last": "coming",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BUSINESS_TRIP",
+   "last": "COMING",
+   "running": true,
+   "status": "trip"
+  },
+  {
+   "first": "BUSINESS_TRIP",
+   "last": "COMING",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BUSINESS_TRIP",
+   "last": "LEAVING",
+   "running": true,
+   "status": "trip"
+  },
+  {
+   "first": "BUSINESS_TRIP",
+   "last": "LEAVING",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BUSINESS_TRIP",
+   "last": "BREAK",
+   "running": true,
+   "status": "trip"
+  },
+  {
+   "first": "BUSINESS_TRIP",
+   "last": "BREAK",
+   "running": false,
+   "status": "break"
+  },
+  {
+   "first": "BUSINESS_TRIP",
+   "last": "HOMEOFFICE",
+   "running": true,
+   "status": "trip"
+  },
+  {
+   "first": "BUSINESS_TRIP",
+   "last": "HOMEOFFICE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BUSINESS_TRIP",
+   "last": "BUSINESS_TRIP",
+   "running": true,
+   "status": "trip"
+  },
+  {
+   "first": "BUSINESS_TRIP",
+   "last": "BUSINESS_TRIP",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BUSINESS_TRIP",
+   "last": "BUSINESS_DRIVE",
+   "running": true,
+   "status": "trip"
+  },
+  {
+   "first": "BUSINESS_TRIP",
+   "last": "BUSINESS_DRIVE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BUSINESS_TRIP",
+   "last": "ON_COMPANY_GROUND",
+   "running": true,
+   "status": "trip"
+  },
+  {
+   "first": "BUSINESS_TRIP",
+   "last": "ON_COMPANY_GROUND",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BUSINESS_TRIP",
+   "last": "CUSTOM_TYPE_1",
+   "running": true,
+   "status": "trip"
+  },
+  {
+   "first": "BUSINESS_TRIP",
+   "last": "CUSTOM_TYPE_1",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BUSINESS_TRIP",
+   "last": "CUSTOM_TYPE_2",
+   "running": true,
+   "status": "trip"
+  },
+  {
+   "first": "BUSINESS_TRIP",
+   "last": "CUSTOM_TYPE_2",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BUSINESS_TRIP",
+   "last": "CUSTOM_TYPE_3",
+   "running": true,
+   "status": "trip"
+  },
+  {
+   "first": "BUSINESS_TRIP",
+   "last": "CUSTOM_TYPE_3",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BUSINESS_TRIP",
+   "last": null,
+   "running": true,
+   "status": "trip"
+  },
+  {
+   "first": "BUSINESS_TRIP",
+   "last": null,
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BUSINESS_TRIP",
+   "last": "SOMETHING_ELSE",
+   "running": true,
+   "status": "trip"
+  },
+  {
+   "first": "BUSINESS_TRIP",
+   "last": "SOMETHING_ELSE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BUSINESS_TRIP",
+   "last": "coming",
+   "running": true,
+   "status": "trip"
+  },
+  {
+   "first": "BUSINESS_TRIP",
+   "last": "coming",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BUSINESS_DRIVE",
+   "last": "COMING",
+   "running": true,
+   "status": "trip"
+  },
+  {
+   "first": "BUSINESS_DRIVE",
+   "last": "COMING",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BUSINESS_DRIVE",
+   "last": "LEAVING",
+   "running": true,
+   "status": "trip"
+  },
+  {
+   "first": "BUSINESS_DRIVE",
+   "last": "LEAVING",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BUSINESS_DRIVE",
+   "last": "BREAK",
+   "running": true,
+   "status": "trip"
+  },
+  {
+   "first": "BUSINESS_DRIVE",
+   "last": "BREAK",
+   "running": false,
+   "status": "break"
+  },
+  {
+   "first": "BUSINESS_DRIVE",
+   "last": "HOMEOFFICE",
+   "running": true,
+   "status": "trip"
+  },
+  {
+   "first": "BUSINESS_DRIVE",
+   "last": "HOMEOFFICE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BUSINESS_DRIVE",
+   "last": "BUSINESS_TRIP",
+   "running": true,
+   "status": "trip"
+  },
+  {
+   "first": "BUSINESS_DRIVE",
+   "last": "BUSINESS_TRIP",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BUSINESS_DRIVE",
+   "last": "BUSINESS_DRIVE",
+   "running": true,
+   "status": "trip"
+  },
+  {
+   "first": "BUSINESS_DRIVE",
+   "last": "BUSINESS_DRIVE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BUSINESS_DRIVE",
+   "last": "ON_COMPANY_GROUND",
+   "running": true,
+   "status": "trip"
+  },
+  {
+   "first": "BUSINESS_DRIVE",
+   "last": "ON_COMPANY_GROUND",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BUSINESS_DRIVE",
+   "last": "CUSTOM_TYPE_1",
+   "running": true,
+   "status": "trip"
+  },
+  {
+   "first": "BUSINESS_DRIVE",
+   "last": "CUSTOM_TYPE_1",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BUSINESS_DRIVE",
+   "last": "CUSTOM_TYPE_2",
+   "running": true,
+   "status": "trip"
+  },
+  {
+   "first": "BUSINESS_DRIVE",
+   "last": "CUSTOM_TYPE_2",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BUSINESS_DRIVE",
+   "last": "CUSTOM_TYPE_3",
+   "running": true,
+   "status": "trip"
+  },
+  {
+   "first": "BUSINESS_DRIVE",
+   "last": "CUSTOM_TYPE_3",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BUSINESS_DRIVE",
+   "last": null,
+   "running": true,
+   "status": "trip"
+  },
+  {
+   "first": "BUSINESS_DRIVE",
+   "last": null,
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BUSINESS_DRIVE",
+   "last": "SOMETHING_ELSE",
+   "running": true,
+   "status": "trip"
+  },
+  {
+   "first": "BUSINESS_DRIVE",
+   "last": "SOMETHING_ELSE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "BUSINESS_DRIVE",
+   "last": "coming",
+   "running": true,
+   "status": "trip"
+  },
+  {
+   "first": "BUSINESS_DRIVE",
+   "last": "coming",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "ON_COMPANY_GROUND",
+   "last": "COMING",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "ON_COMPANY_GROUND",
+   "last": "COMING",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "ON_COMPANY_GROUND",
+   "last": "LEAVING",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "ON_COMPANY_GROUND",
+   "last": "LEAVING",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "ON_COMPANY_GROUND",
+   "last": "BREAK",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "ON_COMPANY_GROUND",
+   "last": "BREAK",
+   "running": false,
+   "status": "break"
+  },
+  {
+   "first": "ON_COMPANY_GROUND",
+   "last": "HOMEOFFICE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "ON_COMPANY_GROUND",
+   "last": "HOMEOFFICE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "ON_COMPANY_GROUND",
+   "last": "BUSINESS_TRIP",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "ON_COMPANY_GROUND",
+   "last": "BUSINESS_TRIP",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "ON_COMPANY_GROUND",
+   "last": "BUSINESS_DRIVE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "ON_COMPANY_GROUND",
+   "last": "BUSINESS_DRIVE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "ON_COMPANY_GROUND",
+   "last": "ON_COMPANY_GROUND",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "ON_COMPANY_GROUND",
+   "last": "ON_COMPANY_GROUND",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "ON_COMPANY_GROUND",
+   "last": "CUSTOM_TYPE_1",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "ON_COMPANY_GROUND",
+   "last": "CUSTOM_TYPE_1",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "ON_COMPANY_GROUND",
+   "last": "CUSTOM_TYPE_2",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "ON_COMPANY_GROUND",
+   "last": "CUSTOM_TYPE_2",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "ON_COMPANY_GROUND",
+   "last": "CUSTOM_TYPE_3",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "ON_COMPANY_GROUND",
+   "last": "CUSTOM_TYPE_3",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "ON_COMPANY_GROUND",
+   "last": null,
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "ON_COMPANY_GROUND",
+   "last": null,
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "ON_COMPANY_GROUND",
+   "last": "SOMETHING_ELSE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "ON_COMPANY_GROUND",
+   "last": "SOMETHING_ELSE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "ON_COMPANY_GROUND",
+   "last": "coming",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "ON_COMPANY_GROUND",
+   "last": "coming",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_1",
+   "last": "COMING",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_1",
+   "last": "COMING",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_1",
+   "last": "LEAVING",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_1",
+   "last": "LEAVING",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_1",
+   "last": "BREAK",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_1",
+   "last": "BREAK",
+   "running": false,
+   "status": "break"
+  },
+  {
+   "first": "CUSTOM_TYPE_1",
+   "last": "HOMEOFFICE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_1",
+   "last": "HOMEOFFICE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_1",
+   "last": "BUSINESS_TRIP",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_1",
+   "last": "BUSINESS_TRIP",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_1",
+   "last": "BUSINESS_DRIVE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_1",
+   "last": "BUSINESS_DRIVE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_1",
+   "last": "ON_COMPANY_GROUND",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_1",
+   "last": "ON_COMPANY_GROUND",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_1",
+   "last": "CUSTOM_TYPE_1",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_1",
+   "last": "CUSTOM_TYPE_1",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_1",
+   "last": "CUSTOM_TYPE_2",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_1",
+   "last": "CUSTOM_TYPE_2",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_1",
+   "last": "CUSTOM_TYPE_3",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_1",
+   "last": "CUSTOM_TYPE_3",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_1",
+   "last": null,
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_1",
+   "last": null,
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_1",
+   "last": "SOMETHING_ELSE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_1",
+   "last": "SOMETHING_ELSE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_1",
+   "last": "coming",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_1",
+   "last": "coming",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_2",
+   "last": "COMING",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_2",
+   "last": "COMING",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_2",
+   "last": "LEAVING",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_2",
+   "last": "LEAVING",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_2",
+   "last": "BREAK",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_2",
+   "last": "BREAK",
+   "running": false,
+   "status": "break"
+  },
+  {
+   "first": "CUSTOM_TYPE_2",
+   "last": "HOMEOFFICE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_2",
+   "last": "HOMEOFFICE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_2",
+   "last": "BUSINESS_TRIP",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_2",
+   "last": "BUSINESS_TRIP",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_2",
+   "last": "BUSINESS_DRIVE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_2",
+   "last": "BUSINESS_DRIVE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_2",
+   "last": "ON_COMPANY_GROUND",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_2",
+   "last": "ON_COMPANY_GROUND",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_2",
+   "last": "CUSTOM_TYPE_1",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_2",
+   "last": "CUSTOM_TYPE_1",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_2",
+   "last": "CUSTOM_TYPE_2",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_2",
+   "last": "CUSTOM_TYPE_2",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_2",
+   "last": "CUSTOM_TYPE_3",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_2",
+   "last": "CUSTOM_TYPE_3",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_2",
+   "last": null,
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_2",
+   "last": null,
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_2",
+   "last": "SOMETHING_ELSE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_2",
+   "last": "SOMETHING_ELSE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_2",
+   "last": "coming",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_2",
+   "last": "coming",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_3",
+   "last": "COMING",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_3",
+   "last": "COMING",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_3",
+   "last": "LEAVING",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_3",
+   "last": "LEAVING",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_3",
+   "last": "BREAK",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_3",
+   "last": "BREAK",
+   "running": false,
+   "status": "break"
+  },
+  {
+   "first": "CUSTOM_TYPE_3",
+   "last": "HOMEOFFICE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_3",
+   "last": "HOMEOFFICE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_3",
+   "last": "BUSINESS_TRIP",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_3",
+   "last": "BUSINESS_TRIP",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_3",
+   "last": "BUSINESS_DRIVE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_3",
+   "last": "BUSINESS_DRIVE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_3",
+   "last": "ON_COMPANY_GROUND",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_3",
+   "last": "ON_COMPANY_GROUND",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_3",
+   "last": "CUSTOM_TYPE_1",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_3",
+   "last": "CUSTOM_TYPE_1",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_3",
+   "last": "CUSTOM_TYPE_2",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_3",
+   "last": "CUSTOM_TYPE_2",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_3",
+   "last": "CUSTOM_TYPE_3",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_3",
+   "last": "CUSTOM_TYPE_3",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_3",
+   "last": null,
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_3",
+   "last": null,
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_3",
+   "last": "SOMETHING_ELSE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_3",
+   "last": "SOMETHING_ELSE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "CUSTOM_TYPE_3",
+   "last": "coming",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "CUSTOM_TYPE_3",
+   "last": "coming",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": null,
+   "last": "COMING",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": null,
+   "last": "COMING",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": null,
+   "last": "LEAVING",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": null,
+   "last": "LEAVING",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": null,
+   "last": "BREAK",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": null,
+   "last": "BREAK",
+   "running": false,
+   "status": "break"
+  },
+  {
+   "first": null,
+   "last": "HOMEOFFICE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": null,
+   "last": "HOMEOFFICE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": null,
+   "last": "BUSINESS_TRIP",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": null,
+   "last": "BUSINESS_TRIP",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": null,
+   "last": "BUSINESS_DRIVE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": null,
+   "last": "BUSINESS_DRIVE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": null,
+   "last": "ON_COMPANY_GROUND",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": null,
+   "last": "ON_COMPANY_GROUND",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": null,
+   "last": "CUSTOM_TYPE_1",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": null,
+   "last": "CUSTOM_TYPE_1",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": null,
+   "last": "CUSTOM_TYPE_2",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": null,
+   "last": "CUSTOM_TYPE_2",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": null,
+   "last": "CUSTOM_TYPE_3",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": null,
+   "last": "CUSTOM_TYPE_3",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": null,
+   "last": null,
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": null,
+   "last": null,
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": null,
+   "last": "SOMETHING_ELSE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": null,
+   "last": "SOMETHING_ELSE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": null,
+   "last": "coming",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": null,
+   "last": "coming",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "SOMETHING_ELSE",
+   "last": "COMING",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "SOMETHING_ELSE",
+   "last": "COMING",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "SOMETHING_ELSE",
+   "last": "LEAVING",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "SOMETHING_ELSE",
+   "last": "LEAVING",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "SOMETHING_ELSE",
+   "last": "BREAK",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "SOMETHING_ELSE",
+   "last": "BREAK",
+   "running": false,
+   "status": "break"
+  },
+  {
+   "first": "SOMETHING_ELSE",
+   "last": "HOMEOFFICE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "SOMETHING_ELSE",
+   "last": "HOMEOFFICE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "SOMETHING_ELSE",
+   "last": "BUSINESS_TRIP",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "SOMETHING_ELSE",
+   "last": "BUSINESS_TRIP",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "SOMETHING_ELSE",
+   "last": "BUSINESS_DRIVE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "SOMETHING_ELSE",
+   "last": "BUSINESS_DRIVE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "SOMETHING_ELSE",
+   "last": "ON_COMPANY_GROUND",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "SOMETHING_ELSE",
+   "last": "ON_COMPANY_GROUND",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "SOMETHING_ELSE",
+   "last": "CUSTOM_TYPE_1",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "SOMETHING_ELSE",
+   "last": "CUSTOM_TYPE_1",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "SOMETHING_ELSE",
+   "last": "CUSTOM_TYPE_2",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "SOMETHING_ELSE",
+   "last": "CUSTOM_TYPE_2",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "SOMETHING_ELSE",
+   "last": "CUSTOM_TYPE_3",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "SOMETHING_ELSE",
+   "last": "CUSTOM_TYPE_3",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "SOMETHING_ELSE",
+   "last": null,
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "SOMETHING_ELSE",
+   "last": null,
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "SOMETHING_ELSE",
+   "last": "SOMETHING_ELSE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "SOMETHING_ELSE",
+   "last": "SOMETHING_ELSE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "SOMETHING_ELSE",
+   "last": "coming",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "SOMETHING_ELSE",
+   "last": "coming",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "coming",
+   "last": "COMING",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "coming",
+   "last": "COMING",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "coming",
+   "last": "LEAVING",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "coming",
+   "last": "LEAVING",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "coming",
+   "last": "BREAK",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "coming",
+   "last": "BREAK",
+   "running": false,
+   "status": "break"
+  },
+  {
+   "first": "coming",
+   "last": "HOMEOFFICE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "coming",
+   "last": "HOMEOFFICE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "coming",
+   "last": "BUSINESS_TRIP",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "coming",
+   "last": "BUSINESS_TRIP",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "coming",
+   "last": "BUSINESS_DRIVE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "coming",
+   "last": "BUSINESS_DRIVE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "coming",
+   "last": "ON_COMPANY_GROUND",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "coming",
+   "last": "ON_COMPANY_GROUND",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "coming",
+   "last": "CUSTOM_TYPE_1",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "coming",
+   "last": "CUSTOM_TYPE_1",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "coming",
+   "last": "CUSTOM_TYPE_2",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "coming",
+   "last": "CUSTOM_TYPE_2",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "coming",
+   "last": "CUSTOM_TYPE_3",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "coming",
+   "last": "CUSTOM_TYPE_3",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "coming",
+   "last": null,
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "coming",
+   "last": null,
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "coming",
+   "last": "SOMETHING_ELSE",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "coming",
+   "last": "SOMETHING_ELSE",
+   "running": false,
+   "status": "away"
+  },
+  {
+   "first": "coming",
+   "last": "coming",
+   "running": true,
+   "status": "working"
+  },
+  {
+   "first": "coming",
+   "last": "coming",
+   "running": false,
+   "status": "away"
+  }
+ ],
+ "booking": [
+  {
+   "action": "start",
+   "allowed": [],
+   "result": null
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": {
+    "bookingType": "COMING",
+    "bookingDirection": "BEGINNING"
+   }
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "LEAVING",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": {
+    "bookingType": "LEAVING",
+    "bookingDirection": "BEGINNING"
+   }
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "LEAVING",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": {
+    "bookingType": "BREAK",
+    "bookingDirection": "BEGINNING"
+   }
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "HOMEOFFICE",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": {
+    "bookingType": "HOMEOFFICE",
+    "bookingDirection": "BEGINNING"
+   }
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "HOMEOFFICE",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "BUSINESS_TRIP",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": {
+    "bookingType": "BUSINESS_TRIP",
+    "bookingDirection": "BEGINNING"
+   }
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "BUSINESS_TRIP",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "BUSINESS_DRIVE",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": {
+    "bookingType": "BUSINESS_DRIVE",
+    "bookingDirection": "BEGINNING"
+   }
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "BUSINESS_DRIVE",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "ON_COMPANY_GROUND",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": {
+    "bookingType": "ON_COMPANY_GROUND",
+    "bookingDirection": "BEGINNING"
+   }
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "ON_COMPANY_GROUND",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "CUSTOM_TYPE_1",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": {
+    "bookingType": "CUSTOM_TYPE_1",
+    "bookingDirection": "BEGINNING"
+   }
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "CUSTOM_TYPE_1",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "CUSTOM_TYPE_2",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": {
+    "bookingType": "CUSTOM_TYPE_2",
+    "bookingDirection": "BEGINNING"
+   }
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "CUSTOM_TYPE_2",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "CUSTOM_TYPE_3",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": {
+    "bookingType": "CUSTOM_TYPE_3",
+    "bookingDirection": "BEGINNING"
+   }
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "CUSTOM_TYPE_3",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "BEGINNING"
+    },
+    {
+     "bookingType": "HOMEOFFICE",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": {
+    "bookingType": "COMING",
+    "bookingDirection": "BEGINNING"
+   }
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "HOMEOFFICE",
+     "bookingDirection": "BEGINNING"
+    },
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": {
+    "bookingType": "COMING",
+    "bookingDirection": "BEGINNING"
+   }
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "LEAVING",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "LEAVING",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "BUSINESS_TRIP",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "BUSINESS_TRIP",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "BUSINESS_TRIP",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "BEGINNING"
+    },
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": {
+    "bookingType": "COMING",
+    "bookingDirection": "BEGINNING"
+   }
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "X",
+     "bookingDirection": "BEGINNING"
+    },
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": {
+    "bookingType": "COMING",
+    "bookingDirection": "BEGINNING"
+   }
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "LEAVING",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": {
+    "bookingType": "LEAVING",
+    "bookingDirection": "BEGINNING"
+   }
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "BEGINNING"
+    },
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "BREAK",
+    "bookingDirection": "BEGINNING"
+   }
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "BEGINNING"
+    },
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "LEAVING",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "COMING",
+    "bookingDirection": "BEGINNING"
+   }
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "CUSTOM_TYPE_1",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "CUSTOM_TYPE_2",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "start",
+   "allowed": [
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "CUSTOM_TYPE_1",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "LEAVING",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "LEAVING",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "LEAVING",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "BREAK",
+    "bookingDirection": "ENDING"
+   }
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "HOMEOFFICE",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "HOMEOFFICE",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "BUSINESS_TRIP",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "BUSINESS_TRIP",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "BUSINESS_DRIVE",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "BUSINESS_DRIVE",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "ON_COMPANY_GROUND",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "ON_COMPANY_GROUND",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "CUSTOM_TYPE_1",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "CUSTOM_TYPE_1",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "CUSTOM_TYPE_2",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "CUSTOM_TYPE_2",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "CUSTOM_TYPE_3",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "CUSTOM_TYPE_3",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "BEGINNING"
+    },
+    {
+     "bookingType": "HOMEOFFICE",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "HOMEOFFICE",
+     "bookingDirection": "BEGINNING"
+    },
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "LEAVING",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "BREAK",
+    "bookingDirection": "ENDING"
+   }
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "LEAVING",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "BREAK",
+    "bookingDirection": "ENDING"
+   }
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "BREAK",
+    "bookingDirection": "ENDING"
+   }
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "BUSINESS_TRIP",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "BUSINESS_TRIP",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "BREAK",
+    "bookingDirection": "ENDING"
+   }
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "BUSINESS_TRIP",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "BREAK",
+    "bookingDirection": "ENDING"
+   }
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "BEGINNING"
+    },
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "X",
+     "bookingDirection": "BEGINNING"
+    },
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "LEAVING",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "BEGINNING"
+    },
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "BREAK",
+    "bookingDirection": "ENDING"
+   }
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "BEGINNING"
+    },
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "LEAVING",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "BREAK",
+    "bookingDirection": "ENDING"
+   }
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "CUSTOM_TYPE_1",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "CUSTOM_TYPE_2",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "pause",
+   "allowed": [
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "CUSTOM_TYPE_1",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "LEAVING",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "BREAK",
+    "bookingDirection": "ENDING"
+   }
+  },
+  {
+   "action": "end",
+   "allowed": [],
+   "result": null
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "COMING",
+    "bookingDirection": "ENDING"
+   }
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "LEAVING",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "LEAVING",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "LEAVING",
+    "bookingDirection": "ENDING"
+   }
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "HOMEOFFICE",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "HOMEOFFICE",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "HOMEOFFICE",
+    "bookingDirection": "ENDING"
+   }
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "BUSINESS_TRIP",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "BUSINESS_TRIP",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "BUSINESS_TRIP",
+    "bookingDirection": "ENDING"
+   }
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "BUSINESS_DRIVE",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "BUSINESS_DRIVE",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "BUSINESS_DRIVE",
+    "bookingDirection": "ENDING"
+   }
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "ON_COMPANY_GROUND",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "ON_COMPANY_GROUND",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "ON_COMPANY_GROUND",
+    "bookingDirection": "ENDING"
+   }
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "CUSTOM_TYPE_1",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "CUSTOM_TYPE_1",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "CUSTOM_TYPE_1",
+    "bookingDirection": "ENDING"
+   }
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "CUSTOM_TYPE_2",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "CUSTOM_TYPE_2",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "CUSTOM_TYPE_2",
+    "bookingDirection": "ENDING"
+   }
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "CUSTOM_TYPE_3",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "CUSTOM_TYPE_3",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "CUSTOM_TYPE_3",
+    "bookingDirection": "ENDING"
+   }
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "BEGINNING"
+    },
+    {
+     "bookingType": "HOMEOFFICE",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "HOMEOFFICE",
+     "bookingDirection": "BEGINNING"
+    },
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "LEAVING",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "LEAVING",
+    "bookingDirection": "ENDING"
+   }
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "LEAVING",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "LEAVING",
+    "bookingDirection": "ENDING"
+   }
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "BUSINESS_TRIP",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "BUSINESS_TRIP",
+    "bookingDirection": "ENDING"
+   }
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "BUSINESS_TRIP",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "BUSINESS_TRIP",
+    "bookingDirection": "ENDING"
+   }
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "BUSINESS_TRIP",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "BUSINESS_TRIP",
+    "bookingDirection": "ENDING"
+   }
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "BEGINNING"
+    },
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "X",
+     "bookingDirection": "BEGINNING"
+    },
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "LEAVING",
+     "bookingDirection": "BEGINNING"
+    }
+   ],
+   "result": {
+    "bookingType": "COMING",
+    "bookingDirection": "ENDING"
+   }
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "BEGINNING"
+    },
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": null
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "COMING",
+     "bookingDirection": "BEGINNING"
+    },
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "LEAVING",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "LEAVING",
+    "bookingDirection": "ENDING"
+   }
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "CUSTOM_TYPE_1",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "CUSTOM_TYPE_2",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "CUSTOM_TYPE_1",
+    "bookingDirection": "ENDING"
+   }
+  },
+  {
+   "action": "end",
+   "allowed": [
+    {
+     "bookingType": "BREAK",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "CUSTOM_TYPE_1",
+     "bookingDirection": "ENDING"
+    },
+    {
+     "bookingType": "LEAVING",
+     "bookingDirection": "ENDING"
+    }
+   ],
+   "result": {
+    "bookingType": "LEAVING",
+    "bookingDirection": "ENDING"
+   }
+  }
+ ]
+}

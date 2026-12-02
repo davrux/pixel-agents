@@ -1,0 +1,368 @@
+{
+ "source": "client/src/matrix/session.ts describeError, types.ts MatrixError.from",
+ "rows": [
+  {
+   "make": {
+    "kind": "matrix",
+    "status": 0,
+    "errcode": "M_NETWORK",
+    "message": "Failed to fetch",
+    "softLogout": false
+   },
+   "host": "hs.example",
+   "output": "Could not reach `hs.example`. Check the address — the homeserver may also be refusing requests from this app (CORS)."
+  },
+  {
+   "make": {
+    "kind": "matrix",
+    "status": 0,
+    "errcode": "",
+    "message": "That message is no longer loaded.",
+    "softLogout": false
+   },
+   "host": "hs.example",
+   "output": "Could not reach `hs.example`. Check the address — the homeserver may also be refusing requests from this app (CORS)."
+  },
+  {
+   "make": {
+    "kind": "matrix",
+    "status": 0,
+    "errcode": "",
+    "message": "Cancelled.",
+    "softLogout": false
+   },
+   "host": "hs.example",
+   "output": "Could not reach `hs.example`. Check the address — the homeserver may also be refusing requests from this app (CORS)."
+  },
+  {
+   "make": {
+    "kind": "matrix",
+    "status": 0,
+    "errcode": "M_ABORTED",
+    "message": "Aborted.",
+    "softLogout": false
+   },
+   "host": "hs.example",
+   "output": "Could not reach `hs.example`. Check the address — the homeserver may also be refusing requests from this app (CORS)."
+  },
+  {
+   "make": {
+    "kind": "matrix",
+    "status": 0,
+    "errcode": "M_BAD_INPUT",
+    "message": "bad",
+    "softLogout": false
+   },
+   "host": "hs.example",
+   "output": "Could not reach `hs.example`. Check the address — the homeserver may also be refusing requests from this app (CORS)."
+  },
+  {
+   "make": {
+    "kind": "matrix",
+    "status": 0,
+    "errcode": "",
+    "message": "",
+    "softLogout": false
+   },
+   "host": "hs.example",
+   "output": "Could not reach `hs.example`. Check the address — the homeserver may also be refusing requests from this app (CORS)."
+  },
+  {
+   "make": {
+    "kind": "matrix",
+    "status": 0,
+    "errcode": "M_FORBIDDEN",
+    "message": "x",
+    "softLogout": false
+   },
+   "host": "hs.example",
+   "output": "Could not reach `hs.example`. Check the address — the homeserver may also be refusing requests from this app (CORS)."
+  },
+  {
+   "make": {
+    "kind": "matrix",
+    "status": 403,
+    "errcode": "M_FORBIDDEN",
+    "message": "You are not allowed",
+    "softLogout": false
+   },
+   "host": "hs.example",
+   "output": "Wrong user name or password."
+  },
+  {
+   "make": {
+    "kind": "matrix",
+    "status": 403,
+    "errcode": "M_FORBIDDEN",
+    "message": "",
+    "softLogout": false
+   },
+   "host": "hs.example",
+   "output": "Wrong user name or password."
+  },
+  {
+   "make": {
+    "kind": "matrix",
+    "status": 401,
+    "errcode": "M_FORBIDDEN",
+    "message": "Invalid password",
+    "softLogout": false
+   },
+   "host": "hs.example",
+   "output": "Wrong user name or password."
+  },
+  {
+   "make": {
+    "kind": "matrix",
+    "status": 429,
+    "errcode": "M_LIMIT_EXCEEDED",
+    "message": "Too many requests",
+    "softLogout": false
+   },
+   "host": "hs.example",
+   "output": "Too many attempts — try again in a moment."
+  },
+  {
+   "make": {
+    "kind": "matrix",
+    "status": 429,
+    "errcode": "M_LIMIT_EXCEEDED",
+    "message": "",
+    "softLogout": false
+   },
+   "host": "hs.example",
+   "output": "Too many attempts — try again in a moment."
+  },
+  {
+   "make": {
+    "kind": "matrix",
+    "status": 401,
+    "errcode": "M_UNKNOWN_TOKEN",
+    "message": "Unknown token",
+    "softLogout": false
+   },
+   "host": "hs.example",
+   "output": "Your Matrix session expired — sign in again."
+  },
+  {
+   "make": {
+    "kind": "matrix",
+    "status": 401,
+    "errcode": "M_UNKNOWN_TOKEN",
+    "message": "Soft",
+    "softLogout": true
+   },
+   "host": "hs.example",
+   "output": "Your Matrix session expired — sign in again."
+  },
+  {
+   "make": {
+    "kind": "matrix",
+    "status": 401,
+    "errcode": "",
+    "message": "Anything",
+    "softLogout": true
+   },
+   "host": "hs.example",
+   "output": "Your Matrix session expired — sign in again."
+  },
+  {
+   "make": {
+    "kind": "matrix",
+    "status": 500,
+    "errcode": "",
+    "message": "Internal Server Error",
+    "softLogout": false
+   },
+   "host": "hs.example",
+   "output": "Internal Server Error"
+  },
+  {
+   "make": {
+    "kind": "matrix",
+    "status": 500,
+    "errcode": "",
+    "message": "",
+    "softLogout": false
+   },
+   "host": "hs.example",
+   "output": "Something went wrong talking to the homeserver."
+  },
+  {
+   "make": {
+    "kind": "matrix",
+    "status": 404,
+    "errcode": "M_NOT_FOUND",
+    "message": "Room not found",
+    "softLogout": false
+   },
+   "host": "hs.example",
+   "output": "Room not found"
+  },
+  {
+   "make": {
+    "kind": "matrix",
+    "status": 400,
+    "errcode": "M_BAD_JSON",
+    "message": "Bad JSON",
+    "softLogout": false
+   },
+   "host": "hs.example",
+   "output": "Bad JSON"
+  },
+  {
+   "make": {
+    "kind": "matrix",
+    "status": 502,
+    "errcode": "",
+    "message": "Bad Gateway",
+    "softLogout": false
+   },
+   "host": "hs.example",
+   "output": "Bad Gateway"
+  },
+  {
+   "make": {
+    "kind": "matrix",
+    "status": 400,
+    "errcode": "M_USER_IN_USE",
+    "message": "User ID already taken",
+    "softLogout": false
+   },
+   "host": "hs.example",
+   "output": "User ID already taken"
+  },
+  {
+   "make": {
+    "kind": "matrix",
+    "status": 403,
+    "errcode": "M_FORBIDDEN",
+    "message": "Wrong",
+    "softLogout": true
+   },
+   "host": "hs.example",
+   "output": "Wrong user name or password."
+  },
+  {
+   "make": {
+    "kind": "plainError",
+    "message": "boom"
+   },
+   "host": "hs.example",
+   "output": "Could not reach `hs.example`. Check the address — the homeserver may also be refusing requests from this app (CORS)."
+  },
+  {
+   "make": {
+    "kind": "plainError",
+    "message": ""
+   },
+   "host": "hs.example",
+   "output": "Could not reach `hs.example`. Check the address — the homeserver may also be refusing requests from this app (CORS)."
+  },
+  {
+   "make": {
+    "kind": "notAnError"
+   },
+   "host": "hs.example",
+   "output": "Could not reach `hs.example`. Check the address — the homeserver may also be refusing requests from this app (CORS)."
+  },
+  {
+   "make": {
+    "kind": "abort"
+   },
+   "host": "hs.example",
+   "output": "Could not reach `hs.example`. Check the address — the homeserver may also be refusing requests from this app (CORS)."
+  },
+  {
+   "make": {
+    "kind": "connection",
+    "message": "ECONNREFUSED"
+   },
+   "host": "hs.example",
+   "output": "Could not reach `hs.example`. Check the address — the homeserver may also be refusing requests from this app (CORS)."
+  },
+  {
+   "make": {
+    "kind": "sdk",
+    "httpStatus": 403,
+    "errcode": "M_FORBIDDEN",
+    "data": {
+     "error": "No way"
+    }
+   },
+   "host": "hs.example",
+   "output": "Wrong user name or password."
+  },
+  {
+   "make": {
+    "kind": "sdk",
+    "httpStatus": 401,
+    "errcode": "M_UNKNOWN_TOKEN",
+    "data": {
+     "soft_logout": true,
+     "error": "x"
+    }
+   },
+   "host": "hs.example",
+   "output": "Your Matrix session expired — sign in again."
+  },
+  {
+   "make": {
+    "kind": "sdk",
+    "httpStatus": 429,
+    "errcode": "M_LIMIT_EXCEEDED",
+    "data": {
+     "retry_after_ms": 1000,
+     "error": "slow"
+    }
+   },
+   "host": "hs.example",
+   "output": "Too many attempts — try again in a moment."
+  },
+  {
+   "make": {
+    "kind": "sdk",
+    "httpStatus": 500,
+    "errcode": "M_UNKNOWN",
+    "data": {
+     "error": "oops"
+    }
+   },
+   "host": "hs.example",
+   "output": "oops"
+  },
+  {
+   "make": {
+    "kind": "sdk",
+    "httpStatus": 500,
+    "errcode": "M_UNKNOWN",
+    "data": {}
+   },
+   "host": "hs.example",
+   "output": "MatrixError: [500] Unknown message"
+  },
+  {
+   "make": {
+    "kind": "sdk",
+    "httpStatus": null,
+    "errcode": "M_UNKNOWN",
+    "data": {
+     "error": "no status"
+    }
+   },
+   "host": "hs.example",
+   "output": "Could not reach `hs.example`. Check the address — the homeserver may also be refusing requests from this app (CORS)."
+  },
+  {
+   "make": {
+    "kind": "matrix",
+    "status": 0,
+    "errcode": "M_NETWORK",
+    "message": "x",
+    "softLogout": false
+   },
+   "host": "matrix.example.org:8448",
+   "output": "Could not reach `matrix.example.org:8448`. Check the address — the homeserver may also be refusing requests from this app (CORS)."
+  }
+ ]
+}

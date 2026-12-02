@@ -1,0 +1,561 @@
+{
+ "meta": {
+  "note": "see sequence.json for the real layout; the variant check is recorded as the handshake of a modified RoomState",
+  "status": "PARTIAL: the variant-schema fixture of wire.md 8.2 item 13 is not produced; only the real field order by name is recorded"
+ },
+ "realTypes": [
+  {
+   "id": 0,
+   "className": "_",
+   "extendsId": {
+    "$undefined": true
+   },
+   "fields": [
+    {
+     "index": 0,
+     "name": "characters",
+     "type": "map"
+    },
+    {
+     "index": 1,
+     "name": "pets",
+     "type": "map"
+    },
+    {
+     "index": 2,
+     "name": "karts",
+     "type": "map"
+    },
+    {
+     "index": 3,
+     "name": "race",
+     "type": ""
+    },
+    {
+     "index": 4,
+     "name": "furnitureOn",
+     "type": "array"
+    },
+    {
+     "index": 5,
+     "name": "slicks",
+     "type": "array"
+    },
+    {
+     "index": 6,
+     "name": "tvScreens",
+     "type": "map"
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "className": "_",
+   "extendsId": {
+    "$undefined": true
+   },
+   "fields": [
+    {
+     "index": 0,
+     "name": "id",
+     "type": "int32"
+    },
+    {
+     "index": 1,
+     "name": "x",
+     "type": "number"
+    },
+    {
+     "index": 2,
+     "name": "y",
+     "type": "number"
+    },
+    {
+     "index": 3,
+     "name": "dir",
+     "type": "uint8"
+    },
+    {
+     "index": 4,
+     "name": "state",
+     "type": "string"
+    },
+    {
+     "index": 5,
+     "name": "controller",
+     "type": "uint8"
+    },
+    {
+     "index": 6,
+     "name": "pose",
+     "type": "string"
+    },
+    {
+     "index": 7,
+     "name": "skin",
+     "type": "string"
+    },
+    {
+     "index": 8,
+     "name": "isActive",
+     "type": "boolean"
+    },
+    {
+     "index": 9,
+     "name": "reading",
+     "type": "boolean"
+    },
+    {
+     "index": 10,
+     "name": "bubble",
+     "type": "string"
+    },
+    {
+     "index": 11,
+     "name": "bubbleTimer",
+     "type": "number"
+    },
+    {
+     "index": 12,
+     "name": "matrixEffect",
+     "type": "string"
+    },
+    {
+     "index": 13,
+     "name": "matrixEffectTimer",
+     "type": "number"
+    },
+    {
+     "index": 14,
+     "name": "warpStyle",
+     "type": "string"
+    },
+    {
+     "index": 15,
+     "name": "helmet",
+     "type": "string"
+    },
+    {
+     "index": 16,
+     "name": "isSubagent",
+     "type": "boolean"
+    },
+    {
+     "index": 17,
+     "name": "folderName",
+     "type": "string"
+    },
+    {
+     "index": 18,
+     "name": "teamName",
+     "type": "string"
+    },
+    {
+     "index": 19,
+     "name": "agentName",
+     "type": "string"
+    },
+    {
+     "index": 20,
+     "name": "isTeamLead",
+     "type": "boolean"
+    },
+    {
+     "index": 21,
+     "name": "activity",
+     "type": "string"
+    },
+    {
+     "index": 22,
+     "name": "inputTokens",
+     "type": "uint32"
+    },
+    {
+     "index": 23,
+     "name": "outputTokens",
+     "type": "uint32"
+    },
+    {
+     "index": 24,
+     "name": "afk",
+     "type": "boolean"
+    },
+    {
+     "index": 25,
+     "name": "workStatus",
+     "type": "string"
+    },
+    {
+     "index": 26,
+     "name": "voiceChannel",
+     "type": "string"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "className": "_",
+   "extendsId": {
+    "$undefined": true
+   },
+   "fields": [
+    {
+     "index": 0,
+     "name": "id",
+     "type": "int32"
+    },
+    {
+     "index": 1,
+     "name": "x",
+     "type": "number"
+    },
+    {
+     "index": 2,
+     "name": "y",
+     "type": "number"
+    },
+    {
+     "index": 3,
+     "name": "dir",
+     "type": "uint8"
+    },
+    {
+     "index": 4,
+     "name": "state",
+     "type": "string"
+    },
+    {
+     "index": 5,
+     "name": "controller",
+     "type": "uint8"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "className": "_",
+   "extendsId": {
+    "$undefined": true
+   },
+   "fields": [
+    {
+     "index": 0,
+     "name": "id",
+     "type": "int32"
+    },
+    {
+     "index": 1,
+     "name": "x",
+     "type": "number"
+    },
+    {
+     "index": 2,
+     "name": "y",
+     "type": "number"
+    },
+    {
+     "index": 3,
+     "name": "dir",
+     "type": "uint8"
+    },
+    {
+     "index": 4,
+     "name": "state",
+     "type": "string"
+    },
+    {
+     "index": 5,
+     "name": "controller",
+     "type": "uint8"
+    },
+    {
+     "index": 6,
+     "name": "kind",
+     "type": "uint8"
+    },
+    {
+     "index": 7,
+     "name": "variant",
+     "type": "uint8"
+    },
+    {
+     "index": 8,
+     "name": "frame",
+     "type": "uint8"
+    },
+    {
+     "index": 9,
+     "name": "effect",
+     "type": "string"
+    },
+    {
+     "index": 10,
+     "name": "effectTimer",
+     "type": "number"
+    },
+    {
+     "index": 11,
+     "name": "restLift",
+     "type": "uint16"
+    },
+    {
+     "index": 12,
+     "name": "scufflePartnerId",
+     "type": "int32"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "className": "_",
+   "extendsId": {
+    "$undefined": true
+   },
+   "fields": [
+    {
+     "index": 0,
+     "name": "id",
+     "type": "int32"
+    },
+    {
+     "index": 1,
+     "name": "x",
+     "type": "number"
+    },
+    {
+     "index": 2,
+     "name": "y",
+     "type": "number"
+    },
+    {
+     "index": 3,
+     "name": "dir",
+     "type": "uint8"
+    },
+    {
+     "index": 4,
+     "name": "state",
+     "type": "string"
+    },
+    {
+     "index": 5,
+     "name": "controller",
+     "type": "uint8"
+    },
+    {
+     "index": 6,
+     "name": "heading",
+     "type": "uint16"
+    },
+    {
+     "index": 7,
+     "name": "driverId",
+     "type": "int32"
+    },
+    {
+     "index": 8,
+     "name": "lap",
+     "type": "uint8"
+    },
+    {
+     "index": 9,
+     "name": "gate",
+     "type": "uint8"
+    },
+    {
+     "index": 10,
+     "name": "finished",
+     "type": "boolean"
+    },
+    {
+     "index": 11,
+     "name": "sliding",
+     "type": "boolean"
+    },
+    {
+     "index": 12,
+     "name": "place",
+     "type": "uint8"
+    },
+    {
+     "index": 13,
+     "name": "lastLapMs",
+     "type": "uint32"
+    },
+    {
+     "index": 14,
+     "name": "bestLapMs",
+     "type": "uint32"
+    },
+    {
+     "index": 15,
+     "name": "totalMs",
+     "type": "uint32"
+    },
+    {
+     "index": 16,
+     "name": "art",
+     "type": "uint8"
+    },
+    {
+     "index": 17,
+     "name": "progress",
+     "type": "uint16"
+    },
+    {
+     "index": 18,
+     "name": "wrongWay",
+     "type": "boolean"
+    },
+    {
+     "index": 19,
+     "name": "vx",
+     "type": "int16"
+    },
+    {
+     "index": 20,
+     "name": "vy",
+     "type": "int16"
+    },
+    {
+     "index": 21,
+     "name": "item",
+     "type": "uint8"
+    },
+    {
+     "index": 22,
+     "name": "shieldTenths",
+     "type": "uint8"
+    },
+    {
+     "index": 23,
+     "name": "rescued",
+     "type": "boolean"
+    },
+    {
+     "index": 24,
+     "name": "ownerId",
+     "type": "int32"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "className": "_",
+   "extendsId": {
+    "$undefined": true
+   },
+   "fields": [
+    {
+     "index": 0,
+     "name": "phase",
+     "type": "uint8"
+    },
+    {
+     "index": 1,
+     "name": "timerMs",
+     "type": "uint32"
+    },
+    {
+     "index": 2,
+     "name": "laps",
+     "type": "uint8"
+    },
+    {
+     "index": 3,
+     "name": "sprint",
+     "type": "boolean"
+    },
+    {
+     "index": 4,
+     "name": "entries",
+     "type": "uint8"
+    },
+    {
+     "index": 5,
+     "name": "finalLap",
+     "type": "boolean"
+    },
+    {
+     "index": 6,
+     "name": "recordLapMs",
+     "type": "uint32"
+    },
+    {
+     "index": 7,
+     "name": "recordRaceMs",
+     "type": "uint32"
+    },
+    {
+     "index": 8,
+     "name": "recordLapBy",
+     "type": "string"
+    },
+    {
+     "index": 9,
+     "name": "recordRaceBy",
+     "type": "string"
+    },
+    {
+     "index": 10,
+     "name": "setupLaps",
+     "type": "uint8"
+    },
+    {
+     "index": 11,
+     "name": "setupBots",
+     "type": "uint8"
+    },
+    {
+     "index": 12,
+     "name": "setupCountdown",
+     "type": "uint8"
+    },
+    {
+     "index": 13,
+     "name": "setupDifficulty",
+     "type": "uint8"
+    },
+    {
+     "index": 14,
+     "name": "gridSlots",
+     "type": "uint8"
+    },
+    {
+     "index": 15,
+     "name": "setupGadgets",
+     "type": "uint8"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "className": "_",
+   "extendsId": {
+    "$undefined": true
+   },
+   "fields": [
+    {
+     "index": 0,
+     "name": "src",
+     "type": "string"
+    },
+    {
+     "index": 1,
+     "name": "frameW",
+     "type": "uint16"
+    },
+    {
+     "index": 2,
+     "name": "frameH",
+     "type": "uint16"
+    },
+    {
+     "index": 3,
+     "name": "delays",
+     "type": "array"
+    }
+   ]
+  }
+ ]
+}

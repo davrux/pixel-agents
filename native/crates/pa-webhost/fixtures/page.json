@@ -1,0 +1,4341 @@
+{
+ "meta": {
+  "source": "client/src/arcade/ArcadeUI.ts + zip.ts + assets/cfg/doom-default.cfg",
+  "scenarios": 25
+ },
+ "scenarios": {
+  "single_player_multiplayer_game": [
+   {
+    "ev": "title",
+    "v": "🕹 DOOM"
+   },
+   {
+    "ev": "sub",
+    "v": "· Shareware DOOM"
+   },
+   {
+    "ev": "status",
+    "text": "… loading",
+    "err": false
+   },
+   {
+    "ev": "msg-text",
+    "v": "Loading emulator…"
+   },
+   {
+    "ev": "msg-display",
+    "v": "flex"
+   },
+   {
+    "ev": "overlay",
+    "v": "flex"
+   },
+   {
+    "ev": "fetch",
+    "file": "doom.jsdos?v=f887b717d2"
+   },
+   {
+    "ev": "blob-url",
+    "url": "blob:1"
+   },
+   {
+    "ev": "load-save",
+    "game": "doom"
+   },
+   {
+    "ev": "load-dos"
+   },
+   {
+    "ev": "stage-clear"
+   },
+   {
+    "ev": "dos",
+    "url": "blob:1",
+    "pathPrefix": "/jsdos/emulators/",
+    "backend": "dosbox",
+    "initFs": [
+     "504b030414000000000000002100a130f1581500000015000000070000004e45542e424154406563686f206f66660d0a444f4f4d2e4558450d0a504b0102140014000000000000002100a130f15815000000150000000700000000000000000000000000000000004e45542e424154504b05060000000001000100350000003a0000000000"
+    ],
+    "autoStart": true,
+    "kiosk": true,
+    "mouseCapture": true,
+    "startIpxServer": null,
+    "connectIpxAddress": null,
+    "net": null
+   },
+   {
+    "ev": "status",
+    "text": "… starting",
+    "err": false
+   },
+   {
+    "ev": "status",
+    "text": "● running",
+    "err": false
+   },
+   {
+    "ev": "msg-display",
+    "v": "none"
+   },
+   {
+    "ev": "blob-revoke",
+    "url": "blob:1"
+   },
+   {
+    "ev": "msg-display",
+    "v": "none"
+   },
+   {
+    "ev": "overlay",
+    "v": "none"
+   },
+   {
+    "ev": "persist",
+    "only": true
+   },
+   {
+    "ev": "onClose"
+   },
+   {
+    "ev": "save",
+    "game": "doom",
+    "data": "504b0506000001"
+   },
+   {
+    "ev": "dos-stop"
+   }
+  ],
+  "save_restored_and_net_bat_last": [
+   {
+    "ev": "title",
+    "v": "🕹 DOOM"
+   },
+   {
+    "ev": "sub",
+    "v": "· Shareware DOOM"
+   },
+   {
+    "ev": "status",
+    "text": "… loading",
+    "err": false
+   },
+   {
+    "ev": "msg-text",
+    "v": "Loading emulator…"
+   },
+   {
+    "ev": "msg-display",
+    "v": "flex"
+   },
+   {
+    "ev": "overlay",
+    "v": "flex"
+   },
+   {
+    "ev": "fetch",
+    "file": "doom.jsdos?v=f887b717d2"
+   },
+   {
+    "ev": "blob-url",
+    "url": "blob:1"
+   },
+   {
+    "ev": "load-save",
+    "game": "doom"
+   },
+   {
+    "ev": "load-dos"
+   },
+   {
+    "ev": "stage-clear"
+   },
+   {
+    "ev": "dos",
+    "url": "blob:1",
+    "pathPrefix": "/jsdos/emulators/",
+    "backend": "dosbox",
+    "initFs": [
+     "504b010101",
+     "504b030414000000000000002100a130f1581500000015000000070000004e45542e424154406563686f206f66660d0a444f4f4d2e4558450d0a504b0102140014000000000000002100a130f15815000000150000000700000000000000000000000000000000004e45542e424154504b05060000000001000100350000003a0000000000"
+    ],
+    "autoStart": true,
+    "kiosk": true,
+    "mouseCapture": true,
+    "startIpxServer": null,
+    "connectIpxAddress": null,
+    "net": null
+   },
+   {
+    "ev": "status",
+    "text": "● running",
+    "err": false
+   },
+   {
+    "ev": "msg-display",
+    "v": "none"
+   },
+   {
+    "ev": "blob-revoke",
+    "url": "blob:1"
+   },
+   {
+    "ev": "msg-display",
+    "v": "none"
+   },
+   {
+    "ev": "overlay",
+    "v": "none"
+   },
+   {
+    "ev": "persist",
+    "only": true
+   },
+   {
+    "ev": "onClose"
+   },
+   {
+    "ev": "dos-stop"
+   }
+  ],
+  "save_load_failure_boots_without_a_save": [
+   {
+    "ev": "title",
+    "v": "🕹 DOOM"
+   },
+   {
+    "ev": "sub",
+    "v": "· Shareware DOOM"
+   },
+   {
+    "ev": "status",
+    "text": "… loading",
+    "err": false
+   },
+   {
+    "ev": "msg-text",
+    "v": "Loading emulator…"
+   },
+   {
+    "ev": "msg-display",
+    "v": "flex"
+   },
+   {
+    "ev": "overlay",
+    "v": "flex"
+   },
+   {
+    "ev": "fetch",
+    "file": "doom.jsdos?v=f887b717d2"
+   },
+   {
+    "ev": "blob-url",
+    "url": "blob:1"
+   },
+   {
+    "ev": "load-save",
+    "game": "doom"
+   },
+   {
+    "ev": "load-dos"
+   },
+   {
+    "ev": "stage-clear"
+   },
+   {
+    "ev": "dos",
+    "url": "blob:1",
+    "pathPrefix": "/jsdos/emulators/",
+    "backend": "dosbox",
+    "initFs": [
+     "504b030414000000000000002100a130f1581500000015000000070000004e45542e424154406563686f206f66660d0a444f4f4d2e4558450d0a504b0102140014000000000000002100a130f15815000000150000000700000000000000000000000000000000004e45542e424154504b05060000000001000100350000003a0000000000"
+    ],
+    "autoStart": true,
+    "kiosk": true,
+    "mouseCapture": true,
+    "startIpxServer": null,
+    "connectIpxAddress": null,
+    "net": null
+   },
+   {
+    "ev": "status",
+    "text": "… starting",
+    "err": false
+   }
+  ],
+  "non_multiplayer_game_has_no_net_bat": [
+   {
+    "ev": "title",
+    "v": "🕹 Commander Keen"
+   },
+   {
+    "ev": "sub",
+    "v": "· Episode 1"
+   },
+   {
+    "ev": "status",
+    "text": "… loading",
+    "err": false
+   },
+   {
+    "ev": "msg-text",
+    "v": "Loading emulator…"
+   },
+   {
+    "ev": "msg-display",
+    "v": "flex"
+   },
+   {
+    "ev": "overlay",
+    "v": "flex"
+   },
+   {
+    "ev": "fetch",
+    "file": "keen.jsdos?v=9a6f7507ed"
+   },
+   {
+    "ev": "blob-url",
+    "url": "blob:1"
+   },
+   {
+    "ev": "load-save",
+    "game": "keen"
+   },
+   {
+    "ev": "load-dos"
+   },
+   {
+    "ev": "stage-clear"
+   },
+   {
+    "ev": "dos",
+    "url": "blob:1",
+    "pathPrefix": "/jsdos/emulators/",
+    "backend": "dosbox",
+    "initFs": null,
+    "autoStart": true,
+    "kiosk": true,
+    "mouseCapture": true,
+    "startIpxServer": null,
+    "connectIpxAddress": null,
+    "net": null
+   },
+   {
+    "ev": "status",
+    "text": "… starting",
+    "err": false
+   },
+   {
+    "ev": "status",
+    "text": "● running",
+    "err": false
+   },
+   {
+    "ev": "msg-display",
+    "v": "none"
+   },
+   {
+    "ev": "blob-revoke",
+    "url": "blob:1"
+   },
+   {
+    "ev": "msg-display",
+    "v": "none"
+   },
+   {
+    "ev": "overlay",
+    "v": "none"
+   },
+   {
+    "ev": "persist",
+    "only": true
+   },
+   {
+    "ev": "onClose"
+   },
+   {
+    "ev": "save",
+    "game": "keen",
+    "data": "504b0506000001"
+   },
+   {
+    "ev": "dos-stop"
+   }
+  ],
+  "filename_is_one_percent_encoded_segment": [
+   {
+    "ev": "title",
+    "v": "🕹 Odd name"
+   },
+   {
+    "ev": "sub",
+    "v": "· x"
+   },
+   {
+    "ev": "status",
+    "text": "… loading",
+    "err": false
+   },
+   {
+    "ev": "msg-text",
+    "v": "Loading emulator…"
+   },
+   {
+    "ev": "msg-display",
+    "v": "flex"
+   },
+   {
+    "ev": "overlay",
+    "v": "flex"
+   },
+   {
+    "ev": "fetch",
+    "file": "a%20b%2Fc%23d.jsdos"
+   },
+   {
+    "ev": "blob-url",
+    "url": "blob:1"
+   },
+   {
+    "ev": "load-save",
+    "game": "odd"
+   },
+   {
+    "ev": "load-dos"
+   },
+   {
+    "ev": "stage-clear"
+   },
+   {
+    "ev": "dos",
+    "url": "blob:1",
+    "pathPrefix": "/jsdos/emulators/",
+    "backend": "dosbox",
+    "initFs": null,
+    "autoStart": true,
+    "kiosk": true,
+    "mouseCapture": true,
+    "startIpxServer": null,
+    "connectIpxAddress": null,
+    "net": null
+   }
+  ],
+  "match_host_registers_alias_once_net_is_up": [
+   {
+    "ev": "title",
+    "v": "🕹 DOOM"
+   },
+   {
+    "ev": "sub",
+    "v": "· Shareware DOOM"
+   },
+   {
+    "ev": "status",
+    "text": "… loading",
+    "err": false
+   },
+   {
+    "ev": "msg-text",
+    "v": "Loading emulator…"
+   },
+   {
+    "ev": "msg-display",
+    "v": "flex"
+   },
+   {
+    "ev": "overlay",
+    "v": "flex"
+   },
+   {
+    "ev": "fetch",
+    "file": "doom.jsdos?v=f887b717d2"
+   },
+   {
+    "ev": "blob-url",
+    "url": "blob:1"
+   },
+   {
+    "ev": "load-save",
+    "game": "doom"
+   },
+   {
+    "ev": "load-dos"
+   },
+   {
+    "ev": "stage-clear"
+   },
+   {
+    "ev": "dos",
+    "url": "blob:1",
+    "pathPrefix": "/jsdos/emulators/",
+    "backend": "dosbox",
+    "initFs": [
+     "504b0304140000000000000021005cb0c27f2a0000002a000000070000004e45542e424154406563686f206f66660d0a4950585345545550202d6e6f6465732033202d64656174686d617463680d0a504b01021400140000000000000021005cb0c27f2a0000002a0000000700000000000000000000000000000000004e45542e424154504b05060000000001000100350000004f0000000000"
+    ],
+    "autoStart": true,
+    "kiosk": true,
+    "mouseCapture": true,
+    "startIpxServer": true,
+    "connectIpxAddress": null,
+    "net": [
+     {
+      "urls": [
+       "stun:stun.example:3478"
+      ]
+     },
+     {
+      "urls": [
+       "turn:t.example"
+      ],
+      "username": "u",
+      "credential": "c"
+     }
+    ]
+   },
+   {
+    "ev": "timer",
+    "ms": 200
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "net-register",
+    "alias": "ar-0123456789ab"
+   },
+   {
+    "ev": "status",
+    "text": "● running",
+    "err": false
+   },
+   {
+    "ev": "msg-display",
+    "v": "none"
+   },
+   {
+    "ev": "net-unregister",
+    "alias": "ar-0123456789ab"
+   },
+   {
+    "ev": "net-shutdown"
+   },
+   {
+    "ev": "blob-revoke",
+    "url": "blob:1"
+   },
+   {
+    "ev": "msg-display",
+    "v": "none"
+   },
+   {
+    "ev": "overlay",
+    "v": "none"
+   },
+   {
+    "ev": "persist",
+    "only": true
+   },
+   {
+    "ev": "onClose"
+   },
+   {
+    "ev": "save",
+    "game": "doom",
+    "data": "504b0506000001"
+   },
+   {
+    "ev": "dos-stop"
+   }
+  ],
+  "match_joiner_connects_to_the_alias": [
+   {
+    "ev": "title",
+    "v": "🕹 DOOM"
+   },
+   {
+    "ev": "sub",
+    "v": "· Shareware DOOM"
+   },
+   {
+    "ev": "status",
+    "text": "… loading",
+    "err": false
+   },
+   {
+    "ev": "msg-text",
+    "v": "Loading emulator…"
+   },
+   {
+    "ev": "msg-display",
+    "v": "flex"
+   },
+   {
+    "ev": "overlay",
+    "v": "flex"
+   },
+   {
+    "ev": "fetch",
+    "file": "doom.jsdos?v=f887b717d2"
+   },
+   {
+    "ev": "blob-url",
+    "url": "blob:1"
+   },
+   {
+    "ev": "load-save",
+    "game": "doom"
+   },
+   {
+    "ev": "load-dos"
+   },
+   {
+    "ev": "stage-clear"
+   },
+   {
+    "ev": "dos",
+    "url": "blob:1",
+    "pathPrefix": "/jsdos/emulators/",
+    "backend": "dosbox",
+    "initFs": [
+     "504b03041400000000000000210099bc492e1e0000001e000000070000004e45542e424154406563686f206f66660d0a4950585345545550202d6e6f64657320320d0a504b010214001400000000000000210099bc492e1e0000001e0000000700000000000000000000000000000000004e45542e424154504b0506000000000100010035000000430000000000"
+    ],
+    "autoStart": true,
+    "kiosk": true,
+    "mouseCapture": true,
+    "startIpxServer": false,
+    "connectIpxAddress": "ar-0123456789ab",
+    "net": null
+   },
+   {
+    "ev": "net-shutdown"
+   },
+   {
+    "ev": "blob-revoke",
+    "url": "blob:1"
+   },
+   {
+    "ev": "msg-display",
+    "v": "none"
+   },
+   {
+    "ev": "overlay",
+    "v": "none"
+   },
+   {
+    "ev": "dos-stop"
+   },
+   {
+    "ev": "onClose"
+   }
+  ],
+  "match_nodes_default_to_two": [
+   {
+    "ev": "title",
+    "v": "🕹 DOOM"
+   },
+   {
+    "ev": "sub",
+    "v": "· Shareware DOOM"
+   },
+   {
+    "ev": "status",
+    "text": "… loading",
+    "err": false
+   },
+   {
+    "ev": "msg-text",
+    "v": "Loading emulator…"
+   },
+   {
+    "ev": "msg-display",
+    "v": "flex"
+   },
+   {
+    "ev": "overlay",
+    "v": "flex"
+   },
+   {
+    "ev": "fetch",
+    "file": "doom.jsdos?v=f887b717d2"
+   },
+   {
+    "ev": "blob-url",
+    "url": "blob:1"
+   },
+   {
+    "ev": "load-save",
+    "game": "doom"
+   },
+   {
+    "ev": "load-dos"
+   },
+   {
+    "ev": "stage-clear"
+   },
+   {
+    "ev": "dos",
+    "url": "blob:1",
+    "pathPrefix": "/jsdos/emulators/",
+    "backend": "dosbox",
+    "initFs": [
+     "504b030414000000000000002100b46b39c62a0000002a000000070000004e45542e424154406563686f206f66660d0a4950585345545550202d6e6f6465732032202d64656174686d617463680d0a504b0102140014000000000000002100b46b39c62a0000002a0000000700000000000000000000000000000000004e45542e424154504b05060000000001000100350000004f0000000000"
+    ],
+    "autoStart": true,
+    "kiosk": true,
+    "mouseCapture": true,
+    "startIpxServer": false,
+    "connectIpxAddress": "x",
+    "net": null
+   }
+  ],
+  "host_alias_poll_gives_up_after_600_tries": [
+   {
+    "ev": "title",
+    "v": "🕹 DOOM"
+   },
+   {
+    "ev": "sub",
+    "v": "· Shareware DOOM"
+   },
+   {
+    "ev": "status",
+    "text": "… loading",
+    "err": false
+   },
+   {
+    "ev": "msg-text",
+    "v": "Loading emulator…"
+   },
+   {
+    "ev": "msg-display",
+    "v": "flex"
+   },
+   {
+    "ev": "overlay",
+    "v": "flex"
+   },
+   {
+    "ev": "fetch",
+    "file": "doom.jsdos?v=f887b717d2"
+   },
+   {
+    "ev": "blob-url",
+    "url": "blob:1"
+   },
+   {
+    "ev": "load-save",
+    "game": "doom"
+   },
+   {
+    "ev": "load-dos"
+   },
+   {
+    "ev": "stage-clear"
+   },
+   {
+    "ev": "dos",
+    "url": "blob:1",
+    "pathPrefix": "/jsdos/emulators/",
+    "backend": "dosbox",
+    "initFs": [
+     "504b030414000000000000002100b46b39c62a0000002a000000070000004e45542e424154406563686f206f66660d0a4950585345545550202d6e6f6465732032202d64656174686d617463680d0a504b0102140014000000000000002100b46b39c62a0000002a0000000700000000000000000000000000000000004e45542e424154504b05060000000001000100350000004f0000000000"
+    ],
+    "autoStart": true,
+    "kiosk": true,
+    "mouseCapture": true,
+    "startIpxServer": true,
+    "connectIpxAddress": null,
+    "net": null
+   },
+   {
+    "ev": "timer",
+    "ms": 200
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   }
+  ],
+  "stale_net_from_the_last_match_is_not_registered_on": [
+   {
+    "ev": "title",
+    "v": "🕹 DOOM"
+   },
+   {
+    "ev": "sub",
+    "v": "· Shareware DOOM"
+   },
+   {
+    "ev": "status",
+    "text": "… loading",
+    "err": false
+   },
+   {
+    "ev": "msg-text",
+    "v": "Loading emulator…"
+   },
+   {
+    "ev": "msg-display",
+    "v": "flex"
+   },
+   {
+    "ev": "overlay",
+    "v": "flex"
+   },
+   {
+    "ev": "fetch",
+    "file": "doom.jsdos?v=f887b717d2"
+   },
+   {
+    "ev": "blob-url",
+    "url": "blob:1"
+   },
+   {
+    "ev": "load-save",
+    "game": "doom"
+   },
+   {
+    "ev": "load-dos"
+   },
+   {
+    "ev": "stage-clear"
+   },
+   {
+    "ev": "dos",
+    "url": "blob:1",
+    "pathPrefix": "/jsdos/emulators/",
+    "backend": "dosbox",
+    "initFs": [
+     "504b030414000000000000002100b46b39c62a0000002a000000070000004e45542e424154406563686f206f66660d0a4950585345545550202d6e6f6465732032202d64656174686d617463680d0a504b0102140014000000000000002100b46b39c62a0000002a0000000700000000000000000000000000000000004e45542e424154504b05060000000001000100350000004f0000000000"
+    ],
+    "autoStart": true,
+    "kiosk": true,
+    "mouseCapture": true,
+    "startIpxServer": true,
+    "connectIpxAddress": null,
+    "net": null
+   },
+   {
+    "ev": "timer",
+    "ms": 200
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "net-register",
+    "alias": "ar-bbbbbbbbbbbb"
+   }
+  ],
+  "closing_stops_the_alias_poll": [
+   {
+    "ev": "title",
+    "v": "🕹 DOOM"
+   },
+   {
+    "ev": "sub",
+    "v": "· Shareware DOOM"
+   },
+   {
+    "ev": "status",
+    "text": "… loading",
+    "err": false
+   },
+   {
+    "ev": "msg-text",
+    "v": "Loading emulator…"
+   },
+   {
+    "ev": "msg-display",
+    "v": "flex"
+   },
+   {
+    "ev": "overlay",
+    "v": "flex"
+   },
+   {
+    "ev": "fetch",
+    "file": "doom.jsdos?v=f887b717d2"
+   },
+   {
+    "ev": "blob-url",
+    "url": "blob:1"
+   },
+   {
+    "ev": "load-save",
+    "game": "doom"
+   },
+   {
+    "ev": "load-dos"
+   },
+   {
+    "ev": "stage-clear"
+   },
+   {
+    "ev": "dos",
+    "url": "blob:1",
+    "pathPrefix": "/jsdos/emulators/",
+    "backend": "dosbox",
+    "initFs": [
+     "504b030414000000000000002100b46b39c62a0000002a000000070000004e45542e424154406563686f206f66660d0a4950585345545550202d6e6f6465732032202d64656174686d617463680d0a504b0102140014000000000000002100b46b39c62a0000002a0000000700000000000000000000000000000000004e45542e424154504b05060000000001000100350000004f0000000000"
+    ],
+    "autoStart": true,
+    "kiosk": true,
+    "mouseCapture": true,
+    "startIpxServer": true,
+    "connectIpxAddress": null,
+    "net": null
+   },
+   {
+    "ev": "timer",
+    "ms": 200
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "timer",
+    "ms": 100
+   },
+   {
+    "ev": "blob-revoke",
+    "url": "blob:1"
+   },
+   {
+    "ev": "msg-display",
+    "v": "none"
+   },
+   {
+    "ev": "overlay",
+    "v": "none"
+   },
+   {
+    "ev": "dos-stop"
+   },
+   {
+    "ev": "onClose"
+   }
+  ],
+  "single_player_after_a_match_resets_net_bat": [
+   {
+    "ev": "title",
+    "v": "🕹 DOOM"
+   },
+   {
+    "ev": "sub",
+    "v": "· Shareware DOOM"
+   },
+   {
+    "ev": "status",
+    "text": "… loading",
+    "err": false
+   },
+   {
+    "ev": "msg-text",
+    "v": "Loading emulator…"
+   },
+   {
+    "ev": "msg-display",
+    "v": "flex"
+   },
+   {
+    "ev": "overlay",
+    "v": "flex"
+   },
+   {
+    "ev": "fetch",
+    "file": "doom.jsdos?v=f887b717d2"
+   },
+   {
+    "ev": "blob-url",
+    "url": "blob:1"
+   },
+   {
+    "ev": "load-save",
+    "game": "doom"
+   },
+   {
+    "ev": "load-dos"
+   },
+   {
+    "ev": "stage-clear"
+   },
+   {
+    "ev": "dos",
+    "url": "blob:1",
+    "pathPrefix": "/jsdos/emulators/",
+    "backend": "dosbox",
+    "initFs": [
+     "504b030414000000000000002100b46b39c62a0000002a000000070000004e45542e424154406563686f206f66660d0a4950585345545550202d6e6f6465732032202d64656174686d617463680d0a504b0102140014000000000000002100b46b39c62a0000002a0000000700000000000000000000000000000000004e45542e424154504b05060000000001000100350000004f0000000000"
+    ],
+    "autoStart": true,
+    "kiosk": true,
+    "mouseCapture": true,
+    "startIpxServer": false,
+    "connectIpxAddress": "ar-dddddddddddd",
+    "net": null
+   },
+   {
+    "ev": "blob-revoke",
+    "url": "blob:1"
+   },
+   {
+    "ev": "msg-display",
+    "v": "none"
+   },
+   {
+    "ev": "overlay",
+    "v": "none"
+   },
+   {
+    "ev": "dos-stop"
+   },
+   {
+    "ev": "onClose"
+   },
+   {
+    "ev": "title",
+    "v": "🕹 DOOM"
+   },
+   {
+    "ev": "sub",
+    "v": "· Shareware DOOM"
+   },
+   {
+    "ev": "status",
+    "text": "… loading",
+    "err": false
+   },
+   {
+    "ev": "msg-text",
+    "v": "Loading emulator…"
+   },
+   {
+    "ev": "msg-display",
+    "v": "flex"
+   },
+   {
+    "ev": "overlay",
+    "v": "flex"
+   },
+   {
+    "ev": "fetch",
+    "file": "doom.jsdos?v=f887b717d2"
+   },
+   {
+    "ev": "blob-url",
+    "url": "blob:2"
+   },
+   {
+    "ev": "load-save",
+    "game": "doom"
+   },
+   {
+    "ev": "load-dos"
+   },
+   {
+    "ev": "stage-clear"
+   },
+   {
+    "ev": "dos",
+    "url": "blob:2",
+    "pathPrefix": "/jsdos/emulators/",
+    "backend": "dosbox",
+    "initFs": [
+     "504b07",
+     "504b030414000000000000002100a130f1581500000015000000070000004e45542e424154406563686f206f66660d0a444f4f4d2e4558450d0a504b0102140014000000000000002100a130f15815000000150000000700000000000000000000000000000000004e45542e424154504b05060000000001000100350000003a0000000000"
+    ],
+    "autoStart": true,
+    "kiosk": true,
+    "mouseCapture": true,
+    "startIpxServer": null,
+    "connectIpxAddress": null,
+    "net": null
+   }
+  ],
+  "not_installed_404": [
+   {
+    "ev": "title",
+    "v": "🕹 DOOM"
+   },
+   {
+    "ev": "sub",
+    "v": "· Shareware DOOM"
+   },
+   {
+    "ev": "status",
+    "text": "… loading",
+    "err": false
+   },
+   {
+    "ev": "msg-text",
+    "v": "Loading emulator…"
+   },
+   {
+    "ev": "msg-display",
+    "v": "flex"
+   },
+   {
+    "ev": "overlay",
+    "v": "flex"
+   },
+   {
+    "ev": "fetch",
+    "file": "doom.jsdos?v=f887b717d2"
+   },
+   {
+    "ev": "status",
+    "text": "not installed",
+    "err": true
+   },
+   {
+    "ev": "msg-text",
+    "v": "“DOOM” isn't installed on the server."
+   }
+  ],
+  "sign_in_required_401": [
+   {
+    "ev": "title",
+    "v": "🕹 DOOM"
+   },
+   {
+    "ev": "sub",
+    "v": "· Shareware DOOM"
+   },
+   {
+    "ev": "status",
+    "text": "… loading",
+    "err": false
+   },
+   {
+    "ev": "msg-text",
+    "v": "Loading emulator…"
+   },
+   {
+    "ev": "msg-display",
+    "v": "flex"
+   },
+   {
+    "ev": "overlay",
+    "v": "flex"
+   },
+   {
+    "ev": "fetch",
+    "file": "doom.jsdos?v=f887b717d2"
+   },
+   {
+    "ev": "status",
+    "text": "sign in required",
+    "err": true
+   },
+   {
+    "ev": "msg-text",
+    "v": "“DOOM” needs you to be signed in on this server."
+   }
+  ],
+  "server_error_500_is_not_installed": [
+   {
+    "ev": "title",
+    "v": "🕹 DOOM"
+   },
+   {
+    "ev": "sub",
+    "v": "· Shareware DOOM"
+   },
+   {
+    "ev": "status",
+    "text": "… loading",
+    "err": false
+   },
+   {
+    "ev": "msg-text",
+    "v": "Loading emulator…"
+   },
+   {
+    "ev": "msg-display",
+    "v": "flex"
+   },
+   {
+    "ev": "overlay",
+    "v": "flex"
+   },
+   {
+    "ev": "fetch",
+    "file": "doom.jsdos?v=f887b717d2"
+   },
+   {
+    "ev": "status",
+    "text": "not installed",
+    "err": true
+   },
+   {
+    "ev": "msg-text",
+    "v": "“DOOM” isn't installed on the server."
+   }
+  ],
+  "network_error_is_not_installed": [
+   {
+    "ev": "title",
+    "v": "🕹 DOOM"
+   },
+   {
+    "ev": "sub",
+    "v": "· Shareware DOOM"
+   },
+   {
+    "ev": "status",
+    "text": "… loading",
+    "err": false
+   },
+   {
+    "ev": "msg-text",
+    "v": "Loading emulator…"
+   },
+   {
+    "ev": "msg-display",
+    "v": "flex"
+   },
+   {
+    "ev": "overlay",
+    "v": "flex"
+   },
+   {
+    "ev": "fetch",
+    "file": "doom.jsdos?v=f887b717d2"
+   },
+   {
+    "ev": "status",
+    "text": "not installed",
+    "err": true
+   },
+   {
+    "ev": "msg-text",
+    "v": "“DOOM” isn't installed on the server."
+   }
+  ],
+  "non_zip_200_deviation": [
+   {
+    "ev": "title",
+    "v": "🕹 DOOM"
+   },
+   {
+    "ev": "sub",
+    "v": "· Shareware DOOM"
+   },
+   {
+    "ev": "status",
+    "text": "… loading",
+    "err": false
+   },
+   {
+    "ev": "msg-text",
+    "v": "Loading emulator…"
+   },
+   {
+    "ev": "msg-display",
+    "v": "flex"
+   },
+   {
+    "ev": "overlay",
+    "v": "flex"
+   },
+   {
+    "ev": "fetch",
+    "file": "doom.jsdos?v=f887b717d2"
+   },
+   {
+    "ev": "status",
+    "text": "not installed",
+    "err": true
+   },
+   {
+    "ev": "msg-text",
+    "v": "“DOOM” isn't installed on the server."
+   }
+  ],
+  "one_byte_body_is_not_a_zip": [
+   {
+    "ev": "title",
+    "v": "🕹 DOOM"
+   },
+   {
+    "ev": "sub",
+    "v": "· Shareware DOOM"
+   },
+   {
+    "ev": "status",
+    "text": "… loading",
+    "err": false
+   },
+   {
+    "ev": "msg-text",
+    "v": "Loading emulator…"
+   },
+   {
+    "ev": "msg-display",
+    "v": "flex"
+   },
+   {
+    "ev": "overlay",
+    "v": "flex"
+   },
+   {
+    "ev": "fetch",
+    "file": "doom.jsdos?v=f887b717d2"
+   },
+   {
+    "ev": "status",
+    "text": "not installed",
+    "err": true
+   },
+   {
+    "ev": "msg-text",
+    "v": "“DOOM” isn't installed on the server."
+   }
+  ],
+  "emulator_throwing_is_failed_to_load": [
+   {
+    "ev": "title",
+    "v": "🕹 DOOM"
+   },
+   {
+    "ev": "sub",
+    "v": "· Shareware DOOM"
+   },
+   {
+    "ev": "status",
+    "text": "… loading",
+    "err": false
+   },
+   {
+    "ev": "msg-text",
+    "v": "Loading emulator…"
+   },
+   {
+    "ev": "msg-display",
+    "v": "flex"
+   },
+   {
+    "ev": "overlay",
+    "v": "flex"
+   },
+   {
+    "ev": "fetch",
+    "file": "doom.jsdos?v=f887b717d2"
+   },
+   {
+    "ev": "blob-url",
+    "url": "blob:1"
+   },
+   {
+    "ev": "load-save",
+    "game": "doom"
+   },
+   {
+    "ev": "load-dos"
+   },
+   {
+    "ev": "stage-clear"
+   },
+   {
+    "ev": "dos",
+    "url": "blob:1",
+    "pathPrefix": "/jsdos/emulators/",
+    "backend": "dosbox",
+    "initFs": [
+     "504b030414000000000000002100a130f1581500000015000000070000004e45542e424154406563686f206f66660d0a444f4f4d2e4558450d0a504b0102140014000000000000002100a130f15815000000150000000700000000000000000000000000000000004e45542e424154504b05060000000001000100350000003a0000000000"
+    ],
+    "autoStart": true,
+    "kiosk": true,
+    "mouseCapture": true,
+    "startIpxServer": null,
+    "connectIpxAddress": null,
+    "net": null
+   },
+   {
+    "ev": "status",
+    "text": "failed to load",
+    "err": true
+   },
+   {
+    "ev": "msg-text",
+    "v": "Could not start the game.\nwasm refused"
+   }
+  ],
+  "emulatorjs_boots_without_save_or_net": [
+   {
+    "ev": "title",
+    "v": "🕹 Nova"
+   },
+   {
+    "ev": "sub",
+    "v": "· NES homebrew"
+   },
+   {
+    "ev": "status",
+    "text": "… loading",
+    "err": false
+   },
+   {
+    "ev": "msg-text",
+    "v": "Loading emulator…"
+   },
+   {
+    "ev": "msg-display",
+    "v": "flex"
+   },
+   {
+    "ev": "overlay",
+    "v": "flex"
+   },
+   {
+    "ev": "fetch",
+    "file": "nova.nes"
+   },
+   {
+    "ev": "blob-url",
+    "url": "blob:1"
+   },
+   {
+    "ev": "stage-clear"
+   },
+   {
+    "ev": "ejs",
+    "core": "nes",
+    "gameName": "Nova"
+   },
+   {
+    "ev": "status",
+    "text": "● running",
+    "err": false
+   },
+   {
+    "ev": "msg-display",
+    "v": "none"
+   },
+   {
+    "ev": "blob-revoke",
+    "url": "blob:1"
+   },
+   {
+    "ev": "msg-display",
+    "v": "none"
+   },
+   {
+    "ev": "overlay",
+    "v": "none"
+   },
+   {
+    "ev": "ejs-stop"
+   },
+   {
+    "ev": "onClose"
+   }
+  ],
+  "emulatorjs_core_defaults_to_nes_and_checks_no_magic": [
+   {
+    "ev": "title",
+    "v": "🕹 Arkanoid"
+   },
+   {
+    "ev": "sub",
+    "v": "· Arcade"
+   },
+   {
+    "ev": "status",
+    "text": "… loading",
+    "err": false
+   },
+   {
+    "ev": "msg-text",
+    "v": "Loading emulator…"
+   },
+   {
+    "ev": "msg-display",
+    "v": "flex"
+   },
+   {
+    "ev": "overlay",
+    "v": "flex"
+   },
+   {
+    "ev": "fetch",
+    "file": "arkgcbla.zip?v=abc"
+   },
+   {
+    "ev": "blob-url",
+    "url": "blob:1"
+   },
+   {
+    "ev": "stage-clear"
+   },
+   {
+    "ev": "ejs",
+    "core": "nes",
+    "gameName": "Arkanoid"
+   }
+  ],
+  "close_while_loading_aborts_the_boot": [
+   {
+    "ev": "title",
+    "v": "🕹 DOOM"
+   },
+   {
+    "ev": "sub",
+    "v": "· Shareware DOOM"
+   },
+   {
+    "ev": "status",
+    "text": "… loading",
+    "err": false
+   },
+   {
+    "ev": "msg-text",
+    "v": "Loading emulator…"
+   },
+   {
+    "ev": "msg-display",
+    "v": "flex"
+   },
+   {
+    "ev": "overlay",
+    "v": "flex"
+   },
+   {
+    "ev": "msg-display",
+    "v": "none"
+   },
+   {
+    "ev": "overlay",
+    "v": "none"
+   },
+   {
+    "ev": "onClose"
+   },
+   {
+    "ev": "fetch",
+    "file": "doom.jsdos?v=f887b717d2"
+   }
+  ],
+  "second_open_while_opening_is_swallowed": [
+   {
+    "ev": "title",
+    "v": "🕹 DOOM"
+   },
+   {
+    "ev": "sub",
+    "v": "· Shareware DOOM"
+   },
+   {
+    "ev": "status",
+    "text": "… loading",
+    "err": false
+   },
+   {
+    "ev": "msg-text",
+    "v": "Loading emulator…"
+   },
+   {
+    "ev": "msg-display",
+    "v": "flex"
+   },
+   {
+    "ev": "overlay",
+    "v": "flex"
+   },
+   {
+    "ev": "fetch",
+    "file": "doom.jsdos?v=f887b717d2"
+   },
+   {
+    "ev": "blob-url",
+    "url": "blob:1"
+   },
+   {
+    "ev": "load-save",
+    "game": "doom"
+   },
+   {
+    "ev": "load-dos"
+   },
+   {
+    "ev": "stage-clear"
+   },
+   {
+    "ev": "dos",
+    "url": "blob:1",
+    "pathPrefix": "/jsdos/emulators/",
+    "backend": "dosbox",
+    "initFs": [
+     "504b030414000000000000002100a130f1581500000015000000070000004e45542e424154406563686f206f66660d0a444f4f4d2e4558450d0a504b0102140014000000000000002100a130f15815000000150000000700000000000000000000000000000000004e45542e424154504b05060000000001000100350000003a0000000000"
+    ],
+    "autoStart": true,
+    "kiosk": true,
+    "mouseCapture": true,
+    "startIpxServer": null,
+    "connectIpxAddress": null,
+    "net": null
+   }
+  ],
+  "close_before_ci_ready_saves_nothing": [
+   {
+    "ev": "title",
+    "v": "🕹 DOOM"
+   },
+   {
+    "ev": "sub",
+    "v": "· Shareware DOOM"
+   },
+   {
+    "ev": "status",
+    "text": "… loading",
+    "err": false
+   },
+   {
+    "ev": "msg-text",
+    "v": "Loading emulator…"
+   },
+   {
+    "ev": "msg-display",
+    "v": "flex"
+   },
+   {
+    "ev": "overlay",
+    "v": "flex"
+   },
+   {
+    "ev": "fetch",
+    "file": "doom.jsdos?v=f887b717d2"
+   },
+   {
+    "ev": "blob-url",
+    "url": "blob:1"
+   },
+   {
+    "ev": "load-save",
+    "game": "doom"
+   },
+   {
+    "ev": "load-dos"
+   },
+   {
+    "ev": "stage-clear"
+   },
+   {
+    "ev": "dos",
+    "url": "blob:1",
+    "pathPrefix": "/jsdos/emulators/",
+    "backend": "dosbox",
+    "initFs": [
+     "504b030414000000000000002100a130f1581500000015000000070000004e45542e424154406563686f206f66660d0a444f4f4d2e4558450d0a504b0102140014000000000000002100a130f15815000000150000000700000000000000000000000000000000004e45542e424154504b05060000000001000100350000003a0000000000"
+    ],
+    "autoStart": true,
+    "kiosk": true,
+    "mouseCapture": true,
+    "startIpxServer": null,
+    "connectIpxAddress": null,
+    "net": null
+   },
+   {
+    "ev": "status",
+    "text": "… starting",
+    "err": false
+   },
+   {
+    "ev": "blob-revoke",
+    "url": "blob:1"
+   },
+   {
+    "ev": "msg-display",
+    "v": "none"
+   },
+   {
+    "ev": "overlay",
+    "v": "none"
+   },
+   {
+    "ev": "dos-stop"
+   },
+   {
+    "ev": "onClose"
+   }
+  ],
+  "empty_changes_are_not_saved": [
+   {
+    "ev": "title",
+    "v": "🕹 DOOM"
+   },
+   {
+    "ev": "sub",
+    "v": "· Shareware DOOM"
+   },
+   {
+    "ev": "status",
+    "text": "… loading",
+    "err": false
+   },
+   {
+    "ev": "msg-text",
+    "v": "Loading emulator…"
+   },
+   {
+    "ev": "msg-display",
+    "v": "flex"
+   },
+   {
+    "ev": "overlay",
+    "v": "flex"
+   },
+   {
+    "ev": "fetch",
+    "file": "doom.jsdos?v=f887b717d2"
+   },
+   {
+    "ev": "blob-url",
+    "url": "blob:1"
+   },
+   {
+    "ev": "load-save",
+    "game": "doom"
+   },
+   {
+    "ev": "load-dos"
+   },
+   {
+    "ev": "stage-clear"
+   },
+   {
+    "ev": "dos",
+    "url": "blob:1",
+    "pathPrefix": "/jsdos/emulators/",
+    "backend": "dosbox",
+    "initFs": [
+     "504b030414000000000000002100a130f1581500000015000000070000004e45542e424154406563686f206f66660d0a444f4f4d2e4558450d0a504b0102140014000000000000002100a130f15815000000150000000700000000000000000000000000000000004e45542e424154504b05060000000001000100350000003a0000000000"
+    ],
+    "autoStart": true,
+    "kiosk": true,
+    "mouseCapture": true,
+    "startIpxServer": null,
+    "connectIpxAddress": null,
+    "net": null
+   },
+   {
+    "ev": "status",
+    "text": "● running",
+    "err": false
+   },
+   {
+    "ev": "msg-display",
+    "v": "none"
+   },
+   {
+    "ev": "blob-revoke",
+    "url": "blob:1"
+   },
+   {
+    "ev": "msg-display",
+    "v": "none"
+   },
+   {
+    "ev": "overlay",
+    "v": "none"
+   },
+   {
+    "ev": "persist",
+    "only": true
+   },
+   {
+    "ev": "onClose"
+   },
+   {
+    "ev": "dos-stop"
+   }
+  ]
+ },
+ "zip": {
+  "empty": {
+   "entries": [],
+   "bytes": "504b0506000000000000000000000000000000000000"
+  },
+  "net_bat_single": {
+   "entries": [
+    {
+     "name": "NET.BAT",
+     "data": "406563686f206f66660d0a444f4f4d2e4558450d0a"
+    }
+   ],
+   "bytes": "504b030414000000000000002100a130f1581500000015000000070000004e45542e424154406563686f206f66660d0a444f4f4d2e4558450d0a504b0102140014000000000000002100a130f15815000000150000000700000000000000000000000000000000004e45542e424154504b05060000000001000100350000003a0000000000"
+  },
+  "net_bat_match": {
+   "entries": [
+    {
+     "name": "NET.BAT",
+     "data": "406563686f206f66660d0a4950585345545550202d6e6f6465732033202d64656174686d617463680d0a"
+    }
+   ],
+   "bytes": "504b0304140000000000000021005cb0c27f2a0000002a000000070000004e45542e424154406563686f206f66660d0a4950585345545550202d6e6f6465732033202d64656174686d617463680d0a504b01021400140000000000000021005cb0c27f2a0000002a0000000700000000000000000000000000000000004e45542e424154504b05060000000001000100350000004f0000000000"
+  },
+  "two_entries": {
+   "entries": [
+    {
+     "name": "A.TXT",
+     "data": "68656c6c6f"
+    },
+    {
+     "name": "DIR/B.BIN",
+     "data": "000102ff"
+    }
+   ],
+   "bytes": "504b03041400000000000000210086a61036050000000500000005000000412e54585468656c6c6f504b0304140000000000000021002438b23f0400000004000000090000004449522f422e42494e000102ff504b010214001400000000000000210086a610360500000005000000050000000000000000000000000000000000412e545854504b01021400140000000000000021002438b23f04000000040000000900000000000000000000000000280000004449522f422e42494e504b050600000000020002006a000000530000000000"
+  },
+  "utf8_name_and_empty_data": {
+   "entries": [
+    {
+     "name": "ÄÖÜ.TXT",
+     "data": ""
+    }
+   ],
+   "bytes": "504b0304140000000000000021000000000000000000000000000a000000c384c396c39c2e545854504b01021400140000000000000021000000000000000000000000000a0000000000000000000000000000000000c384c396c39c2e545854504b0506000000000100010038000000280000000000"
+  }
+ },
+ "scancodes": [
+  {
+   "binding": "key_up",
+   "code": "KeyW",
+   "scancode": 17,
+   "extended": false
+  },
+  {
+   "binding": "key_down",
+   "code": "KeyS",
+   "scancode": 31,
+   "extended": false
+  },
+  {
+   "binding": "key_strafeleft",
+   "code": "KeyA",
+   "scancode": 30,
+   "extended": false
+  },
+  {
+   "binding": "key_straferight",
+   "code": "KeyD",
+   "scancode": 32,
+   "extended": false
+  },
+  {
+   "binding": "key_fire",
+   "code": "ControlLeft",
+   "scancode": 29,
+   "extended": false
+  },
+  {
+   "binding": "key_use",
+   "code": "Space",
+   "scancode": 57,
+   "extended": false
+  },
+  {
+   "binding": "key_strafe",
+   "code": "AltLeft",
+   "scancode": 56,
+   "extended": false
+  },
+  {
+   "binding": "key_speed",
+   "code": "ShiftRight",
+   "scancode": 54,
+   "extended": false
+  },
+  {
+   "binding": "key_right",
+   "code": "ArrowRight",
+   "scancode": 77,
+   "extended": true
+  },
+  {
+   "binding": "key_left",
+   "code": "ArrowLeft",
+   "scancode": 75,
+   "extended": true
+  }
+ ]
+}

@@ -1,0 +1,591 @@
+[
+ {
+  "name": "setup: sign in throttleuser",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "throttleuser",
+    "password": "<REDACTED>",
+    "token": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "55",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:24:28 GMT",
+    "etag": "W/\"37-JYXNHp987TJjx2WYeIj8nnAUPck\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "token": "<REDACTED>"
+    }
+   },
+   "elapsedMs": 55
+  }
+ },
+ {
+  "name": "wrong password #1",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "throttleuser",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "41",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:24:28 GMT",
+    "etag": "W/\"29-nIL+s572W50stiAmKZIStyGWUSs\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "Invalid login id or password."
+    }
+   },
+   "elapsedMs": 35
+  }
+ },
+ {
+  "name": "wrong password #2",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "throttleuser",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "41",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:24:28 GMT",
+    "etag": "W/\"29-nIL+s572W50stiAmKZIStyGWUSs\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "Invalid login id or password."
+    }
+   },
+   "elapsedMs": 34
+  }
+ },
+ {
+  "name": "wrong password #3",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "throttleuser",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "41",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:24:28 GMT",
+    "etag": "W/\"29-nIL+s572W50stiAmKZIStyGWUSs\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "Invalid login id or password."
+    }
+   },
+   "elapsedMs": 34
+  }
+ },
+ {
+  "name": "wrong password #4",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "throttleuser",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "41",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:24:28 GMT",
+    "etag": "W/\"29-nIL+s572W50stiAmKZIStyGWUSs\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "Invalid login id or password."
+    }
+   },
+   "elapsedMs": 36
+  }
+ },
+ {
+  "name": "wrong password #5",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "throttleuser",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "41",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:24:28 GMT",
+    "etag": "W/\"29-nIL+s572W50stiAmKZIStyGWUSs\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "Invalid login id or password."
+    }
+   },
+   "elapsedMs": 35
+  }
+ },
+ {
+  "name": "wrong password #6",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "throttleuser",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "41",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:24:28 GMT",
+    "etag": "W/\"29-nIL+s572W50stiAmKZIStyGWUSs\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "Invalid login id or password."
+    }
+   },
+   "elapsedMs": 34
+  }
+ },
+ {
+  "name": "wrong password #7",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "throttleuser",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "41",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:24:28 GMT",
+    "etag": "W/\"29-nIL+s572W50stiAmKZIStyGWUSs\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "Invalid login id or password."
+    }
+   },
+   "elapsedMs": 33
+  }
+ },
+ {
+  "name": "wrong password #8",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "throttleuser",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "41",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:24:28 GMT",
+    "etag": "W/\"29-nIL+s572W50stiAmKZIStyGWUSs\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "Invalid login id or password."
+    }
+   },
+   "elapsedMs": 32
+  }
+ },
+ {
+  "name": "wrong password #9",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "throttleuser",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "41",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:24:28 GMT",
+    "etag": "W/\"29-nIL+s572W50stiAmKZIStyGWUSs\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "Invalid login id or password."
+    }
+   },
+   "elapsedMs": 32
+  }
+ },
+ {
+  "name": "wrong password #10",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "throttleuser",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "41",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:24:28 GMT",
+    "etag": "W/\"29-nIL+s572W50stiAmKZIStyGWUSs\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "Invalid login id or password."
+    }
+   },
+   "elapsedMs": 34
+  }
+ },
+ {
+  "name": "wrong password #11",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "throttleuser",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 429,
+   "statusText": "Too Many Requests",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "62",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:24:28 GMT",
+    "etag": "W/\"3e-WxEY8cJu20OFZMLRTcZH6CchcnA\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "Too many attempts — wait a minute and try again."
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "wrong password #12",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "throttleuser",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 429,
+   "statusText": "Too Many Requests",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "62",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:24:28 GMT",
+    "etag": "W/\"3e-WxEY8cJu20OFZMLRTcZH6CchcnA\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "Too many attempts — wait a minute and try again."
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "right password while throttled",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "throttleuser",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 429,
+   "statusText": "Too Many Requests",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "62",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:24:28 GMT",
+    "etag": "W/\"3e-WxEY8cJu20OFZMLRTcZH6CchcnA\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "Too many attempts — wait a minute and try again."
+    }
+   },
+   "elapsedMs": 1
+  }
+ }
+]

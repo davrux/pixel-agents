@@ -1,0 +1,31 @@
+[package]
+name = "pa-assets"
+description = "All art: loading phase, tilesets, furniture atlas, sheet store, CPU atlas packing, TV pictures"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pa-shared.workspace = true
+pa-media.workspace = true
+pa-wire.workspace = true
+pa-net.workspace = true
+thiserror.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+# Shelf packing of the runtime atlas pages (the decision is CPU-side here; pa-render only owns the
+# GPU side of a page).
+etagere.workspace = true
+# The disk cache's file names and the packer's content keys: a digest, so no pixel is kept twice.
+sha2.workspace = true
+futures-util.workspace = true
+tokio = { workspace = true, features = ["rt", "sync", "time", "macros"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "net", "io-util", "time", "process", "sync"] }
+serde_json.workspace = true

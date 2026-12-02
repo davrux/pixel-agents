@@ -1,0 +1,2249 @@
+[
+ {
+  "name": "art character char_0",
+  "request": {
+   "method": "GET",
+   "path": "/art/character/char_0",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "2899",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"5e4d8da8d77b\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/261755f09da67239fe5b7e98d0f8edecc1285d3e9a327a6e4d405c350a0726a5.png",
+    "sha256": "261755f09da67239fe5b7e98d0f8edecc1285d3e9a327a6e4d405c350a0726a5",
+    "bytes": 2899
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "art character char_0 with ?v= (immutable)",
+  "request": {
+   "method": "GET",
+   "path": "/art/character/char_0?v=x",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, max-age=31536000, immutable",
+    "connection": "keep-alive",
+    "content-length": "2899",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"5e4d8da8d77b\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/261755f09da67239fe5b7e98d0f8edecc1285d3e9a327a6e4d405c350a0726a5.png",
+    "sha256": "261755f09da67239fe5b7e98d0f8edecc1285d3e9a327a6e4d405c350a0726a5",
+    "bytes": 2899
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art character char_0 If-None-Match",
+  "request": {
+   "method": "GET",
+   "path": "/art/character/char_0",
+   "headers": {
+    "if-none-match": "\"5e4d8da8d77b\"",
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 304,
+   "statusText": "Not Modified",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-security-policy": "frame-ancestors 'none'",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "empty"
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art character char_0 If-None-Match stale",
+  "request": {
+   "method": "GET",
+   "path": "/art/character/char_0",
+   "headers": {
+    "if-none-match": "\"000000000000\"",
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "2899",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"5e4d8da8d77b\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/261755f09da67239fe5b7e98d0f8edecc1285d3e9a327a6e4d405c350a0726a5.png",
+    "sha256": "261755f09da67239fe5b7e98d0f8edecc1285d3e9a327a6e4d405c350a0726a5",
+    "bytes": 2899
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art character char_0 without bearer",
+  "request": {
+   "method": "GET",
+   "path": "/art/character/char_0",
+   "headers": {},
+   "body": null
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "24",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"18-gH7/fIZxPCVRh6TuPVNAgHt/40I\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "unauthorized"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art character char_1",
+  "request": {
+   "method": "GET",
+   "path": "/art/character/char_1",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "2800",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"ab9aec775a24\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/f7fe897f1905f7b2dcc5b24e8f1a10db15802b61cb4d9593ebdcbd39f1909e60.png",
+    "sha256": "f7fe897f1905f7b2dcc5b24e8f1a10db15802b61cb4d9593ebdcbd39f1909e60",
+    "bytes": 2800
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art character char_2",
+  "request": {
+   "method": "GET",
+   "path": "/art/character/char_2",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "3016",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"ad3683648da7\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/ac2da6dd627aff2868b8f9bca9b04e2a1ce75cf9f8ca8b8c8ae20f01aa42eb79.png",
+    "sha256": "ac2da6dd627aff2868b8f9bca9b04e2a1ce75cf9f8ca8b8c8ae20f01aa42eb79",
+    "bytes": 3016
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art character char_3",
+  "request": {
+   "method": "GET",
+   "path": "/art/character/char_3",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "2679",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"aef76cd40a24\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/540044c1a84e0ca2f22dd22350ac45917c531153dc0e0f60491992f7941aebf7.png",
+    "sha256": "540044c1a84e0ca2f22dd22350ac45917c531153dc0e0f60491992f7941aebf7",
+    "bytes": 2679
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art character char_4",
+  "request": {
+   "method": "GET",
+   "path": "/art/character/char_4",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "3306",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"7040e03ed09b\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/14d35f41deed0a4efd5c7ee5fb7be2e9b551026ef2cbe71773dc3878e732d24f.png",
+    "sha256": "14d35f41deed0a4efd5c7ee5fb7be2e9b551026ef2cbe71773dc3878e732d24f",
+    "bytes": 3306
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "art character char_5",
+  "request": {
+   "method": "GET",
+   "path": "/art/character/char_5",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "2848",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"ca98e1f5a0e5\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/524351b940c96d2a0162df80c74fca48bee8b89b92618fd42d3ecc63549649ea.png",
+    "sha256": "524351b940c96d2a0162df80c74fca48bee8b89b92618fd42d3ecc63549649ea",
+    "bytes": 2848
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art character char_6",
+  "request": {
+   "method": "GET",
+   "path": "/art/character/char_6",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "24940",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"6d841c76dcb5\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/c20691c0bac49d145a21321979d26681917a16e6bf9fbbeecef09130fb783b42.png",
+    "sha256": "c20691c0bac49d145a21321979d26681917a16e6bf9fbbeecef09130fb783b42",
+    "bytes": 24940
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art pet dog_0",
+  "request": {
+   "method": "GET",
+   "path": "/art/pet/dog_0",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "2400",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"4bcb43109a79\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/eb038f8132d95678d49440e4b349c4cdaae876440e6459396c230eaf58239b22.png",
+    "sha256": "eb038f8132d95678d49440e4b349c4cdaae876440e6459396c230eaf58239b22",
+    "bytes": 2400
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "art pet dog_1",
+  "request": {
+   "method": "GET",
+   "path": "/art/pet/dog_1",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "5516",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"79da4f9794a5\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/dc55dc1cfb0028655eaa65aa70b63ce9a538282d209b3753f3f02433fd17f654.png",
+    "sha256": "dc55dc1cfb0028655eaa65aa70b63ce9a538282d209b3753f3f02433fd17f654",
+    "bytes": 5516
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art pet cat_0",
+  "request": {
+   "method": "GET",
+   "path": "/art/pet/cat_0",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "1581",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"304164efd865\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/b62424fc39ddb0acf632a324e59b0c7afc8c3bcee55274180754598e94fb30dc.png",
+    "sha256": "b62424fc39ddb0acf632a324e59b0c7afc8c3bcee55274180754598e94fb30dc",
+    "bytes": 1581
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "art pet cat_1",
+  "request": {
+   "method": "GET",
+   "path": "/art/pet/cat_1",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "2131",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"b32b5a867ab1\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/756e9e8edd7b232297b0863d77cef5e07addeec63e772aae32e64b0b56e74831.png",
+    "sha256": "756e9e8edd7b232297b0863d77cef5e07addeec63e772aae32e64b0b56e74831",
+    "bytes": 2131
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "art pet bird_0",
+  "request": {
+   "method": "GET",
+   "path": "/art/pet/bird_0",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "1598",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"0612c149b8b7\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/46b9d9ffbd5356571e1debf03d15a269b48afdd4d56b604119978cf13c4bb6a3.png",
+    "sha256": "46b9d9ffbd5356571e1debf03d15a269b48afdd4d56b604119978cf13c4bb6a3",
+    "bytes": 1598
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art pet bird_1",
+  "request": {
+   "method": "GET",
+   "path": "/art/pet/bird_1",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "1590",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"c52d688656cb\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/d657429b26787537a1cf6e25af3e6b3c1603ab03dd447e763c1fa7c12674ec17.png",
+    "sha256": "d657429b26787537a1cf6e25af3e6b3c1603ab03dd447e763c1fa7c12674ec17",
+    "bytes": 1590
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art effect scuffle",
+  "request": {
+   "method": "GET",
+   "path": "/art/effect/scuffle",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "655",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"97defaf38065\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/189864f6d2ea7800d5489becb27d38626b0bfa6cb67812a33325fa605d531b41.png",
+    "sha256": "189864f6d2ea7800d5489becb27d38626b0bfa6cb67812a33325fa605d531b41",
+    "bytes": 655
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art effect matrix-rain",
+  "request": {
+   "method": "GET",
+   "path": "/art/effect/matrix-rain",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "714",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"9803cf590636\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/dec9861be09406dd8ab383405c5bfb931666ed34a0250239c74b4b58f086f60b.png",
+    "sha256": "dec9861be09406dd8ab383405c5bfb931666ed34a0250239c74b4b58f086f60b",
+    "bytes": 714
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art effect beam",
+  "request": {
+   "method": "GET",
+   "path": "/art/effect/beam",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "1386",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"331e975e25d9\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/a331f4cccabd8155a3fb3708f70c05695d60dbfcb2318887c7eca67149b948fd.png",
+    "sha256": "a331f4cccabd8155a3fb3708f70c05695d60dbfcb2318887c7eca67149b948fd",
+    "bytes": 1386
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art effect phoenix",
+  "request": {
+   "method": "GET",
+   "path": "/art/effect/phoenix",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "612",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"75743dd5c3a0\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/d17426a097b08d03120ec7a5498cf25123e152f6ef81642064417ab3f0828ff0.png",
+    "sha256": "d17426a097b08d03120ec7a5498cf25123e152f6ef81642064417ab3f0828ff0",
+    "bytes": 612
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art effect implode",
+  "request": {
+   "method": "GET",
+   "path": "/art/effect/implode",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "465",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"51686c51bbe5\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/1601880b631bf927868233b4bbd93cd02139c08b0998b1c36162ef2b10d58395.png",
+    "sha256": "1601880b631bf927868233b4bbd93cd02139c08b0998b1c36162ef2b10d58395",
+    "bytes": 465
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art effect fold",
+  "request": {
+   "method": "GET",
+   "path": "/art/effect/fold",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "479",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"95f0a5ef3798\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/2016efbc158797a9d3e582b40fa5db7fab9a84c16d4f0fa185183f3fbc658893.png",
+    "sha256": "2016efbc158797a9d3e582b40fa5db7fab9a84c16d4f0fa185183f3fbc658893",
+    "bytes": 479
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art effect smoke",
+  "request": {
+   "method": "GET",
+   "path": "/art/effect/smoke",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "1059",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"e82b10e2e1a5\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/52e5016699a6600c077fafe38d38aed91ac7c39414f9753d6ff483c8abeb521e.png",
+    "sha256": "52e5016699a6600c077fafe38d38aed91ac7c39414f9753d6ff483c8abeb521e",
+    "bytes": 1059
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art vehicle car-red",
+  "request": {
+   "method": "GET",
+   "path": "/art/vehicle/car-red",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "1348",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"ff824e0243da\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/5ce2d42312e5c653265a52102b209099a8df2d1a5f2b67a0b2a080c427ac195f.png",
+    "sha256": "5ce2d42312e5c653265a52102b209099a8df2d1a5f2b67a0b2a080c427ac195f",
+    "bytes": 1348
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art vehicle car-blue",
+  "request": {
+   "method": "GET",
+   "path": "/art/vehicle/car-blue",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "1367",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"184dd7a27011\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/a5ec3f7fc309acc0c68a218b48f74535985c84a640c5bf1a8f39b45660c87bfe.png",
+    "sha256": "a5ec3f7fc309acc0c68a218b48f74535985c84a640c5bf1a8f39b45660c87bfe",
+    "bytes": 1367
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art vehicle car-yellow",
+  "request": {
+   "method": "GET",
+   "path": "/art/vehicle/car-yellow",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "1365",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"bc3e7413578c\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/724db2d8940933a1dd5b70e630eaa76ba625dbe281a7cbc67cfff3b4c8751f19.png",
+    "sha256": "724db2d8940933a1dd5b70e630eaa76ba625dbe281a7cbc67cfff3b4c8751f19",
+    "bytes": 1365
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art vehicle car-green",
+  "request": {
+   "method": "GET",
+   "path": "/art/vehicle/car-green",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "1371",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"56c4ed61ca61\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/1675a2b613b63c4718aed1424ac9d19d6c3d58c3e0b40f801322c36c3b332110.png",
+    "sha256": "1675a2b613b63c4718aed1424ac9d19d6c3d58c3e0b40f801322c36c3b332110",
+    "bytes": 1371
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art vehicle car-orange",
+  "request": {
+   "method": "GET",
+   "path": "/art/vehicle/car-orange",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "1368",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"7dd62a3f4d02\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/433ae865f015f64700c4cfd71d2a5304c57ea9e4884b72592a2b531b644e6b7c.png",
+    "sha256": "433ae865f015f64700c4cfd71d2a5304c57ea9e4884b72592a2b531b644e6b7c",
+    "bytes": 1368
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art vehicle car-violet",
+  "request": {
+   "method": "GET",
+   "path": "/art/vehicle/car-violet",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "1378",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"862f95d813ac\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/c49f5791a1d47f7da2dd4362a7003f803cde1e522a222307a3bb33feef904568.png",
+    "sha256": "c49f5791a1d47f7da2dd4362a7003f803cde1e522a222307a3bb33feef904568",
+    "bytes": 1378
+   },
+   "elapsedMs": 6
+  }
+ },
+ {
+  "name": "art vehicle car-cyan",
+  "request": {
+   "method": "GET",
+   "path": "/art/vehicle/car-cyan",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "1374",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"fdfbee38e98a\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/4df5db2ed55c163d3d89f64419ab8085b77414fd9f8b38f2644c34498a726c13.png",
+    "sha256": "4df5db2ed55c163d3d89f64419ab8085b77414fd9f8b38f2644c34498a726c13",
+    "bytes": 1374
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art vehicle car-pink",
+  "request": {
+   "method": "GET",
+   "path": "/art/vehicle/car-pink",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "1377",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"a696f4df60ad\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/a2d8b21853df9197db7804e0dca8557a559f63e8081bf69eebc33407a6256449.png",
+    "sha256": "a2d8b21853df9197db7804e0dca8557a559f63e8081bf69eebc33407a6256449",
+    "bytes": 1377
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art 404: /art/pet/zzz",
+  "request": {
+   "method": "GET",
+   "path": "/art/pet/zzz",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 404,
+   "statusText": "Not Found",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "21",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"15-3jlv4LtvSUoQruAmr3ef7Px06u0\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "not found"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art 404: /art/effect/zzz",
+  "request": {
+   "method": "GET",
+   "path": "/art/effect/zzz",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 404,
+   "statusText": "Not Found",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "21",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"15-3jlv4LtvSUoQruAmr3ef7Px06u0\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "not found"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art 404: /art/vehicle/zzz",
+  "request": {
+   "method": "GET",
+   "path": "/art/vehicle/zzz",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 404,
+   "statusText": "Not Found",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "21",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"15-3jlv4LtvSUoQruAmr3ef7Px06u0\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "not found"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art 404: /art/bogus/x",
+  "request": {
+   "method": "GET",
+   "path": "/art/bogus/x",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 404,
+   "statusText": "Not Found",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "21",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"15-3jlv4LtvSUoQruAmr3ef7Px06u0\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "not found"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art 404: /art/character/..%2Fetc",
+  "request": {
+   "method": "GET",
+   "path": "/art/character/..%2Fetc",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 404,
+   "statusText": "Not Found",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "21",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"15-3jlv4LtvSUoQruAmr3ef7Px06u0\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "not found"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "art 404: /art/character/",
+  "request": {
+   "method": "GET",
+   "path": "/art/character/",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 404,
+   "statusText": "Not Found",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "153",
+    "content-security-policy": "default-src 'none'",
+    "content-type": "text/html; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "text",
+    "value": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /art/character/</pre>\n</body>\n</html>\n"
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "art 404: /art/character/char_99",
+  "request": {
+   "method": "GET",
+   "path": "/art/character/char_99",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 404,
+   "statusText": "Not Found",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "21",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"15-3jlv4LtvSUoQruAmr3ef7Px06u0\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "not found"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "setup: fetch character/char_0",
+  "request": {
+   "method": "GET",
+   "path": "/art/character/char_0",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "2899",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"5e4d8da8d77b\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/261755f09da67239fe5b7e98d0f8edecc1285d3e9a327a6e4d405c350a0726a5.png",
+    "sha256": "261755f09da67239fe5b7e98d0f8edecc1285d3e9a327a6e4d405c350a0726a5",
+    "bytes": 2899
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "avatar save: no metadata header",
+  "request": {
+   "method": "POST",
+   "path": "/art/avatar",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": {
+    "kind": "inline",
+    "text": "x",
+    "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+    "bytes": 1
+   }
+  },
+  "response": {
+   "status": 400,
+   "statusText": "Bad Request",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "34",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"22-ME51MqGWcd/4LbCrQHB8P4rq+wA\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "missing sheet metadata"
+    }
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "avatar save: not a PNG",
+  "request": {
+   "method": "POST",
+   "path": "/art/avatar",
+   "headers": {
+    "x-pixel-sheet": "{\"name\":\"x\"}",
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": {
+    "kind": "inline",
+    "text": "this is not a png",
+    "sha256": "87bb9a0ddb0502dd12756c788b8611d0cc3f07ac26429aaaf9f8ade8666f6cbc",
+    "bytes": 17
+   }
+  },
+  "response": {
+   "status": 400,
+   "statusText": "Bad Request",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "21",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"15-xyBPl7NhsLi5gfkXSUeON2RM2a8\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "not a PNG"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "avatar save: 3x3 PNG with 16x32 frames",
+  "request": {
+   "method": "POST",
+   "path": "/art/avatar",
+   "headers": {
+    "x-pixel-sheet": "{\"name\":\"x\",\"spec\":{\"frame\":{\"w\":16,\"h\":32},\"tracks\":[{\"name\":\"walk\",\"frames\":3,\"play\":\"pingpong\"},{\"name\":\"typing\",\"frames\":2,\"play\":\"loop\"},{\"name\":\"reading\",\"frames\":2,\"play\":\"loop\"}]}}",
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/5c30aa1639018ed0b18713382a0ef04e81be15f8f3252507245f1c41b3f45def.req",
+    "sha256": "5c30aa1639018ed0b18713382a0ef04e81be15f8f3252507245f1c41b3f45def",
+    "bytes": 78
+   }
+  },
+  "response": {
+   "status": 400,
+   "statusText": "Bad Request",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "54",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"36-0laAR6UKvzgXXZozmSoEDEht4hA\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "3×3 is not a whole number of 16×32 cells"
+    }
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "avatar save: metadata not JSON",
+  "request": {
+   "method": "POST",
+   "path": "/art/avatar",
+   "headers": {
+    "x-pixel-sheet": "{nope",
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/261755f09da67239fe5b7e98d0f8edecc1285d3e9a327a6e4d405c350a0726a5.req",
+    "sha256": "261755f09da67239fe5b7e98d0f8edecc1285d3e9a327a6e4d405c350a0726a5",
+    "bytes": 2899
+   }
+  },
+  "response": {
+   "status": 400,
+   "statusText": "Bad Request",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "38",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"26-cvFjC5MiCfWXa3myPKJKKpuDHKQ\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "sheet metadata is not JSON"
+    }
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "avatar save: metadata too long",
+  "request": {
+   "method": "POST",
+   "path": "/art/avatar",
+   "headers": {
+    "x-pixel-sheet": "{\"name\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}",
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/261755f09da67239fe5b7e98d0f8edecc1285d3e9a327a6e4d405c350a0726a5.req",
+    "sha256": "261755f09da67239fe5b7e98d0f8edecc1285d3e9a327a6e4d405c350a0726a5",
+    "bytes": 2899
+   }
+  },
+  "response": {
+   "status": 400,
+   "statusText": "Bad Request",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "35",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"23-x1pXxCWXC3tbWaBs4G2J6ivjAsw\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "sheet metadata too long"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "avatar save: no bearer",
+  "request": {
+   "method": "POST",
+   "path": "/art/avatar",
+   "headers": {
+    "x-pixel-sheet": "{\"name\":\"x\",\"spec\":{\"frame\":{\"w\":16,\"h\":32},\"tracks\":[{\"name\":\"walk\",\"frames\":3,\"play\":\"pingpong\"},{\"name\":\"typing\",\"frames\":2,\"play\":\"loop\"},{\"name\":\"reading\",\"frames\":2,\"play\":\"loop\"}]}}"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/261755f09da67239fe5b7e98d0f8edecc1285d3e9a327a6e4d405c350a0726a5.req",
+    "sha256": "261755f09da67239fe5b7e98d0f8edecc1285d3e9a327a6e4d405c350a0726a5",
+    "bytes": 2899
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "24",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"18-gH7/fIZxPCVRh6TuPVNAgHt/40I\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "unauthorized"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "asset save: unknown type",
+  "request": {
+   "method": "POST",
+   "path": "/art/asset/nosuch/fixture-skin",
+   "headers": {
+    "x-pixel-sheet": "{\"name\":\"fixture skin\",\"spec\":{\"frame\":{\"w\":16,\"h\":32},\"tracks\":[{\"name\":\"walk\",\"frames\":3,\"play\":\"pingpong\"},{\"name\":\"typing\",\"frames\":2,\"play\":\"loop\"},{\"name\":\"reading\",\"frames\":2,\"play\":\"loop\"}]}}",
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/261755f09da67239fe5b7e98d0f8edecc1285d3e9a327a6e4d405c350a0726a5.req",
+    "sha256": "261755f09da67239fe5b7e98d0f8edecc1285d3e9a327a6e4d405c350a0726a5",
+    "bytes": 2899
+   }
+  },
+  "response": {
+   "status": 400,
+   "statusText": "Bad Request",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "24",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"18-ZY8uH/mRkMbcveH0yQ6ke0vxako\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "unknown type"
+    }
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "asset save: bad name",
+  "request": {
+   "method": "POST",
+   "path": "/art/asset/character/bad%20name!",
+   "headers": {
+    "x-pixel-sheet": "{\"name\":\"x\",\"spec\":{\"frame\":{\"w\":16,\"h\":32},\"tracks\":[{\"name\":\"walk\",\"frames\":3,\"play\":\"pingpong\"},{\"name\":\"typing\",\"frames\":2,\"play\":\"loop\"},{\"name\":\"reading\",\"frames\":2,\"play\":\"loop\"}]}}",
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/261755f09da67239fe5b7e98d0f8edecc1285d3e9a327a6e4d405c350a0726a5.req",
+    "sha256": "261755f09da67239fe5b7e98d0f8edecc1285d3e9a327a6e4d405c350a0726a5",
+    "bytes": 2899
+   }
+  },
+  "response": {
+   "status": 400,
+   "statusText": "Bad Request",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "20",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"14-RiH0ijRpHcKUDERf35GzzrlMYlI\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "bad name"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "setup: create a non-admin account (admin API)",
+  "request": {
+   "method": "POST",
+   "path": "/admin/users",
+   "headers": {
+    "authorization": "Bearer <REDACTED>",
+    "content-type": "application/json"
+   },
+   "body": {
+    "loginId": "plainuser",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "118",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"76-0V8dXBn4/3uVIME3mGd+lxxYysk\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "ok": true,
+     "user": {
+      "userId": "plainuser",
+      "username": "",
+      "role": "user",
+      "hasPassword": true,
+      "disabled": false,
+      "totp": false
+     }
+    }
+   },
+   "elapsedMs": 45
+  }
+ },
+ {
+  "name": "setup: sign in plainuser",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "plainuser",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "55",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"37-LCuHaCMk93voU1CRzRT/MTlAMOE\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "token": "<REDACTED>"
+    }
+   },
+   "elapsedMs": 42
+  }
+ },
+ {
+  "name": "asset save as non-admin",
+  "request": {
+   "method": "POST",
+   "path": "/art/asset/character/fixture-skin",
+   "headers": {
+    "x-pixel-sheet": "{\"name\":\"fixture skin\",\"spec\":{\"frame\":{\"w\":16,\"h\":32},\"tracks\":[{\"name\":\"walk\",\"frames\":3,\"play\":\"pingpong\"},{\"name\":\"typing\",\"frames\":2,\"play\":\"loop\"},{\"name\":\"reading\",\"frames\":2,\"play\":\"loop\"}]}}",
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/261755f09da67239fe5b7e98d0f8edecc1285d3e9a327a6e4d405c350a0726a5.req",
+    "sha256": "261755f09da67239fe5b7e98d0f8edecc1285d3e9a327a6e4d405c350a0726a5",
+    "bytes": 2899
+   }
+  },
+  "response": {
+   "status": 403,
+   "statusText": "Forbidden",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "21",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"15-YxhEIACbJdL+t73q4n5kSAv7LD0\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "forbidden"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "avatar save as non-admin (own avatar is allowed)",
+  "request": {
+   "method": "POST",
+   "path": "/art/avatar",
+   "headers": {
+    "x-pixel-sheet": "{\"name\":\"plain avatar\",\"spec\":{\"frame\":{\"w\":16,\"h\":32},\"tracks\":[{\"name\":\"walk\",\"frames\":3,\"play\":\"pingpong\"},{\"name\":\"typing\",\"frames\":2,\"play\":\"loop\"},{\"name\":\"reading\",\"frames\":2,\"play\":\"loop\"}]}}",
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/261755f09da67239fe5b7e98d0f8edecc1285d3e9a327a6e4d405c350a0726a5.req",
+    "sha256": "261755f09da67239fe5b7e98d0f8edecc1285d3e9a327a6e4d405c350a0726a5",
+    "bytes": 2899
+   }
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "11",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "ok": true
+    }
+   },
+   "elapsedMs": 20
+  }
+ },
+ {
+  "name": "avatar art as served after the save",
+  "request": {
+   "method": "GET",
+   "path": "/art/character/pa:plainuser",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "private, no-cache",
+    "connection": "keep-alive",
+    "content-length": "2911",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "\"51df4e5c387b\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/4a5f298bab6fa5ad21bde2490b711c41e7737042e05538b68e59eb8b6e5b6709.png",
+    "sha256": "4a5f298bab6fa5ad21bde2490b711c41e7737042e05538b68e59eb8b6e5b6709",
+    "bytes": 2911
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "asset save as admin",
+  "request": {
+   "method": "POST",
+   "path": "/art/asset/character/fixture-skin",
+   "headers": {
+    "x-pixel-sheet": "{\"name\":\"fixture skin\",\"spec\":{\"frame\":{\"w\":16,\"h\":32},\"tracks\":[{\"name\":\"walk\",\"frames\":3,\"play\":\"pingpong\"},{\"name\":\"typing\",\"frames\":2,\"play\":\"loop\"},{\"name\":\"reading\",\"frames\":2,\"play\":\"loop\"}]}}",
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/261755f09da67239fe5b7e98d0f8edecc1285d3e9a327a6e4d405c350a0726a5.req",
+    "sha256": "261755f09da67239fe5b7e98d0f8edecc1285d3e9a327a6e4d405c350a0726a5",
+    "bytes": 2899
+   }
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "11",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "ok": true
+    }
+   },
+   "elapsedMs": 21
+  }
+ },
+ {
+  "name": "asset art as served after the save",
+  "request": {
+   "method": "GET",
+   "path": "/art/character/fixture-skin",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 404,
+   "statusText": "Not Found",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "21",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"15-3jlv4LtvSUoQruAmr3ef7Px06u0\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "not found"
+    }
+   },
+   "elapsedMs": 2
+  }
+ }
+]

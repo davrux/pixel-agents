@@ -1,0 +1,438 @@
+[
+ {
+  "name": "GET / no session (HTML)",
+  "request": {
+   "method": "GET",
+   "path": "/",
+   "headers": {
+    "accept": "text/html"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "3462",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "text/html; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"d86-b3LengwsMJJ96C2Wqk29XGE6Be0\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "text",
+    "value": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>pixel-agents — Login</title>\n<style>\n/* The house chrome (AGENTS.md \"UI — one look for all chrome\"), because this page is the FIRST\n   thing anybody sees and it was the last surface still wearing the pre-restyle palette: panel\n   #1b1f2a, 1px-ish borders #3a4150, accent #3a6df0 — all three are listed there under\n   \"Deprecated — do not use\". Values copied from the canonical rules rather than re-picked, and\n   kept in step with the desktop's own sign-in screen (client/src/screens/signin.ts), which the\n   Electron app shows instead of this page.\n   The font is declared here too: this page is served by the server, so it inherits no CSS from\n   the client build — but /fonts/ is on the public allow-list, so the file is reachable. */\n@font-face{font-family:'FS Pixel Sans';src:url('/fonts/FSPixelSansUnicode-Regular.ttf') format('truetype');\nfont-weight:400;font-display:swap}\nhtml,body{height:100%;margin:0}body{background:#141312;color:#f1efec;\nfont-family:'FS Pixel Sans',ui-monospace,monospace;display:flex;align-items:center;justify-content:center}\nform{background:#1c1a19;border:2px solid #0a0908;border-radius:0.6rem;padding:24px 28px;\nbox-shadow:inset 0 2px 0 #292725,inset 0 -3px 0 #030303,0 12px 28px rgba(0,0,0,.55)}\nh3{margin:0 0 14px;color:#f5f3f0}.err{color:#f6cdd4;min-height:1.2em;margin:6px 0}\nlabel{font-size:12px;color:#818586;display:block;margin:8px 0 2px;letter-spacing:1px;text-transform:uppercase}\ninput{background:#262422;color:#f1efec;border:2px solid #0a0908;border-radius:0.35rem;padding:9px;width:300px;\nfont:14px 'FS Pixel Sans',ui-monospace,monospace;display:block;\nbox-shadow:inset 0 2px 0 #4a4744,inset 0 -3px 0 #050505}\ninput:focus-visible{outline:3px solid #4998c0;outline-offset:2px}\n.hint{color:#818586;font-size:11px;margin-top:4px;max-width:320px}\n.alt{color:#adb0b2;font-size:11px;margin-top:14px;max-width:320px}\n.alt a{color:#4998c0}\nbutton{margin-top:14px;background:#c51a1b;color:#fff;border:2px solid #0a0908;border-radius:0.45rem;padding:10px 18px;\nfont:bold 14px 'FS Pixel Sans',ui-monospace,monospace;cursor:pointer;\nbox-shadow:inset 0 2px 0 #e2585a,inset 0 -3px 0 #5c0f10}\nbutton:hover{background:#d42021}\nbutton:focus-visible{outline:3px solid #4998c0;outline-offset:2px}\na.oauth{display:block;box-sizing:border-box;width:300px;margin:0 0 4px;padding:10px 18px;text-align:center;\ntext-decoration:none;background:#37342f;color:#f1efec;border:2px solid #0a0908;border-radius:0.45rem;\nfont:bold 14px 'FS Pixel Sans',ui-monospace,monospace;\nbox-shadow:inset 0 2px 0 #4a4744,inset 0 -3px 0 #050505}\na.oauth:hover{background:#413d38}\na.oauth:focus-visible{outline:3px solid #4998c0;outline-offset:2px}\n.or{width:300px;text-align:center;color:#818586;font-size:11px;margin:10px 0 2px;letter-spacing:1px;text-transform:uppercase}\n</style></head><body>\n<form method=\"post\" action=\"/login\"><h3>pixel-agents</h3><div class=\"err\"></div>\n<label for=\"u\">Login id</label>\n<input id=\"u\" name=\"username\" type=\"text\" placeholder=\"your login id\" maxlength=\"32\" autofocus autocomplete=\"username\">\n<label for=\"p\">Password</label>\n<input id=\"p\" name=\"password\" type=\"password\" placeholder=\"password\" autocomplete=\"current-password\">\n<div><button type=\"submit\">Sign in</button></div>\n<div class=\"alt\">First time here? <a href=\"/register\">Create an account</a>.</div></form></body></html>"
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "GET / no session (JSON client)",
+  "request": {
+   "method": "GET",
+   "path": "/",
+   "headers": {
+    "accept": "application/json"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "24",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"18-gH7/fIZxPCVRh6TuPVNAgHt/40I\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "unauthorized"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "GET /login",
+  "request": {
+   "method": "GET",
+   "path": "/login",
+   "headers": {},
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "3462",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "text/html; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"d86-b3LengwsMJJ96C2Wqk29XGE6Be0\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "text",
+    "value": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>pixel-agents — Login</title>\n<style>\n/* The house chrome (AGENTS.md \"UI — one look for all chrome\"), because this page is the FIRST\n   thing anybody sees and it was the last surface still wearing the pre-restyle palette: panel\n   #1b1f2a, 1px-ish borders #3a4150, accent #3a6df0 — all three are listed there under\n   \"Deprecated — do not use\". Values copied from the canonical rules rather than re-picked, and\n   kept in step with the desktop's own sign-in screen (client/src/screens/signin.ts), which the\n   Electron app shows instead of this page.\n   The font is declared here too: this page is served by the server, so it inherits no CSS from\n   the client build — but /fonts/ is on the public allow-list, so the file is reachable. */\n@font-face{font-family:'FS Pixel Sans';src:url('/fonts/FSPixelSansUnicode-Regular.ttf') format('truetype');\nfont-weight:400;font-display:swap}\nhtml,body{height:100%;margin:0}body{background:#141312;color:#f1efec;\nfont-family:'FS Pixel Sans',ui-monospace,monospace;display:flex;align-items:center;justify-content:center}\nform{background:#1c1a19;border:2px solid #0a0908;border-radius:0.6rem;padding:24px 28px;\nbox-shadow:inset 0 2px 0 #292725,inset 0 -3px 0 #030303,0 12px 28px rgba(0,0,0,.55)}\nh3{margin:0 0 14px;color:#f5f3f0}.err{color:#f6cdd4;min-height:1.2em;margin:6px 0}\nlabel{font-size:12px;color:#818586;display:block;margin:8px 0 2px;letter-spacing:1px;text-transform:uppercase}\ninput{background:#262422;color:#f1efec;border:2px solid #0a0908;border-radius:0.35rem;padding:9px;width:300px;\nfont:14px 'FS Pixel Sans',ui-monospace,monospace;display:block;\nbox-shadow:inset 0 2px 0 #4a4744,inset 0 -3px 0 #050505}\ninput:focus-visible{outline:3px solid #4998c0;outline-offset:2px}\n.hint{color:#818586;font-size:11px;margin-top:4px;max-width:320px}\n.alt{color:#adb0b2;font-size:11px;margin-top:14px;max-width:320px}\n.alt a{color:#4998c0}\nbutton{margin-top:14px;background:#c51a1b;color:#fff;border:2px solid #0a0908;border-radius:0.45rem;padding:10px 18px;\nfont:bold 14px 'FS Pixel Sans',ui-monospace,monospace;cursor:pointer;\nbox-shadow:inset 0 2px 0 #e2585a,inset 0 -3px 0 #5c0f10}\nbutton:hover{background:#d42021}\nbutton:focus-visible{outline:3px solid #4998c0;outline-offset:2px}\na.oauth{display:block;box-sizing:border-box;width:300px;margin:0 0 4px;padding:10px 18px;text-align:center;\ntext-decoration:none;background:#37342f;color:#f1efec;border:2px solid #0a0908;border-radius:0.45rem;\nfont:bold 14px 'FS Pixel Sans',ui-monospace,monospace;\nbox-shadow:inset 0 2px 0 #4a4744,inset 0 -3px 0 #050505}\na.oauth:hover{background:#413d38}\na.oauth:focus-visible{outline:3px solid #4998c0;outline-offset:2px}\n.or{width:300px;text-align:center;color:#818586;font-size:11px;margin:10px 0 2px;letter-spacing:1px;text-transform:uppercase}\n</style></head><body>\n<form method=\"post\" action=\"/login\"><h3>pixel-agents</h3><div class=\"err\"></div>\n<label for=\"u\">Login id</label>\n<input id=\"u\" name=\"username\" type=\"text\" placeholder=\"your login id\" maxlength=\"32\" autofocus autocomplete=\"username\">\n<label for=\"p\">Password</label>\n<input id=\"p\" name=\"password\" type=\"password\" placeholder=\"password\" autocomplete=\"current-password\">\n<div><button type=\"submit\">Sign in</button></div>\n<div class=\"alt\">First time here? <a href=\"/register\">Create an account</a>.</div></form></body></html>"
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "GET /register",
+  "request": {
+   "method": "GET",
+   "path": "/register",
+   "headers": {},
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "3812",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "text/html; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"ee4-Ol4mDO+cLgrtm4ZtbosswQ7MWsw\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "text",
+    "value": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>pixel-agents — Create account</title>\n<style>\n/* The house chrome (AGENTS.md \"UI — one look for all chrome\"), because this page is the FIRST\n   thing anybody sees and it was the last surface still wearing the pre-restyle palette: panel\n   #1b1f2a, 1px-ish borders #3a4150, accent #3a6df0 — all three are listed there under\n   \"Deprecated — do not use\". Values copied from the canonical rules rather than re-picked, and\n   kept in step with the desktop's own sign-in screen (client/src/screens/signin.ts), which the\n   Electron app shows instead of this page.\n   The font is declared here too: this page is served by the server, so it inherits no CSS from\n   the client build — but /fonts/ is on the public allow-list, so the file is reachable. */\n@font-face{font-family:'FS Pixel Sans';src:url('/fonts/FSPixelSansUnicode-Regular.ttf') format('truetype');\nfont-weight:400;font-display:swap}\nhtml,body{height:100%;margin:0}body{background:#141312;color:#f1efec;\nfont-family:'FS Pixel Sans',ui-monospace,monospace;display:flex;align-items:center;justify-content:center}\nform{background:#1c1a19;border:2px solid #0a0908;border-radius:0.6rem;padding:24px 28px;\nbox-shadow:inset 0 2px 0 #292725,inset 0 -3px 0 #030303,0 12px 28px rgba(0,0,0,.55)}\nh3{margin:0 0 14px;color:#f5f3f0}.err{color:#f6cdd4;min-height:1.2em;margin:6px 0}\nlabel{font-size:12px;color:#818586;display:block;margin:8px 0 2px;letter-spacing:1px;text-transform:uppercase}\ninput{background:#262422;color:#f1efec;border:2px solid #0a0908;border-radius:0.35rem;padding:9px;width:300px;\nfont:14px 'FS Pixel Sans',ui-monospace,monospace;display:block;\nbox-shadow:inset 0 2px 0 #4a4744,inset 0 -3px 0 #050505}\ninput:focus-visible{outline:3px solid #4998c0;outline-offset:2px}\n.hint{color:#818586;font-size:11px;margin-top:4px;max-width:320px}\n.alt{color:#adb0b2;font-size:11px;margin-top:14px;max-width:320px}\n.alt a{color:#4998c0}\nbutton{margin-top:14px;background:#c51a1b;color:#fff;border:2px solid #0a0908;border-radius:0.45rem;padding:10px 18px;\nfont:bold 14px 'FS Pixel Sans',ui-monospace,monospace;cursor:pointer;\nbox-shadow:inset 0 2px 0 #e2585a,inset 0 -3px 0 #5c0f10}\nbutton:hover{background:#d42021}\nbutton:focus-visible{outline:3px solid #4998c0;outline-offset:2px}\na.oauth{display:block;box-sizing:border-box;width:300px;margin:0 0 4px;padding:10px 18px;text-align:center;\ntext-decoration:none;background:#37342f;color:#f1efec;border:2px solid #0a0908;border-radius:0.45rem;\nfont:bold 14px 'FS Pixel Sans',ui-monospace,monospace;\nbox-shadow:inset 0 2px 0 #4a4744,inset 0 -3px 0 #050505}\na.oauth:hover{background:#413d38}\na.oauth:focus-visible{outline:3px solid #4998c0;outline-offset:2px}\n.or{width:300px;text-align:center;color:#818586;font-size:11px;margin:10px 0 2px;letter-spacing:1px;text-transform:uppercase}\n</style></head><body>\n<form method=\"post\" action=\"/register\"><h3>pixel-agents</h3><div class=\"err\"></div>\n<label for=\"u\">Login id</label>\n<input id=\"u\" name=\"username\" type=\"text\" placeholder=\"your login id\" maxlength=\"32\" autofocus autocomplete=\"username\">\n<label for=\"p\">Password</label>\n<input id=\"p\" name=\"password\" type=\"password\" placeholder=\"at least 6 characters\" autocomplete=\"new-password\">\n<label for=\"t\">Admin token</label>\n<input id=\"t\" name=\"token\" type=\"password\" placeholder=\"the server's admin token\" autocomplete=\"off\">\n<div class=\"hint\">Accounts are created with the server's admin token, and the account it\ncreates is an admin. Entering an existing login id with the token makes that account an admin.</div>\n<div><button type=\"submit\">Create account</button></div>\n<div class=\"alt\">Already have an account? <a href=\"/login\">Sign in</a>.</div></form></body></html>"
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "GET /logout",
+  "request": {
+   "method": "GET",
+   "path": "/logout",
+   "headers": {},
+   "body": null
+  },
+  "response": {
+   "status": 303,
+   "statusText": "See Other",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "27",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "text/plain; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "keep-alive": "timeout=5",
+    "location": "/",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "set-cookie": "<REDACTED>",
+    "vary": "Accept",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "text",
+    "value": "See Other. Redirecting to /"
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "GET /meet/<slug>/info (nonexistent)",
+  "request": {
+   "method": "GET",
+   "path": "/meet/no-such-room/info",
+   "headers": {},
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "16",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"10-ZaoHlihRI2zOKvUkBBrOC+vk/us\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "exists": false
+    }
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "GET /meet/<slug> (nonexistent)",
+  "request": {
+   "method": "GET",
+   "path": "/meet/no-such-room",
+   "headers": {},
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "546",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "text/html; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"222-ZlTXJjT7u6zpTjfEXJA5Hvx/5i8\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "text",
+    "value": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n    <link rel=\"icon\" href=\"data:,\" />\n    <title>Meeting room</title>\n    <style>\n      * { box-sizing: border-box; }\n      html, body { margin: 0; height: 100%; }\n    </style>\n    <script type=\"module\" crossorigin src=\"/assets/meet-D-Usfqh1.js\"></script>\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/ConferenceUI-CfUQpekD.js\">\n  </head>\n  <body>\n    <div id=\"app\"></div>\n  </body>\n</html>\n"
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "POST /meet/<slug>/join (nonexistent)",
+  "request": {
+   "method": "POST",
+   "path": "/meet/no-such-room/join",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "name": "x"
+   }
+  },
+  "response": {
+   "status": 404,
+   "statusText": "Not Found",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "21",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"15-3jlv4LtvSUoQruAmr3ef7Px06u0\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "not found"
+    }
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "admin route as non-admin",
+  "request": {
+   "method": "GET",
+   "path": "/admin/users",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 403,
+   "statusText": "Forbidden",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "21",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"15-YxhEIACbJdL+t73q4n5kSAv7LD0\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "forbidden"
+    }
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "admin route without bearer",
+  "request": {
+   "method": "GET",
+   "path": "/admin/users",
+   "headers": {},
+   "body": null
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "24",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"18-gH7/fIZxPCVRh6TuPVNAgHt/40I\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "unauthorized"
+    }
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "admin route as admin",
+  "request": {
+   "method": "GET",
+   "path": "/admin/users",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "317",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"13d-NPM05TuX4hmssixFm0ijP4HPrfo\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "users": [
+      {
+       "userId": "fixtureuser",
+       "username": "",
+       "role": "admin",
+       "hasPassword": true,
+       "disabled": false,
+       "totp": false
+      },
+      {
+       "userId": "plainuser",
+       "username": "",
+       "role": "user",
+       "hasPassword": true,
+       "disabled": false,
+       "totp": false
+      },
+      {
+       "userId": "signoutuser",
+       "username": "",
+       "role": "admin",
+       "hasPassword": true,
+       "disabled": false,
+       "totp": false
+      }
+     ]
+    }
+   },
+   "elapsedMs": 2
+  }
+ }
+]

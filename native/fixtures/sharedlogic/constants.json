@@ -1,0 +1,1626 @@
+{
+ "meta": {
+  "generatedFrom": "every non-function export of the listed modules, as they are at generation time"
+ },
+ "modules": {
+  "office/constants": {
+   "AUTO_ON_FACING_DEPTH": 3,
+   "AUTO_ON_SIDE_DEPTH": 2,
+   "BOOST_ACCEL_FACTOR": 2.2,
+   "BOOST_CARRY_SEC": 1.5,
+   "BOOST_SPEED_FACTOR": 1.45,
+   "BUBBLE_FADE_DURATION_SEC": 0.5,
+   "BUBBLE_SITTING_OFFSET_PX": 10,
+   "BUBBLE_VERTICAL_OFFSET_PX": 24,
+   "CANVAS_ERROR_TILE_COLOR": "#FF00FF",
+   "CHARACTER_BASELINE_HEIGHT": 32,
+   "CHARACTER_HIT_HALF_WIDTH": 8,
+   "CHARACTER_HIT_HEIGHT": 24,
+   "CHARACTER_SITTING_OFFSET_PX": 6,
+   "CHARACTER_Z_SORT_OFFSET": 0.5,
+   "COFFEE_BREAK_CHANCE": 0.12,
+   "COFFEE_COOLDOWN_MAX_SEC": 90,
+   "COFFEE_COOLDOWN_MIN_SEC": 30,
+   "COFFEE_FRAME_COUNT": 2,
+   "COFFEE_FRAME_DURATION_SEC": 0.5,
+   "COFFEE_STAND_MAX_SEC": 9,
+   "COFFEE_STAND_MIN_SEC": 4,
+   "DECAL_DEPTH": -99998.5,
+   "DEFAULT_COLS": 20,
+   "DEFAULT_ROWS": 11,
+   "DISMISS_BUBBLE_FAST_FADE_SEC": 0.3,
+   "DRIVER_SEAT_OFFSET_PX": 4,
+   "FUEL_COLOR_CRITICAL": "#ff2222",
+   "FUEL_COLOR_DANGER": "#ff8800",
+   "FUEL_COLOR_OK": "#44cc44",
+   "FUEL_COLOR_WARN": "#ffcc00",
+   "ICE_GRIP": 0.25,
+   "INACTIVE_SEAT_TIMER_MIN_SEC": 3,
+   "INACTIVE_SEAT_TIMER_RANGE_SEC": 2,
+   "ITEM_BOOST_SEC": 2.6,
+   "ITEM_OIL_SEC": 20,
+   "ITEM_SHIELD_SEC": 6,
+   "ITEM_SPIN_GRIP": 0.15,
+   "ITEM_SPIN_RAD_PER_SEC": 21,
+   "ITEM_SPIN_SEC": 1.5,
+   "KART_ACCEL_PX_PER_SEC2": 425,
+   "KART_BOARD_REACH_TILES": 5,
+   "KART_BRAKE_PX_PER_SEC2": 665,
+   "KART_BUMP_GAIN": 1.8,
+   "KART_BUMP_MIN_PX_PER_SEC": 25,
+   "KART_BUMP_TRANSFER": 0.7,
+   "KART_DRAG_PER_SEC": 0.35,
+   "KART_FALL_SEC": 1.2,
+   "KART_GRIP_PX_PER_SEC2": 1212,
+   "KART_LOST_MOVE_TILES": 3,
+   "KART_LOST_SEC": 5,
+   "KART_MAX_REVERSE_PX_PER_SEC": 55,
+   "KART_MAX_SPEED_PX_PER_SEC": 320,
+   "KART_PARK_REACH_TILES": 4,
+   "KART_POWER_GRIP_SHARE": 0.7,
+   "KART_RADIUS_PX": 13,
+   "KART_RECOVER_SEC": 1.1,
+   "KART_RESCUE_NOTICE_SEC": 2,
+   "KART_RESPAWN_REACH_TILES": 6,
+   "KART_SLIDE_ALIGN_PER_SEC": 1.6,
+   "KART_SLIDE_ANGLE_RAD": 0.2,
+   "KART_STEER_AT_REST": 0.35,
+   "KART_STEER_RAD_PER_SEC": 3.1,
+   "KART_STUCK_SEC": 0.8,
+   "KART_STUCK_SPEED_PX_PER_SEC": 14,
+   "KART_TURN_RADIUS_PX": 82,
+   "KART_WRONG_WAY_SEC": 1.1,
+   "MATRIX_EFFECT_DURATION_SEC": 0.7,
+   "MATRIX_FLICKER_FPS": 30,
+   "MATRIX_FLICKER_VISIBILITY_THRESHOLD": 205,
+   "MATRIX_RAIN_FLICKER_DIM": 0.72,
+   "MAX_COLS": 200,
+   "MAX_CONTEXT_TOKENS": 200000,
+   "MAX_DELTA_TIME_SEC": 0.1,
+   "MAX_ROWS": 160,
+   "PALETTE_COUNT": 6,
+   "PET_AFTERMATH_DURATION_SEC": 1.2,
+   "PET_CATCH_RADIUS_TILES": 1,
+   "PET_CHASE_RANGE_TILES": 15,
+   "PET_DRINK_CHANCE": 0.15,
+   "PET_DRINK_FRAME_DURATION_SEC": 0.4,
+   "PET_DRINK_MAX_SEC": 10,
+   "PET_DRINK_MIN_SEC": 4,
+   "PET_EFFECT_DURATION_SEC": 0.3,
+   "PET_FLEE_RANGE_TILES": 7,
+   "PET_HUNTER_WIN_CHANCE": 0.6,
+   "PET_IDLE_FRAME_DURATION_SEC": 0.4,
+   "PET_LIFESPAN_SEC": 600,
+   "PET_REACTION_REPATH_SEC": 0.5,
+   "PET_SCUFFLE_COOLDOWN_SEC": 90,
+   "PET_SCUFFLE_DURATION_SEC": 1.5,
+   "PET_SHOO_RADIUS_TILES": 5,
+   "PET_SIT_CHANCE": 0.4,
+   "PET_SIT_MAX_SEC": 25,
+   "PET_SIT_MIN_SEC": 8,
+   "PET_TAIL_WAG_DURATION_SEC": 0.35,
+   "PET_TALK_CHANCE": 0.12,
+   "PET_TALK_FRAME_DURATION_SEC": 0.4,
+   "PET_TALK_MAX_SEC": 8,
+   "PET_TALK_MIN_SEC": 3,
+   "PET_TARGET_PATH_TRIES": 3,
+   "PET_WALK_FRAME_DURATION_SEC": 0.12,
+   "PET_WALK_SPEED_PX_PER_SEC": 40,
+   "PET_WANDER_PAUSE_MAX_SEC": 8,
+   "PET_WANDER_PAUSE_MIN_SEC": 1.5,
+   "PET_Z_SORT_OFFSET": 0.5,
+   "RACE_COUNTDOWN_CHOICES": [
+    3,
+    5,
+    10
+   ],
+   "RACE_COUNTDOWN_MS": 3700,
+   "RACE_DEFAULT_BOTS": 6,
+   "RACE_DEFAULT_COUNTDOWN_SEC": 5,
+   "RACE_GRACE_MS": 45000,
+   "RACE_MAX_LAPS": 30,
+   "RACE_MAX_MS": 360000,
+   "RACE_MIN_LAPS": 1,
+   "RACE_RESULTS_MS": 9000,
+   "RACE_TICK_HZ": 60,
+   "ROUGH_GRIP": 0.45,
+   "ROUGH_SPEED": 0.62,
+   "SCUFFLE_FRAME_DURATION_SEC": 0.09,
+   "SEAT_REST_MAX_SEC": 240,
+   "SEAT_REST_MIN_SEC": 120,
+   "SPAWN_PROBE_TRIES": 8,
+   "SPAWN_SPREAD_TILES": 6,
+   "TILE_SIZE": 16,
+   "TOKEN_CRITICAL_THRESHOLD": 0.95,
+   "TOKEN_DANGER_THRESHOLD": 0.8,
+   "TOKEN_WARN_THRESHOLD": 0.6,
+   "TOOL_OVERLAY_VERTICAL_OFFSET": 32,
+   "TYPE_FRAME_DURATION_SEC": 0.3,
+   "WAITING_BUBBLE_DURATION_SEC": 2,
+   "WALK_FRAME_DURATION_SEC": 0.075,
+   "WALK_OVER_DEPTH": -99998,
+   "WALK_SPEED_PX_PER_SEC": 96,
+   "WANDER_MOVES_BEFORE_REST_MAX": 6,
+   "WANDER_MOVES_BEFORE_REST_MIN": 3,
+   "WANDER_PAUSE_MAX_SEC": 20,
+   "WANDER_PAUSE_MIN_SEC": 2
+  },
+  "office/types": {
+   "APPLIANCES": {
+    "coffee": {
+     "pose": "coffee",
+     "character": true,
+     "pet": false
+    },
+    "drink": {
+     "pose": "drink",
+     "character": true,
+     "pet": true
+    },
+    "pet_feed": {
+     "pose": "feed",
+     "character": false,
+     "pet": true
+    }
+   },
+   "APPLIANCES_FOR": {
+    "character": [
+     "coffee",
+     "drink"
+    ],
+    "pet": [
+     "drink",
+     "pet_feed"
+    ]
+   },
+   "CHASES": {
+    "dog": [
+     "cat"
+    ],
+    "cat": [
+     "bird"
+    ],
+    "bird": [
+     "dog"
+    ]
+   },
+   "CharacterPose": {
+    "IDLE": "idle",
+    "WALK": "walk",
+    "TYPING": "typing",
+    "READING": "reading",
+    "COFFEE": "coffee",
+    "DRINK": "drink",
+    "SIT": "sit"
+   },
+   "CharacterState": {
+    "IDLE": "idle",
+    "WALK": "walk",
+    "TYPE": "type",
+    "SIT": "sit"
+   },
+   "ControllerKind": {
+    "NONE": 0,
+    "HUMAN": 1,
+    "AGENT": 2,
+    "PET": 3,
+    "RACER": 4
+   },
+   "DECAL_DEPTH": -99998.5,
+   "DEFAULT_COLS": 20,
+   "DEFAULT_ROWS": 11,
+   "Direction": {
+    "DOWN": 0,
+    "LEFT": 1,
+    "RIGHT": 2,
+    "UP": 3
+   },
+   "MATRIX_EFFECT_DURATION": 0.7,
+   "MAX_COLS": 200,
+   "MAX_ROWS": 160,
+   "PetKind": {
+    "DOG": "dog",
+    "CAT": "cat",
+    "BIRD": "bird"
+   },
+   "PetState": {
+    "SPAWN": "spawn",
+    "WANDER": "wander",
+    "IDLE": "idle",
+    "SIT": "sit",
+    "DRINK": "drink",
+    "FEED": "feed",
+    "TALK": "talk",
+    "SCUFFLE": "scuffle",
+    "WIN": "win",
+    "LOSE": "lose",
+    "DESPAWN": "despawn"
+   },
+   "SURFACE_KINDS": [
+    "rough",
+    "boost",
+    "item",
+    "ice"
+   ],
+   "TILE_SIZE": 16,
+   "TileType": {
+    "VOID": -1
+   },
+   "WALK_OVER_DEPTH": -99998
+  },
+  "protocol": {
+   "DEFAULT_ZONE": "uponu",
+   "MAX_CONTEXT_TOKENS": 200000,
+   "MAX_IMAGE_FOOTPRINT_TILES": 128,
+   "MAX_NAME_LEN": 32,
+   "MAX_PLACED_IMAGES": 100,
+   "MAX_TEXT_LABELS": 200,
+   "MAX_TEXT_LABEL_LEN": 48,
+   "MAX_WS_PAYLOAD_BYTES": 12582912,
+   "PLAYER_AVATAR_SKIN_PREFIX": "pa:",
+   "PROTOCOL_VERSION": 31,
+   "TEXT_LABEL_DEFAULT_FONT_FAMILY": "'FS Pixel Sans', monospace",
+   "TEXT_LABEL_DEFAULT_FONT_SIZE": 8,
+   "TEXT_LABEL_FONT_CHOICES": [
+    {
+     "label": "Pixel (default)",
+     "value": "'FS Pixel Sans', monospace"
+    },
+    {
+     "label": "Monospace",
+     "value": "monospace"
+    },
+    {
+     "label": "Sans-serif",
+     "value": "sans-serif"
+    },
+    {
+     "label": "Serif",
+     "value": "serif"
+    }
+   ],
+   "TEXT_LABEL_MAX_FONT_SIZE": 32,
+   "TEXT_LABEL_MIN_FONT_SIZE": 6,
+   "WORLD_ROOM": "world"
+  },
+  "commands": {
+   "COMMANDS": [
+    {
+     "name": "help",
+     "group": "user",
+     "usage": "/help [command]",
+     "summary": "List available commands, or show help for one command."
+    },
+    {
+     "name": "race",
+     "group": "user",
+     "usage": "/race [easy|medium|hard|stop]",
+     "summary": "Start a race for everyone in a kart, on a track. Without one, drive around as long as you like."
+    },
+    {
+     "name": "season",
+     "group": "user",
+     "usage": "/season",
+     "summary": "Show this track’s standings and the championship across every track."
+    },
+    {
+     "name": "afk",
+     "group": "user",
+     "usage": "/afk",
+     "summary": "Toggle an \"afk\" marker over your avatar; it clears when you move or run /afk again."
+    },
+    {
+     "name": "users",
+     "group": "user",
+     "usage": "/users [all|online]",
+     "summary": "List users in your zone (★ = admin); /users all = every account (with zone/offline); /users online = everyone online."
+    },
+    {
+     "name": "add",
+     "group": "admin",
+     "usage": "/add <loginid> <password>",
+     "summary": "Create a user account (password min 6 characters)."
+    },
+    {
+     "name": "delete",
+     "group": "admin",
+     "usage": "/delete <loginid>",
+     "summary": "Delete a user account and its avatar/prefs."
+    },
+    {
+     "name": "set-admin",
+     "group": "admin",
+     "usage": "/set-admin <loginid>",
+     "summary": "Grant a user global admin rights."
+    },
+    {
+     "name": "remove-admin",
+     "group": "admin",
+     "usage": "/remove-admin <loginid>",
+     "summary": "Revoke a user's global admin rights."
+    },
+    {
+     "name": "kick",
+     "group": "admin",
+     "usage": "/kick <loginid>",
+     "summary": "Disconnect an online user (they can log back in)."
+    },
+    {
+     "name": "admin-site",
+     "group": "admin",
+     "usage": "/admin-site",
+     "summary": "Open the administration page (users, roles, room passwords)."
+    },
+    {
+     "name": "matrix",
+     "group": "user",
+     "usage": "/matrix [@user:server]",
+     "summary": "Open the Matrix chat panel (optionally start a direct chat)."
+    },
+    {
+     "name": "reload",
+     "group": "user",
+     "usage": "/reload",
+     "summary": "Reload the app, exactly like the browser's reload — also works in the desktop app."
+    }
+   ],
+   "KICK_CLOSE_CODE": 4100
+  },
+  "timetracking": {
+   "WORK_STATUSES": [
+    "",
+    "working",
+    "break",
+    "homeoffice",
+    "trip",
+    "away"
+   ],
+   "WORK_STATUS_ICON": {
+    "": "",
+    "working": "🟢",
+    "break": "⏸",
+    "homeoffice": "🏠",
+    "trip": "✈",
+    "away": "🔴"
+   },
+   "WORK_STATUS_LABEL": {
+    "": "",
+    "working": "Working",
+    "break": "On a break",
+    "homeoffice": "Home office",
+    "trip": "Business trip",
+    "away": "Off the clock"
+   }
+  },
+  "office/effects": {
+   "BEAM_BAND_PX": 40,
+   "BEAM_SHEET": {
+    "id": "beam",
+    "frameW": 32,
+    "frameH": 128,
+    "frames": 1
+   },
+   "DEFAULT_WARP_STYLE": "matrix",
+   "EFFECT_SHEETS": [
+    {
+     "id": "scuffle",
+     "frameW": 32,
+     "frameH": 32,
+     "frames": 4
+    },
+    {
+     "id": "matrix-rain",
+     "frameW": 32,
+     "frameH": 128,
+     "frames": 1
+    },
+    {
+     "id": "beam",
+     "frameW": 32,
+     "frameH": 128,
+     "frames": 1
+    },
+    {
+     "id": "phoenix",
+     "frameW": 24,
+     "frameH": 32,
+     "frames": 6
+    },
+    {
+     "id": "implode",
+     "frameW": 16,
+     "frameH": 16,
+     "frames": 4
+    },
+    {
+     "id": "fold",
+     "frameW": 32,
+     "frameH": 16,
+     "frames": 4
+    },
+    {
+     "id": "smoke",
+     "frameW": 24,
+     "frameH": 24,
+     "frames": 5
+    }
+   ],
+   "FOLD_SHEET": {
+    "id": "fold",
+    "frameW": 32,
+    "frameH": 16,
+    "frames": 4
+   },
+   "IMPLODE_SHEET": {
+    "id": "implode",
+    "frameW": 16,
+    "frameH": 16,
+    "frames": 4
+   },
+   "MATRIX_RAIN_BAND_PX": 28,
+   "MATRIX_RAIN_SHEET": {
+    "id": "matrix-rain",
+    "frameW": 32,
+    "frameH": 128,
+    "frames": 1
+   },
+   "PHOENIX_SHEET": {
+    "id": "phoenix",
+    "frameW": 24,
+    "frameH": 32,
+    "frames": 6
+   },
+   "SCUFFLE_SHEET": {
+    "id": "scuffle",
+    "frameW": 32,
+    "frameH": 32,
+    "frames": 4
+   },
+   "SMOKE_SHEET": {
+    "id": "smoke",
+    "frameW": 24,
+    "frameH": 24,
+    "frames": 5
+   },
+   "WARP_STYLES": [
+    {
+     "id": "matrix",
+     "label": "Matrix",
+     "durationSec": 0.7,
+     "sheet": {
+      "id": "matrix-rain",
+      "frameW": 32,
+      "frameH": 128,
+      "frames": 1
+     }
+    },
+    {
+     "id": "beam",
+     "label": "Beam",
+     "durationSec": 0.8,
+     "sheet": {
+      "id": "beam",
+      "frameW": 32,
+      "frameH": 128,
+      "frames": 1
+     }
+    },
+    {
+     "id": "phoenix",
+     "label": "Phoenix",
+     "durationSec": 1,
+     "sheet": {
+      "id": "phoenix",
+      "frameW": 24,
+      "frameH": 32,
+      "frames": 6
+     }
+    },
+    {
+     "id": "implode",
+     "label": "Implosion",
+     "durationSec": 0.65,
+     "sheet": {
+      "id": "implode",
+      "frameW": 16,
+      "frameH": 16,
+      "frames": 4
+     }
+    },
+    {
+     "id": "smoke",
+     "label": "Smoke",
+     "durationSec": 0.55,
+     "sheet": {
+      "id": "smoke",
+      "frameW": 24,
+      "frameH": 24,
+      "frames": 5
+     }
+    },
+    {
+     "id": "fold",
+     "label": "Fold",
+     "durationSec": 0.45,
+     "sheet": {
+      "id": "fold",
+      "frameW": 32,
+      "frameH": 16,
+      "frames": 4
+     }
+    }
+   ]
+  },
+  "office/poseCadence": {
+   "CHARACTER_POSE_FRAME_MS": {
+    "walk": 75,
+    "typing": 300,
+    "reading": 300,
+    "coffee": 500,
+    "drink": 500,
+    "sit": 300
+   },
+   "PET_POSE_FRAME_MS": {
+    "walk": 120,
+    "idle": 400,
+    "sit": 350,
+    "drink": 400,
+    "feed": 400,
+    "talk": 400,
+    "scuffle": 90
+   },
+   "PREVIEW_FALLBACK_FRAME_MS": 250,
+   "PREVIEW_SLOWDOWN": 2
+  },
+  "office/tvScreen": {
+   "TV_DEFAULT_DELAY_MS": 100,
+   "TV_MAX_DELAY_MS": 10000,
+   "TV_MAX_FRAMES": 48,
+   "TV_MAX_FRAME_H": 96,
+   "TV_MAX_FRAME_W": 128,
+   "TV_SCREEN_KEY_RE": {
+    "$regexp": "^\\d{1,4},\\d{1,4}$",
+    "flags": ""
+   },
+   "TV_SHEET_MAX_W": 2048,
+   "TV_UPLOAD_HEADER": "x-pixel-tv"
+  },
+  "office/sprites/characterSpec": {
+   "DEFAULT_CHARACTER_SPEC": {
+    "frame": {
+     "w": 16,
+     "h": 32
+    },
+    "tracks": [
+     {
+      "name": "walk",
+      "frames": 3,
+      "play": "pingpong"
+     },
+     {
+      "name": "typing",
+      "frames": 2,
+      "play": "loop"
+     },
+     {
+      "name": "reading",
+      "frames": 2,
+      "play": "loop"
+     },
+     {
+      "name": "coffee",
+      "frames": 2,
+      "play": "loop"
+     }
+    ]
+   },
+   "DEFAULT_PET_CONFIG": {
+    "active": true,
+    "minSec": 60,
+    "maxSec": 180,
+    "maxConcurrent": 1,
+    "behaviors": {
+     "rest": true,
+     "chase": true,
+     "flee": true,
+     "feedDrink": true,
+     "talk": true
+    }
+   },
+   "MAX_CHAR_DIM": 64,
+   "MAX_SHEET_CELLS": 393216,
+   "MAX_TRACK_FRAMES": 64,
+   "PET_SPRITE_SPEC": {
+    "frame": {
+     "w": 16,
+     "h": 16
+    },
+    "tracks": [
+     {
+      "name": "walk",
+      "frames": 3,
+      "play": "pingpong"
+     },
+     {
+      "name": "sit",
+      "frames": 2,
+      "play": "loop"
+     },
+     {
+      "name": "idle",
+      "frames": 1,
+      "play": "loop"
+     },
+     {
+      "name": "talk",
+      "frames": 2,
+      "play": "loop"
+     }
+    ]
+   }
+  },
+  "office/tiledSheetLayout": {
+   "FLOOR_TILE_H": 16,
+   "FLOOR_TILE_SPACING": 2,
+   "FLOOR_TILE_W": 16,
+   "TILED_SHEET_COLUMNS": 65,
+   "WALL_BITMASK_COUNT": 16,
+   "WALL_TILE_H": 32,
+   "WALL_TILE_SPACING": 6
+  },
+  "office/race/championship": {
+   "POINTS": [
+    25,
+    18,
+    15,
+    12,
+    10,
+    8,
+    6,
+    4,
+    2,
+    1
+   ]
+  },
+  "office/race/kartSpec": {
+   "DEFAULT_KART_SPEC": {
+    "id": "balanced",
+    "label": "Balanced",
+    "maxSpeed": 320,
+    "accel": 425,
+    "brake": 665,
+    "grip": 1212,
+    "turnRadius": 82
+   },
+   "KART_SPECS": [
+    {
+     "id": "balanced",
+     "label": "Balanced",
+     "maxSpeed": 320,
+     "accel": 425,
+     "brake": 665,
+     "grip": 1212,
+     "turnRadius": 82
+    },
+    {
+     "id": "sprinter",
+     "label": "Sprinter",
+     "maxSpeed": 249,
+     "accel": 325,
+     "brake": 665,
+     "grip": 520,
+     "turnRadius": 98
+    },
+    {
+     "id": "gripper",
+     "label": "Gripper",
+     "maxSpeed": 184,
+     "accel": 260,
+     "brake": 665,
+     "grip": 700,
+     "turnRadius": 68
+    }
+   ]
+  },
+  "office/race/kartArt": {
+   "VEHICLE_ART": [
+    {
+     "id": "car-red",
+     "w": 40,
+     "h": 32
+    },
+    {
+     "id": "car-blue",
+     "w": 40,
+     "h": 32
+    },
+    {
+     "id": "car-yellow",
+     "w": 40,
+     "h": 32
+    },
+    {
+     "id": "car-green",
+     "w": 40,
+     "h": 32
+    },
+    {
+     "id": "car-orange",
+     "w": 40,
+     "h": 32
+    },
+    {
+     "id": "car-violet",
+     "w": 40,
+     "h": 32
+    },
+    {
+     "id": "car-cyan",
+     "w": 40,
+     "h": 32
+    },
+    {
+     "id": "car-pink",
+     "w": 40,
+     "h": 32
+    }
+   ]
+  },
+  "office/race/helmets": {
+   "DEFAULT_HELMET": "",
+   "HELMETS": [
+    {
+     "id": "cherry-plain",
+     "label": "Cherry plain",
+     "shell": "#c51a1b",
+     "trim": "#f1efec",
+     "pattern": "plain"
+    },
+    {
+     "id": "cherry-stripe",
+     "label": "Cherry stripe",
+     "shell": "#c51a1b",
+     "trim": "#f1efec",
+     "pattern": "stripe"
+    },
+    {
+     "id": "cherry-twin",
+     "label": "Cherry twin stripe",
+     "shell": "#c51a1b",
+     "trim": "#f1efec",
+     "pattern": "twin"
+    },
+    {
+     "id": "cherry-halves",
+     "label": "Cherry halves",
+     "shell": "#c51a1b",
+     "trim": "#f1efec",
+     "pattern": "halves"
+    },
+    {
+     "id": "cherry-spots",
+     "label": "Cherry spots",
+     "shell": "#c51a1b",
+     "trim": "#f1efec",
+     "pattern": "spots"
+    },
+    {
+     "id": "midnight-plain",
+     "label": "Midnight plain",
+     "shell": "#26386f",
+     "trim": "#e7da00",
+     "pattern": "plain"
+    },
+    {
+     "id": "midnight-stripe",
+     "label": "Midnight stripe",
+     "shell": "#26386f",
+     "trim": "#e7da00",
+     "pattern": "stripe"
+    },
+    {
+     "id": "midnight-twin",
+     "label": "Midnight twin stripe",
+     "shell": "#26386f",
+     "trim": "#e7da00",
+     "pattern": "twin"
+    },
+    {
+     "id": "midnight-halves",
+     "label": "Midnight halves",
+     "shell": "#26386f",
+     "trim": "#e7da00",
+     "pattern": "halves"
+    },
+    {
+     "id": "midnight-spots",
+     "label": "Midnight spots",
+     "shell": "#26386f",
+     "trim": "#e7da00",
+     "pattern": "spots"
+    },
+    {
+     "id": "sun-plain",
+     "label": "Sun plain",
+     "shell": "#e7da00",
+     "trim": "#141312",
+     "pattern": "plain"
+    },
+    {
+     "id": "sun-stripe",
+     "label": "Sun stripe",
+     "shell": "#e7da00",
+     "trim": "#141312",
+     "pattern": "stripe"
+    },
+    {
+     "id": "sun-twin",
+     "label": "Sun twin stripe",
+     "shell": "#e7da00",
+     "trim": "#141312",
+     "pattern": "twin"
+    },
+    {
+     "id": "sun-halves",
+     "label": "Sun halves",
+     "shell": "#e7da00",
+     "trim": "#141312",
+     "pattern": "halves"
+    },
+    {
+     "id": "sun-spots",
+     "label": "Sun spots",
+     "shell": "#e7da00",
+     "trim": "#141312",
+     "pattern": "spots"
+    },
+    {
+     "id": "moss-plain",
+     "label": "Moss plain",
+     "shell": "#5aa348",
+     "trim": "#f1efec",
+     "pattern": "plain"
+    },
+    {
+     "id": "moss-stripe",
+     "label": "Moss stripe",
+     "shell": "#5aa348",
+     "trim": "#f1efec",
+     "pattern": "stripe"
+    },
+    {
+     "id": "moss-twin",
+     "label": "Moss twin stripe",
+     "shell": "#5aa348",
+     "trim": "#f1efec",
+     "pattern": "twin"
+    },
+    {
+     "id": "moss-halves",
+     "label": "Moss halves",
+     "shell": "#5aa348",
+     "trim": "#f1efec",
+     "pattern": "halves"
+    },
+    {
+     "id": "moss-spots",
+     "label": "Moss spots",
+     "shell": "#5aa348",
+     "trim": "#f1efec",
+     "pattern": "spots"
+    },
+    {
+     "id": "amber-plain",
+     "label": "Amber plain",
+     "shell": "#d47a1e",
+     "trim": "#141312",
+     "pattern": "plain"
+    },
+    {
+     "id": "amber-stripe",
+     "label": "Amber stripe",
+     "shell": "#d47a1e",
+     "trim": "#141312",
+     "pattern": "stripe"
+    },
+    {
+     "id": "amber-twin",
+     "label": "Amber twin stripe",
+     "shell": "#d47a1e",
+     "trim": "#141312",
+     "pattern": "twin"
+    },
+    {
+     "id": "amber-halves",
+     "label": "Amber halves",
+     "shell": "#d47a1e",
+     "trim": "#141312",
+     "pattern": "halves"
+    },
+    {
+     "id": "amber-spots",
+     "label": "Amber spots",
+     "shell": "#d47a1e",
+     "trim": "#141312",
+     "pattern": "spots"
+    },
+    {
+     "id": "plum-plain",
+     "label": "Plum plain",
+     "shell": "#8a4cc0",
+     "trim": "#f1efec",
+     "pattern": "plain"
+    },
+    {
+     "id": "plum-stripe",
+     "label": "Plum stripe",
+     "shell": "#8a4cc0",
+     "trim": "#f1efec",
+     "pattern": "stripe"
+    },
+    {
+     "id": "plum-twin",
+     "label": "Plum twin stripe",
+     "shell": "#8a4cc0",
+     "trim": "#f1efec",
+     "pattern": "twin"
+    },
+    {
+     "id": "plum-halves",
+     "label": "Plum halves",
+     "shell": "#8a4cc0",
+     "trim": "#f1efec",
+     "pattern": "halves"
+    },
+    {
+     "id": "plum-spots",
+     "label": "Plum spots",
+     "shell": "#8a4cc0",
+     "trim": "#f1efec",
+     "pattern": "spots"
+    },
+    {
+     "id": "lagoon-plain",
+     "label": "Lagoon plain",
+     "shell": "#2fb3c0",
+     "trim": "#141312",
+     "pattern": "plain"
+    },
+    {
+     "id": "lagoon-stripe",
+     "label": "Lagoon stripe",
+     "shell": "#2fb3c0",
+     "trim": "#141312",
+     "pattern": "stripe"
+    },
+    {
+     "id": "lagoon-twin",
+     "label": "Lagoon twin stripe",
+     "shell": "#2fb3c0",
+     "trim": "#141312",
+     "pattern": "twin"
+    },
+    {
+     "id": "lagoon-halves",
+     "label": "Lagoon halves",
+     "shell": "#2fb3c0",
+     "trim": "#141312",
+     "pattern": "halves"
+    },
+    {
+     "id": "lagoon-spots",
+     "label": "Lagoon spots",
+     "shell": "#2fb3c0",
+     "trim": "#141312",
+     "pattern": "spots"
+    },
+    {
+     "id": "blossom-plain",
+     "label": "Blossom plain",
+     "shell": "#d6629e",
+     "trim": "#f1efec",
+     "pattern": "plain"
+    },
+    {
+     "id": "blossom-stripe",
+     "label": "Blossom stripe",
+     "shell": "#d6629e",
+     "trim": "#f1efec",
+     "pattern": "stripe"
+    },
+    {
+     "id": "blossom-twin",
+     "label": "Blossom twin stripe",
+     "shell": "#d6629e",
+     "trim": "#f1efec",
+     "pattern": "twin"
+    },
+    {
+     "id": "blossom-halves",
+     "label": "Blossom halves",
+     "shell": "#d6629e",
+     "trim": "#f1efec",
+     "pattern": "halves"
+    },
+    {
+     "id": "blossom-spots",
+     "label": "Blossom spots",
+     "shell": "#d6629e",
+     "trim": "#f1efec",
+     "pattern": "spots"
+    },
+    {
+     "id": "chalk-plain",
+     "label": "Chalk plain",
+     "shell": "#f1efec",
+     "trim": "#c51a1b",
+     "pattern": "plain"
+    },
+    {
+     "id": "chalk-stripe",
+     "label": "Chalk stripe",
+     "shell": "#f1efec",
+     "trim": "#c51a1b",
+     "pattern": "stripe"
+    },
+    {
+     "id": "chalk-twin",
+     "label": "Chalk twin stripe",
+     "shell": "#f1efec",
+     "trim": "#c51a1b",
+     "pattern": "twin"
+    },
+    {
+     "id": "chalk-halves",
+     "label": "Chalk halves",
+     "shell": "#f1efec",
+     "trim": "#c51a1b",
+     "pattern": "halves"
+    },
+    {
+     "id": "chalk-spots",
+     "label": "Chalk spots",
+     "shell": "#f1efec",
+     "trim": "#c51a1b",
+     "pattern": "spots"
+    },
+    {
+     "id": "soot-plain",
+     "label": "Soot plain",
+     "shell": "#242220",
+     "trim": "#e7da00",
+     "pattern": "plain"
+    },
+    {
+     "id": "soot-stripe",
+     "label": "Soot stripe",
+     "shell": "#242220",
+     "trim": "#e7da00",
+     "pattern": "stripe"
+    },
+    {
+     "id": "soot-twin",
+     "label": "Soot twin stripe",
+     "shell": "#242220",
+     "trim": "#e7da00",
+     "pattern": "twin"
+    },
+    {
+     "id": "soot-halves",
+     "label": "Soot halves",
+     "shell": "#242220",
+     "trim": "#e7da00",
+     "pattern": "halves"
+    },
+    {
+     "id": "soot-spots",
+     "label": "Soot spots",
+     "shell": "#242220",
+     "trim": "#e7da00",
+     "pattern": "spots"
+    },
+    {
+     "id": "rust-plain",
+     "label": "Rust plain",
+     "shell": "#7c2634",
+     "trim": "#d47a1e",
+     "pattern": "plain"
+    },
+    {
+     "id": "rust-stripe",
+     "label": "Rust stripe",
+     "shell": "#7c2634",
+     "trim": "#d47a1e",
+     "pattern": "stripe"
+    },
+    {
+     "id": "rust-twin",
+     "label": "Rust twin stripe",
+     "shell": "#7c2634",
+     "trim": "#d47a1e",
+     "pattern": "twin"
+    },
+    {
+     "id": "rust-halves",
+     "label": "Rust halves",
+     "shell": "#7c2634",
+     "trim": "#d47a1e",
+     "pattern": "halves"
+    },
+    {
+     "id": "rust-spots",
+     "label": "Rust spots",
+     "shell": "#7c2634",
+     "trim": "#d47a1e",
+     "pattern": "spots"
+    },
+    {
+     "id": "mint-plain",
+     "label": "Mint plain",
+     "shell": "#7fbf6a",
+     "trim": "#26386f",
+     "pattern": "plain"
+    },
+    {
+     "id": "mint-stripe",
+     "label": "Mint stripe",
+     "shell": "#7fbf6a",
+     "trim": "#26386f",
+     "pattern": "stripe"
+    },
+    {
+     "id": "mint-twin",
+     "label": "Mint twin stripe",
+     "shell": "#7fbf6a",
+     "trim": "#26386f",
+     "pattern": "twin"
+    },
+    {
+     "id": "mint-halves",
+     "label": "Mint halves",
+     "shell": "#7fbf6a",
+     "trim": "#26386f",
+     "pattern": "halves"
+    },
+    {
+     "id": "mint-spots",
+     "label": "Mint spots",
+     "shell": "#7fbf6a",
+     "trim": "#26386f",
+     "pattern": "spots"
+    }
+   ]
+  },
+  "office/race/items": {
+   "ALL_KART_ITEMS": [
+    1,
+    2,
+    3
+   ],
+   "KART_ITEMS": [
+    {
+     "kind": 1,
+     "label": "Boost",
+     "glyph": "⏩"
+    },
+    {
+     "kind": 2,
+     "label": "Shield",
+     "glyph": "🛡"
+    },
+    {
+     "kind": 3,
+     "label": "Oil",
+     "glyph": "🛢"
+    }
+   ],
+   "KartItem": {
+    "0": "None",
+    "1": "Boost",
+    "2": "Shield",
+    "3": "Oil",
+    "None": 0,
+    "Boost": 1,
+    "Shield": 2,
+    "Oil": 3
+   }
+  },
+  "office/race/raceState": {
+   "FINAL_LAP_AT": 0.95,
+   "RACE_GREEN_MS": 700,
+   "RACE_PHASES": [
+    "idle",
+    "countdown",
+    "racing",
+    "done"
+   ]
+  },
+  "office/sprites/spriteData (bubble sprites)": {
+   "BUBBLE_PERMISSION_SPRITE": [
+    [
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566"
+    ],
+    [
+     "#555566",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#555566"
+    ],
+    [
+     "#555566",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#555566"
+    ],
+    [
+     "#555566",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#555566"
+    ],
+    [
+     "#555566",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#555566"
+    ],
+    [
+     "#555566",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#CCA700",
+     "#EEEEFF",
+     "#CCA700",
+     "#EEEEFF",
+     "#CCA700",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#555566"
+    ],
+    [
+     "#555566",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#555566"
+    ],
+    [
+     "#555566",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#555566"
+    ],
+    [
+     "#555566",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#555566"
+    ],
+    [
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "#555566",
+     "#555566",
+     "#555566",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "#555566",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "BUBBLE_WAITING_SPRITE": [
+    [
+     "",
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566",
+     ""
+    ],
+    [
+     "#555566",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#555566"
+    ],
+    [
+     "#555566",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#44BB66",
+     "#44BB66",
+     "#44BB66",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#555566"
+    ],
+    [
+     "#555566",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#44BB66",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#44BB66",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#555566"
+    ],
+    [
+     "#555566",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#44BB66",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#555566"
+    ],
+    [
+     "#555566",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#44BB66",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#555566"
+    ],
+    [
+     "#555566",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#44BB66",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#555566"
+    ],
+    [
+     "#555566",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#555566"
+    ],
+    [
+     "#555566",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#44BB66",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#EEEEFF",
+     "#555566"
+    ],
+    [
+     "",
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566",
+     "#555566",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "#555566",
+     "#555566",
+     "#555566",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "#555566",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "client render/driveCamera": {
+   "LOOK_AHEAD_TILES": 3.5,
+   "SPEED_ZOOM_EASE_PER_SEC": 2,
+   "SPEED_ZOOM_MIN": 0.75
+  },
+  "client render/kartMotion": {
+   "KART_CARRY_MS": 50,
+   "KART_CATCH_UP_PER_SEC": 30
+  }
+ },
+ "derived": {
+  "fleesFrom": {
+   "dog": [
+    "bird"
+   ],
+   "cat": [
+    "dog"
+   ],
+   "bird": [
+    "cat"
+   ]
+  },
+  "chasesMatrix": {
+   "dog": {
+    "dog": false,
+    "cat": true,
+    "bird": false
+   },
+   "cat": {
+    "dog": false,
+    "cat": false,
+    "bird": true
+   },
+   "bird": {
+    "dog": true,
+    "cat": false,
+    "bird": false
+   }
+  },
+  "unknownKindFleesFrom": {
+   "ok": true,
+   "value": []
+  }
+ }
+}

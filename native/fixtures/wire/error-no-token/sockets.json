@@ -1,0 +1,12 @@
+[
+ {
+  "id": 0,
+  "url": "ws://127.0.0.1:2700/SaPFQ1lwz/pfLHyLPDH?sessionId=OvZi0JyOq",
+  "openedAtMs": 11,
+  "closed": {
+   "code": 4002,
+   "reason": "",
+   "tMs": 17
+  }
+ }
+]

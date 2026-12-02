@@ -1,0 +1,49 @@
+# pixel-webhost: its OWN workspace and lock (ARCHITECTURE.md A2). It must never share a
+# dependency graph with the main workspace: a Cargo.lock covers every target, and wry's GTK tree
+# would meet tray-icon's (pulled for its Linux target) in one resolution.
+#
+# Build:  cargo build --manifest-path native/crates/pa-webhost/Cargo.toml
+#
+# The owner adds the webview itself, pinned exactly as the spike resolved it:
+#   wry = "0.58.2"
+#   tao = "=0.38.0"      # wry fails to resolve with tao 0.34-0.37 (gdk-sys linked twice)
+#   interprocess = "2.4.10"
+# Until then this crate holds the IPC contract, its fixtures, and the argument parsing.
+
+[workspace]
+
+[package]
+name = "pa-webhost"
+description = "pixel-webhost: arcade cabinets and https iframe pages in a separate webview process"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "pixel-webhost"
+path = "src/main.rs"
+
+[lib]
+name = "pa_webhost"
+path = "src/lib.rs"
+
+[dependencies]
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+thiserror = "2.0.21"
+base64 = "0.23.1"
+wry = "0.58.2"
+# tao is pinned: wry fails to resolve with tao 0.34-0.37 (gdk-sys would be linked twice).
+tao = "=0.38.0"
+interprocess = "2.4.10"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+# Linux only: the WebKitGTK settings wry does not expose (WebRTC for the IPX transport). The same
+# webkit2gtk 3 and v2_38 wry itself resolves, so it adds nothing to the lock.
+[target.'cfg(target_os = "linux")'.dependencies]
+webkit2gtk = { version = "3", features = ["v2_38"] }

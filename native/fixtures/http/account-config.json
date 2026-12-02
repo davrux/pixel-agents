@@ -1,0 +1,814 @@
+[
+ {
+  "name": "oauth config",
+  "request": {
+   "method": "GET",
+   "path": "/auth/oauth/config",
+   "headers": {},
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "35",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"23-M/Rb7igyd4M0aLbqGrLR1fwkW68\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "enabled": false,
+     "label": "Zitadel"
+    }
+   },
+   "elapsedMs": 4
+  }
+ },
+ {
+  "name": "desktop oauth start (no provider)",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/oauth/start",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {}
+  },
+  "response": {
+   "status": 404,
+   "statusText": "Not Found",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "46",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"2e-e+XGKsoYjejlPyhYdLvMzcR8tdY\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "no identity provider is configured"
+    }
+   },
+   "elapsedMs": 3
+  }
+ },
+ {
+  "name": "desktop oauth token, unknown code",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/oauth/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "code": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "47",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"2f-GgEO6gD3kETQo5B84MQ0VS3ktT4\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "Unknown or expired sign-in request."
+    }
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "totp status",
+  "request": {
+   "method": "GET",
+   "path": "/account/totp",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "no-store",
+    "connection": "keep-alive",
+    "content-length": "74",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"4a-8m6CfM5cldzvcLju8gn+laMJNaU\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "enabled": false,
+     "pending": false,
+     "recoveryCodesLeft": 0,
+     "hasPassword": true
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "totp status, no bearer",
+  "request": {
+   "method": "GET",
+   "path": "/account/totp",
+   "headers": {},
+   "body": null
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "24",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"18-gH7/fIZxPCVRh6TuPVNAgHt/40I\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "unauthorized"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "oauth link status",
+  "request": {
+   "method": "GET",
+   "path": "/auth/oauth/link/status",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "122",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"7a-pV0d+r3iy7wLyWlHunaUMXsmnnE\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "enabled": false,
+     "label": "Zitadel",
+     "linked": false,
+     "connectedAt": null,
+     "canDisconnect": false,
+     "disconnectBlockedReason": null
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "oauth link status, no bearer",
+  "request": {
+   "method": "GET",
+   "path": "/auth/oauth/link/status",
+   "headers": {},
+   "body": null
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "24",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"18-gH7/fIZxPCVRh6TuPVNAgHt/40I\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "unauthorized"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "oauth link start",
+  "request": {
+   "method": "POST",
+   "path": "/auth/oauth/link/start",
+   "headers": {
+    "authorization": "Bearer <REDACTED>",
+    "content-type": "application/json"
+   },
+   "body": {}
+  },
+  "response": {
+   "status": 404,
+   "statusText": "Not Found",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "46",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"2e-e+XGKsoYjejlPyhYdLvMzcR8tdY\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "no identity provider is configured"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "oauth link poll",
+  "request": {
+   "method": "POST",
+   "path": "/auth/oauth/link/poll",
+   "headers": {
+    "authorization": "Bearer <REDACTED>",
+    "content-type": "application/json"
+   },
+   "body": {
+    "id": "unknown"
+   }
+  },
+  "response": {
+   "status": 400,
+   "statusText": "Bad Request",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "47",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"2f-GgEO6gD3kETQo5B84MQ0VS3ktT4\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "Unknown or expired sign-in request."
+    }
+   },
+   "elapsedMs": 3
+  }
+ },
+ {
+  "name": "oauth link disconnect",
+  "request": {
+   "method": "POST",
+   "path": "/auth/oauth/link/disconnect",
+   "headers": {
+    "authorization": "Bearer <REDACTED>",
+    "content-type": "application/json"
+   },
+   "body": {}
+  },
+  "response": {
+   "status": 400,
+   "statusText": "Bad Request",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "53",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"35-sTpOHUGCkWkhgb7n2fcXJXEs980\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "This account is not connected to Zitadel."
+    }
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "mumble config",
+  "request": {
+   "method": "GET",
+   "path": "/mumble/config",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "41",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"29-r5mp4FwgBo4bVxZlytSi5wp38Uw\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "host": null,
+     "port": 64738,
+     "channel": null
+    }
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "mumble config, no bearer",
+  "request": {
+   "method": "GET",
+   "path": "/mumble/config",
+   "headers": {},
+   "body": null
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "24",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"18-gH7/fIZxPCVRh6TuPVNAgHt/40I\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "unauthorized"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "timetracking config",
+  "request": {
+   "method": "GET",
+   "path": "/timetracking/config",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "16",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"10-jhfwkDrBZ0KYImNMTj3hSdk03sY\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "baseUrl": null
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "timetracking config, no bearer",
+  "request": {
+   "method": "GET",
+   "path": "/timetracking/config",
+   "headers": {},
+   "body": null
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "24",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"18-gH7/fIZxPCVRh6TuPVNAgHt/40I\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "unauthorized"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "arcade catalog (public)",
+  "request": {
+   "method": "GET",
+   "path": "/arcade/catalog",
+   "headers": {},
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "12",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"c-9bhbDDa1Mj6Sd7D1QMzVYHQJZWU\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "games": []
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "arcade allowed-games, global",
+  "request": {
+   "method": "GET",
+   "path": "/arcade/allowed-games",
+   "headers": {},
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "14",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"e-3AJzqj4Yn/nnEBYHXscrB+QBDcY\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "gameIds": []
+    }
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "arcade allowed-games, zone + cabinet",
+  "request": {
+   "method": "GET",
+   "path": "/arcade/allowed-games?zone=uponu&cabinet=3,4",
+   "headers": {},
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "14",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"e-3AJzqj4Yn/nnEBYHXscrB+QBDcY\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "gameIds": []
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "arcade allowed-games, bad cabinet",
+  "request": {
+   "method": "GET",
+   "path": "/arcade/allowed-games?zone=uponu&cabinet=x",
+   "headers": {},
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "14",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"e-3AJzqj4Yn/nnEBYHXscrB+QBDcY\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "gameIds": []
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "arcade content, no bearer",
+  "request": {
+   "method": "GET",
+   "path": "/arcade/content/none.zip",
+   "headers": {},
+   "body": null
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "24",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "etag": "W/\"18-gH7/fIZxPCVRh6TuPVNAgHt/40I\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "unauthorized"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "arcade content, bearer",
+  "request": {
+   "method": "GET",
+   "path": "/arcade/content/none.zip",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 404,
+   "statusText": "Not Found",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "162",
+    "content-security-policy": "default-src 'none'",
+    "content-type": "text/html; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "text",
+    "value": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /arcade/content/none.zip</pre>\n</body>\n</html>\n"
+   },
+   "elapsedMs": 3
+  }
+ },
+ {
+  "name": "arcade content, path traversal",
+  "request": {
+   "method": "GET",
+   "path": "/arcade/content/..%2F..%2Fpackage.json",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 404,
+   "statusText": "Not Found",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "176",
+    "content-security-policy": "default-src 'none'",
+    "content-type": "text/html; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:56 GMT",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "text",
+    "value": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /arcade/content/..%2F..%2Fpackage.json</pre>\n</body>\n</html>\n"
+   },
+   "elapsedMs": 3
+  }
+ }
+]

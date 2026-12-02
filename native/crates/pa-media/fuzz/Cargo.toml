@@ -1,0 +1,37 @@
+# cargo-fuzz targets for pa-media (acceptance item 5: the GIF and PNG decoders run for 10 minutes in
+# CI with no panic). A workspace of its own, as cargo-fuzz requires; run through ./run.sh.
+[package]
+name = "pa-media-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+pa-media = { path = ".." }
+
+[workspace]
+
+[[bin]]
+name = "gif"
+path = "fuzz_targets/gif.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "png"
+path = "fuzz_targets/png.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "pack"
+path = "fuzz_targets/pack.rs"
+test = false
+doc = false
+bench = false

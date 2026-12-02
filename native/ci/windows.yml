@@ -1,0 +1,48 @@
+# The native client on Windows (ARCHITECTURE.md section 10, question Q12): COMPILES and GPU-free tests
+# only, until the owner schedules Windows.
+#
+# DRAFT, kept under native/ because this effort may not touch .github/. Installing it is a copy:
+#   cp native/ci/windows.yml .github/workflows/native-windows.yml
+#
+# Until this job has run green, Windows is "resolves" (native/scripts/xtarget.sh), not "compiles". Known
+# gaps, recorded in OPEN.md: screen capture (libwebrtc's capturer is cfg'd to macOS and Linux), DPAPI
+# import of the Electron secrets, tray probing, no packaging script.
+name: native windows
+
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "41 4 * * 1"
+  pull_request:
+    paths: ["native/**"]
+
+concurrency:
+  group: native-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with: { toolchain: "1.100", components: "clippy" }
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: native }
+      # aws-lc-sys and opusic-sys `bundled` need cmake and NASM on MSVC (V16). If NASM cannot be installed,
+      # aws-lc-rs's `prebuilt-nasm` feature is switched on for this target instead.
+      - run: choco install -y nasm cmake --installargs 'ADD_CMAKE_TO_PATH=System'
+        shell: pwsh
+      - run: echo "C:\Program Files\NASM" >> "$GITHUB_PATH"
+      - run: scripts/fetch-webrtc.sh win-x64-release
+      # The whole workspace compiles with default features.
+      - run: cargo check --workspace --all-targets
+      # GPU-free tests: the pure logic and the updater, which do not open a device.
+      - run: cargo test -p pa-shared -p pa-wire -p pa-motion -p pa-scene
+      - run: cargo test -p pa-app --lib updater
+      - run: cargo test -p pa-app --lib sched
+      - run: cargo test -p pa-app --lib events

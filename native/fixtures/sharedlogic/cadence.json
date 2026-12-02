@@ -1,0 +1,2422 @@
+{
+ "meta": {
+  "functions": [
+   "poseFrameMs",
+   "previewFrameMs",
+   "petPose",
+   "getCharacterPose",
+   "isReadingTool",
+   "extractToolName",
+   "isReadingToolName",
+   "isSubagentToolName"
+  ],
+  "providerCapabilities": {
+   "type": "providerCapabilities",
+   "readingTools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "WebFetch",
+    "WebSearch"
+   ],
+   "subagentToolNames": [
+    "Task",
+    "Agent"
+   ]
+  }
+ },
+ "poseFrameMs": [
+  {
+   "input": {
+    "pose": "walk",
+    "kind": "character"
+   },
+   "expect": 75
+  },
+  {
+   "input": {
+    "pose": "walk",
+    "kind": "pet"
+   },
+   "expect": 120
+  },
+  {
+   "input": {
+    "pose": "typing",
+    "kind": "character"
+   },
+   "expect": 300
+  },
+  {
+   "input": {
+    "pose": "typing",
+    "kind": "pet"
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "pose": "reading",
+    "kind": "character"
+   },
+   "expect": 300
+  },
+  {
+   "input": {
+    "pose": "reading",
+    "kind": "pet"
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "pose": "coffee",
+    "kind": "character"
+   },
+   "expect": 500
+  },
+  {
+   "input": {
+    "pose": "coffee",
+    "kind": "pet"
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "pose": "drink",
+    "kind": "character"
+   },
+   "expect": 500
+  },
+  {
+   "input": {
+    "pose": "drink",
+    "kind": "pet"
+   },
+   "expect": 400
+  },
+  {
+   "input": {
+    "pose": "sit",
+    "kind": "character"
+   },
+   "expect": 300
+  },
+  {
+   "input": {
+    "pose": "sit",
+    "kind": "pet"
+   },
+   "expect": 350
+  },
+  {
+   "input": {
+    "pose": "idle",
+    "kind": "character"
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "pose": "idle",
+    "kind": "pet"
+   },
+   "expect": 400
+  },
+  {
+   "input": {
+    "pose": "feed",
+    "kind": "character"
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "pose": "feed",
+    "kind": "pet"
+   },
+   "expect": 400
+  },
+  {
+   "input": {
+    "pose": "talk",
+    "kind": "character"
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "pose": "talk",
+    "kind": "pet"
+   },
+   "expect": 400
+  },
+  {
+   "input": {
+    "pose": "scuffle",
+    "kind": "character"
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "pose": "scuffle",
+    "kind": "pet"
+   },
+   "expect": 90
+  },
+  {
+   "input": {
+    "pose": "unknown",
+    "kind": "character"
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "pose": "unknown",
+    "kind": "pet"
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "pose": "sleep",
+    "kind": "character"
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "pose": "sleep",
+    "kind": "pet"
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "pose": "",
+    "kind": "character"
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "pose": "",
+    "kind": "pet"
+   },
+   "expect": 0
+  }
+ ],
+ "previewFrameMs": [
+  {
+   "input": {
+    "pose": "walk",
+    "kind": "character"
+   },
+   "expect": 150
+  },
+  {
+   "input": {
+    "pose": "walk",
+    "kind": "pet"
+   },
+   "expect": 240
+  },
+  {
+   "input": {
+    "pose": "typing",
+    "kind": "character"
+   },
+   "expect": 300
+  },
+  {
+   "input": {
+    "pose": "typing",
+    "kind": "pet"
+   },
+   "expect": 250
+  },
+  {
+   "input": {
+    "pose": "reading",
+    "kind": "character"
+   },
+   "expect": 300
+  },
+  {
+   "input": {
+    "pose": "reading",
+    "kind": "pet"
+   },
+   "expect": 250
+  },
+  {
+   "input": {
+    "pose": "coffee",
+    "kind": "character"
+   },
+   "expect": 500
+  },
+  {
+   "input": {
+    "pose": "coffee",
+    "kind": "pet"
+   },
+   "expect": 250
+  },
+  {
+   "input": {
+    "pose": "drink",
+    "kind": "character"
+   },
+   "expect": 500
+  },
+  {
+   "input": {
+    "pose": "drink",
+    "kind": "pet"
+   },
+   "expect": 400
+  },
+  {
+   "input": {
+    "pose": "sit",
+    "kind": "character"
+   },
+   "expect": 300
+  },
+  {
+   "input": {
+    "pose": "sit",
+    "kind": "pet"
+   },
+   "expect": 350
+  },
+  {
+   "input": {
+    "pose": "idle",
+    "kind": "character"
+   },
+   "expect": 250
+  },
+  {
+   "input": {
+    "pose": "idle",
+    "kind": "pet"
+   },
+   "expect": 400
+  },
+  {
+   "input": {
+    "pose": "feed",
+    "kind": "character"
+   },
+   "expect": 250
+  },
+  {
+   "input": {
+    "pose": "feed",
+    "kind": "pet"
+   },
+   "expect": 400
+  },
+  {
+   "input": {
+    "pose": "talk",
+    "kind": "character"
+   },
+   "expect": 250
+  },
+  {
+   "input": {
+    "pose": "talk",
+    "kind": "pet"
+   },
+   "expect": 400
+  },
+  {
+   "input": {
+    "pose": "scuffle",
+    "kind": "character"
+   },
+   "expect": 250
+  },
+  {
+   "input": {
+    "pose": "scuffle",
+    "kind": "pet"
+   },
+   "expect": 90
+  },
+  {
+   "input": {
+    "pose": "unknown",
+    "kind": "character"
+   },
+   "expect": 250
+  },
+  {
+   "input": {
+    "pose": "unknown",
+    "kind": "pet"
+   },
+   "expect": 250
+  },
+  {
+   "input": {
+    "pose": "sleep",
+    "kind": "character"
+   },
+   "expect": 250
+  },
+  {
+   "input": {
+    "pose": "sleep",
+    "kind": "pet"
+   },
+   "expect": 250
+  },
+  {
+   "input": {
+    "pose": "",
+    "kind": "character"
+   },
+   "expect": 250
+  },
+  {
+   "input": {
+    "pose": "",
+    "kind": "pet"
+   },
+   "expect": 250
+  }
+ ],
+ "petPose": [
+  {
+   "input": {
+    "name": "SPAWN",
+    "state": "spawn"
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "name": "WANDER",
+    "state": "wander"
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "name": "IDLE",
+    "state": "idle"
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "name": "SIT",
+    "state": "sit"
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "name": "DRINK",
+    "state": "drink"
+   },
+   "expect": "drink"
+  },
+  {
+   "input": {
+    "name": "FEED",
+    "state": "feed"
+   },
+   "expect": "feed"
+  },
+  {
+   "input": {
+    "name": "TALK",
+    "state": "talk"
+   },
+   "expect": "talk"
+  },
+  {
+   "input": {
+    "name": "SCUFFLE",
+    "state": "scuffle"
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "name": "WIN",
+    "state": "win"
+   },
+   "expect": "talk"
+  },
+  {
+   "input": {
+    "name": "LOSE",
+    "state": "lose"
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "name": "DESPAWN",
+    "state": "despawn"
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "name": "bogus",
+    "state": 999
+   },
+   "expect": "idle"
+  }
+ ],
+ "getCharacterPose": [
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": null,
+    "atPointId": null
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": null,
+    "atPointId": "pt1"
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Read",
+    "atPointId": null
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Read",
+    "atPointId": "pt1"
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Grep",
+    "atPointId": null
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Grep",
+    "atPointId": "pt1"
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Edit",
+    "atPointId": null
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Edit",
+    "atPointId": "pt1"
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Bash",
+    "atPointId": null
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Bash",
+    "atPointId": "pt1"
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "coffee",
+    "tool": null,
+    "atPointId": null
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "coffee",
+    "tool": null,
+    "atPointId": "pt1"
+   },
+   "expect": "coffee"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "coffee",
+    "tool": "Read",
+    "atPointId": null
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "coffee",
+    "tool": "Read",
+    "atPointId": "pt1"
+   },
+   "expect": "coffee"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "coffee",
+    "tool": "Grep",
+    "atPointId": null
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "coffee",
+    "tool": "Grep",
+    "atPointId": "pt1"
+   },
+   "expect": "coffee"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "coffee",
+    "tool": "Edit",
+    "atPointId": null
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "coffee",
+    "tool": "Edit",
+    "atPointId": "pt1"
+   },
+   "expect": "coffee"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "coffee",
+    "tool": "Bash",
+    "atPointId": null
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "coffee",
+    "tool": "Bash",
+    "atPointId": "pt1"
+   },
+   "expect": "coffee"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "drink",
+    "tool": null,
+    "atPointId": null
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "drink",
+    "tool": null,
+    "atPointId": "pt1"
+   },
+   "expect": "drink"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "drink",
+    "tool": "Read",
+    "atPointId": null
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "drink",
+    "tool": "Read",
+    "atPointId": "pt1"
+   },
+   "expect": "drink"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "drink",
+    "tool": "Grep",
+    "atPointId": null
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "drink",
+    "tool": "Grep",
+    "atPointId": "pt1"
+   },
+   "expect": "drink"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "drink",
+    "tool": "Edit",
+    "atPointId": null
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "drink",
+    "tool": "Edit",
+    "atPointId": "pt1"
+   },
+   "expect": "drink"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "drink",
+    "tool": "Bash",
+    "atPointId": null
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "drink",
+    "tool": "Bash",
+    "atPointId": "pt1"
+   },
+   "expect": "drink"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "pet_feed",
+    "tool": null,
+    "atPointId": null
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "pet_feed",
+    "tool": null,
+    "atPointId": "pt1"
+   },
+   "expect": "feed"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "pet_feed",
+    "tool": "Read",
+    "atPointId": null
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "pet_feed",
+    "tool": "Read",
+    "atPointId": "pt1"
+   },
+   "expect": "feed"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "pet_feed",
+    "tool": "Grep",
+    "atPointId": null
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "pet_feed",
+    "tool": "Grep",
+    "atPointId": "pt1"
+   },
+   "expect": "feed"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "pet_feed",
+    "tool": "Edit",
+    "atPointId": null
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "pet_feed",
+    "tool": "Edit",
+    "atPointId": "pt1"
+   },
+   "expect": "feed"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "pet_feed",
+    "tool": "Bash",
+    "atPointId": null
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "stateName": "IDLE",
+    "state": "idle",
+    "appliance": "pet_feed",
+    "tool": "Bash",
+    "atPointId": "pt1"
+   },
+   "expect": "feed"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": null,
+    "atPointId": null
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": null,
+    "atPointId": "pt1"
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Read",
+    "atPointId": null
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Read",
+    "atPointId": "pt1"
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Grep",
+    "atPointId": null
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Grep",
+    "atPointId": "pt1"
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Edit",
+    "atPointId": null
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Edit",
+    "atPointId": "pt1"
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Bash",
+    "atPointId": null
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Bash",
+    "atPointId": "pt1"
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "coffee",
+    "tool": null,
+    "atPointId": null
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "coffee",
+    "tool": null,
+    "atPointId": "pt1"
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "coffee",
+    "tool": "Read",
+    "atPointId": null
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "coffee",
+    "tool": "Read",
+    "atPointId": "pt1"
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "coffee",
+    "tool": "Grep",
+    "atPointId": null
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "coffee",
+    "tool": "Grep",
+    "atPointId": "pt1"
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "coffee",
+    "tool": "Edit",
+    "atPointId": null
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "coffee",
+    "tool": "Edit",
+    "atPointId": "pt1"
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "coffee",
+    "tool": "Bash",
+    "atPointId": null
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "coffee",
+    "tool": "Bash",
+    "atPointId": "pt1"
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "drink",
+    "tool": null,
+    "atPointId": null
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "drink",
+    "tool": null,
+    "atPointId": "pt1"
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "drink",
+    "tool": "Read",
+    "atPointId": null
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "drink",
+    "tool": "Read",
+    "atPointId": "pt1"
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "drink",
+    "tool": "Grep",
+    "atPointId": null
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "drink",
+    "tool": "Grep",
+    "atPointId": "pt1"
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "drink",
+    "tool": "Edit",
+    "atPointId": null
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "drink",
+    "tool": "Edit",
+    "atPointId": "pt1"
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "drink",
+    "tool": "Bash",
+    "atPointId": null
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "drink",
+    "tool": "Bash",
+    "atPointId": "pt1"
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "pet_feed",
+    "tool": null,
+    "atPointId": null
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "pet_feed",
+    "tool": null,
+    "atPointId": "pt1"
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "pet_feed",
+    "tool": "Read",
+    "atPointId": null
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "pet_feed",
+    "tool": "Read",
+    "atPointId": "pt1"
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "pet_feed",
+    "tool": "Grep",
+    "atPointId": null
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "pet_feed",
+    "tool": "Grep",
+    "atPointId": "pt1"
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "pet_feed",
+    "tool": "Edit",
+    "atPointId": null
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "pet_feed",
+    "tool": "Edit",
+    "atPointId": "pt1"
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "pet_feed",
+    "tool": "Bash",
+    "atPointId": null
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "WALK",
+    "state": "walk",
+    "appliance": "pet_feed",
+    "tool": "Bash",
+    "atPointId": "pt1"
+   },
+   "expect": "walk"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": null,
+    "atPointId": null
+   },
+   "expect": "typing"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": null,
+    "atPointId": "pt1"
+   },
+   "expect": "typing"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Read",
+    "atPointId": null
+   },
+   "expect": "reading"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Read",
+    "atPointId": "pt1"
+   },
+   "expect": "reading"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Grep",
+    "atPointId": null
+   },
+   "expect": "reading"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Grep",
+    "atPointId": "pt1"
+   },
+   "expect": "reading"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Edit",
+    "atPointId": null
+   },
+   "expect": "typing"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Edit",
+    "atPointId": "pt1"
+   },
+   "expect": "typing"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Bash",
+    "atPointId": null
+   },
+   "expect": "typing"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Bash",
+    "atPointId": "pt1"
+   },
+   "expect": "typing"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "coffee",
+    "tool": null,
+    "atPointId": null
+   },
+   "expect": "typing"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "coffee",
+    "tool": null,
+    "atPointId": "pt1"
+   },
+   "expect": "typing"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "coffee",
+    "tool": "Read",
+    "atPointId": null
+   },
+   "expect": "reading"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "coffee",
+    "tool": "Read",
+    "atPointId": "pt1"
+   },
+   "expect": "reading"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "coffee",
+    "tool": "Grep",
+    "atPointId": null
+   },
+   "expect": "reading"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "coffee",
+    "tool": "Grep",
+    "atPointId": "pt1"
+   },
+   "expect": "reading"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "coffee",
+    "tool": "Edit",
+    "atPointId": null
+   },
+   "expect": "typing"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "coffee",
+    "tool": "Edit",
+    "atPointId": "pt1"
+   },
+   "expect": "typing"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "coffee",
+    "tool": "Bash",
+    "atPointId": null
+   },
+   "expect": "typing"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "coffee",
+    "tool": "Bash",
+    "atPointId": "pt1"
+   },
+   "expect": "typing"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "drink",
+    "tool": null,
+    "atPointId": null
+   },
+   "expect": "typing"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "drink",
+    "tool": null,
+    "atPointId": "pt1"
+   },
+   "expect": "typing"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "drink",
+    "tool": "Read",
+    "atPointId": null
+   },
+   "expect": "reading"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "drink",
+    "tool": "Read",
+    "atPointId": "pt1"
+   },
+   "expect": "reading"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "drink",
+    "tool": "Grep",
+    "atPointId": null
+   },
+   "expect": "reading"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "drink",
+    "tool": "Grep",
+    "atPointId": "pt1"
+   },
+   "expect": "reading"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "drink",
+    "tool": "Edit",
+    "atPointId": null
+   },
+   "expect": "typing"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "drink",
+    "tool": "Edit",
+    "atPointId": "pt1"
+   },
+   "expect": "typing"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "drink",
+    "tool": "Bash",
+    "atPointId": null
+   },
+   "expect": "typing"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "drink",
+    "tool": "Bash",
+    "atPointId": "pt1"
+   },
+   "expect": "typing"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "pet_feed",
+    "tool": null,
+    "atPointId": null
+   },
+   "expect": "typing"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "pet_feed",
+    "tool": null,
+    "atPointId": "pt1"
+   },
+   "expect": "typing"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "pet_feed",
+    "tool": "Read",
+    "atPointId": null
+   },
+   "expect": "reading"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "pet_feed",
+    "tool": "Read",
+    "atPointId": "pt1"
+   },
+   "expect": "reading"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "pet_feed",
+    "tool": "Grep",
+    "atPointId": null
+   },
+   "expect": "reading"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "pet_feed",
+    "tool": "Grep",
+    "atPointId": "pt1"
+   },
+   "expect": "reading"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "pet_feed",
+    "tool": "Edit",
+    "atPointId": null
+   },
+   "expect": "typing"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "pet_feed",
+    "tool": "Edit",
+    "atPointId": "pt1"
+   },
+   "expect": "typing"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "pet_feed",
+    "tool": "Bash",
+    "atPointId": null
+   },
+   "expect": "typing"
+  },
+  {
+   "input": {
+    "stateName": "TYPE",
+    "state": "type",
+    "appliance": "pet_feed",
+    "tool": "Bash",
+    "atPointId": "pt1"
+   },
+   "expect": "typing"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": null,
+    "atPointId": null
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": null,
+    "atPointId": "pt1"
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Read",
+    "atPointId": null
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Read",
+    "atPointId": "pt1"
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Grep",
+    "atPointId": null
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Grep",
+    "atPointId": "pt1"
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Edit",
+    "atPointId": null
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Edit",
+    "atPointId": "pt1"
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Bash",
+    "atPointId": null
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": {
+     "$undefined": true
+    },
+    "tool": "Bash",
+    "atPointId": "pt1"
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "coffee",
+    "tool": null,
+    "atPointId": null
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "coffee",
+    "tool": null,
+    "atPointId": "pt1"
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "coffee",
+    "tool": "Read",
+    "atPointId": null
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "coffee",
+    "tool": "Read",
+    "atPointId": "pt1"
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "coffee",
+    "tool": "Grep",
+    "atPointId": null
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "coffee",
+    "tool": "Grep",
+    "atPointId": "pt1"
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "coffee",
+    "tool": "Edit",
+    "atPointId": null
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "coffee",
+    "tool": "Edit",
+    "atPointId": "pt1"
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "coffee",
+    "tool": "Bash",
+    "atPointId": null
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "coffee",
+    "tool": "Bash",
+    "atPointId": "pt1"
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "drink",
+    "tool": null,
+    "atPointId": null
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "drink",
+    "tool": null,
+    "atPointId": "pt1"
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "drink",
+    "tool": "Read",
+    "atPointId": null
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "drink",
+    "tool": "Read",
+    "atPointId": "pt1"
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "drink",
+    "tool": "Grep",
+    "atPointId": null
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "drink",
+    "tool": "Grep",
+    "atPointId": "pt1"
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "drink",
+    "tool": "Edit",
+    "atPointId": null
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "drink",
+    "tool": "Edit",
+    "atPointId": "pt1"
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "drink",
+    "tool": "Bash",
+    "atPointId": null
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "drink",
+    "tool": "Bash",
+    "atPointId": "pt1"
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "pet_feed",
+    "tool": null,
+    "atPointId": null
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "pet_feed",
+    "tool": null,
+    "atPointId": "pt1"
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "pet_feed",
+    "tool": "Read",
+    "atPointId": null
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "pet_feed",
+    "tool": "Read",
+    "atPointId": "pt1"
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "pet_feed",
+    "tool": "Grep",
+    "atPointId": null
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "pet_feed",
+    "tool": "Grep",
+    "atPointId": "pt1"
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "pet_feed",
+    "tool": "Edit",
+    "atPointId": null
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "pet_feed",
+    "tool": "Edit",
+    "atPointId": "pt1"
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "pet_feed",
+    "tool": "Bash",
+    "atPointId": null
+   },
+   "expect": "sit"
+  },
+  {
+   "input": {
+    "stateName": "SIT",
+    "state": "sit",
+    "appliance": "pet_feed",
+    "tool": "Bash",
+    "atPointId": "pt1"
+   },
+   "expect": "sit"
+  }
+ ],
+ "isReadingTool": [
+  {
+   "input": "Read",
+   "expect": true
+  },
+  {
+   "input": "Grep",
+   "expect": true
+  },
+  {
+   "input": "Glob",
+   "expect": true
+  },
+  {
+   "input": "WebFetch",
+   "expect": true
+  },
+  {
+   "input": "WebSearch",
+   "expect": true
+  },
+  {
+   "input": "Task",
+   "expect": false
+  },
+  {
+   "input": "Agent",
+   "expect": false
+  },
+  {
+   "input": "Write",
+   "expect": false
+  },
+  {
+   "input": "Edit",
+   "expect": false
+  },
+  {
+   "input": "Bash",
+   "expect": false
+  },
+  {
+   "input": null,
+   "expect": false
+  },
+  {
+   "input": {
+    "$undefined": true
+   },
+   "expect": false
+  },
+  {
+   "input": "",
+   "expect": false
+  },
+  {
+   "input": "read",
+   "expect": false
+  },
+  {
+   "input": "Read ",
+   "expect": false
+  }
+ ],
+ "extractToolName": [
+  {
+   "input": "Reading foo.ts",
+   "expect": "Read"
+  },
+  {
+   "input": "Searching foo",
+   "expect": "Grep"
+  },
+  {
+   "input": "Globbing **",
+   "expect": "Glob"
+  },
+  {
+   "input": "Fetching http://x",
+   "expect": "WebFetch"
+  },
+  {
+   "input": "Searching web: q",
+   "expect": "Grep"
+  },
+  {
+   "input": "Writing a",
+   "expect": "Write"
+  },
+  {
+   "input": "Editing b",
+   "expect": "Edit"
+  },
+  {
+   "input": "Running ls",
+   "expect": "Bash"
+  },
+  {
+   "input": "Task: x",
+   "expect": "Task"
+  },
+  {
+   "input": "Thinking",
+   "expect": "Thinking"
+  },
+  {
+   "input": "Foo:bar",
+   "expect": "Foo"
+  },
+  {
+   "input": "",
+   "expect": null
+  },
+  {
+   "input": " x",
+   "expect": null
+  },
+  {
+   "input": "Searching web",
+   "expect": "Grep"
+  },
+  {
+   "input": "Searchingfoo",
+   "expect": "Grep"
+  },
+  {
+   "input": "ReadingFile",
+   "expect": "Read"
+  }
+ ],
+ "isReadingToolName": [
+  {
+   "input": "Read",
+   "expect": true
+  },
+  {
+   "input": "Grep",
+   "expect": true
+  },
+  {
+   "input": "Glob",
+   "expect": true
+  },
+  {
+   "input": "WebFetch",
+   "expect": true
+  },
+  {
+   "input": "WebSearch",
+   "expect": true
+  },
+  {
+   "input": "Task",
+   "expect": false
+  },
+  {
+   "input": "Agent",
+   "expect": false
+  },
+  {
+   "input": "Write",
+   "expect": false
+  },
+  {
+   "input": "Edit",
+   "expect": false
+  },
+  {
+   "input": "Bash",
+   "expect": false
+  },
+  {
+   "input": null,
+   "expect": false
+  },
+  {
+   "input": {
+    "$undefined": true
+   },
+   "expect": false
+  },
+  {
+   "input": "",
+   "expect": false
+  },
+  {
+   "input": "read",
+   "expect": false
+  },
+  {
+   "input": "Read ",
+   "expect": false
+  }
+ ],
+ "isSubagentToolName": [
+  {
+   "input": "Read",
+   "expect": false
+  },
+  {
+   "input": "Grep",
+   "expect": false
+  },
+  {
+   "input": "Glob",
+   "expect": false
+  },
+  {
+   "input": "WebFetch",
+   "expect": false
+  },
+  {
+   "input": "WebSearch",
+   "expect": false
+  },
+  {
+   "input": "Task",
+   "expect": true
+  },
+  {
+   "input": "Agent",
+   "expect": true
+  },
+  {
+   "input": "Write",
+   "expect": false
+  },
+  {
+   "input": "Edit",
+   "expect": false
+  },
+  {
+   "input": "Bash",
+   "expect": false
+  },
+  {
+   "input": null,
+   "expect": false
+  },
+  {
+   "input": {
+    "$undefined": true
+   },
+   "expect": false
+  },
+  {
+   "input": "",
+   "expect": false
+  },
+  {
+   "input": "read",
+   "expect": false
+  },
+  {
+   "input": "Read ",
+   "expect": false
+  }
+ ]
+}

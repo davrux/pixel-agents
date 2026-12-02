@@ -1,0 +1,20 @@
+{
+ "session": "join-raceway",
+ "server": "http://127.0.0.1:2700",
+ "frameCount": 58,
+ "framesByCode": {
+  "s2c:JOIN_ROOM": 1,
+  "c2s:JOIN_ROOM": 1,
+  "s2c:ROOM_STATE": 1,
+  "s2c:ROOM_DATA": 13,
+  "s2c:ROOM_STATE_PATCH": 42
+ },
+ "roomDataTypes": {
+  "s2c:m": 13
+ },
+ "zone": "raceway",
+ "patches": 42,
+ "fulls": 1,
+ "agentTokenRedactions": 1,
+ "redactionNote": "agentToken in viewerIdentity replaced by same-length R-run in raw bytes and decoded"
+}

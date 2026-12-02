@@ -1,0 +1,154 @@
+{
+ "source": "desktop/src/certTrust.ts",
+ "rows": [
+  {
+   "name": "missing file",
+   "raw": null,
+   "loaded": {}
+  },
+  {
+   "name": "empty file",
+   "raw": "",
+   "loaded": {}
+  },
+  {
+   "name": "invalid json",
+   "raw": "{not json",
+   "loaded": {}
+  },
+  {
+   "name": "null",
+   "raw": "null",
+   "loaded": {}
+  },
+  {
+   "name": "number",
+   "raw": "7",
+   "loaded": {}
+  },
+  {
+   "name": "string",
+   "raw": "\"sha256/x\"",
+   "loaded": {}
+  },
+  {
+   "name": "true",
+   "raw": "true",
+   "loaded": {}
+  },
+  {
+   "name": "empty object",
+   "raw": "{}",
+   "loaded": {}
+  },
+  {
+   "name": "valid",
+   "raw": "{\"a.example\":[\"sha256/x\",\"sha256/y\"],\"b.example\":[\"sha256/z\"]}",
+   "loaded": {
+    "a.example": [
+     "sha256/x",
+     "sha256/y"
+    ],
+    "b.example": [
+     "sha256/z"
+    ]
+   }
+  },
+  {
+   "name": "duplicates collapse",
+   "raw": "{\"a\":[\"sha256/x\",\"sha256/x\",\"sha256/y\",\"sha256/x\"]}",
+   "loaded": {
+    "a": [
+     "sha256/x",
+     "sha256/y"
+    ]
+   }
+  },
+  {
+   "name": "non-array host value",
+   "raw": "{\"a\":\"sha256/x\",\"b\":[\"sha256/y\"],\"c\":{\"0\":\"sha256/z\"},\"d\":null,\"e\":7}",
+   "loaded": {
+    "b": [
+     "sha256/y"
+    ]
+   }
+  },
+  {
+   "name": "non-string members dropped",
+   "raw": "{\"a\":[\"sha256/x\",3,null,{\"k\":1},[\"sha256/y\"],true,\"sha256/z\"]}",
+   "loaded": {
+    "a": [
+     "sha256/x",
+     "sha256/z"
+    ]
+   }
+  },
+  {
+   "name": "array of strings loads nothing",
+   "raw": "[\"a\",\"b\"]",
+   "loaded": {}
+  },
+  {
+   "name": "array of arrays loads host \"0\"",
+   "raw": "[[\"sha256/x\"],[\"sha256/y\",\"sha256/z\"]]",
+   "loaded": {
+    "0": [
+     "sha256/x"
+    ],
+    "1": [
+     "sha256/y",
+     "sha256/z"
+    ]
+   }
+  },
+  {
+   "name": "mixed array",
+   "raw": "[\"a\",[\"sha256/x\"],7,[\"sha256/y\"]]",
+   "loaded": {
+    "1": [
+     "sha256/x"
+    ],
+    "3": [
+     "sha256/y"
+    ]
+   }
+  },
+  {
+   "name": "empty array",
+   "raw": "[]",
+   "loaded": {}
+  },
+  {
+   "name": "duplicate keys: the last wins",
+   "raw": "{\"a\":[\"sha256/old\"],\"a\":[\"sha256/new\"]}",
+   "loaded": {
+    "a": [
+     "sha256/new"
+    ]
+   }
+  },
+  {
+   "name": "ipv6 host key",
+   "raw": "{\"::1\":[\"sha256/x\"]}",
+   "loaded": {
+    "::1": [
+     "sha256/x"
+    ]
+   }
+  },
+  {
+   "name": "trailing newline",
+   "raw": "{\"a\":[\"sha256/x\"]}\n",
+   "loaded": {
+    "a": [
+     "sha256/x"
+    ]
+   }
+  },
+  {
+   "name": "BOM",
+   "raw": "﻿{\"a\":[\"sha256/x\"]}",
+   "loaded": {}
+  }
+ ]
+}

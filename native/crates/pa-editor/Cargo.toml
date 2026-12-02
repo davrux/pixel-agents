@@ -1,0 +1,28 @@
+[package]
+name = "pa-editor"
+description = "Character and pet editor, avatar generator, avatar block, Assets panel"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pa-kit.workspace = true
+pa-text.workspace = true
+pa-assets.workspace = true
+pa-net.workspace = true
+pa-media.workspace = true
+pa-shared.workspace = true
+egui.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+pa-wire.workspace = true
+egui_kittest.workspace = true
+sha2.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "net", "io-util", "time", "process", "sync"] }

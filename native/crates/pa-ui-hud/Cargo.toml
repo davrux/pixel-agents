@@ -1,0 +1,26 @@
+[package]
+name = "pa-ui-hud"
+description = "In-world chrome: chat, online list, HUD strip, TV dialog, race HUD, boards, perf overlay"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pa-kit.workspace = true
+pa-scene.workspace = true
+pa-media.workspace = true
+pa-shared.workspace = true
+pa-wire.workspace = true
+# SpanStyle / Span / Align for the chat lines (pa-kit re-exports only RichText).
+pa-text.workspace = true
+egui.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+egui_kittest.workspace = true
+base64.workspace = true

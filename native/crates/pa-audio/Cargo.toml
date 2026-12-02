@@ -1,0 +1,62 @@
+[package]
+name = "pa-audio"
+description = "The single audio engine: devices, capture chain, Opus, mixer, synth"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# Real-time audio and the opus FFI need unsafe; every block carries a SAFETY comment.
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+[lints.clippy]
+dbg_macro = "warn"
+undocumented_unsafe_blocks = "warn"
+
+[dependencies]
+thiserror.workspace = true
+tracing.workspace = true
+cpal.workspace = true
+rtrb.workspace = true
+rubato.workspace = true
+sonora.workspace = true
+assert_no_alloc.workspace = true
+# DeepFilterNet3 (feature `dfn3`): the model runtime and the FFT of libDF's DSP.
+tract-onnx = { workspace = true, optional = true }
+tract-pulse = { workspace = true, optional = true }
+flate2 = { workspace = true, optional = true }
+tar = { workspace = true, optional = true }
+realfft = { workspace = true, optional = true }
+# libwebrtc's AudioProcessingModule (feature `apm-webrtc`, A5: the archive comes from
+# LK_CUSTOM_WEBRTC, so a build that does not switch the feature on never looks for it).
+libwebrtc = { workspace = true, optional = true }
+
+# Opus (A6): system libopus on Linux (opusic-sys does not probe pkg-config; it emits `-lopus`),
+# the bundled cmake build where there is no system library.
+[target.'cfg(target_os = "linux")'.dependencies]
+opusic-sys = { workspace = true }
+# The sound server's own device list (PulseAudio, and PipeWire through pipewire-pulse) instead of
+# ALSA's sound cards: these are the devices a person has, by the names every other program shows,
+# and a card the sound server holds cannot be opened through ALSA at all. Pure Rust (no libpulse);
+# cpal falls back to ALSA by itself where no such server runs.
+cpal = { workspace = true, features = ["pulseaudio"] }
+[target.'cfg(any(target_os = "macos", target_os = "windows"))'.dependencies]
+opusic-sys = { workspace = true, features = ["bundled"] }
+
+[features]
+# Counts allocations made inside the cpal callbacks (debug builds, `engine::callback_violations`)
+# instead of aborting at the first one. For the tests; off in a shipped build.
+rt-check = ["assert_no_alloc/warn_debug"]
+default = ["dfn3"]
+# libwebrtc's AudioProcessingModule as the APM backend (only when libwebrtc is linked anyway).
+apm-webrtc = ["dep:libwebrtc"]
+# DeepFilterNet3 noise filter via tract-onnx.
+dfn3 = ["dep:tract-onnx", "dep:tract-pulse", "dep:realfft", "dep:flate2", "dep:tar"]
+
+[dev-dependencies]
+serde_json.workspace = true
+# The tests run with the callback allocation counter on (see `rt-check`).
+assert_no_alloc = { workspace = true, features = ["warn_debug"] }
+pa-audio = { workspace = true, features = ["rt-check"] }

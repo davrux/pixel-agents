@@ -1,0 +1,181 @@
+{
+ "source": "client/src/screens/connection.ts",
+ "rows": [
+  {
+   "input": "https://x",
+   "output": "https://x"
+  },
+  {
+   "input": "HTTPS://X.COM:443/a?b#c",
+   "output": "https://x.com"
+  },
+  {
+   "input": "http://u:p@h:80",
+   "output": "http://h"
+  },
+  {
+   "input": "http://h:2567/",
+   "output": "http://h:2567"
+  },
+  {
+   "input": "server.example.com",
+   "output": null
+  },
+  {
+   "input": "ftp://h",
+   "output": null
+  },
+  {
+   "input": "javascript:alert(1)",
+   "output": null
+  },
+  {
+   "input": "file:///x",
+   "output": null
+  },
+  {
+   "input": "http://",
+   "output": null
+  },
+  {
+   "input": " ",
+   "output": null
+  },
+  {
+   "input": "",
+   "output": null
+  },
+  {
+   "input": "  https://pixel.example.com  ",
+   "output": "https://pixel.example.com"
+  },
+  {
+   "input": "http://[::1]:2567",
+   "output": "http://[::1]:2567"
+  },
+  {
+   "input": "http://[::1]:2567/path",
+   "output": "http://[::1]:2567"
+  },
+  {
+   "input": "https://bücher.example",
+   "output": "https://xn--bcher-kva.example"
+  },
+  {
+   "input": "https://BÜCHER.example:8443/x",
+   "output": "https://xn--bcher-kva.example:8443"
+  },
+  {
+   "input": "https://h:443",
+   "output": "https://h"
+  },
+  {
+   "input": "http://h:80",
+   "output": "http://h"
+  },
+  {
+   "input": "https://h:80",
+   "output": "https://h:80"
+  },
+  {
+   "input": "http://127.0.0.1:2720",
+   "output": "http://127.0.0.1:2720"
+  },
+  {
+   "input": "http://localhost",
+   "output": "http://localhost"
+  },
+  {
+   "input": "https://a.b.c.d.example.com:65535",
+   "output": "https://a.b.c.d.example.com:65535"
+  },
+  {
+   "input": "https://h:65536",
+   "output": null
+  },
+  {
+   "input": "https://h:0",
+   "output": "https://h:0"
+  },
+  {
+   "input": "HTTP://H",
+   "output": "http://h"
+  },
+  {
+   "input": "https:/h",
+   "output": "https://h"
+  },
+  {
+   "input": "https:h",
+   "output": "https://h"
+  },
+  {
+   "input": "https://",
+   "output": null
+  },
+  {
+   "input": "https:///x",
+   "output": "https://x"
+  },
+  {
+   "input": "http://h:abc",
+   "output": null
+  },
+  {
+   "input": "data:text/plain,hi",
+   "output": null
+  },
+  {
+   "input": "ws://h",
+   "output": null
+  },
+  {
+   "input": "wss://h",
+   "output": null
+  },
+  {
+   "input": "https://h/é?q=1",
+   "output": "https://h"
+  },
+  {
+   "input": "https://user@h",
+   "output": "https://h"
+  },
+  {
+   "input": "https://h#frag",
+   "output": "https://h"
+  },
+  {
+   "input": "https://h?q",
+   "output": "https://h"
+  },
+  {
+   "input": "https://256.1.1.1",
+   "output": null
+  },
+  {
+   "input": "https://1.2.3",
+   "output": "https://1.2.0.3"
+  },
+  {
+   "input": "https://0x7f.1",
+   "output": "https://127.0.0.1"
+  },
+  {
+   "input": "https://exa mple.com",
+   "output": null
+  },
+  {
+   "input": "https://h\\path",
+   "output": "https://h"
+  },
+  {
+   "input": "https:\\\\h\\x",
+   "output": "https://h"
+  },
+  {
+   "input": " https://h ",
+   "output": "https://h"
+  }
+ ]
+}

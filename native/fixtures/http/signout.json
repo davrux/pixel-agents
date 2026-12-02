@@ -1,0 +1,288 @@
+[
+ {
+  "name": "setup: sign in signoutuser",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "signoutuser",
+    "password": "<REDACTED>",
+    "token": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "55",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"37-DJgPIxqdS3ftUBLtDeB/I/l819s\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "token": "<REDACTED>"
+    }
+   },
+   "elapsedMs": 51
+  }
+ },
+ {
+  "name": "gated GET with the session",
+  "request": {
+   "method": "GET",
+   "path": "/assets/tiled/sets.json",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "1496",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"5d8-/Bt1pLLCnGKXASuolayetYl2gPw\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "sheets": [
+      {
+       "name": "collision",
+       "columns": 1,
+       "spacing": 0,
+       "margin": 0,
+       "img": "png/src/collision.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "decal-overworld",
+       "columns": 40,
+       "spacing": 2,
+       "margin": 0,
+       "img": "png/src/sheets/decal-overworld.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "decal-roads",
+       "columns": 20,
+       "spacing": 2,
+       "margin": 0,
+       "img": "png/src/sheets/decal-roads.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "floor-endesga",
+       "columns": 65,
+       "spacing": 2,
+       "margin": 0,
+       "img": "png/baked/floor-endesga.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "floor-metro-endesga",
+       "columns": 65,
+       "spacing": 2,
+       "margin": 0,
+       "img": "png/baked/floor-metro-endesga.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "floor-metro-resurrect64",
+       "columns": 65,
+       "spacing": 2,
+       "margin": 0,
+       "img": "png/baked/floor-metro-resurrect64.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "floor-resurrect64",
+       "columns": 65,
+       "spacing": 2,
+       "margin": 0,
+       "img": "png/baked/floor-resurrect64.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "scenery",
+       "columns": 12,
+       "spacing": 2,
+       "margin": 1,
+       "img": "png/src/scenery.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "track",
+       "columns": 36,
+       "spacing": 2,
+       "margin": 1,
+       "img": "png/src/track.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "wall-metro-endesga",
+       "columns": 65,
+       "spacing": 6,
+       "margin": 0,
+       "img": "png/baked/wall-metro-endesga.png",
+       "tileWidth": 16,
+       "tileHeight": 32
+      },
+      {
+       "name": "wall-metro-resurrect64",
+       "columns": 65,
+       "spacing": 6,
+       "margin": 0,
+       "img": "png/baked/wall-metro-resurrect64.png",
+       "tileWidth": 16,
+       "tileHeight": 32
+      }
+     ],
+     "atlas": "png/baked/atlas-furniture.json"
+    }
+   },
+   "elapsedMs": 11
+  }
+ },
+ {
+  "name": "sign-out with a token",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/signout",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 204,
+   "statusText": "No Content",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-security-policy": "frame-ancestors 'none'",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "empty"
+   },
+   "elapsedMs": 10
+  }
+ },
+ {
+  "name": "gated GET after sign-out",
+  "request": {
+   "method": "GET",
+   "path": "/assets/tiled/sets.json",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "24",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"18-gH7/fIZxPCVRh6TuPVNAgHt/40I\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "unauthorized"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "sign-out without a token",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/signout",
+   "headers": {},
+   "body": null
+  },
+  "response": {
+   "status": 204,
+   "statusText": "No Content",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-security-policy": "frame-ancestors 'none'",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "empty"
+   },
+   "elapsedMs": 1
+  }
+ }
+]

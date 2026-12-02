@@ -1,0 +1,12150 @@
+{
+ "meta": {
+  "functions": [
+   "warpStyle",
+   "isWarpStyleId",
+   "warpProgress",
+   "matrixRainScrollY",
+   "matrixRainDim"
+  ],
+  "note": "client/src/render/warpFx.ts curves need Phaser: see render-browser.json"
+ },
+ "warpStyle": [
+  {
+   "input": "matrix",
+   "expect": {
+    "id": "matrix",
+    "label": "Matrix",
+    "durationSec": 0.7,
+    "sheet": {
+     "id": "matrix-rain",
+     "frameW": 32,
+     "frameH": 128,
+     "frames": 1
+    }
+   }
+  },
+  {
+   "input": "beam",
+   "expect": {
+    "id": "beam",
+    "label": "Beam",
+    "durationSec": 0.8,
+    "sheet": {
+     "id": "beam",
+     "frameW": 32,
+     "frameH": 128,
+     "frames": 1
+    }
+   }
+  },
+  {
+   "input": "phoenix",
+   "expect": {
+    "id": "phoenix",
+    "label": "Phoenix",
+    "durationSec": 1,
+    "sheet": {
+     "id": "phoenix",
+     "frameW": 24,
+     "frameH": 32,
+     "frames": 6
+    }
+   }
+  },
+  {
+   "input": "implode",
+   "expect": {
+    "id": "implode",
+    "label": "Implosion",
+    "durationSec": 0.65,
+    "sheet": {
+     "id": "implode",
+     "frameW": 16,
+     "frameH": 16,
+     "frames": 4
+    }
+   }
+  },
+  {
+   "input": "smoke",
+   "expect": {
+    "id": "smoke",
+    "label": "Smoke",
+    "durationSec": 0.55,
+    "sheet": {
+     "id": "smoke",
+     "frameW": 24,
+     "frameH": 24,
+     "frames": 5
+    }
+   }
+  },
+  {
+   "input": "fold",
+   "expect": {
+    "id": "fold",
+    "label": "Fold",
+    "durationSec": 0.45,
+    "sheet": {
+     "id": "fold",
+     "frameW": 32,
+     "frameH": 16,
+     "frames": 4
+    }
+   }
+  },
+  {
+   "input": "",
+   "expect": {
+    "id": "matrix",
+    "label": "Matrix",
+    "durationSec": 0.7,
+    "sheet": {
+     "id": "matrix-rain",
+     "frameW": 32,
+     "frameH": 128,
+     "frames": 1
+    }
+   }
+  },
+  {
+   "input": "zzz",
+   "expect": {
+    "id": "matrix",
+    "label": "Matrix",
+    "durationSec": 0.7,
+    "sheet": {
+     "id": "matrix-rain",
+     "frameW": 32,
+     "frameH": 128,
+     "frames": 1
+    }
+   }
+  },
+  {
+   "input": null,
+   "expect": {
+    "id": "matrix",
+    "label": "Matrix",
+    "durationSec": 0.7,
+    "sheet": {
+     "id": "matrix-rain",
+     "frameW": 32,
+     "frameH": 128,
+     "frames": 1
+    }
+   }
+  },
+  {
+   "input": {
+    "$undefined": true
+   },
+   "expect": {
+    "id": "matrix",
+    "label": "Matrix",
+    "durationSec": 0.7,
+    "sheet": {
+     "id": "matrix-rain",
+     "frameW": 32,
+     "frameH": 128,
+     "frames": 1
+    }
+   }
+  },
+  {
+   "input": "MATRIX",
+   "expect": {
+    "id": "matrix",
+    "label": "Matrix",
+    "durationSec": 0.7,
+    "sheet": {
+     "id": "matrix-rain",
+     "frameW": 32,
+     "frameH": 128,
+     "frames": 1
+    }
+   }
+  },
+  {
+   "input": 5,
+   "expect": {
+    "id": "matrix",
+    "label": "Matrix",
+    "durationSec": 0.7,
+    "sheet": {
+     "id": "matrix-rain",
+     "frameW": 32,
+     "frameH": 128,
+     "frames": 1
+    }
+   }
+  }
+ ],
+ "isWarpStyleId": [
+  {
+   "input": "matrix",
+   "expect": true
+  },
+  {
+   "input": "beam",
+   "expect": true
+  },
+  {
+   "input": "phoenix",
+   "expect": true
+  },
+  {
+   "input": "implode",
+   "expect": true
+  },
+  {
+   "input": "smoke",
+   "expect": true
+  },
+  {
+   "input": "fold",
+   "expect": true
+  },
+  {
+   "input": "",
+   "expect": false
+  },
+  {
+   "input": "zzz",
+   "expect": false
+  },
+  {
+   "input": null,
+   "expect": false
+  },
+  {
+   "input": {
+    "$undefined": true
+   },
+   "expect": false
+  },
+  {
+   "input": "MATRIX",
+   "expect": false
+  },
+  {
+   "input": 5,
+   "expect": false
+  }
+ ],
+ "warpProgress": [
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": -1
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 0
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 0.1
+   },
+   "expect": 0.14285714285714288
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 0.2
+   },
+   "expect": 0.28571428571428575
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 0.3
+   },
+   "expect": 0.4285714285714286
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 0.4
+   },
+   "expect": 0.5714285714285715
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 0.5
+   },
+   "expect": 0.7142857142857143
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 0.6
+   },
+   "expect": 0.8571428571428572
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 0.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 0.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 0.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 1.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 1.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 1.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 1.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 1.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 1.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 1.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 1.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 1.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 2.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 2.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 2.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 2.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 2.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 2.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 2.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 2.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 2.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 3.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 3.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 3.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 3.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 3.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 3.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 3.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 3.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 3.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 4.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 4.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 4.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 4.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 4.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 4.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 4.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 4.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 4.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 5.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 5.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 5.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 5.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 5.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 5.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 5.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 5.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 5.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "matrix",
+    "matrixEffectTimer": 6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": -1
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 0
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 0.1
+   },
+   "expect": 0.125
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 0.2
+   },
+   "expect": 0.25
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 0.3
+   },
+   "expect": 0.37499999999999994
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 0.4
+   },
+   "expect": 0.5
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 0.5
+   },
+   "expect": 0.625
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 0.6
+   },
+   "expect": 0.7499999999999999
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 0.7
+   },
+   "expect": 0.8749999999999999
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 0.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 0.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 1.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 1.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 1.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 1.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 1.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 1.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 1.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 1.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 1.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 2.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 2.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 2.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 2.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 2.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 2.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 2.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 2.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 2.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 3.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 3.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 3.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 3.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 3.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 3.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 3.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 3.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 3.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 4.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 4.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 4.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 4.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 4.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 4.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 4.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 4.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 4.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 5.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 5.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 5.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 5.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 5.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 5.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 5.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 5.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 5.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "beam",
+    "matrixEffectTimer": 6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": -1
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 0
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 0.1
+   },
+   "expect": 0.1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 0.2
+   },
+   "expect": 0.2
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 0.3
+   },
+   "expect": 0.3
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 0.4
+   },
+   "expect": 0.4
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 0.5
+   },
+   "expect": 0.5
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 0.6
+   },
+   "expect": 0.6
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 0.7
+   },
+   "expect": 0.7
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 0.8
+   },
+   "expect": 0.8
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 0.9
+   },
+   "expect": 0.9
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 1.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 1.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 1.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 1.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 1.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 1.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 1.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 1.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 1.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 2.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 2.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 2.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 2.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 2.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 2.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 2.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 2.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 2.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 3.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 3.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 3.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 3.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 3.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 3.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 3.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 3.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 3.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 4.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 4.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 4.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 4.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 4.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 4.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 4.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 4.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 4.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 5.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 5.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 5.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 5.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 5.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 5.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 5.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 5.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 5.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "phoenix",
+    "matrixEffectTimer": 6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": -1
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 0
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 0.1
+   },
+   "expect": 0.15384615384615385
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 0.2
+   },
+   "expect": 0.3076923076923077
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 0.3
+   },
+   "expect": 0.4615384615384615
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 0.4
+   },
+   "expect": 0.6153846153846154
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 0.5
+   },
+   "expect": 0.7692307692307692
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 0.6
+   },
+   "expect": 0.923076923076923
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 0.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 0.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 0.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 1.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 1.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 1.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 1.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 1.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 1.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 1.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 1.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 1.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 2.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 2.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 2.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 2.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 2.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 2.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 2.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 2.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 2.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 3.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 3.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 3.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 3.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 3.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 3.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 3.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 3.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 3.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 4.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 4.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 4.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 4.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 4.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 4.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 4.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 4.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 4.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 5.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 5.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 5.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 5.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 5.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 5.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 5.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 5.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 5.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "implode",
+    "matrixEffectTimer": 6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": -1
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 0
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 0.1
+   },
+   "expect": 0.18181818181818182
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 0.2
+   },
+   "expect": 0.36363636363636365
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 0.3
+   },
+   "expect": 0.5454545454545454
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 0.4
+   },
+   "expect": 0.7272727272727273
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 0.5
+   },
+   "expect": 0.9090909090909091
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 0.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 0.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 0.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 0.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 1.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 1.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 1.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 1.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 1.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 1.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 1.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 1.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 1.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 2.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 2.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 2.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 2.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 2.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 2.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 2.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 2.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 2.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 3.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 3.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 3.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 3.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 3.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 3.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 3.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 3.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 3.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 4.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 4.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 4.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 4.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 4.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 4.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 4.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 4.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 4.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 5.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 5.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 5.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 5.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 5.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 5.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 5.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 5.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 5.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "smoke",
+    "matrixEffectTimer": 6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": -1
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 0
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 0.1
+   },
+   "expect": 0.22222222222222224
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 0.2
+   },
+   "expect": 0.4444444444444445
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 0.3
+   },
+   "expect": 0.6666666666666666
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 0.4
+   },
+   "expect": 0.888888888888889
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 0.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 0.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 0.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 0.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 0.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 1.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 1.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 1.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 1.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 1.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 1.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 1.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 1.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 1.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 2.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 2.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 2.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 2.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 2.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 2.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 2.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 2.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 2.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 3.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 3.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 3.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 3.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 3.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 3.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 3.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 3.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 3.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 4.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 4.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 4.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 4.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 4.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 4.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 4.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 4.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 4.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 5.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 5.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 5.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 5.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 5.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 5.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 5.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 5.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 5.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "fold",
+    "matrixEffectTimer": 6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": -1
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 0
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 0.1
+   },
+   "expect": 0.14285714285714288
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 0.2
+   },
+   "expect": 0.28571428571428575
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 0.3
+   },
+   "expect": 0.4285714285714286
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 0.4
+   },
+   "expect": 0.5714285714285715
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 0.5
+   },
+   "expect": 0.7142857142857143
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 0.6
+   },
+   "expect": 0.8571428571428572
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 0.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 0.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 0.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 1.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 1.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 1.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 1.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 1.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 1.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 1.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 1.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 1.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 2.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 2.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 2.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 2.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 2.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 2.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 2.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 2.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 2.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 3.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 3.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 3.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 3.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 3.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 3.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 3.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 3.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 3.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 4.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 4.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 4.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 4.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 4.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 4.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 4.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 4.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 4.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 5.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 5.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 5.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 5.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 5.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 5.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 5.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 5.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 5.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "",
+    "matrixEffectTimer": 6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": -1
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 0
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 0.1
+   },
+   "expect": 0.14285714285714288
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 0.2
+   },
+   "expect": 0.28571428571428575
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 0.3
+   },
+   "expect": 0.4285714285714286
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 0.4
+   },
+   "expect": 0.5714285714285715
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 0.5
+   },
+   "expect": 0.7142857142857143
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 0.6
+   },
+   "expect": 0.8571428571428572
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 0.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 0.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 0.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 1.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 1.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 1.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 1.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 1.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 1.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 1.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 1.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 1.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 2.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 2.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 2.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 2.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 2.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 2.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 2.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 2.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 2.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 3.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 3.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 3.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 3.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 3.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 3.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 3.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 3.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 3.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 4.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 4.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 4.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 4.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 4.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 4.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 4.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 4.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 4.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 5.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 5.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 5.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 5.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 5.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 5.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 5.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 5.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 5.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "zzz",
+    "matrixEffectTimer": 6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": -1
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 0
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 0.1
+   },
+   "expect": 0.14285714285714288
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 0.2
+   },
+   "expect": 0.28571428571428575
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 0.3
+   },
+   "expect": 0.4285714285714286
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 0.4
+   },
+   "expect": 0.5714285714285715
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 0.5
+   },
+   "expect": 0.7142857142857143
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 0.6
+   },
+   "expect": 0.8571428571428572
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 0.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 0.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 0.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 1.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 1.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 1.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 1.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 1.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 1.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 1.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 1.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 1.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 2.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 2.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 2.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 2.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 2.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 2.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 2.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 2.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 2.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 3.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 3.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 3.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 3.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 3.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 3.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 3.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 3.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 3.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 4.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 4.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 4.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 4.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 4.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 4.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 4.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 4.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 4.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 5.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 5.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 5.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 5.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 5.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 5.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 5.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 5.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 5.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": null,
+    "matrixEffectTimer": 6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": -1
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 0
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 0.1
+   },
+   "expect": 0.14285714285714288
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 0.2
+   },
+   "expect": 0.28571428571428575
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 0.3
+   },
+   "expect": 0.4285714285714286
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 0.4
+   },
+   "expect": 0.5714285714285715
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 0.5
+   },
+   "expect": 0.7142857142857143
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 0.6
+   },
+   "expect": 0.8571428571428572
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 0.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 0.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 0.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 1.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 1.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 1.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 1.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 1.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 1.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 1.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 1.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 1.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 2.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 2.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 2.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 2.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 2.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 2.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 2.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 2.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 2.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 3.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 3.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 3.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 3.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 3.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 3.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 3.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 3.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 3.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 4.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 4.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 4.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 4.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 4.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 4.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 4.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 4.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 4.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 5.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 5.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 5.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 5.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 5.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 5.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 5.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 5.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 5.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": {
+     "$undefined": true
+    },
+    "matrixEffectTimer": 6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": -1
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 0
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 0.1
+   },
+   "expect": 0.14285714285714288
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 0.2
+   },
+   "expect": 0.28571428571428575
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 0.3
+   },
+   "expect": 0.4285714285714286
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 0.4
+   },
+   "expect": 0.5714285714285715
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 0.5
+   },
+   "expect": 0.7142857142857143
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 0.6
+   },
+   "expect": 0.8571428571428572
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 0.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 0.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 0.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 1.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 1.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 1.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 1.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 1.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 1.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 1.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 1.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 1.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 2.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 2.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 2.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 2.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 2.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 2.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 2.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 2.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 2.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 3.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 3.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 3.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 3.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 3.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 3.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 3.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 3.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 3.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 4.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 4.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 4.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 4.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 4.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 4.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 4.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 4.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 4.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 5.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 5.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 5.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 5.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 5.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 5.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 5.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 5.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 5.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": "MATRIX",
+    "matrixEffectTimer": 6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": -1
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 0
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 0.1
+   },
+   "expect": 0.14285714285714288
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 0.2
+   },
+   "expect": 0.28571428571428575
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 0.3
+   },
+   "expect": 0.4285714285714286
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 0.4
+   },
+   "expect": 0.5714285714285715
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 0.5
+   },
+   "expect": 0.7142857142857143
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 0.6
+   },
+   "expect": 0.8571428571428572
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 0.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 0.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 0.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 1.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 1.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 1.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 1.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 1.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 1.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 1.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 1.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 1.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 2.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 2.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 2.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 2.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 2.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 2.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 2.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 2.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 2.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 3.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 3.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 3.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 3.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 3.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 3.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 3.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 3.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 3.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 4.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 4.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 4.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 4.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 4.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 4.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 4.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 4.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 4.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 5.1
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 5.2
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 5.3
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 5.4
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 5.5
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 5.6
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 5.7
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 5.8
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 5.9
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "warpStyle": 5,
+    "matrixEffectTimer": 6
+   },
+   "expect": 1
+  }
+ ],
+ "matrixRainScrollY": [
+  {
+   "input": {
+    "progress": 0,
+    "frameH": 16
+   },
+   "expect": 28
+  },
+  {
+   "input": {
+    "progress": 0,
+    "frameH": 32
+   },
+   "expect": 28
+  },
+  {
+   "input": {
+    "progress": 0,
+    "frameH": 48
+   },
+   "expect": 28
+  },
+  {
+   "input": {
+    "progress": 0,
+    "frameH": 64
+   },
+   "expect": 28
+  },
+  {
+   "input": {
+    "progress": 0,
+    "frameH": 1
+   },
+   "expect": 28
+  },
+  {
+   "input": {
+    "progress": 0,
+    "frameH": 0
+   },
+   "expect": 28
+  },
+  {
+   "input": {
+    "progress": 0.025,
+    "frameH": 16
+   },
+   "expect": 26.9
+  },
+  {
+   "input": {
+    "progress": 0.025,
+    "frameH": 32
+   },
+   "expect": 26.5
+  },
+  {
+   "input": {
+    "progress": 0.025,
+    "frameH": 48
+   },
+   "expect": 26.1
+  },
+  {
+   "input": {
+    "progress": 0.025,
+    "frameH": 64
+   },
+   "expect": 25.7
+  },
+  {
+   "input": {
+    "progress": 0.025,
+    "frameH": 1
+   },
+   "expect": 27.275
+  },
+  {
+   "input": {
+    "progress": 0.025,
+    "frameH": 0
+   },
+   "expect": 27.3
+  },
+  {
+   "input": {
+    "progress": 0.05,
+    "frameH": 16
+   },
+   "expect": 25.8
+  },
+  {
+   "input": {
+    "progress": 0.05,
+    "frameH": 32
+   },
+   "expect": 25
+  },
+  {
+   "input": {
+    "progress": 0.05,
+    "frameH": 48
+   },
+   "expect": 24.2
+  },
+  {
+   "input": {
+    "progress": 0.05,
+    "frameH": 64
+   },
+   "expect": 23.4
+  },
+  {
+   "input": {
+    "progress": 0.05,
+    "frameH": 1
+   },
+   "expect": 26.55
+  },
+  {
+   "input": {
+    "progress": 0.05,
+    "frameH": 0
+   },
+   "expect": 26.6
+  },
+  {
+   "input": {
+    "progress": 0.075,
+    "frameH": 16
+   },
+   "expect": 24.7
+  },
+  {
+   "input": {
+    "progress": 0.075,
+    "frameH": 32
+   },
+   "expect": 23.5
+  },
+  {
+   "input": {
+    "progress": 0.075,
+    "frameH": 48
+   },
+   "expect": 22.3
+  },
+  {
+   "input": {
+    "progress": 0.075,
+    "frameH": 64
+   },
+   "expect": 21.1
+  },
+  {
+   "input": {
+    "progress": 0.075,
+    "frameH": 1
+   },
+   "expect": 25.825
+  },
+  {
+   "input": {
+    "progress": 0.075,
+    "frameH": 0
+   },
+   "expect": 25.9
+  },
+  {
+   "input": {
+    "progress": 0.1,
+    "frameH": 16
+   },
+   "expect": 23.6
+  },
+  {
+   "input": {
+    "progress": 0.1,
+    "frameH": 32
+   },
+   "expect": 22
+  },
+  {
+   "input": {
+    "progress": 0.1,
+    "frameH": 48
+   },
+   "expect": 20.4
+  },
+  {
+   "input": {
+    "progress": 0.1,
+    "frameH": 64
+   },
+   "expect": 18.799999999999997
+  },
+  {
+   "input": {
+    "progress": 0.1,
+    "frameH": 1
+   },
+   "expect": 25.1
+  },
+  {
+   "input": {
+    "progress": 0.1,
+    "frameH": 0
+   },
+   "expect": 25.2
+  },
+  {
+   "input": {
+    "progress": 0.125,
+    "frameH": 16
+   },
+   "expect": 22.5
+  },
+  {
+   "input": {
+    "progress": 0.125,
+    "frameH": 32
+   },
+   "expect": 20.5
+  },
+  {
+   "input": {
+    "progress": 0.125,
+    "frameH": 48
+   },
+   "expect": 18.5
+  },
+  {
+   "input": {
+    "progress": 0.125,
+    "frameH": 64
+   },
+   "expect": 16.5
+  },
+  {
+   "input": {
+    "progress": 0.125,
+    "frameH": 1
+   },
+   "expect": 24.375
+  },
+  {
+   "input": {
+    "progress": 0.125,
+    "frameH": 0
+   },
+   "expect": 24.5
+  },
+  {
+   "input": {
+    "progress": 0.15,
+    "frameH": 16
+   },
+   "expect": 21.4
+  },
+  {
+   "input": {
+    "progress": 0.15,
+    "frameH": 32
+   },
+   "expect": 19
+  },
+  {
+   "input": {
+    "progress": 0.15,
+    "frameH": 48
+   },
+   "expect": 16.6
+  },
+  {
+   "input": {
+    "progress": 0.15,
+    "frameH": 64
+   },
+   "expect": 14.200000000000001
+  },
+  {
+   "input": {
+    "progress": 0.15,
+    "frameH": 1
+   },
+   "expect": 23.65
+  },
+  {
+   "input": {
+    "progress": 0.15,
+    "frameH": 0
+   },
+   "expect": 23.8
+  },
+  {
+   "input": {
+    "progress": 0.175,
+    "frameH": 16
+   },
+   "expect": 20.3
+  },
+  {
+   "input": {
+    "progress": 0.175,
+    "frameH": 32
+   },
+   "expect": 17.5
+  },
+  {
+   "input": {
+    "progress": 0.175,
+    "frameH": 48
+   },
+   "expect": 14.700000000000001
+  },
+  {
+   "input": {
+    "progress": 0.175,
+    "frameH": 64
+   },
+   "expect": 11.900000000000002
+  },
+  {
+   "input": {
+    "progress": 0.175,
+    "frameH": 1
+   },
+   "expect": 22.925
+  },
+  {
+   "input": {
+    "progress": 0.175,
+    "frameH": 0
+   },
+   "expect": 23.1
+  },
+  {
+   "input": {
+    "progress": 0.2,
+    "frameH": 16
+   },
+   "expect": 19.2
+  },
+  {
+   "input": {
+    "progress": 0.2,
+    "frameH": 32
+   },
+   "expect": 16
+  },
+  {
+   "input": {
+    "progress": 0.2,
+    "frameH": 48
+   },
+   "expect": 12.799999999999999
+  },
+  {
+   "input": {
+    "progress": 0.2,
+    "frameH": 64
+   },
+   "expect": 9.599999999999998
+  },
+  {
+   "input": {
+    "progress": 0.2,
+    "frameH": 1
+   },
+   "expect": 22.2
+  },
+  {
+   "input": {
+    "progress": 0.2,
+    "frameH": 0
+   },
+   "expect": 22.4
+  },
+  {
+   "input": {
+    "progress": 0.225,
+    "frameH": 16
+   },
+   "expect": 18.1
+  },
+  {
+   "input": {
+    "progress": 0.225,
+    "frameH": 32
+   },
+   "expect": 14.5
+  },
+  {
+   "input": {
+    "progress": 0.225,
+    "frameH": 48
+   },
+   "expect": 10.899999999999999
+  },
+  {
+   "input": {
+    "progress": 0.225,
+    "frameH": 64
+   },
+   "expect": 7.300000000000001
+  },
+  {
+   "input": {
+    "progress": 0.225,
+    "frameH": 1
+   },
+   "expect": 21.475
+  },
+  {
+   "input": {
+    "progress": 0.225,
+    "frameH": 0
+   },
+   "expect": 21.7
+  },
+  {
+   "input": {
+    "progress": 0.25,
+    "frameH": 16
+   },
+   "expect": 17
+  },
+  {
+   "input": {
+    "progress": 0.25,
+    "frameH": 32
+   },
+   "expect": 13
+  },
+  {
+   "input": {
+    "progress": 0.25,
+    "frameH": 48
+   },
+   "expect": 9
+  },
+  {
+   "input": {
+    "progress": 0.25,
+    "frameH": 64
+   },
+   "expect": 5
+  },
+  {
+   "input": {
+    "progress": 0.25,
+    "frameH": 1
+   },
+   "expect": 20.75
+  },
+  {
+   "input": {
+    "progress": 0.25,
+    "frameH": 0
+   },
+   "expect": 21
+  },
+  {
+   "input": {
+    "progress": 0.275,
+    "frameH": 16
+   },
+   "expect": 15.899999999999999
+  },
+  {
+   "input": {
+    "progress": 0.275,
+    "frameH": 32
+   },
+   "expect": 11.5
+  },
+  {
+   "input": {
+    "progress": 0.275,
+    "frameH": 48
+   },
+   "expect": 7.099999999999998
+  },
+  {
+   "input": {
+    "progress": 0.275,
+    "frameH": 64
+   },
+   "expect": 2.6999999999999993
+  },
+  {
+   "input": {
+    "progress": 0.275,
+    "frameH": 1
+   },
+   "expect": 20.025
+  },
+  {
+   "input": {
+    "progress": 0.275,
+    "frameH": 0
+   },
+   "expect": 20.299999999999997
+  },
+  {
+   "input": {
+    "progress": 0.3,
+    "frameH": 16
+   },
+   "expect": 14.8
+  },
+  {
+   "input": {
+    "progress": 0.3,
+    "frameH": 32
+   },
+   "expect": 10
+  },
+  {
+   "input": {
+    "progress": 0.3,
+    "frameH": 48
+   },
+   "expect": 5.199999999999999
+  },
+  {
+   "input": {
+    "progress": 0.3,
+    "frameH": 64
+   },
+   "expect": 0.40000000000000213
+  },
+  {
+   "input": {
+    "progress": 0.3,
+    "frameH": 1
+   },
+   "expect": 19.3
+  },
+  {
+   "input": {
+    "progress": 0.3,
+    "frameH": 0
+   },
+   "expect": 19.6
+  },
+  {
+   "input": {
+    "progress": 0.325,
+    "frameH": 16
+   },
+   "expect": 13.7
+  },
+  {
+   "input": {
+    "progress": 0.325,
+    "frameH": 32
+   },
+   "expect": 8.5
+  },
+  {
+   "input": {
+    "progress": 0.325,
+    "frameH": 48
+   },
+   "expect": 3.3000000000000007
+  },
+  {
+   "input": {
+    "progress": 0.325,
+    "frameH": 64
+   },
+   "expect": -1.9000000000000021
+  },
+  {
+   "input": {
+    "progress": 0.325,
+    "frameH": 1
+   },
+   "expect": 18.575
+  },
+  {
+   "input": {
+    "progress": 0.325,
+    "frameH": 0
+   },
+   "expect": 18.9
+  },
+  {
+   "input": {
+    "progress": 0.35,
+    "frameH": 16
+   },
+   "expect": 12.600000000000001
+  },
+  {
+   "input": {
+    "progress": 0.35,
+    "frameH": 32
+   },
+   "expect": 7
+  },
+  {
+   "input": {
+    "progress": 0.35,
+    "frameH": 48
+   },
+   "expect": 1.4000000000000021
+  },
+  {
+   "input": {
+    "progress": 0.35,
+    "frameH": 64
+   },
+   "expect": -4.199999999999996
+  },
+  {
+   "input": {
+    "progress": 0.35,
+    "frameH": 1
+   },
+   "expect": 17.85
+  },
+  {
+   "input": {
+    "progress": 0.35,
+    "frameH": 0
+   },
+   "expect": 18.200000000000003
+  },
+  {
+   "input": {
+    "progress": 0.375,
+    "frameH": 16
+   },
+   "expect": 11.5
+  },
+  {
+   "input": {
+    "progress": 0.375,
+    "frameH": 32
+   },
+   "expect": 5.5
+  },
+  {
+   "input": {
+    "progress": 0.375,
+    "frameH": 48
+   },
+   "expect": -0.5
+  },
+  {
+   "input": {
+    "progress": 0.375,
+    "frameH": 64
+   },
+   "expect": -6.5
+  },
+  {
+   "input": {
+    "progress": 0.375,
+    "frameH": 1
+   },
+   "expect": 17.125
+  },
+  {
+   "input": {
+    "progress": 0.375,
+    "frameH": 0
+   },
+   "expect": 17.5
+  },
+  {
+   "input": {
+    "progress": 0.4,
+    "frameH": 16
+   },
+   "expect": 10.399999999999999
+  },
+  {
+   "input": {
+    "progress": 0.4,
+    "frameH": 32
+   },
+   "expect": 4
+  },
+  {
+   "input": {
+    "progress": 0.4,
+    "frameH": 48
+   },
+   "expect": -2.400000000000002
+  },
+  {
+   "input": {
+    "progress": 0.4,
+    "frameH": 64
+   },
+   "expect": -8.800000000000004
+  },
+  {
+   "input": {
+    "progress": 0.4,
+    "frameH": 1
+   },
+   "expect": 16.4
+  },
+  {
+   "input": {
+    "progress": 0.4,
+    "frameH": 0
+   },
+   "expect": 16.799999999999997
+  },
+  {
+   "input": {
+    "progress": 0.425,
+    "frameH": 16
+   },
+   "expect": 9.3
+  },
+  {
+   "input": {
+    "progress": 0.425,
+    "frameH": 32
+   },
+   "expect": 2.5
+  },
+  {
+   "input": {
+    "progress": 0.425,
+    "frameH": 48
+   },
+   "expect": -4.299999999999997
+  },
+  {
+   "input": {
+    "progress": 0.425,
+    "frameH": 64
+   },
+   "expect": -11.100000000000001
+  },
+  {
+   "input": {
+    "progress": 0.425,
+    "frameH": 1
+   },
+   "expect": 15.675
+  },
+  {
+   "input": {
+    "progress": 0.425,
+    "frameH": 0
+   },
+   "expect": 16.1
+  },
+  {
+   "input": {
+    "progress": 0.45,
+    "frameH": 16
+   },
+   "expect": 8.2
+  },
+  {
+   "input": {
+    "progress": 0.45,
+    "frameH": 32
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "progress": 0.45,
+    "frameH": 48
+   },
+   "expect": -6.200000000000003
+  },
+  {
+   "input": {
+    "progress": 0.45,
+    "frameH": 64
+   },
+   "expect": -13.399999999999999
+  },
+  {
+   "input": {
+    "progress": 0.45,
+    "frameH": 1
+   },
+   "expect": 14.95
+  },
+  {
+   "input": {
+    "progress": 0.45,
+    "frameH": 0
+   },
+   "expect": 15.4
+  },
+  {
+   "input": {
+    "progress": 0.475,
+    "frameH": 16
+   },
+   "expect": 7.100000000000001
+  },
+  {
+   "input": {
+    "progress": 0.475,
+    "frameH": 32
+   },
+   "expect": -0.5
+  },
+  {
+   "input": {
+    "progress": 0.475,
+    "frameH": 48
+   },
+   "expect": -8.100000000000001
+  },
+  {
+   "input": {
+    "progress": 0.475,
+    "frameH": 64
+   },
+   "expect": -15.699999999999996
+  },
+  {
+   "input": {
+    "progress": 0.475,
+    "frameH": 1
+   },
+   "expect": 14.225000000000001
+  },
+  {
+   "input": {
+    "progress": 0.475,
+    "frameH": 0
+   },
+   "expect": 14.700000000000001
+  },
+  {
+   "input": {
+    "progress": 0.5,
+    "frameH": 16
+   },
+   "expect": 6
+  },
+  {
+   "input": {
+    "progress": 0.5,
+    "frameH": 32
+   },
+   "expect": -2
+  },
+  {
+   "input": {
+    "progress": 0.5,
+    "frameH": 48
+   },
+   "expect": -10
+  },
+  {
+   "input": {
+    "progress": 0.5,
+    "frameH": 64
+   },
+   "expect": -18
+  },
+  {
+   "input": {
+    "progress": 0.5,
+    "frameH": 1
+   },
+   "expect": 13.5
+  },
+  {
+   "input": {
+    "progress": 0.5,
+    "frameH": 0
+   },
+   "expect": 14
+  },
+  {
+   "input": {
+    "progress": 0.525,
+    "frameH": 16
+   },
+   "expect": 4.899999999999999
+  },
+  {
+   "input": {
+    "progress": 0.525,
+    "frameH": 32
+   },
+   "expect": -3.5
+  },
+  {
+   "input": {
+    "progress": 0.525,
+    "frameH": 48
+   },
+   "expect": -11.899999999999999
+  },
+  {
+   "input": {
+    "progress": 0.525,
+    "frameH": 64
+   },
+   "expect": -20.300000000000004
+  },
+  {
+   "input": {
+    "progress": 0.525,
+    "frameH": 1
+   },
+   "expect": 12.774999999999999
+  },
+  {
+   "input": {
+    "progress": 0.525,
+    "frameH": 0
+   },
+   "expect": 13.299999999999999
+  },
+  {
+   "input": {
+    "progress": 0.55,
+    "frameH": 16
+   },
+   "expect": 3.799999999999997
+  },
+  {
+   "input": {
+    "progress": 0.55,
+    "frameH": 32
+   },
+   "expect": -5
+  },
+  {
+   "input": {
+    "progress": 0.55,
+    "frameH": 48
+   },
+   "expect": -13.800000000000004
+  },
+  {
+   "input": {
+    "progress": 0.55,
+    "frameH": 64
+   },
+   "expect": -22.6
+  },
+  {
+   "input": {
+    "progress": 0.55,
+    "frameH": 1
+   },
+   "expect": 12.049999999999999
+  },
+  {
+   "input": {
+    "progress": 0.55,
+    "frameH": 0
+   },
+   "expect": 12.599999999999998
+  },
+  {
+   "input": {
+    "progress": 0.575,
+    "frameH": 16
+   },
+   "expect": 2.700000000000003
+  },
+  {
+   "input": {
+    "progress": 0.575,
+    "frameH": 32
+   },
+   "expect": -6.5
+  },
+  {
+   "input": {
+    "progress": 0.575,
+    "frameH": 48
+   },
+   "expect": -15.699999999999996
+  },
+  {
+   "input": {
+    "progress": 0.575,
+    "frameH": 64
+   },
+   "expect": -24.9
+  },
+  {
+   "input": {
+    "progress": 0.575,
+    "frameH": 1
+   },
+   "expect": 11.325000000000003
+  },
+  {
+   "input": {
+    "progress": 0.575,
+    "frameH": 0
+   },
+   "expect": 11.900000000000002
+  },
+  {
+   "input": {
+    "progress": 0.6,
+    "frameH": 16
+   },
+   "expect": 1.6000000000000014
+  },
+  {
+   "input": {
+    "progress": 0.6,
+    "frameH": 32
+   },
+   "expect": -8
+  },
+  {
+   "input": {
+    "progress": 0.6,
+    "frameH": 48
+   },
+   "expect": -17.6
+  },
+  {
+   "input": {
+    "progress": 0.6,
+    "frameH": 64
+   },
+   "expect": -27.199999999999996
+  },
+  {
+   "input": {
+    "progress": 0.6,
+    "frameH": 1
+   },
+   "expect": 10.600000000000001
+  },
+  {
+   "input": {
+    "progress": 0.6,
+    "frameH": 0
+   },
+   "expect": 11.2
+  },
+  {
+   "input": {
+    "progress": 0.625,
+    "frameH": 16
+   },
+   "expect": 0.5
+  },
+  {
+   "input": {
+    "progress": 0.625,
+    "frameH": 32
+   },
+   "expect": -9.5
+  },
+  {
+   "input": {
+    "progress": 0.625,
+    "frameH": 48
+   },
+   "expect": -19.5
+  },
+  {
+   "input": {
+    "progress": 0.625,
+    "frameH": 64
+   },
+   "expect": -29.5
+  },
+  {
+   "input": {
+    "progress": 0.625,
+    "frameH": 1
+   },
+   "expect": 9.875
+  },
+  {
+   "input": {
+    "progress": 0.625,
+    "frameH": 0
+   },
+   "expect": 10.5
+  },
+  {
+   "input": {
+    "progress": 0.65,
+    "frameH": 16
+   },
+   "expect": -0.6000000000000014
+  },
+  {
+   "input": {
+    "progress": 0.65,
+    "frameH": 32
+   },
+   "expect": -11
+  },
+  {
+   "input": {
+    "progress": 0.65,
+    "frameH": 48
+   },
+   "expect": -21.4
+  },
+  {
+   "input": {
+    "progress": 0.65,
+    "frameH": 64
+   },
+   "expect": -31.800000000000004
+  },
+  {
+   "input": {
+    "progress": 0.65,
+    "frameH": 1
+   },
+   "expect": 9.149999999999999
+  },
+  {
+   "input": {
+    "progress": 0.65,
+    "frameH": 0
+   },
+   "expect": 9.8
+  },
+  {
+   "input": {
+    "progress": 0.675,
+    "frameH": 16
+   },
+   "expect": -1.7000000000000028
+  },
+  {
+   "input": {
+    "progress": 0.675,
+    "frameH": 32
+   },
+   "expect": -12.5
+  },
+  {
+   "input": {
+    "progress": 0.675,
+    "frameH": 48
+   },
+   "expect": -23.300000000000004
+  },
+  {
+   "input": {
+    "progress": 0.675,
+    "frameH": 64
+   },
+   "expect": -34.1
+  },
+  {
+   "input": {
+    "progress": 0.675,
+    "frameH": 1
+   },
+   "expect": 8.424999999999997
+  },
+  {
+   "input": {
+    "progress": 0.675,
+    "frameH": 0
+   },
+   "expect": 9.099999999999998
+  },
+  {
+   "input": {
+    "progress": 0.7,
+    "frameH": 16
+   },
+   "expect": -2.799999999999997
+  },
+  {
+   "input": {
+    "progress": 0.7,
+    "frameH": 32
+   },
+   "expect": -14
+  },
+  {
+   "input": {
+    "progress": 0.7,
+    "frameH": 48
+   },
+   "expect": -25.199999999999996
+  },
+  {
+   "input": {
+    "progress": 0.7,
+    "frameH": 64
+   },
+   "expect": -36.39999999999999
+  },
+  {
+   "input": {
+    "progress": 0.7,
+    "frameH": 1
+   },
+   "expect": 7.700000000000003
+  },
+  {
+   "input": {
+    "progress": 0.7,
+    "frameH": 0
+   },
+   "expect": 8.400000000000002
+  },
+  {
+   "input": {
+    "progress": 0.725,
+    "frameH": 16
+   },
+   "expect": -3.8999999999999986
+  },
+  {
+   "input": {
+    "progress": 0.725,
+    "frameH": 32
+   },
+   "expect": -15.5
+  },
+  {
+   "input": {
+    "progress": 0.725,
+    "frameH": 48
+   },
+   "expect": -27.1
+  },
+  {
+   "input": {
+    "progress": 0.725,
+    "frameH": 64
+   },
+   "expect": -38.7
+  },
+  {
+   "input": {
+    "progress": 0.725,
+    "frameH": 1
+   },
+   "expect": 6.975000000000001
+  },
+  {
+   "input": {
+    "progress": 0.725,
+    "frameH": 0
+   },
+   "expect": 7.699999999999999
+  },
+  {
+   "input": {
+    "progress": 0.75,
+    "frameH": 16
+   },
+   "expect": -5
+  },
+  {
+   "input": {
+    "progress": 0.75,
+    "frameH": 32
+   },
+   "expect": -17
+  },
+  {
+   "input": {
+    "progress": 0.75,
+    "frameH": 48
+   },
+   "expect": -29
+  },
+  {
+   "input": {
+    "progress": 0.75,
+    "frameH": 64
+   },
+   "expect": -41
+  },
+  {
+   "input": {
+    "progress": 0.75,
+    "frameH": 1
+   },
+   "expect": 6.25
+  },
+  {
+   "input": {
+    "progress": 0.75,
+    "frameH": 0
+   },
+   "expect": 7
+  },
+  {
+   "input": {
+    "progress": 0.775,
+    "frameH": 16
+   },
+   "expect": -6.100000000000001
+  },
+  {
+   "input": {
+    "progress": 0.775,
+    "frameH": 32
+   },
+   "expect": -18.5
+  },
+  {
+   "input": {
+    "progress": 0.775,
+    "frameH": 48
+   },
+   "expect": -30.9
+  },
+  {
+   "input": {
+    "progress": 0.775,
+    "frameH": 64
+   },
+   "expect": -43.3
+  },
+  {
+   "input": {
+    "progress": 0.775,
+    "frameH": 1
+   },
+   "expect": 5.524999999999999
+  },
+  {
+   "input": {
+    "progress": 0.775,
+    "frameH": 0
+   },
+   "expect": 6.300000000000001
+  },
+  {
+   "input": {
+    "progress": 0.8,
+    "frameH": 16
+   },
+   "expect": -7.200000000000003
+  },
+  {
+   "input": {
+    "progress": 0.8,
+    "frameH": 32
+   },
+   "expect": -20
+  },
+  {
+   "input": {
+    "progress": 0.8,
+    "frameH": 48
+   },
+   "expect": -32.800000000000004
+  },
+  {
+   "input": {
+    "progress": 0.8,
+    "frameH": 64
+   },
+   "expect": -45.60000000000001
+  },
+  {
+   "input": {
+    "progress": 0.8,
+    "frameH": 1
+   },
+   "expect": 4.799999999999997
+  },
+  {
+   "input": {
+    "progress": 0.8,
+    "frameH": 0
+   },
+   "expect": 5.599999999999998
+  },
+  {
+   "input": {
+    "progress": 0.825,
+    "frameH": 16
+   },
+   "expect": -8.299999999999997
+  },
+  {
+   "input": {
+    "progress": 0.825,
+    "frameH": 32
+   },
+   "expect": -21.5
+  },
+  {
+   "input": {
+    "progress": 0.825,
+    "frameH": 48
+   },
+   "expect": -34.699999999999996
+  },
+  {
+   "input": {
+    "progress": 0.825,
+    "frameH": 64
+   },
+   "expect": -47.89999999999999
+  },
+  {
+   "input": {
+    "progress": 0.825,
+    "frameH": 1
+   },
+   "expect": 4.075000000000003
+  },
+  {
+   "input": {
+    "progress": 0.825,
+    "frameH": 0
+   },
+   "expect": 4.900000000000002
+  },
+  {
+   "input": {
+    "progress": 0.85,
+    "frameH": 16
+   },
+   "expect": -9.399999999999999
+  },
+  {
+   "input": {
+    "progress": 0.85,
+    "frameH": 32
+   },
+   "expect": -23
+  },
+  {
+   "input": {
+    "progress": 0.85,
+    "frameH": 48
+   },
+   "expect": -36.599999999999994
+  },
+  {
+   "input": {
+    "progress": 0.85,
+    "frameH": 64
+   },
+   "expect": -50.2
+  },
+  {
+   "input": {
+    "progress": 0.85,
+    "frameH": 1
+   },
+   "expect": 3.3500000000000014
+  },
+  {
+   "input": {
+    "progress": 0.85,
+    "frameH": 0
+   },
+   "expect": 4.199999999999999
+  },
+  {
+   "input": {
+    "progress": 0.875,
+    "frameH": 16
+   },
+   "expect": -10.5
+  },
+  {
+   "input": {
+    "progress": 0.875,
+    "frameH": 32
+   },
+   "expect": -24.5
+  },
+  {
+   "input": {
+    "progress": 0.875,
+    "frameH": 48
+   },
+   "expect": -38.5
+  },
+  {
+   "input": {
+    "progress": 0.875,
+    "frameH": 64
+   },
+   "expect": -52.5
+  },
+  {
+   "input": {
+    "progress": 0.875,
+    "frameH": 1
+   },
+   "expect": 2.625
+  },
+  {
+   "input": {
+    "progress": 0.875,
+    "frameH": 0
+   },
+   "expect": 3.5
+  },
+  {
+   "input": {
+    "progress": 0.9,
+    "frameH": 16
+   },
+   "expect": -11.600000000000001
+  },
+  {
+   "input": {
+    "progress": 0.9,
+    "frameH": 32
+   },
+   "expect": -26
+  },
+  {
+   "input": {
+    "progress": 0.9,
+    "frameH": 48
+   },
+   "expect": -40.400000000000006
+  },
+  {
+   "input": {
+    "progress": 0.9,
+    "frameH": 64
+   },
+   "expect": -54.8
+  },
+  {
+   "input": {
+    "progress": 0.9,
+    "frameH": 1
+   },
+   "expect": 1.8999999999999986
+  },
+  {
+   "input": {
+    "progress": 0.9,
+    "frameH": 0
+   },
+   "expect": 2.8000000000000007
+  },
+  {
+   "input": {
+    "progress": 0.925,
+    "frameH": 16
+   },
+   "expect": -12.700000000000003
+  },
+  {
+   "input": {
+    "progress": 0.925,
+    "frameH": 32
+   },
+   "expect": -27.5
+  },
+  {
+   "input": {
+    "progress": 0.925,
+    "frameH": 48
+   },
+   "expect": -42.3
+  },
+  {
+   "input": {
+    "progress": 0.925,
+    "frameH": 64
+   },
+   "expect": -57.10000000000001
+  },
+  {
+   "input": {
+    "progress": 0.925,
+    "frameH": 1
+   },
+   "expect": 1.1749999999999972
+  },
+  {
+   "input": {
+    "progress": 0.925,
+    "frameH": 0
+   },
+   "expect": 2.099999999999998
+  },
+  {
+   "input": {
+    "progress": 0.95,
+    "frameH": 16
+   },
+   "expect": -13.799999999999997
+  },
+  {
+   "input": {
+    "progress": 0.95,
+    "frameH": 32
+   },
+   "expect": -29
+  },
+  {
+   "input": {
+    "progress": 0.95,
+    "frameH": 48
+   },
+   "expect": -44.2
+  },
+  {
+   "input": {
+    "progress": 0.95,
+    "frameH": 64
+   },
+   "expect": -59.39999999999999
+  },
+  {
+   "input": {
+    "progress": 0.95,
+    "frameH": 1
+   },
+   "expect": 0.45000000000000284
+  },
+  {
+   "input": {
+    "progress": 0.95,
+    "frameH": 0
+   },
+   "expect": 1.4000000000000021
+  },
+  {
+   "input": {
+    "progress": 0.975,
+    "frameH": 16
+   },
+   "expect": -14.899999999999999
+  },
+  {
+   "input": {
+    "progress": 0.975,
+    "frameH": 32
+   },
+   "expect": -30.5
+  },
+  {
+   "input": {
+    "progress": 0.975,
+    "frameH": 48
+   },
+   "expect": -46.099999999999994
+  },
+  {
+   "input": {
+    "progress": 0.975,
+    "frameH": 64
+   },
+   "expect": -61.7
+  },
+  {
+   "input": {
+    "progress": 0.975,
+    "frameH": 1
+   },
+   "expect": -0.2749999999999986
+  },
+  {
+   "input": {
+    "progress": 0.975,
+    "frameH": 0
+   },
+   "expect": 0.6999999999999993
+  },
+  {
+   "input": {
+    "progress": 1,
+    "frameH": 16
+   },
+   "expect": -16
+  },
+  {
+   "input": {
+    "progress": 1,
+    "frameH": 32
+   },
+   "expect": -32
+  },
+  {
+   "input": {
+    "progress": 1,
+    "frameH": 48
+   },
+   "expect": -48
+  },
+  {
+   "input": {
+    "progress": 1,
+    "frameH": 64
+   },
+   "expect": -64
+  },
+  {
+   "input": {
+    "progress": 1,
+    "frameH": 1
+   },
+   "expect": -1
+  },
+  {
+   "input": {
+    "progress": 1,
+    "frameH": 0
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "progress": -0.5,
+    "frameH": 16
+   },
+   "expect": 50
+  },
+  {
+   "input": {
+    "progress": -0.5,
+    "frameH": 32
+   },
+   "expect": 58
+  },
+  {
+   "input": {
+    "progress": -0.5,
+    "frameH": 48
+   },
+   "expect": 66
+  },
+  {
+   "input": {
+    "progress": -0.5,
+    "frameH": 64
+   },
+   "expect": 74
+  },
+  {
+   "input": {
+    "progress": -0.5,
+    "frameH": 1
+   },
+   "expect": 42.5
+  },
+  {
+   "input": {
+    "progress": -0.5,
+    "frameH": 0
+   },
+   "expect": 42
+  },
+  {
+   "input": {
+    "progress": 1.5,
+    "frameH": 16
+   },
+   "expect": -38
+  },
+  {
+   "input": {
+    "progress": 1.5,
+    "frameH": 32
+   },
+   "expect": -62
+  },
+  {
+   "input": {
+    "progress": 1.5,
+    "frameH": 48
+   },
+   "expect": -86
+  },
+  {
+   "input": {
+    "progress": 1.5,
+    "frameH": 64
+   },
+   "expect": -110
+  },
+  {
+   "input": {
+    "progress": 1.5,
+    "frameH": 1
+   },
+   "expect": -15.5
+  },
+  {
+   "input": {
+    "progress": 1.5,
+    "frameH": 0
+   },
+   "expect": -14
+  },
+  {
+   "input": {
+    "progress": {
+     "$num": "NaN"
+    },
+    "frameH": 16
+   },
+   "expect": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "input": {
+    "progress": {
+     "$num": "NaN"
+    },
+    "frameH": 32
+   },
+   "expect": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "input": {
+    "progress": {
+     "$num": "NaN"
+    },
+    "frameH": 48
+   },
+   "expect": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "input": {
+    "progress": {
+     "$num": "NaN"
+    },
+    "frameH": 64
+   },
+   "expect": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "input": {
+    "progress": {
+     "$num": "NaN"
+    },
+    "frameH": 1
+   },
+   "expect": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "input": {
+    "progress": {
+     "$num": "NaN"
+    },
+    "frameH": 0
+   },
+   "expect": {
+    "$num": "NaN"
+   }
+  }
+ ],
+ "matrixRainDim": [
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.001
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.034333333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.06766666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.101
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.13433333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.16766666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.201
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.23433333333333334
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.26766666666666666
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.301
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.3343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.36766666666666664
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.401
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.43433333333333335
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.4676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.501
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.5343333333333333
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.5676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.601
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.6343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.6676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.701
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.7343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.7676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.801
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.8343333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.8676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.901
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.9343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 0.9676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.001
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.0343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.0676666666666665
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.101
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.1343333333333332
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.1676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.2009999999999998
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.2343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.2676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.301
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.3343333333333331
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.3676666666666666
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.4009999999999998
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.4343333333333332
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.4676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.501
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.5343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.5676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.601
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.6343333333333332
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.6676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.7009999999999998
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.7343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.7676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.801
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.8343333333333331
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.8676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.9009999999999998
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.9343333333333332
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 1.9676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.001
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.034333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.0676666666666668
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.101
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.134333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.1676666666666664
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.201
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.2343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.2676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.3009999999999997
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.3343333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.3676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.401
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.434333333333333
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.4676666666666667
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.501
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.534333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.5676666666666668
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.601
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.634333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.6676666666666664
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.701
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.7343333333333333
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.7676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.8009999999999997
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.8343333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.8676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.901
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.934333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 2.9676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 3.001
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 3.034333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 3.0676666666666668
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 3.101
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 3.134333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 0,
+    "matrixEffectTimer": 3.1676666666666664
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.001
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.034333333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.06766666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.101
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.13433333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.16766666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.201
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.23433333333333334
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.26766666666666666
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.301
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.3343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.36766666666666664
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.401
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.43433333333333335
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.4676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.501
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.5343333333333333
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.5676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.601
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.6343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.6676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.701
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.7343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.7676666666666667
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.801
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.8343333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.8676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.901
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.9343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 0.9676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.001
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.0343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.0676666666666665
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.101
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.1343333333333332
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.1676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.2009999999999998
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.2343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.2676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.301
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.3343333333333331
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.3676666666666666
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.4009999999999998
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.4343333333333332
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.4676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.501
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.5343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.5676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.601
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.6343333333333332
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.6676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.7009999999999998
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.7343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.7676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.801
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.8343333333333331
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.8676666666666666
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.9009999999999998
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.9343333333333332
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 1.9676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.001
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.034333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.0676666666666668
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.101
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.134333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.1676666666666664
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.201
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.2343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.2676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.3009999999999997
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.3343333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.3676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.401
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.434333333333333
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.4676666666666667
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.501
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.534333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.5676666666666668
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.601
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.634333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.6676666666666664
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.701
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.7343333333333333
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.7676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.8009999999999997
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.8343333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.8676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.901
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.934333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 2.9676666666666667
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 3.001
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 3.034333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 3.0676666666666668
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 3.101
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 3.134333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 1,
+    "matrixEffectTimer": 3.1676666666666664
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.001
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.034333333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.06766666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.101
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.13433333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.16766666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.201
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.23433333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.26766666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.301
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.3343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.36766666666666664
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.401
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.43433333333333335
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.4676666666666667
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.501
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.5343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.5676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.601
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.6343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.6676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.701
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.7343333333333333
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.7676666666666667
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.801
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.8343333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.8676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.901
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.9343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 0.9676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.001
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.0343333333333333
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.0676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.101
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.1343333333333332
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.1676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.2009999999999998
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.2343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.2676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.301
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.3343333333333331
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.3676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.4009999999999998
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.4343333333333332
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.4676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.501
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.5343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.5676666666666665
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.601
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.6343333333333332
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.6676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.7009999999999998
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.7343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.7676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.801
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.8343333333333331
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.8676666666666666
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.9009999999999998
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.9343333333333332
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 1.9676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.001
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.034333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.0676666666666668
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.101
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.134333333333333
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.1676666666666664
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.201
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.2343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.2676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.3009999999999997
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.3343333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.3676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.401
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.434333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.4676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.501
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.534333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.5676666666666668
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.601
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.634333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.6676666666666664
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.701
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.7343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.7676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.8009999999999997
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.8343333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.8676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.901
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.934333333333333
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 2.9676666666666667
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 3.001
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 3.034333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 3.0676666666666668
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 3.101
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 3.134333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 7,
+    "matrixEffectTimer": 3.1676666666666664
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.001
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.034333333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.06766666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.101
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.13433333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.16766666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.201
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.23433333333333334
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.26766666666666666
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.301
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.3343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.36766666666666664
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.401
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.43433333333333335
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.4676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.501
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.5343333333333333
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.5676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.601
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.6343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.6676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.701
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.7343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.7676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.801
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.8343333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.8676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.901
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.9343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 0.9676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.001
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.0343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.0676666666666665
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.101
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.1343333333333332
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.1676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.2009999999999998
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.2343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.2676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.301
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.3343333333333331
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.3676666666666666
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.4009999999999998
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.4343333333333332
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.4676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.501
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.5343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.5676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.601
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.6343333333333332
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.6676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.7009999999999998
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.7343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.7676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.801
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.8343333333333331
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.8676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.9009999999999998
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.9343333333333332
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 1.9676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.001
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.034333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.0676666666666668
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.101
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.134333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.1676666666666664
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.201
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.2343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.2676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.3009999999999997
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.3343333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.3676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.401
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.434333333333333
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.4676666666666667
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.501
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.534333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.5676666666666668
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.601
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.634333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.6676666666666664
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.701
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.7343333333333333
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.7676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.8009999999999997
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.8343333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.8676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.901
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.934333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 2.9676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 3.001
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 3.034333333333333
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 3.0676666666666668
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 3.101
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 3.134333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 255,
+    "matrixEffectTimer": 3.1676666666666664
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.001
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.034333333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.06766666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.101
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.13433333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.16766666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.201
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.23433333333333334
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.26766666666666666
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.301
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.3343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.36766666666666664
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.401
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.43433333333333335
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.4676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.501
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.5343333333333333
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.5676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.601
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.6343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.6676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.701
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.7343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.7676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.801
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.8343333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.8676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.901
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.9343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 0.9676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.001
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.0343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.0676666666666665
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.101
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.1343333333333332
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.1676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.2009999999999998
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.2343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.2676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.301
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.3343333333333331
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.3676666666666666
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.4009999999999998
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.4343333333333332
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.4676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.501
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.5343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.5676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.601
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.6343333333333332
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.6676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.7009999999999998
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.7343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.7676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.801
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.8343333333333331
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.8676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.9009999999999998
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.9343333333333332
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 1.9676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.001
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.034333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.0676666666666668
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.101
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.134333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.1676666666666664
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.201
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.2343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.2676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.3009999999999997
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.3343333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.3676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.401
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.434333333333333
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.4676666666666667
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.501
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.534333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.5676666666666668
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.601
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.634333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.6676666666666664
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.701
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.7343333333333333
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.7676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.8009999999999997
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.8343333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.8676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.901
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.934333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 2.9676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 3.001
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 3.034333333333333
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 3.0676666666666668
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 3.101
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 3.134333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 4294967295,
+    "matrixEffectTimer": 3.1676666666666664
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.001
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.034333333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.06766666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.101
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.13433333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.16766666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.201
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.23433333333333334
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.26766666666666666
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.301
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.3343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.36766666666666664
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.401
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.43433333333333335
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.4676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.501
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.5343333333333333
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.5676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.601
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.6343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.6676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.701
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.7343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.7676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.801
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.8343333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.8676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.901
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.9343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 0.9676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.001
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.0343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.0676666666666665
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.101
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.1343333333333332
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.1676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.2009999999999998
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.2343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.2676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.301
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.3343333333333331
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.3676666666666666
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.4009999999999998
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.4343333333333332
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.4676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.501
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.5343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.5676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.601
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.6343333333333332
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.6676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.7009999999999998
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.7343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.7676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.801
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.8343333333333331
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.8676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.9009999999999998
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.9343333333333332
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 1.9676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.001
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.034333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.0676666666666668
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.101
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.134333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.1676666666666664
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.201
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.2343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.2676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.3009999999999997
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.3343333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.3676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.401
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.434333333333333
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.4676666666666667
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.501
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.534333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.5676666666666668
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.601
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.634333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.6676666666666664
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.701
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.7343333333333333
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.7676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.8009999999999997
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.8343333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.8676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.901
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.934333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 2.9676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 3.001
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 3.034333333333333
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 3.0676666666666668
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 3.101
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 3.134333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": -1,
+    "matrixEffectTimer": 3.1676666666666664
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.001
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.034333333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.06766666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.101
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.13433333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.16766666666666666
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.201
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.23433333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.26766666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.301
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.3343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.36766666666666664
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.401
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.43433333333333335
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.4676666666666667
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.501
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.5343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.5676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.601
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.6343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.6676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.701
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.7343333333333333
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.7676666666666667
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.801
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.8343333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.8676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.901
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.9343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 0.9676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.001
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.0343333333333333
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.0676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.101
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.1343333333333332
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.1676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.2009999999999998
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.2343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.2676666666666665
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.301
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.3343333333333331
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.3676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.4009999999999998
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.4343333333333332
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.4676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.501
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.5343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.5676666666666665
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.601
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.6343333333333332
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.6676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.7009999999999998
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.7343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.7676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.801
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.8343333333333331
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.8676666666666666
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.9009999999999998
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.9343333333333332
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 1.9676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.001
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.034333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.0676666666666668
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.101
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.134333333333333
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.1676666666666664
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.201
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.2343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.2676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.3009999999999997
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.3343333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.3676666666666666
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.401
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.434333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.4676666666666667
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.501
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.534333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.5676666666666668
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.601
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.634333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.6676666666666664
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.701
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.7343333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.7676666666666665
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.8009999999999997
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.8343333333333334
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.8676666666666666
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.901
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.934333333333333
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 2.9676666666666667
+   },
+   "expect": 0.72
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 3.001
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 3.034333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 3.0676666666666668
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 3.101
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 3.134333333333333
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "id": 300,
+    "matrixEffectTimer": 3.1676666666666664
+   },
+   "expect": 1
+  }
+ ]
+}

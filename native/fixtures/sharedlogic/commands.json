@@ -1,0 +1,731 @@
+{
+ "meta": {
+  "functions": [
+   "findCommand",
+   "commandsForGroup",
+   "mayRunCommand"
+  ],
+  "note": "chat submit/showHelp (client/src/ui/chatUI.ts) is a DOM class and is NOT recorded here"
+ },
+ "commands": [
+  {
+   "name": "help",
+   "group": "user",
+   "usage": "/help [command]",
+   "summary": "List available commands, or show help for one command."
+  },
+  {
+   "name": "race",
+   "group": "user",
+   "usage": "/race [easy|medium|hard|stop]",
+   "summary": "Start a race for everyone in a kart, on a track. Without one, drive around as long as you like."
+  },
+  {
+   "name": "season",
+   "group": "user",
+   "usage": "/season",
+   "summary": "Show this track’s standings and the championship across every track."
+  },
+  {
+   "name": "afk",
+   "group": "user",
+   "usage": "/afk",
+   "summary": "Toggle an \"afk\" marker over your avatar; it clears when you move or run /afk again."
+  },
+  {
+   "name": "users",
+   "group": "user",
+   "usage": "/users [all|online]",
+   "summary": "List users in your zone (★ = admin); /users all = every account (with zone/offline); /users online = everyone online."
+  },
+  {
+   "name": "add",
+   "group": "admin",
+   "usage": "/add <loginid> <password>",
+   "summary": "Create a user account (password min 6 characters)."
+  },
+  {
+   "name": "delete",
+   "group": "admin",
+   "usage": "/delete <loginid>",
+   "summary": "Delete a user account and its avatar/prefs."
+  },
+  {
+   "name": "set-admin",
+   "group": "admin",
+   "usage": "/set-admin <loginid>",
+   "summary": "Grant a user global admin rights."
+  },
+  {
+   "name": "remove-admin",
+   "group": "admin",
+   "usage": "/remove-admin <loginid>",
+   "summary": "Revoke a user's global admin rights."
+  },
+  {
+   "name": "kick",
+   "group": "admin",
+   "usage": "/kick <loginid>",
+   "summary": "Disconnect an online user (they can log back in)."
+  },
+  {
+   "name": "admin-site",
+   "group": "admin",
+   "usage": "/admin-site",
+   "summary": "Open the administration page (users, roles, room passwords)."
+  },
+  {
+   "name": "matrix",
+   "group": "user",
+   "usage": "/matrix [@user:server]",
+   "summary": "Open the Matrix chat panel (optionally start a direct chat)."
+  },
+  {
+   "name": "reload",
+   "group": "user",
+   "usage": "/reload",
+   "summary": "Reload the app, exactly like the browser's reload — also works in the desktop app."
+  }
+ ],
+ "findCommand": [
+  {
+   "input": "help",
+   "expect": {
+    "name": "help",
+    "group": "user",
+    "usage": "/help [command]",
+    "summary": "List available commands, or show help for one command."
+   }
+  },
+  {
+   "input": "race",
+   "expect": {
+    "name": "race",
+    "group": "user",
+    "usage": "/race [easy|medium|hard|stop]",
+    "summary": "Start a race for everyone in a kart, on a track. Without one, drive around as long as you like."
+   }
+  },
+  {
+   "input": "season",
+   "expect": {
+    "name": "season",
+    "group": "user",
+    "usage": "/season",
+    "summary": "Show this track’s standings and the championship across every track."
+   }
+  },
+  {
+   "input": "afk",
+   "expect": {
+    "name": "afk",
+    "group": "user",
+    "usage": "/afk",
+    "summary": "Toggle an \"afk\" marker over your avatar; it clears when you move or run /afk again."
+   }
+  },
+  {
+   "input": "users",
+   "expect": {
+    "name": "users",
+    "group": "user",
+    "usage": "/users [all|online]",
+    "summary": "List users in your zone (★ = admin); /users all = every account (with zone/offline); /users online = everyone online."
+   }
+  },
+  {
+   "input": "add",
+   "expect": {
+    "name": "add",
+    "group": "admin",
+    "usage": "/add <loginid> <password>",
+    "summary": "Create a user account (password min 6 characters)."
+   }
+  },
+  {
+   "input": "delete",
+   "expect": {
+    "name": "delete",
+    "group": "admin",
+    "usage": "/delete <loginid>",
+    "summary": "Delete a user account and its avatar/prefs."
+   }
+  },
+  {
+   "input": "set-admin",
+   "expect": {
+    "name": "set-admin",
+    "group": "admin",
+    "usage": "/set-admin <loginid>",
+    "summary": "Grant a user global admin rights."
+   }
+  },
+  {
+   "input": "remove-admin",
+   "expect": {
+    "name": "remove-admin",
+    "group": "admin",
+    "usage": "/remove-admin <loginid>",
+    "summary": "Revoke a user's global admin rights."
+   }
+  },
+  {
+   "input": "kick",
+   "expect": {
+    "name": "kick",
+    "group": "admin",
+    "usage": "/kick <loginid>",
+    "summary": "Disconnect an online user (they can log back in)."
+   }
+  },
+  {
+   "input": "admin-site",
+   "expect": {
+    "name": "admin-site",
+    "group": "admin",
+    "usage": "/admin-site",
+    "summary": "Open the administration page (users, roles, room passwords)."
+   }
+  },
+  {
+   "input": "matrix",
+   "expect": {
+    "name": "matrix",
+    "group": "user",
+    "usage": "/matrix [@user:server]",
+    "summary": "Open the Matrix chat panel (optionally start a direct chat)."
+   }
+  },
+  {
+   "input": "reload",
+   "expect": {
+    "name": "reload",
+    "group": "user",
+    "usage": "/reload",
+    "summary": "Reload the app, exactly like the browser's reload — also works in the desktop app."
+   }
+  },
+  {
+   "input": "/help",
+   "expect": {
+    "name": "help",
+    "group": "user",
+    "usage": "/help [command]",
+    "summary": "List available commands, or show help for one command."
+   }
+  },
+  {
+   "input": "/race",
+   "expect": {
+    "name": "race",
+    "group": "user",
+    "usage": "/race [easy|medium|hard|stop]",
+    "summary": "Start a race for everyone in a kart, on a track. Without one, drive around as long as you like."
+   }
+  },
+  {
+   "input": "/season",
+   "expect": {
+    "name": "season",
+    "group": "user",
+    "usage": "/season",
+    "summary": "Show this track’s standings and the championship across every track."
+   }
+  },
+  {
+   "input": "/afk",
+   "expect": {
+    "name": "afk",
+    "group": "user",
+    "usage": "/afk",
+    "summary": "Toggle an \"afk\" marker over your avatar; it clears when you move or run /afk again."
+   }
+  },
+  {
+   "input": "/users",
+   "expect": {
+    "name": "users",
+    "group": "user",
+    "usage": "/users [all|online]",
+    "summary": "List users in your zone (★ = admin); /users all = every account (with zone/offline); /users online = everyone online."
+   }
+  },
+  {
+   "input": "/add",
+   "expect": {
+    "name": "add",
+    "group": "admin",
+    "usage": "/add <loginid> <password>",
+    "summary": "Create a user account (password min 6 characters)."
+   }
+  },
+  {
+   "input": "/delete",
+   "expect": {
+    "name": "delete",
+    "group": "admin",
+    "usage": "/delete <loginid>",
+    "summary": "Delete a user account and its avatar/prefs."
+   }
+  },
+  {
+   "input": "/set-admin",
+   "expect": {
+    "name": "set-admin",
+    "group": "admin",
+    "usage": "/set-admin <loginid>",
+    "summary": "Grant a user global admin rights."
+   }
+  },
+  {
+   "input": "/remove-admin",
+   "expect": {
+    "name": "remove-admin",
+    "group": "admin",
+    "usage": "/remove-admin <loginid>",
+    "summary": "Revoke a user's global admin rights."
+   }
+  },
+  {
+   "input": "/kick",
+   "expect": {
+    "name": "kick",
+    "group": "admin",
+    "usage": "/kick <loginid>",
+    "summary": "Disconnect an online user (they can log back in)."
+   }
+  },
+  {
+   "input": "/admin-site",
+   "expect": {
+    "name": "admin-site",
+    "group": "admin",
+    "usage": "/admin-site",
+    "summary": "Open the administration page (users, roles, room passwords)."
+   }
+  },
+  {
+   "input": "/matrix",
+   "expect": {
+    "name": "matrix",
+    "group": "user",
+    "usage": "/matrix [@user:server]",
+    "summary": "Open the Matrix chat panel (optionally start a direct chat)."
+   }
+  },
+  {
+   "input": "/reload",
+   "expect": {
+    "name": "reload",
+    "group": "user",
+    "usage": "/reload",
+    "summary": "Reload the app, exactly like the browser's reload — also works in the desktop app."
+   }
+  },
+  {
+   "input": "HELP",
+   "expect": {
+    "name": "help",
+    "group": "user",
+    "usage": "/help [command]",
+    "summary": "List available commands, or show help for one command."
+   }
+  },
+  {
+   "input": "RACE",
+   "expect": {
+    "name": "race",
+    "group": "user",
+    "usage": "/race [easy|medium|hard|stop]",
+    "summary": "Start a race for everyone in a kart, on a track. Without one, drive around as long as you like."
+   }
+  },
+  {
+   "input": "SEASON",
+   "expect": {
+    "name": "season",
+    "group": "user",
+    "usage": "/season",
+    "summary": "Show this track’s standings and the championship across every track."
+   }
+  },
+  {
+   "input": "AFK",
+   "expect": {
+    "name": "afk",
+    "group": "user",
+    "usage": "/afk",
+    "summary": "Toggle an \"afk\" marker over your avatar; it clears when you move or run /afk again."
+   }
+  },
+  {
+   "input": "USERS",
+   "expect": {
+    "name": "users",
+    "group": "user",
+    "usage": "/users [all|online]",
+    "summary": "List users in your zone (★ = admin); /users all = every account (with zone/offline); /users online = everyone online."
+   }
+  },
+  {
+   "input": "ADD",
+   "expect": {
+    "name": "add",
+    "group": "admin",
+    "usage": "/add <loginid> <password>",
+    "summary": "Create a user account (password min 6 characters)."
+   }
+  },
+  {
+   "input": "DELETE",
+   "expect": {
+    "name": "delete",
+    "group": "admin",
+    "usage": "/delete <loginid>",
+    "summary": "Delete a user account and its avatar/prefs."
+   }
+  },
+  {
+   "input": "SET-ADMIN",
+   "expect": {
+    "name": "set-admin",
+    "group": "admin",
+    "usage": "/set-admin <loginid>",
+    "summary": "Grant a user global admin rights."
+   }
+  },
+  {
+   "input": "REMOVE-ADMIN",
+   "expect": {
+    "name": "remove-admin",
+    "group": "admin",
+    "usage": "/remove-admin <loginid>",
+    "summary": "Revoke a user's global admin rights."
+   }
+  },
+  {
+   "input": "KICK",
+   "expect": {
+    "name": "kick",
+    "group": "admin",
+    "usage": "/kick <loginid>",
+    "summary": "Disconnect an online user (they can log back in)."
+   }
+  },
+  {
+   "input": "ADMIN-SITE",
+   "expect": {
+    "name": "admin-site",
+    "group": "admin",
+    "usage": "/admin-site",
+    "summary": "Open the administration page (users, roles, room passwords)."
+   }
+  },
+  {
+   "input": "MATRIX",
+   "expect": {
+    "name": "matrix",
+    "group": "user",
+    "usage": "/matrix [@user:server]",
+    "summary": "Open the Matrix chat panel (optionally start a direct chat)."
+   }
+  },
+  {
+   "input": "RELOAD",
+   "expect": {
+    "name": "reload",
+    "group": "user",
+    "usage": "/reload",
+    "summary": "Reload the app, exactly like the browser's reload — also works in the desktop app."
+   }
+  },
+  {
+   "input": "HeLp",
+   "expect": {
+    "name": "help",
+    "group": "user",
+    "usage": "/help [command]",
+    "summary": "List available commands, or show help for one command."
+   }
+  },
+  {
+   "input": "  afk  ",
+   "expect": {
+    "name": "afk",
+    "group": "user",
+    "usage": "/afk",
+    "summary": "Toggle an \"afk\" marker over your avatar; it clears when you move or run /afk again."
+   }
+  },
+  {
+   "input": "/ afk",
+   "expect": {
+    "name": "afk",
+    "group": "user",
+    "usage": "/afk",
+    "summary": "Toggle an \"afk\" marker over your avatar; it clears when you move or run /afk again."
+   }
+  },
+  {
+   "input": "//afk",
+   "expect": null
+  },
+  {
+   "input": "",
+   "expect": null
+  },
+  {
+   "input": "/",
+   "expect": null
+  },
+  {
+   "input": "nosuch",
+   "expect": null
+  },
+  {
+   "input": "help x",
+   "expect": null
+  },
+  {
+   "input": "afk\n",
+   "expect": {
+    "name": "afk",
+    "group": "user",
+    "usage": "/afk",
+    "summary": "Toggle an \"afk\" marker over your avatar; it clears when you move or run /afk again."
+   }
+  },
+  {
+   "input": " /Race ",
+   "expect": null
+  },
+  {
+   "input": "constructor",
+   "expect": null
+  },
+  {
+   "input": "__proto__",
+   "expect": null
+  },
+  {
+   "input": "toString",
+   "expect": null
+  }
+ ],
+ "commandsForGroup": [
+  {
+   "input": true,
+   "expect": [
+    "help",
+    "race",
+    "season",
+    "afk",
+    "users",
+    "add",
+    "delete",
+    "set-admin",
+    "remove-admin",
+    "kick",
+    "admin-site",
+    "matrix",
+    "reload"
+   ]
+  },
+  {
+   "input": false,
+   "expect": [
+    "help",
+    "race",
+    "season",
+    "afk",
+    "users",
+    "matrix",
+    "reload"
+   ]
+  }
+ ],
+ "mayRunCommand": [
+  {
+   "input": {
+    "name": "help",
+    "isAdmin": true
+   },
+   "expect": true
+  },
+  {
+   "input": {
+    "name": "help",
+    "isAdmin": false
+   },
+   "expect": true
+  },
+  {
+   "input": {
+    "name": "race",
+    "isAdmin": true
+   },
+   "expect": true
+  },
+  {
+   "input": {
+    "name": "race",
+    "isAdmin": false
+   },
+   "expect": true
+  },
+  {
+   "input": {
+    "name": "season",
+    "isAdmin": true
+   },
+   "expect": true
+  },
+  {
+   "input": {
+    "name": "season",
+    "isAdmin": false
+   },
+   "expect": true
+  },
+  {
+   "input": {
+    "name": "afk",
+    "isAdmin": true
+   },
+   "expect": true
+  },
+  {
+   "input": {
+    "name": "afk",
+    "isAdmin": false
+   },
+   "expect": true
+  },
+  {
+   "input": {
+    "name": "users",
+    "isAdmin": true
+   },
+   "expect": true
+  },
+  {
+   "input": {
+    "name": "users",
+    "isAdmin": false
+   },
+   "expect": true
+  },
+  {
+   "input": {
+    "name": "add",
+    "isAdmin": true
+   },
+   "expect": true
+  },
+  {
+   "input": {
+    "name": "add",
+    "isAdmin": false
+   },
+   "expect": false
+  },
+  {
+   "input": {
+    "name": "delete",
+    "isAdmin": true
+   },
+   "expect": true
+  },
+  {
+   "input": {
+    "name": "delete",
+    "isAdmin": false
+   },
+   "expect": false
+  },
+  {
+   "input": {
+    "name": "set-admin",
+    "isAdmin": true
+   },
+   "expect": true
+  },
+  {
+   "input": {
+    "name": "set-admin",
+    "isAdmin": false
+   },
+   "expect": false
+  },
+  {
+   "input": {
+    "name": "remove-admin",
+    "isAdmin": true
+   },
+   "expect": true
+  },
+  {
+   "input": {
+    "name": "remove-admin",
+    "isAdmin": false
+   },
+   "expect": false
+  },
+  {
+   "input": {
+    "name": "kick",
+    "isAdmin": true
+   },
+   "expect": true
+  },
+  {
+   "input": {
+    "name": "kick",
+    "isAdmin": false
+   },
+   "expect": false
+  },
+  {
+   "input": {
+    "name": "admin-site",
+    "isAdmin": true
+   },
+   "expect": true
+  },
+  {
+   "input": {
+    "name": "admin-site",
+    "isAdmin": false
+   },
+   "expect": false
+  },
+  {
+   "input": {
+    "name": "matrix",
+    "isAdmin": true
+   },
+   "expect": true
+  },
+  {
+   "input": {
+    "name": "matrix",
+    "isAdmin": false
+   },
+   "expect": true
+  },
+  {
+   "input": {
+    "name": "reload",
+    "isAdmin": true
+   },
+   "expect": true
+  },
+  {
+   "input": {
+    "name": "reload",
+    "isAdmin": false
+   },
+   "expect": true
+  }
+ ]
+}

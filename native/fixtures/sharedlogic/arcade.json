@@ -1,0 +1,580 @@
+{
+ "meta": {
+  "functions": [
+   "parseArcadeCatalog"
+  ]
+ },
+ "parseArcadeCatalog": [
+  {
+   "input": [],
+   "expect": []
+  },
+  {
+   "input": null,
+   "expect": []
+  },
+  {
+   "input": {
+    "$undefined": true
+   },
+   "expect": []
+  },
+  {
+   "input": "x",
+   "expect": []
+  },
+  {
+   "input": {},
+   "expect": []
+  },
+  {
+   "input": [
+    null,
+    5,
+    "x",
+    [],
+    {}
+   ],
+   "expect": []
+  },
+  {
+   "input": [
+    {
+     "id": "doom",
+     "file": "f.zip",
+     "emulator": "jsdos",
+     "title": "Doom",
+     "blurb": "b",
+     "version": "1",
+     "multiplayer": true,
+     "maxPlayers": 4
+    }
+   ],
+   "expect": [
+    {
+     "id": "doom",
+     "title": "Doom",
+     "blurb": "b",
+     "emulator": "jsdos",
+     "file": "f.zip",
+     "version": "1",
+     "multiplayer": true,
+     "maxPlayers": 4,
+     "core": {
+      "$undefined": true
+     }
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "id": "a",
+     "file": "f.zip",
+     "emulator": "jsdos"
+    },
+    {
+     "id": "a",
+     "file": "f.zip",
+     "emulator": "jsdos",
+     "title": "dup"
+    }
+   ],
+   "expect": [
+    {
+     "id": "a",
+     "title": "a",
+     "blurb": "",
+     "emulator": "jsdos",
+     "file": "f.zip",
+     "version": {
+      "$undefined": true
+     },
+     "multiplayer": false,
+     "maxPlayers": 1,
+     "core": {
+      "$undefined": true
+     }
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "id": "  a  ",
+     "file": "f.zip",
+     "emulator": "jsdos"
+    },
+    {
+     "id": "a",
+     "file": "f.zip",
+     "emulator": "jsdos"
+    }
+   ],
+   "expect": [
+    {
+     "id": "a",
+     "title": "a",
+     "blurb": "",
+     "emulator": "jsdos",
+     "file": "f.zip",
+     "version": {
+      "$undefined": true
+     },
+     "multiplayer": false,
+     "maxPlayers": 1,
+     "core": {
+      "$undefined": true
+     }
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "id": "",
+     "file": "f.zip",
+     "emulator": "jsdos"
+    },
+    {
+     "id": "g",
+     "file": "",
+     "emulator": "jsdos"
+    },
+    {
+     "id": "g",
+     "file": "f.zip",
+     "emulator": "dosbox"
+    },
+    {
+     "id": "g",
+     "file": "f.zip",
+     "emulator": {
+      "$undefined": true
+     }
+    },
+    {
+     "id": 5,
+     "file": "f.zip",
+     "emulator": "jsdos"
+    },
+    {
+     "id": "g",
+     "file": 5,
+     "emulator": "jsdos"
+    }
+   ],
+   "expect": []
+  },
+  {
+   "input": [
+    {
+     "id": "g",
+     "file": "f.zip",
+     "emulator": "jsdos",
+     "maxPlayers": 0
+    }
+   ],
+   "expect": [
+    {
+     "id": "g",
+     "title": "g",
+     "blurb": "",
+     "emulator": "jsdos",
+     "file": "f.zip",
+     "version": {
+      "$undefined": true
+     },
+     "multiplayer": false,
+     "maxPlayers": 1,
+     "core": {
+      "$undefined": true
+     }
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "id": "g",
+     "file": "f.zip",
+     "emulator": "jsdos",
+     "maxPlayers": -3
+    }
+   ],
+   "expect": [
+    {
+     "id": "g",
+     "title": "g",
+     "blurb": "",
+     "emulator": "jsdos",
+     "file": "f.zip",
+     "version": {
+      "$undefined": true
+     },
+     "multiplayer": false,
+     "maxPlayers": 1,
+     "core": {
+      "$undefined": true
+     }
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "id": "g",
+     "file": "f.zip",
+     "emulator": "jsdos",
+     "maxPlayers": 2.9
+    }
+   ],
+   "expect": [
+    {
+     "id": "g",
+     "title": "g",
+     "blurb": "",
+     "emulator": "jsdos",
+     "file": "f.zip",
+     "version": {
+      "$undefined": true
+     },
+     "multiplayer": false,
+     "maxPlayers": 2,
+     "core": {
+      "$undefined": true
+     }
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "id": "g",
+     "file": "f.zip",
+     "emulator": "jsdos",
+     "maxPlayers": "4"
+    }
+   ],
+   "expect": [
+    {
+     "id": "g",
+     "title": "g",
+     "blurb": "",
+     "emulator": "jsdos",
+     "file": "f.zip",
+     "version": {
+      "$undefined": true
+     },
+     "multiplayer": false,
+     "maxPlayers": 1,
+     "core": {
+      "$undefined": true
+     }
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "id": "g",
+     "file": "f.zip",
+     "emulator": "jsdos",
+     "maxPlayers": {
+      "$num": "NaN"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "id": "g",
+     "title": "g",
+     "blurb": "",
+     "emulator": "jsdos",
+     "file": "f.zip",
+     "version": {
+      "$undefined": true
+     },
+     "multiplayer": false,
+     "maxPlayers": 1,
+     "core": {
+      "$undefined": true
+     }
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "id": "g",
+     "file": "f.zip",
+     "emulator": "jsdos",
+     "maxPlayers": {
+      "$num": "Infinity"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "id": "g",
+     "title": "g",
+     "blurb": "",
+     "emulator": "jsdos",
+     "file": "f.zip",
+     "version": {
+      "$undefined": true
+     },
+     "multiplayer": false,
+     "maxPlayers": 1,
+     "core": {
+      "$undefined": true
+     }
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "id": "g",
+     "file": "f.zip",
+     "emulator": "jsdos",
+     "maxPlayers": {
+      "$num": "-Infinity"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "id": "g",
+     "title": "g",
+     "blurb": "",
+     "emulator": "jsdos",
+     "file": "f.zip",
+     "version": {
+      "$undefined": true
+     },
+     "multiplayer": false,
+     "maxPlayers": 1,
+     "core": {
+      "$undefined": true
+     }
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "id": "g",
+     "file": "f.zip",
+     "emulator": "jsdos",
+     "maxPlayers": 100000000000000000000
+    }
+   ],
+   "expect": [
+    {
+     "id": "g",
+     "title": "g",
+     "blurb": "",
+     "emulator": "jsdos",
+     "file": "f.zip",
+     "version": {
+      "$undefined": true
+     },
+     "multiplayer": false,
+     "maxPlayers": 100000000000000000000,
+     "core": {
+      "$undefined": true
+     }
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "id": "g",
+     "file": "f.zip",
+     "emulator": "jsdos",
+     "maxPlayers": null
+    }
+   ],
+   "expect": [
+    {
+     "id": "g",
+     "title": "g",
+     "blurb": "",
+     "emulator": "jsdos",
+     "file": "f.zip",
+     "version": {
+      "$undefined": true
+     },
+     "multiplayer": false,
+     "maxPlayers": 1,
+     "core": {
+      "$undefined": true
+     }
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "id": "g",
+     "file": "f.zip",
+     "emulator": "jsdos",
+     "maxPlayers": {
+      "$undefined": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "id": "g",
+     "title": "g",
+     "blurb": "",
+     "emulator": "jsdos",
+     "file": "f.zip",
+     "version": {
+      "$undefined": true
+     },
+     "multiplayer": false,
+     "maxPlayers": 1,
+     "core": {
+      "$undefined": true
+     }
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "id": "g",
+     "file": "f.zip",
+     "emulator": "jsdos",
+     "maxPlayers": true
+    }
+   ],
+   "expect": [
+    {
+     "id": "g",
+     "title": "g",
+     "blurb": "",
+     "emulator": "jsdos",
+     "file": "f.zip",
+     "version": {
+      "$undefined": true
+     },
+     "multiplayer": false,
+     "maxPlayers": 1,
+     "core": {
+      "$undefined": true
+     }
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "id": "g",
+     "file": "f.zip",
+     "emulator": "emulatorjs",
+     "core": "nes"
+    },
+    {
+     "id": "b",
+     "file": "f.zip",
+     "emulator": "emulatorjs",
+     "core": 5
+    }
+   ],
+   "expect": [
+    {
+     "id": "g",
+     "title": "g",
+     "blurb": "",
+     "emulator": "emulatorjs",
+     "file": "f.zip",
+     "version": {
+      "$undefined": true
+     },
+     "multiplayer": false,
+     "maxPlayers": 1,
+     "core": "nes"
+    },
+    {
+     "id": "b",
+     "title": "b",
+     "blurb": "",
+     "emulator": "emulatorjs",
+     "file": "f.zip",
+     "version": {
+      "$undefined": true
+     },
+     "multiplayer": false,
+     "maxPlayers": 1,
+     "core": {
+      "$undefined": true
+     }
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "id": "g",
+     "file": "f.zip",
+     "emulator": "jsdos",
+     "title": 5,
+     "blurb": 5,
+     "version": 5,
+     "multiplayer": "true",
+     "core": 5
+    }
+   ],
+   "expect": [
+    {
+     "id": "g",
+     "title": "g",
+     "blurb": "",
+     "emulator": "jsdos",
+     "file": "f.zip",
+     "version": {
+      "$undefined": true
+     },
+     "multiplayer": false,
+     "maxPlayers": 1,
+     "core": {
+      "$undefined": true
+     }
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "id": "g",
+     "file": "f.zip",
+     "emulator": "jsdos",
+     "title": "",
+     "blurb": ""
+    }
+   ],
+   "expect": [
+    {
+     "id": "g",
+     "title": "g",
+     "blurb": "",
+     "emulator": "jsdos",
+     "file": "f.zip",
+     "version": {
+      "$undefined": true
+     },
+     "multiplayer": false,
+     "maxPlayers": 1,
+     "core": {
+      "$undefined": true
+     }
+    }
+   ]
+  }
+ ]
+}

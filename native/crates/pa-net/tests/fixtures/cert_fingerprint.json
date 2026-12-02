@@ -1,0 +1,8 @@
+{
+ "note": "Chromium fingerprint = sha256/ + base64(SHA-256(DER)); Node: X509Certificate.fingerprint256",
+ "pemFile": "cert.pem",
+ "subject": "CN=fixture.example\nO=pa-net fixtures",
+ "issuer": "CN=fixture.example\nO=pa-net fixtures",
+ "fingerprint": "sha256/lV1u3uWm1pgdC9nvuB4tTcCXg9dmJ+PCf/Zt3cQDs3Y=",
+ "sha256Hex": "955d6edee5a6d6981d0bd9efb81e2d4dc09783d76627e3c27ff66dddc403b376"
+}

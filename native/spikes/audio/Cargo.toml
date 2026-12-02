@@ -1,0 +1,15 @@
+[package]
+name="audio"
+version="0.0.0"
+edition="2024"
+publish=false
+
+[workspace]
+
+[dependencies]
+cpal = "0.18.2"
+rtrb = "0.4.1"
+opusic-sys = { version = "0.7.7", default-features = false }
+sonora = "0.3.0"
+tract-onnx = "0.23.10"
+tract-tflite = "0.23.10"

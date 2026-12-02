@@ -1,0 +1,281 @@
+[
+ {
+  "id": "latin",
+  "text": "Hello world, this is plain text.",
+  "size": 16
+ },
+ {
+  "id": "latin-24",
+  "text": "Hello world",
+  "size": 24
+ },
+ {
+  "id": "hebrew",
+  "text": "שלום עולם",
+  "size": 16
+ },
+ {
+  "id": "hebrew-sentence",
+  "text": "זהו משפט בעברית עם כמה מילים",
+  "size": 16
+ },
+ {
+  "id": "arabic",
+  "text": "مرحبا بالعالم",
+  "size": 16
+ },
+ {
+  "id": "arabic-sentence",
+  "text": "هذه جملة بالعربية فيها عدة كلمات",
+  "size": 16
+ },
+ {
+  "id": "arabic-lam-alef",
+  "text": "لا إله إلا الله",
+  "size": 16
+ },
+ {
+  "id": "hebrew-with-latin",
+  "text": "שלום Matrix עולם",
+  "size": 16
+ },
+ {
+  "id": "latin-with-hebrew",
+  "text": "Say שלום to everyone",
+  "size": 16
+ },
+ {
+  "id": "arabic-with-latin",
+  "text": "أهلا Matrix يا صديقي",
+  "size": 16
+ },
+ {
+  "id": "digits-in-hebrew",
+  "text": "יש לי 25 תפוחים ו-3 בננות",
+  "size": 16
+ },
+ {
+  "id": "digits-in-arabic",
+  "text": "لدي 25 تفاحة و 3 موز",
+  "size": 16
+ },
+ {
+  "id": "digits-leading",
+  "text": "12:30 שלום עולם",
+  "size": 16
+ },
+ {
+  "id": "hebrew-then-digits",
+  "text": "שלום 2026",
+  "size": 16
+ },
+ {
+  "id": "phone",
+  "text": "שלום +1 (555) 010-9999 ביי",
+  "size": 16
+ },
+ {
+  "id": "nested-quotes",
+  "text": "הוא אמר \"שלום, 'עולם' יפה\" והלך",
+  "size": 16
+ },
+ {
+  "id": "nested-quotes-latin",
+  "text": "He said \"שלום עולם\" and left",
+  "size": 16
+ },
+ {
+  "id": "parens-hebrew",
+  "text": "(שלום) [עולם] {טוב}",
+  "size": 16
+ },
+ {
+  "id": "parens-mirror",
+  "text": "אבג (abc) דהו (גדה) )x(",
+  "size": 16
+ },
+ {
+  "id": "url-in-hebrew",
+  "text": "ראו https://example.com/a?b=1 לפרטים",
+  "size": 16
+ },
+ {
+  "id": "punct-trailing",
+  "text": "שלום עולם!",
+  "size": 16
+ },
+ {
+  "id": "punct-leading",
+  "text": "!שלום עולם",
+  "size": 16
+ },
+ {
+  "id": "question-hebrew",
+  "text": "מה שלומך?",
+  "size": 16
+ },
+ {
+  "id": "ellipsis",
+  "text": "אבג… defg",
+  "size": 16
+ },
+ {
+  "id": "lrm",
+  "text": "abc ‎שלום‎ def",
+  "size": 16
+ },
+ {
+  "id": "rlm",
+  "text": "שלום ‏abc‏ עולם",
+  "size": 16
+ },
+ {
+  "id": "isolate-rli",
+  "text": "abc ⁧שלום עולם⁩ def",
+  "size": 16
+ },
+ {
+  "id": "isolate-lri",
+  "text": "שלום ⁦abc def⁩ עולם",
+  "size": 16
+ },
+ {
+  "id": "isolate-fsi",
+  "text": "a ⁨שלום⁩ b ⁨xyz⁩ c",
+  "size": 16
+ },
+ {
+  "id": "embedding-rle",
+  "text": "abc ‫שלום‬ def",
+  "size": 16
+ },
+ {
+  "id": "override-rlo",
+  "text": "abc ‮def‬ ghi",
+  "size": 16
+ },
+ {
+  "id": "mixed-three-runs",
+  "text": "abc אבג def דהו ghi",
+  "size": 16
+ },
+ {
+  "id": "rtl-start-ltr",
+  "text": "א abc ב def ג",
+  "size": 16
+ },
+ {
+  "id": "numbers-sep",
+  "text": "שלום 1,234.56 עולם",
+  "size": 16
+ },
+ {
+  "id": "percent",
+  "text": "שלום 50% עולם",
+  "size": 16
+ },
+ {
+  "id": "minus",
+  "text": "שלום -5 עולם",
+  "size": 16
+ },
+ {
+  "id": "spaces-multiple",
+  "text": "שלום   עולם   abc",
+  "size": 16
+ },
+ {
+  "id": "combining-hebrew",
+  "text": "שָׁלוֹם",
+  "size": 16
+ },
+ {
+  "id": "combining-arabic",
+  "text": "مَرْحَبًا",
+  "size": 16
+ },
+ {
+  "id": "emoji-ltr",
+  "text": "coffee ☕ and water 💧 time 🏆",
+  "size": 16
+ },
+ {
+  "id": "emoji-rtl",
+  "text": "שלום ☕ עולם 💧",
+  "size": 16
+ },
+ {
+  "id": "emoji-zwj",
+  "text": "family 👨‍👩‍👧 flag 🇩🇪 done",
+  "size": 16
+ },
+ {
+  "id": "emoji-only",
+  "text": "☕💧🏆",
+  "size": 16
+ },
+ {
+  "id": "wrap-latin",
+  "text": "The quick brown fox jumps over the lazy dog and keeps running far away",
+  "size": 16,
+  "width": 120
+ },
+ {
+  "id": "wrap-hebrew",
+  "text": "זהו משפט ארוך בעברית שצריך להישבר לכמה שורות כשהוא לא נכנס ברוחב",
+  "size": 16,
+  "width": 120
+ },
+ {
+  "id": "wrap-arabic",
+  "text": "هذه جملة طويلة بالعربية يجب أن تنكسر إلى عدة أسطر عندما لا تتسع",
+  "size": 16,
+  "width": 120
+ },
+ {
+  "id": "wrap-mixed",
+  "text": "שלום world זהו test של שבירת שורות with mixed ולכן it matters",
+  "size": 16,
+  "width": 110
+ },
+ {
+  "id": "wrap-url",
+  "text": "see https://example.com/some/very/long/path/that/does/not/break for details",
+  "size": 16,
+  "width": 140
+ },
+ {
+  "id": "wrap-newline",
+  "text": "first line\nשורה שנייה\nthird abc",
+  "size": 16,
+  "width": 200
+ },
+ {
+  "id": "newline-rtl-first",
+  "text": "שלום\nabc",
+  "size": 16,
+  "width": 200
+ },
+ {
+  "id": "long-word",
+  "text": "Supercalifragilisticexpialidocious_and_more",
+  "size": 16,
+  "width": 100
+ },
+ {
+  "id": "size-12",
+  "text": "שלום Matrix 123",
+  "size": 12
+ },
+ {
+  "id": "size-32",
+  "text": "שלום Matrix 123",
+  "size": 32
+ },
+ {
+  "id": "empty-lines",
+  "text": "a\n\nb",
+  "size": 16,
+  "width": 100
+ }
+]

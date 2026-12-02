@@ -1,0 +1,53 @@
+[package]
+name = "pa-platform"
+description = "One trait per OS service with cfg modules and Null implementations"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# Some platform APIs need unsafe; every block carries a SAFETY comment. Today there is none.
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+[lints.clippy]
+dbg_macro = "warn"
+undocumented_unsafe_blocks = "warn"
+
+[dependencies]
+thiserror.workspace = true
+# preserve_order: trusted-certs.json is read in the key order JavaScript's Object.entries gives (import.rs).
+serde_json = { workspace = true, features = ["preserve_order"] }
+sha1.workspace = true
+pbkdf2.workspace = true
+aes.workspace = true
+cbc.workspace = true
+png.workspace = true
+url.workspace = true
+tracing.workspace = true
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "time", "sync"] }
+keyring.workspace = true
+notify-rust.workspace = true
+rfd.workspace = true
+arboard = { workspace = true, features = ["wayland-data-control"] }
+global-hotkey.workspace = true
+interprocess.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+ksni.workspace = true
+ashpd.workspace = true
+zbus.workspace = true
+futures-util.workspace = true
+libc.workspace = true
+
+[target.'cfg(not(target_os = "linux"))'.dependencies]
+tray-icon.workspace = true
+
+[dev-dependencies]
+base64.workspace = true
+serde.workspace = true
+
+[[test]]
+name = "tokio_workers"
+harness = false

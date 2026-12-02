@@ -1,0 +1,10 @@
+{
+ "session": "error-no-token",
+ "server": "http://127.0.0.1:2700",
+ "frameCount": 1,
+ "framesByCode": {
+  "s2c:ERROR": 1
+ },
+ "roomDataTypes": {},
+ "expect": "ERROR 526 unauthorized, close 4002"
+}

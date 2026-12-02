@@ -1,0 +1,3754 @@
+{
+ "meta": {
+  "functions": [
+   "kartSpec",
+   "vehicleArt",
+   "helmetStyle",
+   "isHelmetId",
+   "kartItem",
+   "drawItem",
+   "lights",
+   "racePhaseOf (client/src/ui/raceHud.ts)"
+  ],
+  "note": "raceHud derivations that live inside the RaceHud class / OfficeScene (gap column, lamp count in OfficeScene) are not importable and are NOT recorded"
+ },
+ "kartSpec": [
+  {
+   "input": "balanced",
+   "expect": {
+    "id": "balanced",
+    "label": "Balanced",
+    "maxSpeed": 320,
+    "accel": 425,
+    "brake": 665,
+    "grip": 1212,
+    "turnRadius": 82
+   }
+  },
+  {
+   "input": "sprinter",
+   "expect": {
+    "id": "sprinter",
+    "label": "Sprinter",
+    "maxSpeed": 249,
+    "accel": 325,
+    "brake": 665,
+    "grip": 520,
+    "turnRadius": 98
+   }
+  },
+  {
+   "input": "gripper",
+   "expect": {
+    "id": "gripper",
+    "label": "Gripper",
+    "maxSpeed": 184,
+    "accel": 260,
+    "brake": 665,
+    "grip": 700,
+    "turnRadius": 68
+   }
+  },
+  {
+   "input": "",
+   "expect": {
+    "id": "balanced",
+    "label": "Balanced",
+    "maxSpeed": 320,
+    "accel": 425,
+    "brake": 665,
+    "grip": 1212,
+    "turnRadius": 82
+   }
+  },
+  {
+   "input": "zzz",
+   "expect": {
+    "id": "balanced",
+    "label": "Balanced",
+    "maxSpeed": 320,
+    "accel": 425,
+    "brake": 665,
+    "grip": 1212,
+    "turnRadius": 82
+   }
+  },
+  {
+   "input": null,
+   "expect": {
+    "id": "balanced",
+    "label": "Balanced",
+    "maxSpeed": 320,
+    "accel": 425,
+    "brake": 665,
+    "grip": 1212,
+    "turnRadius": 82
+   }
+  },
+  {
+   "input": {
+    "$undefined": true
+   },
+   "expect": {
+    "id": "balanced",
+    "label": "Balanced",
+    "maxSpeed": 320,
+    "accel": 425,
+    "brake": 665,
+    "grip": 1212,
+    "turnRadius": 82
+   }
+  },
+  {
+   "input": "BALANCED",
+   "expect": {
+    "id": "balanced",
+    "label": "Balanced",
+    "maxSpeed": 320,
+    "accel": 425,
+    "brake": 665,
+    "grip": 1212,
+    "turnRadius": 82
+   }
+  }
+ ],
+ "vehicleArt": [
+  {
+   "input": -1,
+   "expect": {
+    "id": "car-red",
+    "w": 40,
+    "h": 32
+   }
+  },
+  {
+   "input": 0,
+   "expect": {
+    "id": "car-red",
+    "w": 40,
+    "h": 32
+   }
+  },
+  {
+   "input": 1,
+   "expect": {
+    "id": "car-blue",
+    "w": 40,
+    "h": 32
+   }
+  },
+  {
+   "input": 7,
+   "expect": {
+    "id": "car-pink",
+    "w": 40,
+    "h": 32
+   }
+  },
+  {
+   "input": 8,
+   "expect": {
+    "id": "car-red",
+    "w": 40,
+    "h": 32
+   }
+  },
+  {
+   "input": 9,
+   "expect": {
+    "id": "car-red",
+    "w": 40,
+    "h": 32
+   }
+  },
+  {
+   "input": 100,
+   "expect": {
+    "id": "car-red",
+    "w": 40,
+    "h": 32
+   }
+  },
+  {
+   "input": 1.5,
+   "expect": {
+    "id": "car-red",
+    "w": 40,
+    "h": 32
+   }
+  },
+  {
+   "input": {
+    "$num": "NaN"
+   },
+   "expect": {
+    "id": "car-red",
+    "w": 40,
+    "h": 32
+   }
+  },
+  {
+   "input": {
+    "$num": "-0"
+   },
+   "expect": {
+    "id": "car-red",
+    "w": 40,
+    "h": 32
+   }
+  }
+ ],
+ "helmetStyle": [
+  {
+   "input": "cherry-plain",
+   "expect": {
+    "id": "cherry-plain",
+    "label": "Cherry plain",
+    "shell": "#c51a1b",
+    "trim": "#f1efec",
+    "pattern": "plain"
+   }
+  },
+  {
+   "input": "cherry-stripe",
+   "expect": {
+    "id": "cherry-stripe",
+    "label": "Cherry stripe",
+    "shell": "#c51a1b",
+    "trim": "#f1efec",
+    "pattern": "stripe"
+   }
+  },
+  {
+   "input": "cherry-twin",
+   "expect": {
+    "id": "cherry-twin",
+    "label": "Cherry twin stripe",
+    "shell": "#c51a1b",
+    "trim": "#f1efec",
+    "pattern": "twin"
+   }
+  },
+  {
+   "input": "cherry-halves",
+   "expect": {
+    "id": "cherry-halves",
+    "label": "Cherry halves",
+    "shell": "#c51a1b",
+    "trim": "#f1efec",
+    "pattern": "halves"
+   }
+  },
+  {
+   "input": "cherry-spots",
+   "expect": {
+    "id": "cherry-spots",
+    "label": "Cherry spots",
+    "shell": "#c51a1b",
+    "trim": "#f1efec",
+    "pattern": "spots"
+   }
+  },
+  {
+   "input": "midnight-plain",
+   "expect": {
+    "id": "midnight-plain",
+    "label": "Midnight plain",
+    "shell": "#26386f",
+    "trim": "#e7da00",
+    "pattern": "plain"
+   }
+  },
+  {
+   "input": "midnight-stripe",
+   "expect": {
+    "id": "midnight-stripe",
+    "label": "Midnight stripe",
+    "shell": "#26386f",
+    "trim": "#e7da00",
+    "pattern": "stripe"
+   }
+  },
+  {
+   "input": "midnight-twin",
+   "expect": {
+    "id": "midnight-twin",
+    "label": "Midnight twin stripe",
+    "shell": "#26386f",
+    "trim": "#e7da00",
+    "pattern": "twin"
+   }
+  },
+  {
+   "input": "midnight-halves",
+   "expect": {
+    "id": "midnight-halves",
+    "label": "Midnight halves",
+    "shell": "#26386f",
+    "trim": "#e7da00",
+    "pattern": "halves"
+   }
+  },
+  {
+   "input": "midnight-spots",
+   "expect": {
+    "id": "midnight-spots",
+    "label": "Midnight spots",
+    "shell": "#26386f",
+    "trim": "#e7da00",
+    "pattern": "spots"
+   }
+  },
+  {
+   "input": "sun-plain",
+   "expect": {
+    "id": "sun-plain",
+    "label": "Sun plain",
+    "shell": "#e7da00",
+    "trim": "#141312",
+    "pattern": "plain"
+   }
+  },
+  {
+   "input": "sun-stripe",
+   "expect": {
+    "id": "sun-stripe",
+    "label": "Sun stripe",
+    "shell": "#e7da00",
+    "trim": "#141312",
+    "pattern": "stripe"
+   }
+  },
+  {
+   "input": "sun-twin",
+   "expect": {
+    "id": "sun-twin",
+    "label": "Sun twin stripe",
+    "shell": "#e7da00",
+    "trim": "#141312",
+    "pattern": "twin"
+   }
+  },
+  {
+   "input": "sun-halves",
+   "expect": {
+    "id": "sun-halves",
+    "label": "Sun halves",
+    "shell": "#e7da00",
+    "trim": "#141312",
+    "pattern": "halves"
+   }
+  },
+  {
+   "input": "sun-spots",
+   "expect": {
+    "id": "sun-spots",
+    "label": "Sun spots",
+    "shell": "#e7da00",
+    "trim": "#141312",
+    "pattern": "spots"
+   }
+  },
+  {
+   "input": "moss-plain",
+   "expect": {
+    "id": "moss-plain",
+    "label": "Moss plain",
+    "shell": "#5aa348",
+    "trim": "#f1efec",
+    "pattern": "plain"
+   }
+  },
+  {
+   "input": "moss-stripe",
+   "expect": {
+    "id": "moss-stripe",
+    "label": "Moss stripe",
+    "shell": "#5aa348",
+    "trim": "#f1efec",
+    "pattern": "stripe"
+   }
+  },
+  {
+   "input": "moss-twin",
+   "expect": {
+    "id": "moss-twin",
+    "label": "Moss twin stripe",
+    "shell": "#5aa348",
+    "trim": "#f1efec",
+    "pattern": "twin"
+   }
+  },
+  {
+   "input": "moss-halves",
+   "expect": {
+    "id": "moss-halves",
+    "label": "Moss halves",
+    "shell": "#5aa348",
+    "trim": "#f1efec",
+    "pattern": "halves"
+   }
+  },
+  {
+   "input": "moss-spots",
+   "expect": {
+    "id": "moss-spots",
+    "label": "Moss spots",
+    "shell": "#5aa348",
+    "trim": "#f1efec",
+    "pattern": "spots"
+   }
+  },
+  {
+   "input": "amber-plain",
+   "expect": {
+    "id": "amber-plain",
+    "label": "Amber plain",
+    "shell": "#d47a1e",
+    "trim": "#141312",
+    "pattern": "plain"
+   }
+  },
+  {
+   "input": "amber-stripe",
+   "expect": {
+    "id": "amber-stripe",
+    "label": "Amber stripe",
+    "shell": "#d47a1e",
+    "trim": "#141312",
+    "pattern": "stripe"
+   }
+  },
+  {
+   "input": "amber-twin",
+   "expect": {
+    "id": "amber-twin",
+    "label": "Amber twin stripe",
+    "shell": "#d47a1e",
+    "trim": "#141312",
+    "pattern": "twin"
+   }
+  },
+  {
+   "input": "amber-halves",
+   "expect": {
+    "id": "amber-halves",
+    "label": "Amber halves",
+    "shell": "#d47a1e",
+    "trim": "#141312",
+    "pattern": "halves"
+   }
+  },
+  {
+   "input": "amber-spots",
+   "expect": {
+    "id": "amber-spots",
+    "label": "Amber spots",
+    "shell": "#d47a1e",
+    "trim": "#141312",
+    "pattern": "spots"
+   }
+  },
+  {
+   "input": "plum-plain",
+   "expect": {
+    "id": "plum-plain",
+    "label": "Plum plain",
+    "shell": "#8a4cc0",
+    "trim": "#f1efec",
+    "pattern": "plain"
+   }
+  },
+  {
+   "input": "plum-stripe",
+   "expect": {
+    "id": "plum-stripe",
+    "label": "Plum stripe",
+    "shell": "#8a4cc0",
+    "trim": "#f1efec",
+    "pattern": "stripe"
+   }
+  },
+  {
+   "input": "plum-twin",
+   "expect": {
+    "id": "plum-twin",
+    "label": "Plum twin stripe",
+    "shell": "#8a4cc0",
+    "trim": "#f1efec",
+    "pattern": "twin"
+   }
+  },
+  {
+   "input": "plum-halves",
+   "expect": {
+    "id": "plum-halves",
+    "label": "Plum halves",
+    "shell": "#8a4cc0",
+    "trim": "#f1efec",
+    "pattern": "halves"
+   }
+  },
+  {
+   "input": "plum-spots",
+   "expect": {
+    "id": "plum-spots",
+    "label": "Plum spots",
+    "shell": "#8a4cc0",
+    "trim": "#f1efec",
+    "pattern": "spots"
+   }
+  },
+  {
+   "input": "lagoon-plain",
+   "expect": {
+    "id": "lagoon-plain",
+    "label": "Lagoon plain",
+    "shell": "#2fb3c0",
+    "trim": "#141312",
+    "pattern": "plain"
+   }
+  },
+  {
+   "input": "lagoon-stripe",
+   "expect": {
+    "id": "lagoon-stripe",
+    "label": "Lagoon stripe",
+    "shell": "#2fb3c0",
+    "trim": "#141312",
+    "pattern": "stripe"
+   }
+  },
+  {
+   "input": "lagoon-twin",
+   "expect": {
+    "id": "lagoon-twin",
+    "label": "Lagoon twin stripe",
+    "shell": "#2fb3c0",
+    "trim": "#141312",
+    "pattern": "twin"
+   }
+  },
+  {
+   "input": "lagoon-halves",
+   "expect": {
+    "id": "lagoon-halves",
+    "label": "Lagoon halves",
+    "shell": "#2fb3c0",
+    "trim": "#141312",
+    "pattern": "halves"
+   }
+  },
+  {
+   "input": "lagoon-spots",
+   "expect": {
+    "id": "lagoon-spots",
+    "label": "Lagoon spots",
+    "shell": "#2fb3c0",
+    "trim": "#141312",
+    "pattern": "spots"
+   }
+  },
+  {
+   "input": "blossom-plain",
+   "expect": {
+    "id": "blossom-plain",
+    "label": "Blossom plain",
+    "shell": "#d6629e",
+    "trim": "#f1efec",
+    "pattern": "plain"
+   }
+  },
+  {
+   "input": "blossom-stripe",
+   "expect": {
+    "id": "blossom-stripe",
+    "label": "Blossom stripe",
+    "shell": "#d6629e",
+    "trim": "#f1efec",
+    "pattern": "stripe"
+   }
+  },
+  {
+   "input": "blossom-twin",
+   "expect": {
+    "id": "blossom-twin",
+    "label": "Blossom twin stripe",
+    "shell": "#d6629e",
+    "trim": "#f1efec",
+    "pattern": "twin"
+   }
+  },
+  {
+   "input": "blossom-halves",
+   "expect": {
+    "id": "blossom-halves",
+    "label": "Blossom halves",
+    "shell": "#d6629e",
+    "trim": "#f1efec",
+    "pattern": "halves"
+   }
+  },
+  {
+   "input": "blossom-spots",
+   "expect": {
+    "id": "blossom-spots",
+    "label": "Blossom spots",
+    "shell": "#d6629e",
+    "trim": "#f1efec",
+    "pattern": "spots"
+   }
+  },
+  {
+   "input": "chalk-plain",
+   "expect": {
+    "id": "chalk-plain",
+    "label": "Chalk plain",
+    "shell": "#f1efec",
+    "trim": "#c51a1b",
+    "pattern": "plain"
+   }
+  },
+  {
+   "input": "chalk-stripe",
+   "expect": {
+    "id": "chalk-stripe",
+    "label": "Chalk stripe",
+    "shell": "#f1efec",
+    "trim": "#c51a1b",
+    "pattern": "stripe"
+   }
+  },
+  {
+   "input": "chalk-twin",
+   "expect": {
+    "id": "chalk-twin",
+    "label": "Chalk twin stripe",
+    "shell": "#f1efec",
+    "trim": "#c51a1b",
+    "pattern": "twin"
+   }
+  },
+  {
+   "input": "chalk-halves",
+   "expect": {
+    "id": "chalk-halves",
+    "label": "Chalk halves",
+    "shell": "#f1efec",
+    "trim": "#c51a1b",
+    "pattern": "halves"
+   }
+  },
+  {
+   "input": "chalk-spots",
+   "expect": {
+    "id": "chalk-spots",
+    "label": "Chalk spots",
+    "shell": "#f1efec",
+    "trim": "#c51a1b",
+    "pattern": "spots"
+   }
+  },
+  {
+   "input": "soot-plain",
+   "expect": {
+    "id": "soot-plain",
+    "label": "Soot plain",
+    "shell": "#242220",
+    "trim": "#e7da00",
+    "pattern": "plain"
+   }
+  },
+  {
+   "input": "soot-stripe",
+   "expect": {
+    "id": "soot-stripe",
+    "label": "Soot stripe",
+    "shell": "#242220",
+    "trim": "#e7da00",
+    "pattern": "stripe"
+   }
+  },
+  {
+   "input": "soot-twin",
+   "expect": {
+    "id": "soot-twin",
+    "label": "Soot twin stripe",
+    "shell": "#242220",
+    "trim": "#e7da00",
+    "pattern": "twin"
+   }
+  },
+  {
+   "input": "soot-halves",
+   "expect": {
+    "id": "soot-halves",
+    "label": "Soot halves",
+    "shell": "#242220",
+    "trim": "#e7da00",
+    "pattern": "halves"
+   }
+  },
+  {
+   "input": "soot-spots",
+   "expect": {
+    "id": "soot-spots",
+    "label": "Soot spots",
+    "shell": "#242220",
+    "trim": "#e7da00",
+    "pattern": "spots"
+   }
+  },
+  {
+   "input": "rust-plain",
+   "expect": {
+    "id": "rust-plain",
+    "label": "Rust plain",
+    "shell": "#7c2634",
+    "trim": "#d47a1e",
+    "pattern": "plain"
+   }
+  },
+  {
+   "input": "rust-stripe",
+   "expect": {
+    "id": "rust-stripe",
+    "label": "Rust stripe",
+    "shell": "#7c2634",
+    "trim": "#d47a1e",
+    "pattern": "stripe"
+   }
+  },
+  {
+   "input": "rust-twin",
+   "expect": {
+    "id": "rust-twin",
+    "label": "Rust twin stripe",
+    "shell": "#7c2634",
+    "trim": "#d47a1e",
+    "pattern": "twin"
+   }
+  },
+  {
+   "input": "rust-halves",
+   "expect": {
+    "id": "rust-halves",
+    "label": "Rust halves",
+    "shell": "#7c2634",
+    "trim": "#d47a1e",
+    "pattern": "halves"
+   }
+  },
+  {
+   "input": "rust-spots",
+   "expect": {
+    "id": "rust-spots",
+    "label": "Rust spots",
+    "shell": "#7c2634",
+    "trim": "#d47a1e",
+    "pattern": "spots"
+   }
+  },
+  {
+   "input": "mint-plain",
+   "expect": {
+    "id": "mint-plain",
+    "label": "Mint plain",
+    "shell": "#7fbf6a",
+    "trim": "#26386f",
+    "pattern": "plain"
+   }
+  },
+  {
+   "input": "mint-stripe",
+   "expect": {
+    "id": "mint-stripe",
+    "label": "Mint stripe",
+    "shell": "#7fbf6a",
+    "trim": "#26386f",
+    "pattern": "stripe"
+   }
+  },
+  {
+   "input": "mint-twin",
+   "expect": {
+    "id": "mint-twin",
+    "label": "Mint twin stripe",
+    "shell": "#7fbf6a",
+    "trim": "#26386f",
+    "pattern": "twin"
+   }
+  },
+  {
+   "input": "mint-halves",
+   "expect": {
+    "id": "mint-halves",
+    "label": "Mint halves",
+    "shell": "#7fbf6a",
+    "trim": "#26386f",
+    "pattern": "halves"
+   }
+  },
+  {
+   "input": "mint-spots",
+   "expect": {
+    "id": "mint-spots",
+    "label": "Mint spots",
+    "shell": "#7fbf6a",
+    "trim": "#26386f",
+    "pattern": "spots"
+   }
+  },
+  {
+   "input": "",
+   "expect": null
+  },
+  {
+   "input": "nope",
+   "expect": null
+  },
+  {
+   "input": "cherry",
+   "expect": null
+  },
+  {
+   "input": "cherry-",
+   "expect": null
+  },
+  {
+   "input": "cherry-plain ",
+   "expect": null
+  },
+  {
+   "input": null,
+   "expect": null
+  },
+  {
+   "input": {
+    "$undefined": true
+   },
+   "expect": null
+  },
+  {
+   "input": 5,
+   "expect": null
+  }
+ ],
+ "isHelmetId": [
+  {
+   "input": "cherry-plain",
+   "expect": true
+  },
+  {
+   "input": "cherry-stripe",
+   "expect": true
+  },
+  {
+   "input": "cherry-twin",
+   "expect": true
+  },
+  {
+   "input": "cherry-halves",
+   "expect": true
+  },
+  {
+   "input": "cherry-spots",
+   "expect": true
+  },
+  {
+   "input": "midnight-plain",
+   "expect": true
+  },
+  {
+   "input": "midnight-stripe",
+   "expect": true
+  },
+  {
+   "input": "midnight-twin",
+   "expect": true
+  },
+  {
+   "input": "midnight-halves",
+   "expect": true
+  },
+  {
+   "input": "midnight-spots",
+   "expect": true
+  },
+  {
+   "input": "sun-plain",
+   "expect": true
+  },
+  {
+   "input": "sun-stripe",
+   "expect": true
+  },
+  {
+   "input": "sun-twin",
+   "expect": true
+  },
+  {
+   "input": "sun-halves",
+   "expect": true
+  },
+  {
+   "input": "sun-spots",
+   "expect": true
+  },
+  {
+   "input": "moss-plain",
+   "expect": true
+  },
+  {
+   "input": "moss-stripe",
+   "expect": true
+  },
+  {
+   "input": "moss-twin",
+   "expect": true
+  },
+  {
+   "input": "moss-halves",
+   "expect": true
+  },
+  {
+   "input": "moss-spots",
+   "expect": true
+  },
+  {
+   "input": "amber-plain",
+   "expect": true
+  },
+  {
+   "input": "amber-stripe",
+   "expect": true
+  },
+  {
+   "input": "amber-twin",
+   "expect": true
+  },
+  {
+   "input": "amber-halves",
+   "expect": true
+  },
+  {
+   "input": "amber-spots",
+   "expect": true
+  },
+  {
+   "input": "plum-plain",
+   "expect": true
+  },
+  {
+   "input": "plum-stripe",
+   "expect": true
+  },
+  {
+   "input": "plum-twin",
+   "expect": true
+  },
+  {
+   "input": "plum-halves",
+   "expect": true
+  },
+  {
+   "input": "plum-spots",
+   "expect": true
+  },
+  {
+   "input": "lagoon-plain",
+   "expect": true
+  },
+  {
+   "input": "lagoon-stripe",
+   "expect": true
+  },
+  {
+   "input": "lagoon-twin",
+   "expect": true
+  },
+  {
+   "input": "lagoon-halves",
+   "expect": true
+  },
+  {
+   "input": "lagoon-spots",
+   "expect": true
+  },
+  {
+   "input": "blossom-plain",
+   "expect": true
+  },
+  {
+   "input": "blossom-stripe",
+   "expect": true
+  },
+  {
+   "input": "blossom-twin",
+   "expect": true
+  },
+  {
+   "input": "blossom-halves",
+   "expect": true
+  },
+  {
+   "input": "blossom-spots",
+   "expect": true
+  },
+  {
+   "input": "chalk-plain",
+   "expect": true
+  },
+  {
+   "input": "chalk-stripe",
+   "expect": true
+  },
+  {
+   "input": "chalk-twin",
+   "expect": true
+  },
+  {
+   "input": "chalk-halves",
+   "expect": true
+  },
+  {
+   "input": "chalk-spots",
+   "expect": true
+  },
+  {
+   "input": "soot-plain",
+   "expect": true
+  },
+  {
+   "input": "soot-stripe",
+   "expect": true
+  },
+  {
+   "input": "soot-twin",
+   "expect": true
+  },
+  {
+   "input": "soot-halves",
+   "expect": true
+  },
+  {
+   "input": "soot-spots",
+   "expect": true
+  },
+  {
+   "input": "rust-plain",
+   "expect": true
+  },
+  {
+   "input": "rust-stripe",
+   "expect": true
+  },
+  {
+   "input": "rust-twin",
+   "expect": true
+  },
+  {
+   "input": "rust-halves",
+   "expect": true
+  },
+  {
+   "input": "rust-spots",
+   "expect": true
+  },
+  {
+   "input": "mint-plain",
+   "expect": true
+  },
+  {
+   "input": "mint-stripe",
+   "expect": true
+  },
+  {
+   "input": "mint-twin",
+   "expect": true
+  },
+  {
+   "input": "mint-halves",
+   "expect": true
+  },
+  {
+   "input": "mint-spots",
+   "expect": true
+  },
+  {
+   "input": "",
+   "expect": true
+  },
+  {
+   "input": "nope",
+   "expect": false
+  },
+  {
+   "input": "cherry",
+   "expect": false
+  },
+  {
+   "input": "cherry-",
+   "expect": false
+  },
+  {
+   "input": "cherry-plain ",
+   "expect": false
+  },
+  {
+   "input": null,
+   "expect": false
+  },
+  {
+   "input": {
+    "$undefined": true
+   },
+   "expect": false
+  },
+  {
+   "input": 5,
+   "expect": false
+  }
+ ],
+ "kartItem": [
+  {
+   "input": -1,
+   "expect": null
+  },
+  {
+   "input": 0,
+   "expect": null
+  },
+  {
+   "input": 1,
+   "expect": {
+    "kind": 1,
+    "label": "Boost",
+    "glyph": "⏩"
+   }
+  },
+  {
+   "input": 2,
+   "expect": {
+    "kind": 2,
+    "label": "Shield",
+    "glyph": "🛡"
+   }
+  },
+  {
+   "input": 3,
+   "expect": {
+    "kind": 3,
+    "label": "Oil",
+    "glyph": "🛢"
+   }
+  },
+  {
+   "input": 4,
+   "expect": null
+  },
+  {
+   "input": 1.5,
+   "expect": null
+  },
+  {
+   "input": {
+    "$num": "NaN"
+   },
+   "expect": null
+  },
+  {
+   "input": {
+    "$undefined": true
+   },
+   "expect": null
+  },
+  {
+   "input": null,
+   "expect": null
+  }
+ ],
+ "drawItem": [
+  {
+   "input": {
+    "roll": 0,
+    "allowed": []
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.1,
+    "allowed": []
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.2499,
+    "allowed": []
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.25,
+    "allowed": []
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.3333,
+    "allowed": []
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.34,
+    "allowed": []
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.5,
+    "allowed": []
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.6666,
+    "allowed": []
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.67,
+    "allowed": []
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.75,
+    "allowed": []
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.9999,
+    "allowed": []
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 1,
+    "allowed": []
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": -1,
+    "allowed": []
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 2,
+    "allowed": []
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": {
+     "$num": "NaN"
+    },
+    "allowed": []
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0,
+    "allowed": [
+     1
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.1,
+    "allowed": [
+     1
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.2499,
+    "allowed": [
+     1
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.25,
+    "allowed": [
+     1
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.3333,
+    "allowed": [
+     1
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.34,
+    "allowed": [
+     1
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.5,
+    "allowed": [
+     1
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.6666,
+    "allowed": [
+     1
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.67,
+    "allowed": [
+     1
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.75,
+    "allowed": [
+     1
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.9999,
+    "allowed": [
+     1
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 1,
+    "allowed": [
+     1
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": -1,
+    "allowed": [
+     1
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 2,
+    "allowed": [
+     1
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": {
+     "$num": "NaN"
+    },
+    "allowed": [
+     1
+    ]
+   },
+   "throws": "TypeError: Cannot read properties of undefined (reading 'kind')"
+  },
+  {
+   "input": {
+    "roll": 0,
+    "allowed": [
+     2
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.1,
+    "allowed": [
+     2
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.2499,
+    "allowed": [
+     2
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.25,
+    "allowed": [
+     2
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.3333,
+    "allowed": [
+     2
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.34,
+    "allowed": [
+     2
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.5,
+    "allowed": [
+     2
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.6666,
+    "allowed": [
+     2
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.67,
+    "allowed": [
+     2
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.75,
+    "allowed": [
+     2
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.9999,
+    "allowed": [
+     2
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 1,
+    "allowed": [
+     2
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": -1,
+    "allowed": [
+     2
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 2,
+    "allowed": [
+     2
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": {
+     "$num": "NaN"
+    },
+    "allowed": [
+     2
+    ]
+   },
+   "throws": "TypeError: Cannot read properties of undefined (reading 'kind')"
+  },
+  {
+   "input": {
+    "roll": 0,
+    "allowed": [
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 0.1,
+    "allowed": [
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 0.2499,
+    "allowed": [
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 0.25,
+    "allowed": [
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 0.3333,
+    "allowed": [
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 0.34,
+    "allowed": [
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 0.5,
+    "allowed": [
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 0.6666,
+    "allowed": [
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 0.67,
+    "allowed": [
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 0.75,
+    "allowed": [
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 0.9999,
+    "allowed": [
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 1,
+    "allowed": [
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": -1,
+    "allowed": [
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 2,
+    "allowed": [
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": {
+     "$num": "NaN"
+    },
+    "allowed": [
+     3
+    ]
+   },
+   "throws": "TypeError: Cannot read properties of undefined (reading 'kind')"
+  },
+  {
+   "input": {
+    "roll": 0,
+    "allowed": [
+     1,
+     2
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.1,
+    "allowed": [
+     1,
+     2
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.2499,
+    "allowed": [
+     1,
+     2
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.25,
+    "allowed": [
+     1,
+     2
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.3333,
+    "allowed": [
+     1,
+     2
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.34,
+    "allowed": [
+     1,
+     2
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.5,
+    "allowed": [
+     1,
+     2
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.6666,
+    "allowed": [
+     1,
+     2
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.67,
+    "allowed": [
+     1,
+     2
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.75,
+    "allowed": [
+     1,
+     2
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.9999,
+    "allowed": [
+     1,
+     2
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 1,
+    "allowed": [
+     1,
+     2
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": -1,
+    "allowed": [
+     1,
+     2
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 2,
+    "allowed": [
+     1,
+     2
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": {
+     "$num": "NaN"
+    },
+    "allowed": [
+     1,
+     2
+    ]
+   },
+   "throws": "TypeError: Cannot read properties of undefined (reading 'kind')"
+  },
+  {
+   "input": {
+    "roll": 0,
+    "allowed": [
+     1,
+     3
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.1,
+    "allowed": [
+     1,
+     3
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.2499,
+    "allowed": [
+     1,
+     3
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.25,
+    "allowed": [
+     1,
+     3
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.3333,
+    "allowed": [
+     1,
+     3
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.34,
+    "allowed": [
+     1,
+     3
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.5,
+    "allowed": [
+     1,
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 0.6666,
+    "allowed": [
+     1,
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 0.67,
+    "allowed": [
+     1,
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 0.75,
+    "allowed": [
+     1,
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 0.9999,
+    "allowed": [
+     1,
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 1,
+    "allowed": [
+     1,
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": -1,
+    "allowed": [
+     1,
+     3
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 2,
+    "allowed": [
+     1,
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": {
+     "$num": "NaN"
+    },
+    "allowed": [
+     1,
+     3
+    ]
+   },
+   "throws": "TypeError: Cannot read properties of undefined (reading 'kind')"
+  },
+  {
+   "input": {
+    "roll": 0,
+    "allowed": [
+     2,
+     3
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.1,
+    "allowed": [
+     2,
+     3
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.2499,
+    "allowed": [
+     2,
+     3
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.25,
+    "allowed": [
+     2,
+     3
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.3333,
+    "allowed": [
+     2,
+     3
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.34,
+    "allowed": [
+     2,
+     3
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.5,
+    "allowed": [
+     2,
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 0.6666,
+    "allowed": [
+     2,
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 0.67,
+    "allowed": [
+     2,
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 0.75,
+    "allowed": [
+     2,
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 0.9999,
+    "allowed": [
+     2,
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 1,
+    "allowed": [
+     2,
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": -1,
+    "allowed": [
+     2,
+     3
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 2,
+    "allowed": [
+     2,
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": {
+     "$num": "NaN"
+    },
+    "allowed": [
+     2,
+     3
+    ]
+   },
+   "throws": "TypeError: Cannot read properties of undefined (reading 'kind')"
+  },
+  {
+   "input": {
+    "roll": 0,
+    "allowed": [
+     1,
+     2,
+     3
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.1,
+    "allowed": [
+     1,
+     2,
+     3
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.2499,
+    "allowed": [
+     1,
+     2,
+     3
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.25,
+    "allowed": [
+     1,
+     2,
+     3
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.3333,
+    "allowed": [
+     1,
+     2,
+     3
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.34,
+    "allowed": [
+     1,
+     2,
+     3
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.5,
+    "allowed": [
+     1,
+     2,
+     3
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.6666,
+    "allowed": [
+     1,
+     2,
+     3
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.67,
+    "allowed": [
+     1,
+     2,
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 0.75,
+    "allowed": [
+     1,
+     2,
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 0.9999,
+    "allowed": [
+     1,
+     2,
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 1,
+    "allowed": [
+     1,
+     2,
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": -1,
+    "allowed": [
+     1,
+     2,
+     3
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 2,
+    "allowed": [
+     1,
+     2,
+     3
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": {
+     "$num": "NaN"
+    },
+    "allowed": [
+     1,
+     2,
+     3
+    ]
+   },
+   "throws": "TypeError: Cannot read properties of undefined (reading 'kind')"
+  },
+  {
+   "input": {
+    "roll": 0,
+    "allowed": [
+     9
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.1,
+    "allowed": [
+     9
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.2499,
+    "allowed": [
+     9
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.25,
+    "allowed": [
+     9
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.3333,
+    "allowed": [
+     9
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.34,
+    "allowed": [
+     9
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.5,
+    "allowed": [
+     9
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.6666,
+    "allowed": [
+     9
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.67,
+    "allowed": [
+     9
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.75,
+    "allowed": [
+     9
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.9999,
+    "allowed": [
+     9
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 1,
+    "allowed": [
+     9
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": -1,
+    "allowed": [
+     9
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 2,
+    "allowed": [
+     9
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": {
+     "$num": "NaN"
+    },
+    "allowed": [
+     9
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0,
+    "allowed": [
+     0
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.1,
+    "allowed": [
+     0
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.2499,
+    "allowed": [
+     0
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.25,
+    "allowed": [
+     0
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.3333,
+    "allowed": [
+     0
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.34,
+    "allowed": [
+     0
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.5,
+    "allowed": [
+     0
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.6666,
+    "allowed": [
+     0
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.67,
+    "allowed": [
+     0
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.75,
+    "allowed": [
+     0
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0.9999,
+    "allowed": [
+     0
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 1,
+    "allowed": [
+     0
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": -1,
+    "allowed": [
+     0
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 2,
+    "allowed": [
+     0
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": {
+     "$num": "NaN"
+    },
+    "allowed": [
+     0
+    ]
+   },
+   "expect": 0
+  },
+  {
+   "input": {
+    "roll": 0,
+    "allowed": [
+     3,
+     2,
+     1
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.1,
+    "allowed": [
+     3,
+     2,
+     1
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.2499,
+    "allowed": [
+     3,
+     2,
+     1
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.25,
+    "allowed": [
+     3,
+     2,
+     1
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.3333,
+    "allowed": [
+     3,
+     2,
+     1
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.34,
+    "allowed": [
+     3,
+     2,
+     1
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.5,
+    "allowed": [
+     3,
+     2,
+     1
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.6666,
+    "allowed": [
+     3,
+     2,
+     1
+    ]
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.67,
+    "allowed": [
+     3,
+     2,
+     1
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 0.75,
+    "allowed": [
+     3,
+     2,
+     1
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 0.9999,
+    "allowed": [
+     3,
+     2,
+     1
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 1,
+    "allowed": [
+     3,
+     2,
+     1
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": -1,
+    "allowed": [
+     3,
+     2,
+     1
+    ]
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 2,
+    "allowed": [
+     3,
+     2,
+     1
+    ]
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": {
+     "$num": "NaN"
+    },
+    "allowed": [
+     3,
+     2,
+     1
+    ]
+   },
+   "throws": "TypeError: Cannot read properties of undefined (reading 'kind')"
+  },
+  {
+   "input": {
+    "roll": 0,
+    "allowed": "default"
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.1,
+    "allowed": "default"
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.2499,
+    "allowed": "default"
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.25,
+    "allowed": "default"
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.3333,
+    "allowed": "default"
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 0.34,
+    "allowed": "default"
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.5,
+    "allowed": "default"
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.6666,
+    "allowed": "default"
+   },
+   "expect": 2
+  },
+  {
+   "input": {
+    "roll": 0.67,
+    "allowed": "default"
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 0.75,
+    "allowed": "default"
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 0.9999,
+    "allowed": "default"
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": 1,
+    "allowed": "default"
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": -1,
+    "allowed": "default"
+   },
+   "expect": 1
+  },
+  {
+   "input": {
+    "roll": 2,
+    "allowed": "default"
+   },
+   "expect": 3
+  },
+  {
+   "input": {
+    "roll": {
+     "$num": "NaN"
+    },
+    "allowed": "default"
+   },
+   "throws": "TypeError: Cannot read properties of undefined (reading 'kind')"
+  }
+ ],
+ "lights": [
+  {
+   "input": {
+    "phase": "idle",
+    "timerMs": -500
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "idle",
+    "timerMs": -250
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "idle",
+    "timerMs": 0
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "idle",
+    "timerMs": 250
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "idle",
+    "timerMs": 500
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "idle",
+    "timerMs": 750
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "idle",
+    "timerMs": 1000
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "idle",
+    "timerMs": 1250
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "idle",
+    "timerMs": 1500
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "idle",
+    "timerMs": 1750
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "idle",
+    "timerMs": 2000
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "idle",
+    "timerMs": 2250
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "idle",
+    "timerMs": 2500
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "idle",
+    "timerMs": 2750
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "idle",
+    "timerMs": 3000
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "idle",
+    "timerMs": 3250
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "idle",
+    "timerMs": 3500
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "idle",
+    "timerMs": 3750
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "idle",
+    "timerMs": 4000
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "idle",
+    "timerMs": 4250
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "idle",
+    "timerMs": 4500
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "countdown",
+    "timerMs": -500
+   },
+   "expect": {
+    "lit": 3,
+    "go": true
+   }
+  },
+  {
+   "input": {
+    "phase": "countdown",
+    "timerMs": -250
+   },
+   "expect": {
+    "lit": 3,
+    "go": true
+   }
+  },
+  {
+   "input": {
+    "phase": "countdown",
+    "timerMs": 0
+   },
+   "expect": {
+    "lit": 3,
+    "go": true
+   }
+  },
+  {
+   "input": {
+    "phase": "countdown",
+    "timerMs": 250
+   },
+   "expect": {
+    "lit": 3,
+    "go": true
+   }
+  },
+  {
+   "input": {
+    "phase": "countdown",
+    "timerMs": 500
+   },
+   "expect": {
+    "lit": 3,
+    "go": true
+   }
+  },
+  {
+   "input": {
+    "phase": "countdown",
+    "timerMs": 750
+   },
+   "expect": {
+    "lit": 3,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "countdown",
+    "timerMs": 1000
+   },
+   "expect": {
+    "lit": 3,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "countdown",
+    "timerMs": 1250
+   },
+   "expect": {
+    "lit": 3,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "countdown",
+    "timerMs": 1500
+   },
+   "expect": {
+    "lit": 3,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "countdown",
+    "timerMs": 1750
+   },
+   "expect": {
+    "lit": 2,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "countdown",
+    "timerMs": 2000
+   },
+   "expect": {
+    "lit": 2,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "countdown",
+    "timerMs": 2250
+   },
+   "expect": {
+    "lit": 2,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "countdown",
+    "timerMs": 2500
+   },
+   "expect": {
+    "lit": 2,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "countdown",
+    "timerMs": 2750
+   },
+   "expect": {
+    "lit": 1,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "countdown",
+    "timerMs": 3000
+   },
+   "expect": {
+    "lit": 1,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "countdown",
+    "timerMs": 3250
+   },
+   "expect": {
+    "lit": 1,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "countdown",
+    "timerMs": 3500
+   },
+   "expect": {
+    "lit": 1,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "countdown",
+    "timerMs": 3750
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "countdown",
+    "timerMs": 4000
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "countdown",
+    "timerMs": 4250
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "countdown",
+    "timerMs": 4500
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "racing",
+    "timerMs": -500
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "racing",
+    "timerMs": -250
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "racing",
+    "timerMs": 0
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "racing",
+    "timerMs": 250
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "racing",
+    "timerMs": 500
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "racing",
+    "timerMs": 750
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "racing",
+    "timerMs": 1000
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "racing",
+    "timerMs": 1250
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "racing",
+    "timerMs": 1500
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "racing",
+    "timerMs": 1750
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "racing",
+    "timerMs": 2000
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "racing",
+    "timerMs": 2250
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "racing",
+    "timerMs": 2500
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "racing",
+    "timerMs": 2750
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "racing",
+    "timerMs": 3000
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "racing",
+    "timerMs": 3250
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "racing",
+    "timerMs": 3500
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "racing",
+    "timerMs": 3750
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "racing",
+    "timerMs": 4000
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "racing",
+    "timerMs": 4250
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "racing",
+    "timerMs": 4500
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "done",
+    "timerMs": -500
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "done",
+    "timerMs": -250
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "done",
+    "timerMs": 0
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "done",
+    "timerMs": 250
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "done",
+    "timerMs": 500
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "done",
+    "timerMs": 750
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "done",
+    "timerMs": 1000
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "done",
+    "timerMs": 1250
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "done",
+    "timerMs": 1500
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "done",
+    "timerMs": 1750
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "done",
+    "timerMs": 2000
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "done",
+    "timerMs": 2250
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "done",
+    "timerMs": 2500
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "done",
+    "timerMs": 2750
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "done",
+    "timerMs": 3000
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "done",
+    "timerMs": 3250
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "done",
+    "timerMs": 3500
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "done",
+    "timerMs": 3750
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "done",
+    "timerMs": 4000
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "done",
+    "timerMs": 4250
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  },
+  {
+   "input": {
+    "phase": "done",
+    "timerMs": 4500
+   },
+   "expect": {
+    "lit": 0,
+    "go": false
+   }
+  }
+ ],
+ "racePhaseOf": [
+  {
+   "input": 0,
+   "expect": "idle"
+  },
+  {
+   "input": 1,
+   "expect": "countdown"
+  },
+  {
+   "input": 2,
+   "expect": "racing"
+  },
+  {
+   "input": 3,
+   "expect": "done"
+  },
+  {
+   "input": 4,
+   "expect": "idle"
+  },
+  {
+   "input": -1,
+   "expect": "idle"
+  },
+  {
+   "input": 99,
+   "expect": "idle"
+  },
+  {
+   "input": 1.5,
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "$num": "NaN"
+   },
+   "expect": "idle"
+  },
+  {
+   "input": {
+    "$undefined": true
+   },
+   "expect": "idle"
+  },
+  {
+   "input": null,
+   "expect": "idle"
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "source": "client/src/net/room.ts",
+ "authFailedCode": 525,
+ "rows": [
+  {
+   "code": 525,
+   "message": "",
+   "auth": true,
+   "forbidden": false,
+   "zoneLocked": false
+  },
+  {
+   "code": 401,
+   "message": "",
+   "auth": true,
+   "forbidden": false,
+   "zoneLocked": false
+  },
+  {
+   "code": 526,
+   "message": "unauthorized",
+   "auth": true,
+   "forbidden": false,
+   "zoneLocked": false
+  },
+  {
+   "code": 526,
+   "message": "Unauthorized",
+   "auth": true,
+   "forbidden": false,
+   "zoneLocked": false
+  },
+  {
+   "code": 526,
+   "message": "forbidden",
+   "auth": false,
+   "forbidden": true,
+   "zoneLocked": false
+  },
+  {
+   "code": 526,
+   "message": "zone-locked",
+   "auth": false,
+   "forbidden": false,
+   "zoneLocked": true
+  },
+  {
+   "code": 526,
+   "message": "onAuth failed",
+   "auth": true,
+   "forbidden": false,
+   "zoneLocked": false
+  },
+  {
+   "code": 4002,
+   "message": "",
+   "auth": false,
+   "forbidden": false,
+   "zoneLocked": false
+  },
+  {
+   "code": null,
+   "message": null,
+   "auth": false,
+   "forbidden": false,
+   "zoneLocked": false
+  },
+  {
+   "code": 526,
+   "message": "unauthorized forbidden",
+   "auth": false,
+   "forbidden": true,
+   "zoneLocked": false
+  },
+  {
+   "code": 525,
+   "message": "Forbidden",
+   "auth": false,
+   "forbidden": true,
+   "zoneLocked": false
+  },
+  {
+   "code": 525,
+   "message": "zone-locked",
+   "auth": false,
+   "forbidden": false,
+   "zoneLocked": true
+  },
+  {
+   "code": 500,
+   "message": "boom",
+   "auth": false,
+   "forbidden": false,
+   "zoneLocked": false
+  },
+  {
+   "code": 522,
+   "message": "room \"world\" has been disposed.",
+   "auth": false,
+   "forbidden": false,
+   "zoneLocked": false
+  },
+  {
+   "code": 401,
+   "message": "forbidden",
+   "auth": false,
+   "forbidden": true,
+   "zoneLocked": false
+  },
+  {
+   "code": null,
+   "message": "ZONE-LOCKED",
+   "auth": false,
+   "forbidden": false,
+   "zoneLocked": true
+  },
+  {
+   "code": 4215,
+   "message": "x",
+   "auth": false,
+   "forbidden": false,
+   "zoneLocked": false
+  },
+  {
+   "code": 526,
+   "message": "Error: onauth rejected",
+   "auth": true,
+   "forbidden": false,
+   "zoneLocked": false
+  },
+  {
+   "code": 1006,
+   "message": "",
+   "auth": false,
+   "forbidden": false,
+   "zoneLocked": false
+  },
+  {
+   "code": 4003,
+   "message": "No more retries. Reconnection failed.",
+   "auth": false,
+   "forbidden": false,
+   "zoneLocked": false
+  },
+  {
+   "code": 0,
+   "message": "unauthorized",
+   "auth": true,
+   "forbidden": false,
+   "zoneLocked": false
+  }
+ ]
+}

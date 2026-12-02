@@ -1,0 +1,69 @@
+{
+ "browser": "156.0.8078.4",
+ "playwrightCore": "1.63.0",
+ "executable": "chrome-headless-shell",
+ "clock": "NOT pinned (the client has no clock hook)",
+ "zoom": "default only (1.5); zoom 1 and 2 are not reachable exactly through the wheel (x1.1 / x0.9 steps)",
+ "scenes": [
+  {
+   "name": "monza-grid",
+   "zone": "monza",
+   "note": "race zone, no agents or pets in it: the player on the grid, static ground, a kart, text labels",
+   "file": "scenes/monza-grid.png",
+   "secondCapture": "scenes/monza-grid.b.png",
+   "sha256": "6568393bc455def30a77698669f69d0205a72590af778e6bd4b404c548204668",
+   "viewport": {
+    "width": 1400,
+    "height": 813,
+    "deviceScaleFactor": 1
+   },
+   "zoom": "client default (1.5; not set by the harness)",
+   "stability": {
+    "differing": 1004,
+    "total": 1138200,
+    "note": "pixels differing between two captures 1.5 s apart of the same state; animations and moving entities show up here"
+   },
+   "pageErrors": []
+  },
+  {
+   "name": "raceway-grid",
+   "zone": "raceway",
+   "note": "second race zone",
+   "file": "scenes/raceway-grid.png",
+   "secondCapture": "scenes/raceway-grid.b.png",
+   "sha256": "d8bbc23e6ca77118fa561e54e47e18ab1f51126b835576fe732e3bedbda13a55",
+   "viewport": {
+    "width": 1400,
+    "height": 813,
+    "deviceScaleFactor": 1
+   },
+   "zoom": "client default (1.5; not set by the harness)",
+   "stability": {
+    "differing": 1004,
+    "total": 1138200,
+    "note": "pixels differing between two captures 1.5 s apart of the same state; animations and moving entities show up here"
+   },
+   "pageErrors": []
+  },
+  {
+   "name": "uponu-office",
+   "zone": "uponu",
+   "note": "the office with MOCK=8 agents moving: NOT pixel-stable, use for look and for statics only",
+   "file": "scenes/uponu-office.png",
+   "secondCapture": "scenes/uponu-office.b.png",
+   "sha256": "7525e3024e435cf992ff76947ac1237d753743e0906dd770a6192d0c3f68cba4",
+   "viewport": {
+    "width": 1400,
+    "height": 813,
+    "deviceScaleFactor": 1
+   },
+   "zoom": "client default (1.5; not set by the harness)",
+   "stability": {
+    "differing": 1612,
+    "total": 1138200,
+    "note": "pixels differing between two captures 1.5 s apart of the same state; animations and moving entities show up here"
+   },
+   "pageErrors": []
+  }
+ ]
+}

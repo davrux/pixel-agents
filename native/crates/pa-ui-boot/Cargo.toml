@@ -1,0 +1,25 @@
+[package]
+name = "pa-ui-boot"
+description = "Boot and session chrome: connection, sign-in, curtains, version chip, loading overlay"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pa-kit.workspace = true
+pa-net.workspace = true
+pa-platform.workspace = true
+pa-shared.workspace = true
+pa-text.workspace = true
+egui.workspace = true
+
+[dev-dependencies]
+egui_kittest.workspace = true
+pa-wire.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time", "process", "io-util"] }

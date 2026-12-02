@@ -1,0 +1,1246 @@
+{
+ "meta": {
+  "note": "colorType 6 = RGBA, 2 = RGB, 3 = palette. `servedEqualsDisk` false means the server re-encoded the file (its bytes, not the repo file, are what a client receives).",
+  "withColourChunks": [],
+  "nonRgba8": [],
+  "count": 68
+ },
+ "files": [
+  {
+   "file": "served/art/character/char_0.png",
+   "route": "/art/character/char_0",
+   "sha256": "261755f09da67239fe5b7e98d0f8edecc1285d3e9a327a6e4d405c350a0726a5",
+   "bytes": 2899,
+   "width": 112,
+   "height": 128,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/characters/char_0.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/character/char_1.png",
+   "route": "/art/character/char_1",
+   "sha256": "f7fe897f1905f7b2dcc5b24e8f1a10db15802b61cb4d9593ebdcbd39f1909e60",
+   "bytes": 2800,
+   "width": 112,
+   "height": 128,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/characters/char_1.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/character/char_2.png",
+   "route": "/art/character/char_2",
+   "sha256": "ac2da6dd627aff2868b8f9bca9b04e2a1ce75cf9f8ca8b8c8ae20f01aa42eb79",
+   "bytes": 3016,
+   "width": 112,
+   "height": 128,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/characters/char_2.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/character/char_3.png",
+   "route": "/art/character/char_3",
+   "sha256": "540044c1a84e0ca2f22dd22350ac45917c531153dc0e0f60491992f7941aebf7",
+   "bytes": 2679,
+   "width": 112,
+   "height": 128,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/characters/char_3.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/character/char_4.png",
+   "route": "/art/character/char_4",
+   "sha256": "14d35f41deed0a4efd5c7ee5fb7be2e9b551026ef2cbe71773dc3878e732d24f",
+   "bytes": 3306,
+   "width": 112,
+   "height": 128,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/characters/char_4.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/character/char_5.png",
+   "route": "/art/character/char_5",
+   "sha256": "524351b940c96d2a0162df80c74fca48bee8b89b92618fd42d3ecc63549649ea",
+   "bytes": 2848,
+   "width": 112,
+   "height": 128,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/characters/char_5.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/character/char_6.png",
+   "route": "/art/character/char_6",
+   "sha256": "c20691c0bac49d145a21321979d26681917a16e6bf9fbbeecef09130fb783b42",
+   "bytes": 24940,
+   "width": 144,
+   "height": 128,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/characters/char_6.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/pet/dog_0.png",
+   "route": "/art/pet/dog_0",
+   "sha256": "eb038f8132d95678d49440e4b349c4cdaae876440e6459396c230eaf58239b22",
+   "bytes": 2400,
+   "width": 128,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/pets/dog_0.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/pet/dog_1.png",
+   "route": "/art/pet/dog_1",
+   "sha256": "dc55dc1cfb0028655eaa65aa70b63ce9a538282d209b3753f3f02433fd17f654",
+   "bytes": 5516,
+   "width": 128,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/pets/dog_1.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/pet/cat_0.png",
+   "route": "/art/pet/cat_0",
+   "sha256": "b62424fc39ddb0acf632a324e59b0c7afc8c3bcee55274180754598e94fb30dc",
+   "bytes": 1581,
+   "width": 128,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/pets/cat_0.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/pet/cat_1.png",
+   "route": "/art/pet/cat_1",
+   "sha256": "756e9e8edd7b232297b0863d77cef5e07addeec63e772aae32e64b0b56e74831",
+   "bytes": 2131,
+   "width": 128,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/pets/cat_1.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/pet/bird_0.png",
+   "route": "/art/pet/bird_0",
+   "sha256": "46b9d9ffbd5356571e1debf03d15a269b48afdd4d56b604119978cf13c4bb6a3",
+   "bytes": 1598,
+   "width": 128,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/pets/bird_0.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/pet/bird_1.png",
+   "route": "/art/pet/bird_1",
+   "sha256": "d657429b26787537a1cf6e25af3e6b3c1603ab03dd447e763c1fa7c12674ec17",
+   "bytes": 1590,
+   "width": 128,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/pets/bird_1.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/effect/scuffle.png",
+   "route": "/art/effect/scuffle",
+   "sha256": "189864f6d2ea7800d5489becb27d38626b0bfa6cb67812a33325fa605d531b41",
+   "bytes": 655,
+   "width": 128,
+   "height": 32,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/effects/scuffle.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/effect/matrix-rain.png",
+   "route": "/art/effect/matrix-rain",
+   "sha256": "dec9861be09406dd8ab383405c5bfb931666ed34a0250239c74b4b58f086f60b",
+   "bytes": 714,
+   "width": 32,
+   "height": 128,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/effects/matrix-rain.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/effect/beam.png",
+   "route": "/art/effect/beam",
+   "sha256": "a331f4cccabd8155a3fb3708f70c05695d60dbfcb2318887c7eca67149b948fd",
+   "bytes": 1386,
+   "width": 32,
+   "height": 128,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/effects/beam.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/effect/phoenix.png",
+   "route": "/art/effect/phoenix",
+   "sha256": "d17426a097b08d03120ec7a5498cf25123e152f6ef81642064417ab3f0828ff0",
+   "bytes": 612,
+   "width": 144,
+   "height": 32,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/effects/phoenix.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/effect/implode.png",
+   "route": "/art/effect/implode",
+   "sha256": "1601880b631bf927868233b4bbd93cd02139c08b0998b1c36162ef2b10d58395",
+   "bytes": 465,
+   "width": 64,
+   "height": 16,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/effects/implode.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/effect/fold.png",
+   "route": "/art/effect/fold",
+   "sha256": "2016efbc158797a9d3e582b40fa5db7fab9a84c16d4f0fa185183f3fbc658893",
+   "bytes": 479,
+   "width": 128,
+   "height": 16,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/effects/fold.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/effect/smoke.png",
+   "route": "/art/effect/smoke",
+   "sha256": "52e5016699a6600c077fafe38d38aed91ac7c39414f9753d6ff483c8abeb521e",
+   "bytes": 1059,
+   "width": 120,
+   "height": 24,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/effects/smoke.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/vehicle/car-red.png",
+   "route": "/art/vehicle/car-red",
+   "sha256": "5ce2d42312e5c653265a52102b209099a8df2d1a5f2b67a0b2a080c427ac195f",
+   "bytes": 1348,
+   "width": 40,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/vehicles/car-red.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/vehicle/car-blue.png",
+   "route": "/art/vehicle/car-blue",
+   "sha256": "a5ec3f7fc309acc0c68a218b48f74535985c84a640c5bf1a8f39b45660c87bfe",
+   "bytes": 1367,
+   "width": 40,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/vehicles/car-blue.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/vehicle/car-yellow.png",
+   "route": "/art/vehicle/car-yellow",
+   "sha256": "724db2d8940933a1dd5b70e630eaa76ba625dbe281a7cbc67cfff3b4c8751f19",
+   "bytes": 1365,
+   "width": 40,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/vehicles/car-yellow.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/vehicle/car-green.png",
+   "route": "/art/vehicle/car-green",
+   "sha256": "1675a2b613b63c4718aed1424ac9d19d6c3d58c3e0b40f801322c36c3b332110",
+   "bytes": 1371,
+   "width": 40,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/vehicles/car-green.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/vehicle/car-orange.png",
+   "route": "/art/vehicle/car-orange",
+   "sha256": "433ae865f015f64700c4cfd71d2a5304c57ea9e4884b72592a2b531b644e6b7c",
+   "bytes": 1368,
+   "width": 40,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/vehicles/car-orange.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/vehicle/car-violet.png",
+   "route": "/art/vehicle/car-violet",
+   "sha256": "c49f5791a1d47f7da2dd4362a7003f803cde1e522a222307a3bb33feef904568",
+   "bytes": 1378,
+   "width": 40,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/vehicles/car-violet.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/vehicle/car-cyan.png",
+   "route": "/art/vehicle/car-cyan",
+   "sha256": "4df5db2ed55c163d3d89f64419ab8085b77414fd9f8b38f2644c34498a726c13",
+   "bytes": 1374,
+   "width": 40,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/vehicles/car-cyan.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/art/vehicle/car-pink.png",
+   "route": "/art/vehicle/car-pink",
+   "sha256": "a2d8b21853df9197db7804e0dca8557a559f63e8081bf69eebc33407a6256449",
+   "bytes": 1377,
+   "width": 40,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/vehicles/car-pink.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/tiled/png/src/collision.png",
+   "route": "/assets/tiled/png/src/collision.png",
+   "sha256": "2820e7f7da72861169238d52b2bf7fcbf45b0e0a78fcbc69e979f22b0252416a",
+   "bytes": 252,
+   "width": 16,
+   "height": 16,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/tiled/png/src/collision.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/tiled/png/src/sheets/decal-overworld.png",
+   "route": "/assets/tiled/png/src/sheets/decal-overworld.png",
+   "sha256": "2e8866f50a87a33dfa53ef033c8ba4f28730428b572c3977f581f7d1e7b993aa",
+   "bytes": 215471,
+   "width": 718,
+   "height": 646,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/tiled/png/src/sheets/decal-overworld.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/tiled/png/src/sheets/decal-roads.png",
+   "route": "/assets/tiled/png/src/sheets/decal-roads.png",
+   "sha256": "7e1c29c43c5ad6eb5e234926fcdde48d91ca756cb7e093f580f60db82f2a80a0",
+   "bytes": 5998,
+   "width": 358,
+   "height": 358,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/tiled/png/src/sheets/decal-roads.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/tiled/png/baked/floor-endesga.png",
+   "route": "/assets/tiled/png/baked/floor-endesga.png",
+   "sha256": "4d84f270fab7c97556feb7e797940f5e40a6f54e79b52c6bb17cc1e33862a739",
+   "bytes": 111495,
+   "width": 1168,
+   "height": 196,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/tiled/png/baked/floor-endesga.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/tiled/png/baked/floor-metro-endesga.png",
+   "route": "/assets/tiled/png/baked/floor-metro-endesga.png",
+   "sha256": "7991c7cc5fc103cb14645d807559578ed6fa841e53524a012d9c890cb9b1431b",
+   "bytes": 29858,
+   "width": 1168,
+   "height": 124,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/tiled/png/baked/floor-metro-endesga.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/tiled/png/baked/floor-metro-resurrect64.png",
+   "route": "/assets/tiled/png/baked/floor-metro-resurrect64.png",
+   "sha256": "5ab2611703bb08af8d16c7314964e81c409d812b8cbbc254f4becc29ab5c0e07",
+   "bytes": 31859,
+   "width": 1168,
+   "height": 124,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/tiled/png/baked/floor-metro-resurrect64.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/tiled/png/baked/floor-resurrect64.png",
+   "route": "/assets/tiled/png/baked/floor-resurrect64.png",
+   "sha256": "5327dddb9e1d3f612999df6166cc5aa16e141514da72b5774aa61644587e14e3",
+   "bytes": 117200,
+   "width": 1168,
+   "height": 196,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/tiled/png/baked/floor-resurrect64.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/tiled/png/src/scenery.png",
+   "route": "/assets/tiled/png/src/scenery.png",
+   "sha256": "c19a64257b10e5feb7bbe17e55c2db54e8370ac808b446fedb1700a0e2953c26",
+   "bytes": 7262,
+   "width": 216,
+   "height": 18,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/tiled/png/src/scenery.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/tiled/png/src/track.png",
+   "route": "/assets/tiled/png/src/track.png",
+   "sha256": "2e8c96133c9128557857ac4f6151f6cbdd6a0e35ab88ca85f054530c05a645bf",
+   "bytes": 2126,
+   "width": 648,
+   "height": 18,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/tiled/png/src/track.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/tiled/png/baked/wall-metro-endesga.png",
+   "route": "/assets/tiled/png/baked/wall-metro-endesga.png",
+   "sha256": "383ab777051ec64079a2232eb4e007e33018103d1c80b14807dd30347e13b76b",
+   "bytes": 135646,
+   "width": 1424,
+   "height": 1362,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/tiled/png/baked/wall-metro-endesga.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/tiled/png/baked/wall-metro-resurrect64.png",
+   "route": "/assets/tiled/png/baked/wall-metro-resurrect64.png",
+   "sha256": "b09c2c8ef095cdcc59d8397bd220314594385959ef3fc07f92e1850d25bc8f35",
+   "bytes": 143817,
+   "width": 1424,
+   "height": 1362,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/tiled/png/baked/wall-metro-resurrect64.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "served/tiled/png/baked/atlas-furniture.png",
+   "route": "/assets/tiled/png/baked/atlas-furniture.png",
+   "sha256": "051d74356201f73f00bde6ddbedb540f063ef4cc9f3a123e7dd81286aca8f834",
+   "bytes": 283834,
+   "width": 1024,
+   "height": 784,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ],
+   "source": "assets/tiled/png/baked/atlas-furniture.png",
+   "servedEqualsDisk": true
+  },
+  {
+   "file": "assets/effects/beam.png",
+   "source": "assets/effects/beam.png",
+   "sha256": "a331f4cccabd8155a3fb3708f70c05695d60dbfcb2318887c7eca67149b948fd",
+   "bytes": 1386,
+   "width": 32,
+   "height": 128,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/effects/fold.png",
+   "source": "assets/effects/fold.png",
+   "sha256": "2016efbc158797a9d3e582b40fa5db7fab9a84c16d4f0fa185183f3fbc658893",
+   "bytes": 479,
+   "width": 128,
+   "height": 16,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/effects/implode.png",
+   "source": "assets/effects/implode.png",
+   "sha256": "1601880b631bf927868233b4bbd93cd02139c08b0998b1c36162ef2b10d58395",
+   "bytes": 465,
+   "width": 64,
+   "height": 16,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/effects/matrix-rain.png",
+   "source": "assets/effects/matrix-rain.png",
+   "sha256": "dec9861be09406dd8ab383405c5bfb931666ed34a0250239c74b4b58f086f60b",
+   "bytes": 714,
+   "width": 32,
+   "height": 128,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/effects/phoenix.png",
+   "source": "assets/effects/phoenix.png",
+   "sha256": "d17426a097b08d03120ec7a5498cf25123e152f6ef81642064417ab3f0828ff0",
+   "bytes": 612,
+   "width": 144,
+   "height": 32,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/effects/scuffle.png",
+   "source": "assets/effects/scuffle.png",
+   "sha256": "189864f6d2ea7800d5489becb27d38626b0bfa6cb67812a33325fa605d531b41",
+   "bytes": 655,
+   "width": 128,
+   "height": 32,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/effects/smoke.png",
+   "source": "assets/effects/smoke.png",
+   "sha256": "52e5016699a6600c077fafe38d38aed91ac7c39414f9753d6ff483c8abeb521e",
+   "bytes": 1059,
+   "width": 120,
+   "height": 24,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/vehicles/car-blue.png",
+   "source": "assets/vehicles/car-blue.png",
+   "sha256": "a5ec3f7fc309acc0c68a218b48f74535985c84a640c5bf1a8f39b45660c87bfe",
+   "bytes": 1367,
+   "width": 40,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/vehicles/car-cyan.png",
+   "source": "assets/vehicles/car-cyan.png",
+   "sha256": "4df5db2ed55c163d3d89f64419ab8085b77414fd9f8b38f2644c34498a726c13",
+   "bytes": 1374,
+   "width": 40,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/vehicles/car-green.png",
+   "source": "assets/vehicles/car-green.png",
+   "sha256": "1675a2b613b63c4718aed1424ac9d19d6c3d58c3e0b40f801322c36c3b332110",
+   "bytes": 1371,
+   "width": 40,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/vehicles/car-orange.png",
+   "source": "assets/vehicles/car-orange.png",
+   "sha256": "433ae865f015f64700c4cfd71d2a5304c57ea9e4884b72592a2b531b644e6b7c",
+   "bytes": 1368,
+   "width": 40,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/vehicles/car-pink.png",
+   "source": "assets/vehicles/car-pink.png",
+   "sha256": "a2d8b21853df9197db7804e0dca8557a559f63e8081bf69eebc33407a6256449",
+   "bytes": 1377,
+   "width": 40,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/vehicles/car-red.png",
+   "source": "assets/vehicles/car-red.png",
+   "sha256": "5ce2d42312e5c653265a52102b209099a8df2d1a5f2b67a0b2a080c427ac195f",
+   "bytes": 1348,
+   "width": 40,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/vehicles/car-violet.png",
+   "source": "assets/vehicles/car-violet.png",
+   "sha256": "c49f5791a1d47f7da2dd4362a7003f803cde1e522a222307a3bb33feef904568",
+   "bytes": 1378,
+   "width": 40,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/vehicles/car-yellow.png",
+   "source": "assets/vehicles/car-yellow.png",
+   "sha256": "724db2d8940933a1dd5b70e630eaa76ba625dbe281a7cbc67cfff3b4c8751f19",
+   "bytes": 1365,
+   "width": 40,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/characters/char_0.png",
+   "source": "assets/characters/char_0.png",
+   "sha256": "261755f09da67239fe5b7e98d0f8edecc1285d3e9a327a6e4d405c350a0726a5",
+   "bytes": 2899,
+   "width": 112,
+   "height": 128,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/characters/char_1.png",
+   "source": "assets/characters/char_1.png",
+   "sha256": "f7fe897f1905f7b2dcc5b24e8f1a10db15802b61cb4d9593ebdcbd39f1909e60",
+   "bytes": 2800,
+   "width": 112,
+   "height": 128,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/characters/char_2.png",
+   "source": "assets/characters/char_2.png",
+   "sha256": "ac2da6dd627aff2868b8f9bca9b04e2a1ce75cf9f8ca8b8c8ae20f01aa42eb79",
+   "bytes": 3016,
+   "width": 112,
+   "height": 128,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/characters/char_3.png",
+   "source": "assets/characters/char_3.png",
+   "sha256": "540044c1a84e0ca2f22dd22350ac45917c531153dc0e0f60491992f7941aebf7",
+   "bytes": 2679,
+   "width": 112,
+   "height": 128,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/characters/char_4.png",
+   "source": "assets/characters/char_4.png",
+   "sha256": "14d35f41deed0a4efd5c7ee5fb7be2e9b551026ef2cbe71773dc3878e732d24f",
+   "bytes": 3306,
+   "width": 112,
+   "height": 128,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/characters/char_5.png",
+   "source": "assets/characters/char_5.png",
+   "sha256": "524351b940c96d2a0162df80c74fca48bee8b89b92618fd42d3ecc63549649ea",
+   "bytes": 2848,
+   "width": 112,
+   "height": 128,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/characters/char_6.png",
+   "source": "assets/characters/char_6.png",
+   "sha256": "c20691c0bac49d145a21321979d26681917a16e6bf9fbbeecef09130fb783b42",
+   "bytes": 24940,
+   "width": 144,
+   "height": 128,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/pets/bird_0.png",
+   "source": "assets/pets/bird_0.png",
+   "sha256": "46b9d9ffbd5356571e1debf03d15a269b48afdd4d56b604119978cf13c4bb6a3",
+   "bytes": 1598,
+   "width": 128,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/pets/bird_1.png",
+   "source": "assets/pets/bird_1.png",
+   "sha256": "d657429b26787537a1cf6e25af3e6b3c1603ab03dd447e763c1fa7c12674ec17",
+   "bytes": 1590,
+   "width": 128,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/pets/cat_0.png",
+   "source": "assets/pets/cat_0.png",
+   "sha256": "b62424fc39ddb0acf632a324e59b0c7afc8c3bcee55274180754598e94fb30dc",
+   "bytes": 1581,
+   "width": 128,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/pets/cat_1.png",
+   "source": "assets/pets/cat_1.png",
+   "sha256": "756e9e8edd7b232297b0863d77cef5e07addeec63e772aae32e64b0b56e74831",
+   "bytes": 2131,
+   "width": 128,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/pets/dog_0.png",
+   "source": "assets/pets/dog_0.png",
+   "sha256": "eb038f8132d95678d49440e4b349c4cdaae876440e6459396c230eaf58239b22",
+   "bytes": 2400,
+   "width": 128,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  },
+  {
+   "file": "assets/pets/dog_1.png",
+   "source": "assets/pets/dog_1.png",
+   "sha256": "dc55dc1cfb0028655eaa65aa70b63ce9a538282d209b3753f3f02433fd17f654",
+   "bytes": 5516,
+   "width": 128,
+   "height": 64,
+   "bitDepth": 8,
+   "colorType": 6,
+   "interlace": 0,
+   "ancillaryChunks": [],
+   "allChunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+   ]
+  }
+ ]
+}

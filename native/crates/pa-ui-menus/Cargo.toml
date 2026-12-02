@@ -1,0 +1,32 @@
+[package]
+name = "pa-ui-menus"
+description = "Top bar, Space panel, settings, help, invites, zone pets editor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pa-kit.workspace = true
+pa-scene.workspace = true
+pa-net.workspace = true
+pa-admin.workspace = true
+pa-shared.workspace = true
+pa-wire.workspace = true
+# Align / Span types for the checkbox row (pa-kit re-exports only RichText).
+pa-text.workspace = true
+egui.workspace = true
+# The two-factor QR is drawn from the otpauth:// URI as modules, never from server markup.
+qrcode.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+egui_kittest.workspace = true
+# The pictures cut the front frame of the bundled character sheets for the skin tiles.
+image.workspace = true
+# The headless live test joins an isolated server through the real network core.
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time", "net", "io-util"] }

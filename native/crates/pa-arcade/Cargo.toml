@@ -1,0 +1,37 @@
+[package]
+name = "pa-arcade"
+description = "Host side of the arcade and in-world web pages; spawns pixel-webhost"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+# No Cargo dependency on pa-webhost, ever (A2): the IPC types are duplicated in src/ipc.rs and
+# pinned by native/crates/pa-webhost/ipc-fixtures/*.json.
+[dependencies]
+pa-kit.workspace = true
+pa-net.workspace = true
+pa-wire.workspace = true
+pa-shared.workspace = true
+egui.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+interprocess.workspace = true
+base64.workspace = true
+getrandom.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+egui_kittest.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time", "net", "io-util"] }
+sha1.workspace = true
+
+[[bin]]
+name = "pa-arcade-fake-webhost"
+path = "src/bin/fake_webhost.rs"
+test = false

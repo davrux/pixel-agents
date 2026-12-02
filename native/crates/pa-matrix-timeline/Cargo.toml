@@ -1,0 +1,32 @@
+[package]
+name = "pa-matrix-timeline"
+description = "Timeline and composer views: rows, rich HTML, markdown, mentions, emoji"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pa-matrix-model.workspace = true
+pa-matrix-session.workspace = true
+pa-kit.workspace = true
+pa-text.workspace = true
+pa-media.workspace = true
+egui.workspace = true
+# Owner adds: html5ever.
+html5ever.workspace = true
+# The html5ever project's own (unsupported, test-grade) tree builder; same release train as html5ever.
+markup5ever_rcdom = "0.40.1"
+serde_json.workspace = true
+unicode-normalization = "0.1.26"
+url.workspace = true
+fancy-regex = "0.20.2"
+jiff.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+egui_kittest.workspace = true

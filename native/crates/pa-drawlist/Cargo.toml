@@ -1,0 +1,28 @@
+[package]
+name = "pa-drawlist"
+description = "SceneView + ArtStore + clocks into pa-render display lists"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pa-shared.workspace = true
+pa-motion.workspace = true
+pa-scene.workspace = true
+pa-assets.workspace = true
+pa-render.workspace = true
+pa-text.workspace = true
+# RgbaImage (what the atlas packs) and the television frame helpers.
+pa-media.workspace = true
+# TvScreenSync, the television source seam of the pictures pa-assets keeps.
+pa-wire.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+flate2.workspace = true

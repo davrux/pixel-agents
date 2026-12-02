@@ -1,0 +1,27 @@
+[package]
+name = "pa-admin"
+description = "Admin overlay for global admins, plus the zone widgets the Space panel embeds"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pa-kit.workspace = true
+# `SpanStyle` for the bold and monospace runs of a line (the kit exports `RichText` only).
+pa-text.workspace = true
+pa-net.workspace = true
+# `js::trim` (the ECMAScript whitespace set) and `utf16_len` for the quotes lint.
+pa-shared.workspace = true
+egui.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+egui_kittest.workspace = true
+# The live flow test (opt-in through PA_ADMIN_LIVE_URL) drives pa-net's real HTTP client.
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }

@@ -1,0 +1,2143 @@
+{
+ "source": "desktop/src/mumble/accelerator.ts",
+ "cases": [
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": " ",
+   "output": ""
+  },
+  {
+   "input": "Ctrl+Shift+M",
+   "output": "Ctrl+Shift+M"
+  },
+  {
+   "input": "Shift+Ctrl+M",
+   "output": "Ctrl+Shift+M"
+  },
+  {
+   "input": "Super+Alt+Shift+Ctrl+Z",
+   "output": "Ctrl+Alt+Shift+Super+Z"
+  },
+  {
+   "input": "Ctrl+Ctrl+M",
+   "output": ""
+  },
+  {
+   "input": "Ctrl+m",
+   "output": ""
+  },
+  {
+   "input": "ctrl+M",
+   "output": ""
+  },
+  {
+   "input": "Ctrl+Shift",
+   "output": ""
+  },
+  {
+   "input": "Shift+M",
+   "output": ""
+  },
+  {
+   "input": "M",
+   "output": ""
+  },
+  {
+   "input": "F1",
+   "output": "F1"
+  },
+  {
+   "input": "F24",
+   "output": "F24"
+  },
+  {
+   "input": "F25",
+   "output": ""
+  },
+  {
+   "input": "F0",
+   "output": ""
+  },
+  {
+   "input": "Shift+F5",
+   "output": "Shift+F5"
+  },
+  {
+   "input": "Ctrl+F13",
+   "output": "Ctrl+F13"
+  },
+  {
+   "input": "Space",
+   "output": ""
+  },
+  {
+   "input": "Ctrl+Space",
+   "output": "Ctrl+Space"
+  },
+  {
+   "input": "Alt+PageUp",
+   "output": "Alt+PageUp"
+  },
+  {
+   "input": "Ctrl+Insert",
+   "output": "Ctrl+Insert"
+  },
+  {
+   "input": "Ctrl+Delete",
+   "output": "Ctrl+Delete"
+  },
+  {
+   "input": "Shift+Up",
+   "output": ""
+  },
+  {
+   "input": "Ctrl+Up",
+   "output": "Ctrl+Up"
+  },
+  {
+   "input": "Ctrl+Left",
+   "output": "Ctrl+Left"
+  },
+  {
+   "input": "Ctrl+Home",
+   "output": "Ctrl+Home"
+  },
+  {
+   "input": "Ctrl+End",
+   "output": "Ctrl+End"
+  },
+  {
+   "input": "Ctrl+PageDown",
+   "output": "Ctrl+PageDown"
+  },
+  {
+   "input": "Ctrl+Down",
+   "output": "Ctrl+Down"
+  },
+  {
+   "input": "Ctrl+Right",
+   "output": "Ctrl+Right"
+  },
+  {
+   "input": "Ctrl+Enter",
+   "output": ""
+  },
+  {
+   "input": "Ctrl+Tab",
+   "output": ""
+  },
+  {
+   "input": "Ctrl+1",
+   "output": "Ctrl+1"
+  },
+  {
+   "input": "Ctrl+0",
+   "output": "Ctrl+0"
+  },
+  {
+   "input": "Ctrl+9",
+   "output": "Ctrl+9"
+  },
+  {
+   "input": "Ctrl+Shift+5",
+   "output": "Ctrl+Shift+5"
+  },
+  {
+   "input": "Alt+A",
+   "output": "Alt+A"
+  },
+  {
+   "input": "Super+A",
+   "output": "Super+A"
+  },
+  {
+   "input": "Ctrl++",
+   "output": ""
+  },
+  {
+   "input": "Ctrl+",
+   "output": ""
+  },
+  {
+   "input": "+M",
+   "output": ""
+  },
+  {
+   "input": "Ctrl+Alt+",
+   "output": ""
+  },
+  {
+   "input": "Ctrl+Shift+Alt+Super+M",
+   "output": "Ctrl+Alt+Shift+Super+M"
+  },
+  {
+   "input": "  Ctrl+M  ",
+   "output": "Ctrl+M"
+  },
+  {
+   "input": "\tCtrl+M\n",
+   "output": "Ctrl+M"
+  },
+  {
+   "input": "Ctrl +M",
+   "output": ""
+  },
+  {
+   "input": "Ctrl+ M",
+   "output": ""
+  },
+  {
+   "input": "CommandOrControl+M",
+   "output": ""
+  },
+  {
+   "input": "Cmd+M",
+   "output": ""
+  },
+  {
+   "input": "Control+M",
+   "output": ""
+  },
+  {
+   "input": "Option+M",
+   "output": ""
+  },
+  {
+   "input": "Meta+M",
+   "output": ""
+  },
+  {
+   "input": "Win+M",
+   "output": ""
+  },
+  {
+   "input": "Ctrl+Shift+Alt+Super+Ctrl+M",
+   "output": ""
+  },
+  {
+   "input": "Ctrl+MM",
+   "output": ""
+  },
+  {
+   "input": "Ctrl+F1",
+   "output": "Ctrl+F1"
+  },
+  {
+   "input": "Ctrl+F10",
+   "output": "Ctrl+F10"
+  },
+  {
+   "input": "Ctrl+F19",
+   "output": "Ctrl+F19"
+  },
+  {
+   "input": "Ctrl+F20",
+   "output": "Ctrl+F20"
+  },
+  {
+   "input": "Ctrl+F24",
+   "output": "Ctrl+F24"
+  },
+  {
+   "input": "Ctrl+F29",
+   "output": ""
+  },
+  {
+   "input": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "output": ""
+  },
+  {
+   "input": "Ctrl+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "output": ""
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Super+PageDown",
+   "output": "Ctrl+Alt+Shift+Super+PageDown"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Super+PageDown+",
+   "output": ""
+  },
+  {
+   "input": "A",
+   "output": ""
+  },
+  {
+   "input": "Z",
+   "output": ""
+  },
+  {
+   "input": "0",
+   "output": ""
+  },
+  {
+   "input": "9",
+   "output": ""
+  },
+  {
+   "input": "F12",
+   "output": "F12"
+  },
+  {
+   "input": "Up",
+   "output": ""
+  },
+  {
+   "input": "Down",
+   "output": ""
+  },
+  {
+   "input": "Left",
+   "output": ""
+  },
+  {
+   "input": "Right",
+   "output": ""
+  },
+  {
+   "input": "Home",
+   "output": ""
+  },
+  {
+   "input": "End",
+   "output": ""
+  },
+  {
+   "input": "PageUp",
+   "output": ""
+  },
+  {
+   "input": "PageDown",
+   "output": ""
+  },
+  {
+   "input": "Insert",
+   "output": ""
+  },
+  {
+   "input": "Delete",
+   "output": ""
+  },
+  {
+   "input": "Ctrl+A",
+   "output": "Ctrl+A"
+  },
+  {
+   "input": "Ctrl+Z",
+   "output": "Ctrl+Z"
+  },
+  {
+   "input": "Ctrl+F12",
+   "output": "Ctrl+F12"
+  },
+  {
+   "input": "Ctrl+PageUp",
+   "output": "Ctrl+PageUp"
+  },
+  {
+   "input": "Alt+Z",
+   "output": "Alt+Z"
+  },
+  {
+   "input": "Alt+0",
+   "output": "Alt+0"
+  },
+  {
+   "input": "Alt+9",
+   "output": "Alt+9"
+  },
+  {
+   "input": "Alt+F1",
+   "output": "Alt+F1"
+  },
+  {
+   "input": "Alt+F12",
+   "output": "Alt+F12"
+  },
+  {
+   "input": "Alt+F24",
+   "output": "Alt+F24"
+  },
+  {
+   "input": "Alt+Space",
+   "output": "Alt+Space"
+  },
+  {
+   "input": "Alt+Up",
+   "output": "Alt+Up"
+  },
+  {
+   "input": "Alt+Down",
+   "output": "Alt+Down"
+  },
+  {
+   "input": "Alt+Left",
+   "output": "Alt+Left"
+  },
+  {
+   "input": "Alt+Right",
+   "output": "Alt+Right"
+  },
+  {
+   "input": "Alt+Home",
+   "output": "Alt+Home"
+  },
+  {
+   "input": "Alt+End",
+   "output": "Alt+End"
+  },
+  {
+   "input": "Alt+PageDown",
+   "output": "Alt+PageDown"
+  },
+  {
+   "input": "Alt+Insert",
+   "output": "Alt+Insert"
+  },
+  {
+   "input": "Alt+Delete",
+   "output": "Alt+Delete"
+  },
+  {
+   "input": "Ctrl+Alt+A",
+   "output": "Ctrl+Alt+A"
+  },
+  {
+   "input": "Alt+Ctrl+A",
+   "output": "Ctrl+Alt+A"
+  },
+  {
+   "input": "Ctrl+Alt+Z",
+   "output": "Ctrl+Alt+Z"
+  },
+  {
+   "input": "Alt+Ctrl+Z",
+   "output": "Ctrl+Alt+Z"
+  },
+  {
+   "input": "Ctrl+Alt+0",
+   "output": "Ctrl+Alt+0"
+  },
+  {
+   "input": "Alt+Ctrl+0",
+   "output": "Ctrl+Alt+0"
+  },
+  {
+   "input": "Ctrl+Alt+9",
+   "output": "Ctrl+Alt+9"
+  },
+  {
+   "input": "Alt+Ctrl+9",
+   "output": "Ctrl+Alt+9"
+  },
+  {
+   "input": "Ctrl+Alt+F1",
+   "output": "Ctrl+Alt+F1"
+  },
+  {
+   "input": "Alt+Ctrl+F1",
+   "output": "Ctrl+Alt+F1"
+  },
+  {
+   "input": "Ctrl+Alt+F12",
+   "output": "Ctrl+Alt+F12"
+  },
+  {
+   "input": "Alt+Ctrl+F12",
+   "output": "Ctrl+Alt+F12"
+  },
+  {
+   "input": "Ctrl+Alt+F24",
+   "output": "Ctrl+Alt+F24"
+  },
+  {
+   "input": "Alt+Ctrl+F24",
+   "output": "Ctrl+Alt+F24"
+  },
+  {
+   "input": "Ctrl+Alt+Space",
+   "output": "Ctrl+Alt+Space"
+  },
+  {
+   "input": "Alt+Ctrl+Space",
+   "output": "Ctrl+Alt+Space"
+  },
+  {
+   "input": "Ctrl+Alt+Up",
+   "output": "Ctrl+Alt+Up"
+  },
+  {
+   "input": "Alt+Ctrl+Up",
+   "output": "Ctrl+Alt+Up"
+  },
+  {
+   "input": "Ctrl+Alt+Down",
+   "output": "Ctrl+Alt+Down"
+  },
+  {
+   "input": "Alt+Ctrl+Down",
+   "output": "Ctrl+Alt+Down"
+  },
+  {
+   "input": "Ctrl+Alt+Left",
+   "output": "Ctrl+Alt+Left"
+  },
+  {
+   "input": "Alt+Ctrl+Left",
+   "output": "Ctrl+Alt+Left"
+  },
+  {
+   "input": "Ctrl+Alt+Right",
+   "output": "Ctrl+Alt+Right"
+  },
+  {
+   "input": "Alt+Ctrl+Right",
+   "output": "Ctrl+Alt+Right"
+  },
+  {
+   "input": "Ctrl+Alt+Home",
+   "output": "Ctrl+Alt+Home"
+  },
+  {
+   "input": "Alt+Ctrl+Home",
+   "output": "Ctrl+Alt+Home"
+  },
+  {
+   "input": "Ctrl+Alt+End",
+   "output": "Ctrl+Alt+End"
+  },
+  {
+   "input": "Alt+Ctrl+End",
+   "output": "Ctrl+Alt+End"
+  },
+  {
+   "input": "Ctrl+Alt+PageUp",
+   "output": "Ctrl+Alt+PageUp"
+  },
+  {
+   "input": "Alt+Ctrl+PageUp",
+   "output": "Ctrl+Alt+PageUp"
+  },
+  {
+   "input": "Ctrl+Alt+PageDown",
+   "output": "Ctrl+Alt+PageDown"
+  },
+  {
+   "input": "Alt+Ctrl+PageDown",
+   "output": "Ctrl+Alt+PageDown"
+  },
+  {
+   "input": "Ctrl+Alt+Insert",
+   "output": "Ctrl+Alt+Insert"
+  },
+  {
+   "input": "Alt+Ctrl+Insert",
+   "output": "Ctrl+Alt+Insert"
+  },
+  {
+   "input": "Ctrl+Alt+Delete",
+   "output": "Ctrl+Alt+Delete"
+  },
+  {
+   "input": "Alt+Ctrl+Delete",
+   "output": "Ctrl+Alt+Delete"
+  },
+  {
+   "input": "Shift+A",
+   "output": ""
+  },
+  {
+   "input": "Shift+Z",
+   "output": ""
+  },
+  {
+   "input": "Shift+0",
+   "output": ""
+  },
+  {
+   "input": "Shift+9",
+   "output": ""
+  },
+  {
+   "input": "Shift+F1",
+   "output": "Shift+F1"
+  },
+  {
+   "input": "Shift+F12",
+   "output": "Shift+F12"
+  },
+  {
+   "input": "Shift+F24",
+   "output": "Shift+F24"
+  },
+  {
+   "input": "Shift+Space",
+   "output": ""
+  },
+  {
+   "input": "Shift+Down",
+   "output": ""
+  },
+  {
+   "input": "Shift+Left",
+   "output": ""
+  },
+  {
+   "input": "Shift+Right",
+   "output": ""
+  },
+  {
+   "input": "Shift+Home",
+   "output": ""
+  },
+  {
+   "input": "Shift+End",
+   "output": ""
+  },
+  {
+   "input": "Shift+PageUp",
+   "output": ""
+  },
+  {
+   "input": "Shift+PageDown",
+   "output": ""
+  },
+  {
+   "input": "Shift+Insert",
+   "output": ""
+  },
+  {
+   "input": "Shift+Delete",
+   "output": ""
+  },
+  {
+   "input": "Ctrl+Shift+A",
+   "output": "Ctrl+Shift+A"
+  },
+  {
+   "input": "Shift+Ctrl+A",
+   "output": "Ctrl+Shift+A"
+  },
+  {
+   "input": "Ctrl+Shift+Z",
+   "output": "Ctrl+Shift+Z"
+  },
+  {
+   "input": "Shift+Ctrl+Z",
+   "output": "Ctrl+Shift+Z"
+  },
+  {
+   "input": "Ctrl+Shift+0",
+   "output": "Ctrl+Shift+0"
+  },
+  {
+   "input": "Shift+Ctrl+0",
+   "output": "Ctrl+Shift+0"
+  },
+  {
+   "input": "Ctrl+Shift+9",
+   "output": "Ctrl+Shift+9"
+  },
+  {
+   "input": "Shift+Ctrl+9",
+   "output": "Ctrl+Shift+9"
+  },
+  {
+   "input": "Ctrl+Shift+F1",
+   "output": "Ctrl+Shift+F1"
+  },
+  {
+   "input": "Shift+Ctrl+F1",
+   "output": "Ctrl+Shift+F1"
+  },
+  {
+   "input": "Ctrl+Shift+F12",
+   "output": "Ctrl+Shift+F12"
+  },
+  {
+   "input": "Shift+Ctrl+F12",
+   "output": "Ctrl+Shift+F12"
+  },
+  {
+   "input": "Ctrl+Shift+F24",
+   "output": "Ctrl+Shift+F24"
+  },
+  {
+   "input": "Shift+Ctrl+F24",
+   "output": "Ctrl+Shift+F24"
+  },
+  {
+   "input": "Ctrl+Shift+Space",
+   "output": "Ctrl+Shift+Space"
+  },
+  {
+   "input": "Shift+Ctrl+Space",
+   "output": "Ctrl+Shift+Space"
+  },
+  {
+   "input": "Ctrl+Shift+Up",
+   "output": "Ctrl+Shift+Up"
+  },
+  {
+   "input": "Shift+Ctrl+Up",
+   "output": "Ctrl+Shift+Up"
+  },
+  {
+   "input": "Ctrl+Shift+Down",
+   "output": "Ctrl+Shift+Down"
+  },
+  {
+   "input": "Shift+Ctrl+Down",
+   "output": "Ctrl+Shift+Down"
+  },
+  {
+   "input": "Ctrl+Shift+Left",
+   "output": "Ctrl+Shift+Left"
+  },
+  {
+   "input": "Shift+Ctrl+Left",
+   "output": "Ctrl+Shift+Left"
+  },
+  {
+   "input": "Ctrl+Shift+Right",
+   "output": "Ctrl+Shift+Right"
+  },
+  {
+   "input": "Shift+Ctrl+Right",
+   "output": "Ctrl+Shift+Right"
+  },
+  {
+   "input": "Ctrl+Shift+Home",
+   "output": "Ctrl+Shift+Home"
+  },
+  {
+   "input": "Shift+Ctrl+Home",
+   "output": "Ctrl+Shift+Home"
+  },
+  {
+   "input": "Ctrl+Shift+End",
+   "output": "Ctrl+Shift+End"
+  },
+  {
+   "input": "Shift+Ctrl+End",
+   "output": "Ctrl+Shift+End"
+  },
+  {
+   "input": "Ctrl+Shift+PageUp",
+   "output": "Ctrl+Shift+PageUp"
+  },
+  {
+   "input": "Shift+Ctrl+PageUp",
+   "output": "Ctrl+Shift+PageUp"
+  },
+  {
+   "input": "Ctrl+Shift+PageDown",
+   "output": "Ctrl+Shift+PageDown"
+  },
+  {
+   "input": "Shift+Ctrl+PageDown",
+   "output": "Ctrl+Shift+PageDown"
+  },
+  {
+   "input": "Ctrl+Shift+Insert",
+   "output": "Ctrl+Shift+Insert"
+  },
+  {
+   "input": "Shift+Ctrl+Insert",
+   "output": "Ctrl+Shift+Insert"
+  },
+  {
+   "input": "Ctrl+Shift+Delete",
+   "output": "Ctrl+Shift+Delete"
+  },
+  {
+   "input": "Shift+Ctrl+Delete",
+   "output": "Ctrl+Shift+Delete"
+  },
+  {
+   "input": "Alt+Shift+A",
+   "output": "Alt+Shift+A"
+  },
+  {
+   "input": "Shift+Alt+A",
+   "output": "Alt+Shift+A"
+  },
+  {
+   "input": "Alt+Shift+Z",
+   "output": "Alt+Shift+Z"
+  },
+  {
+   "input": "Shift+Alt+Z",
+   "output": "Alt+Shift+Z"
+  },
+  {
+   "input": "Alt+Shift+0",
+   "output": "Alt+Shift+0"
+  },
+  {
+   "input": "Shift+Alt+0",
+   "output": "Alt+Shift+0"
+  },
+  {
+   "input": "Alt+Shift+9",
+   "output": "Alt+Shift+9"
+  },
+  {
+   "input": "Shift+Alt+9",
+   "output": "Alt+Shift+9"
+  },
+  {
+   "input": "Alt+Shift+F1",
+   "output": "Alt+Shift+F1"
+  },
+  {
+   "input": "Shift+Alt+F1",
+   "output": "Alt+Shift+F1"
+  },
+  {
+   "input": "Alt+Shift+F12",
+   "output": "Alt+Shift+F12"
+  },
+  {
+   "input": "Shift+Alt+F12",
+   "output": "Alt+Shift+F12"
+  },
+  {
+   "input": "Alt+Shift+F24",
+   "output": "Alt+Shift+F24"
+  },
+  {
+   "input": "Shift+Alt+F24",
+   "output": "Alt+Shift+F24"
+  },
+  {
+   "input": "Alt+Shift+Space",
+   "output": "Alt+Shift+Space"
+  },
+  {
+   "input": "Shift+Alt+Space",
+   "output": "Alt+Shift+Space"
+  },
+  {
+   "input": "Alt+Shift+Up",
+   "output": "Alt+Shift+Up"
+  },
+  {
+   "input": "Shift+Alt+Up",
+   "output": "Alt+Shift+Up"
+  },
+  {
+   "input": "Alt+Shift+Down",
+   "output": "Alt+Shift+Down"
+  },
+  {
+   "input": "Shift+Alt+Down",
+   "output": "Alt+Shift+Down"
+  },
+  {
+   "input": "Alt+Shift+Left",
+   "output": "Alt+Shift+Left"
+  },
+  {
+   "input": "Shift+Alt+Left",
+   "output": "Alt+Shift+Left"
+  },
+  {
+   "input": "Alt+Shift+Right",
+   "output": "Alt+Shift+Right"
+  },
+  {
+   "input": "Shift+Alt+Right",
+   "output": "Alt+Shift+Right"
+  },
+  {
+   "input": "Alt+Shift+Home",
+   "output": "Alt+Shift+Home"
+  },
+  {
+   "input": "Shift+Alt+Home",
+   "output": "Alt+Shift+Home"
+  },
+  {
+   "input": "Alt+Shift+End",
+   "output": "Alt+Shift+End"
+  },
+  {
+   "input": "Shift+Alt+End",
+   "output": "Alt+Shift+End"
+  },
+  {
+   "input": "Alt+Shift+PageUp",
+   "output": "Alt+Shift+PageUp"
+  },
+  {
+   "input": "Shift+Alt+PageUp",
+   "output": "Alt+Shift+PageUp"
+  },
+  {
+   "input": "Alt+Shift+PageDown",
+   "output": "Alt+Shift+PageDown"
+  },
+  {
+   "input": "Shift+Alt+PageDown",
+   "output": "Alt+Shift+PageDown"
+  },
+  {
+   "input": "Alt+Shift+Insert",
+   "output": "Alt+Shift+Insert"
+  },
+  {
+   "input": "Shift+Alt+Insert",
+   "output": "Alt+Shift+Insert"
+  },
+  {
+   "input": "Alt+Shift+Delete",
+   "output": "Alt+Shift+Delete"
+  },
+  {
+   "input": "Shift+Alt+Delete",
+   "output": "Alt+Shift+Delete"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+A",
+   "output": "Ctrl+Alt+Shift+A"
+  },
+  {
+   "input": "Shift+Alt+Ctrl+A",
+   "output": "Ctrl+Alt+Shift+A"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Z",
+   "output": "Ctrl+Alt+Shift+Z"
+  },
+  {
+   "input": "Shift+Alt+Ctrl+Z",
+   "output": "Ctrl+Alt+Shift+Z"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+0",
+   "output": "Ctrl+Alt+Shift+0"
+  },
+  {
+   "input": "Shift+Alt+Ctrl+0",
+   "output": "Ctrl+Alt+Shift+0"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+9",
+   "output": "Ctrl+Alt+Shift+9"
+  },
+  {
+   "input": "Shift+Alt+Ctrl+9",
+   "output": "Ctrl+Alt+Shift+9"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+F1",
+   "output": "Ctrl+Alt+Shift+F1"
+  },
+  {
+   "input": "Shift+Alt+Ctrl+F1",
+   "output": "Ctrl+Alt+Shift+F1"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+F12",
+   "output": "Ctrl+Alt+Shift+F12"
+  },
+  {
+   "input": "Shift+Alt+Ctrl+F12",
+   "output": "Ctrl+Alt+Shift+F12"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+F24",
+   "output": "Ctrl+Alt+Shift+F24"
+  },
+  {
+   "input": "Shift+Alt+Ctrl+F24",
+   "output": "Ctrl+Alt+Shift+F24"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Space",
+   "output": "Ctrl+Alt+Shift+Space"
+  },
+  {
+   "input": "Shift+Alt+Ctrl+Space",
+   "output": "Ctrl+Alt+Shift+Space"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Up",
+   "output": "Ctrl+Alt+Shift+Up"
+  },
+  {
+   "input": "Shift+Alt+Ctrl+Up",
+   "output": "Ctrl+Alt+Shift+Up"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Down",
+   "output": "Ctrl+Alt+Shift+Down"
+  },
+  {
+   "input": "Shift+Alt+Ctrl+Down",
+   "output": "Ctrl+Alt+Shift+Down"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Left",
+   "output": "Ctrl+Alt+Shift+Left"
+  },
+  {
+   "input": "Shift+Alt+Ctrl+Left",
+   "output": "Ctrl+Alt+Shift+Left"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Right",
+   "output": "Ctrl+Alt+Shift+Right"
+  },
+  {
+   "input": "Shift+Alt+Ctrl+Right",
+   "output": "Ctrl+Alt+Shift+Right"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Home",
+   "output": "Ctrl+Alt+Shift+Home"
+  },
+  {
+   "input": "Shift+Alt+Ctrl+Home",
+   "output": "Ctrl+Alt+Shift+Home"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+End",
+   "output": "Ctrl+Alt+Shift+End"
+  },
+  {
+   "input": "Shift+Alt+Ctrl+End",
+   "output": "Ctrl+Alt+Shift+End"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+PageUp",
+   "output": "Ctrl+Alt+Shift+PageUp"
+  },
+  {
+   "input": "Shift+Alt+Ctrl+PageUp",
+   "output": "Ctrl+Alt+Shift+PageUp"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+PageDown",
+   "output": "Ctrl+Alt+Shift+PageDown"
+  },
+  {
+   "input": "Shift+Alt+Ctrl+PageDown",
+   "output": "Ctrl+Alt+Shift+PageDown"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Insert",
+   "output": "Ctrl+Alt+Shift+Insert"
+  },
+  {
+   "input": "Shift+Alt+Ctrl+Insert",
+   "output": "Ctrl+Alt+Shift+Insert"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Delete",
+   "output": "Ctrl+Alt+Shift+Delete"
+  },
+  {
+   "input": "Shift+Alt+Ctrl+Delete",
+   "output": "Ctrl+Alt+Shift+Delete"
+  },
+  {
+   "input": "Super+Z",
+   "output": "Super+Z"
+  },
+  {
+   "input": "Super+0",
+   "output": "Super+0"
+  },
+  {
+   "input": "Super+9",
+   "output": "Super+9"
+  },
+  {
+   "input": "Super+F1",
+   "output": "Super+F1"
+  },
+  {
+   "input": "Super+F12",
+   "output": "Super+F12"
+  },
+  {
+   "input": "Super+F24",
+   "output": "Super+F24"
+  },
+  {
+   "input": "Super+Space",
+   "output": "Super+Space"
+  },
+  {
+   "input": "Super+Up",
+   "output": "Super+Up"
+  },
+  {
+   "input": "Super+Down",
+   "output": "Super+Down"
+  },
+  {
+   "input": "Super+Left",
+   "output": "Super+Left"
+  },
+  {
+   "input": "Super+Right",
+   "output": "Super+Right"
+  },
+  {
+   "input": "Super+Home",
+   "output": "Super+Home"
+  },
+  {
+   "input": "Super+End",
+   "output": "Super+End"
+  },
+  {
+   "input": "Super+PageUp",
+   "output": "Super+PageUp"
+  },
+  {
+   "input": "Super+PageDown",
+   "output": "Super+PageDown"
+  },
+  {
+   "input": "Super+Insert",
+   "output": "Super+Insert"
+  },
+  {
+   "input": "Super+Delete",
+   "output": "Super+Delete"
+  },
+  {
+   "input": "Ctrl+Super+A",
+   "output": "Ctrl+Super+A"
+  },
+  {
+   "input": "Super+Ctrl+A",
+   "output": "Ctrl+Super+A"
+  },
+  {
+   "input": "Ctrl+Super+Z",
+   "output": "Ctrl+Super+Z"
+  },
+  {
+   "input": "Super+Ctrl+Z",
+   "output": "Ctrl+Super+Z"
+  },
+  {
+   "input": "Ctrl+Super+0",
+   "output": "Ctrl+Super+0"
+  },
+  {
+   "input": "Super+Ctrl+0",
+   "output": "Ctrl+Super+0"
+  },
+  {
+   "input": "Ctrl+Super+9",
+   "output": "Ctrl+Super+9"
+  },
+  {
+   "input": "Super+Ctrl+9",
+   "output": "Ctrl+Super+9"
+  },
+  {
+   "input": "Ctrl+Super+F1",
+   "output": "Ctrl+Super+F1"
+  },
+  {
+   "input": "Super+Ctrl+F1",
+   "output": "Ctrl+Super+F1"
+  },
+  {
+   "input": "Ctrl+Super+F12",
+   "output": "Ctrl+Super+F12"
+  },
+  {
+   "input": "Super+Ctrl+F12",
+   "output": "Ctrl+Super+F12"
+  },
+  {
+   "input": "Ctrl+Super+F24",
+   "output": "Ctrl+Super+F24"
+  },
+  {
+   "input": "Super+Ctrl+F24",
+   "output": "Ctrl+Super+F24"
+  },
+  {
+   "input": "Ctrl+Super+Space",
+   "output": "Ctrl+Super+Space"
+  },
+  {
+   "input": "Super+Ctrl+Space",
+   "output": "Ctrl+Super+Space"
+  },
+  {
+   "input": "Ctrl+Super+Up",
+   "output": "Ctrl+Super+Up"
+  },
+  {
+   "input": "Super+Ctrl+Up",
+   "output": "Ctrl+Super+Up"
+  },
+  {
+   "input": "Ctrl+Super+Down",
+   "output": "Ctrl+Super+Down"
+  },
+  {
+   "input": "Super+Ctrl+Down",
+   "output": "Ctrl+Super+Down"
+  },
+  {
+   "input": "Ctrl+Super+Left",
+   "output": "Ctrl+Super+Left"
+  },
+  {
+   "input": "Super+Ctrl+Left",
+   "output": "Ctrl+Super+Left"
+  },
+  {
+   "input": "Ctrl+Super+Right",
+   "output": "Ctrl+Super+Right"
+  },
+  {
+   "input": "Super+Ctrl+Right",
+   "output": "Ctrl+Super+Right"
+  },
+  {
+   "input": "Ctrl+Super+Home",
+   "output": "Ctrl+Super+Home"
+  },
+  {
+   "input": "Super+Ctrl+Home",
+   "output": "Ctrl+Super+Home"
+  },
+  {
+   "input": "Ctrl+Super+End",
+   "output": "Ctrl+Super+End"
+  },
+  {
+   "input": "Super+Ctrl+End",
+   "output": "Ctrl+Super+End"
+  },
+  {
+   "input": "Ctrl+Super+PageUp",
+   "output": "Ctrl+Super+PageUp"
+  },
+  {
+   "input": "Super+Ctrl+PageUp",
+   "output": "Ctrl+Super+PageUp"
+  },
+  {
+   "input": "Ctrl+Super+PageDown",
+   "output": "Ctrl+Super+PageDown"
+  },
+  {
+   "input": "Super+Ctrl+PageDown",
+   "output": "Ctrl+Super+PageDown"
+  },
+  {
+   "input": "Ctrl+Super+Insert",
+   "output": "Ctrl+Super+Insert"
+  },
+  {
+   "input": "Super+Ctrl+Insert",
+   "output": "Ctrl+Super+Insert"
+  },
+  {
+   "input": "Ctrl+Super+Delete",
+   "output": "Ctrl+Super+Delete"
+  },
+  {
+   "input": "Super+Ctrl+Delete",
+   "output": "Ctrl+Super+Delete"
+  },
+  {
+   "input": "Alt+Super+A",
+   "output": "Alt+Super+A"
+  },
+  {
+   "input": "Super+Alt+A",
+   "output": "Alt+Super+A"
+  },
+  {
+   "input": "Alt+Super+Z",
+   "output": "Alt+Super+Z"
+  },
+  {
+   "input": "Super+Alt+Z",
+   "output": "Alt+Super+Z"
+  },
+  {
+   "input": "Alt+Super+0",
+   "output": "Alt+Super+0"
+  },
+  {
+   "input": "Super+Alt+0",
+   "output": "Alt+Super+0"
+  },
+  {
+   "input": "Alt+Super+9",
+   "output": "Alt+Super+9"
+  },
+  {
+   "input": "Super+Alt+9",
+   "output": "Alt+Super+9"
+  },
+  {
+   "input": "Alt+Super+F1",
+   "output": "Alt+Super+F1"
+  },
+  {
+   "input": "Super+Alt+F1",
+   "output": "Alt+Super+F1"
+  },
+  {
+   "input": "Alt+Super+F12",
+   "output": "Alt+Super+F12"
+  },
+  {
+   "input": "Super+Alt+F12",
+   "output": "Alt+Super+F12"
+  },
+  {
+   "input": "Alt+Super+F24",
+   "output": "Alt+Super+F24"
+  },
+  {
+   "input": "Super+Alt+F24",
+   "output": "Alt+Super+F24"
+  },
+  {
+   "input": "Alt+Super+Space",
+   "output": "Alt+Super+Space"
+  },
+  {
+   "input": "Super+Alt+Space",
+   "output": "Alt+Super+Space"
+  },
+  {
+   "input": "Alt+Super+Up",
+   "output": "Alt+Super+Up"
+  },
+  {
+   "input": "Super+Alt+Up",
+   "output": "Alt+Super+Up"
+  },
+  {
+   "input": "Alt+Super+Down",
+   "output": "Alt+Super+Down"
+  },
+  {
+   "input": "Super+Alt+Down",
+   "output": "Alt+Super+Down"
+  },
+  {
+   "input": "Alt+Super+Left",
+   "output": "Alt+Super+Left"
+  },
+  {
+   "input": "Super+Alt+Left",
+   "output": "Alt+Super+Left"
+  },
+  {
+   "input": "Alt+Super+Right",
+   "output": "Alt+Super+Right"
+  },
+  {
+   "input": "Super+Alt+Right",
+   "output": "Alt+Super+Right"
+  },
+  {
+   "input": "Alt+Super+Home",
+   "output": "Alt+Super+Home"
+  },
+  {
+   "input": "Super+Alt+Home",
+   "output": "Alt+Super+Home"
+  },
+  {
+   "input": "Alt+Super+End",
+   "output": "Alt+Super+End"
+  },
+  {
+   "input": "Super+Alt+End",
+   "output": "Alt+Super+End"
+  },
+  {
+   "input": "Alt+Super+PageUp",
+   "output": "Alt+Super+PageUp"
+  },
+  {
+   "input": "Super+Alt+PageUp",
+   "output": "Alt+Super+PageUp"
+  },
+  {
+   "input": "Alt+Super+PageDown",
+   "output": "Alt+Super+PageDown"
+  },
+  {
+   "input": "Super+Alt+PageDown",
+   "output": "Alt+Super+PageDown"
+  },
+  {
+   "input": "Alt+Super+Insert",
+   "output": "Alt+Super+Insert"
+  },
+  {
+   "input": "Super+Alt+Insert",
+   "output": "Alt+Super+Insert"
+  },
+  {
+   "input": "Alt+Super+Delete",
+   "output": "Alt+Super+Delete"
+  },
+  {
+   "input": "Super+Alt+Delete",
+   "output": "Alt+Super+Delete"
+  },
+  {
+   "input": "Ctrl+Alt+Super+A",
+   "output": "Ctrl+Alt+Super+A"
+  },
+  {
+   "input": "Super+Alt+Ctrl+A",
+   "output": "Ctrl+Alt+Super+A"
+  },
+  {
+   "input": "Ctrl+Alt+Super+Z",
+   "output": "Ctrl+Alt+Super+Z"
+  },
+  {
+   "input": "Super+Alt+Ctrl+Z",
+   "output": "Ctrl+Alt+Super+Z"
+  },
+  {
+   "input": "Ctrl+Alt+Super+0",
+   "output": "Ctrl+Alt+Super+0"
+  },
+  {
+   "input": "Super+Alt+Ctrl+0",
+   "output": "Ctrl+Alt+Super+0"
+  },
+  {
+   "input": "Ctrl+Alt+Super+9",
+   "output": "Ctrl+Alt+Super+9"
+  },
+  {
+   "input": "Super+Alt+Ctrl+9",
+   "output": "Ctrl+Alt+Super+9"
+  },
+  {
+   "input": "Ctrl+Alt+Super+F1",
+   "output": "Ctrl+Alt+Super+F1"
+  },
+  {
+   "input": "Super+Alt+Ctrl+F1",
+   "output": "Ctrl+Alt+Super+F1"
+  },
+  {
+   "input": "Ctrl+Alt+Super+F12",
+   "output": "Ctrl+Alt+Super+F12"
+  },
+  {
+   "input": "Super+Alt+Ctrl+F12",
+   "output": "Ctrl+Alt+Super+F12"
+  },
+  {
+   "input": "Ctrl+Alt+Super+F24",
+   "output": "Ctrl+Alt+Super+F24"
+  },
+  {
+   "input": "Super+Alt+Ctrl+F24",
+   "output": "Ctrl+Alt+Super+F24"
+  },
+  {
+   "input": "Ctrl+Alt+Super+Space",
+   "output": "Ctrl+Alt+Super+Space"
+  },
+  {
+   "input": "Super+Alt+Ctrl+Space",
+   "output": "Ctrl+Alt+Super+Space"
+  },
+  {
+   "input": "Ctrl+Alt+Super+Up",
+   "output": "Ctrl+Alt+Super+Up"
+  },
+  {
+   "input": "Super+Alt+Ctrl+Up",
+   "output": "Ctrl+Alt+Super+Up"
+  },
+  {
+   "input": "Ctrl+Alt+Super+Down",
+   "output": "Ctrl+Alt+Super+Down"
+  },
+  {
+   "input": "Super+Alt+Ctrl+Down",
+   "output": "Ctrl+Alt+Super+Down"
+  },
+  {
+   "input": "Ctrl+Alt+Super+Left",
+   "output": "Ctrl+Alt+Super+Left"
+  },
+  {
+   "input": "Super+Alt+Ctrl+Left",
+   "output": "Ctrl+Alt+Super+Left"
+  },
+  {
+   "input": "Ctrl+Alt+Super+Right",
+   "output": "Ctrl+Alt+Super+Right"
+  },
+  {
+   "input": "Super+Alt+Ctrl+Right",
+   "output": "Ctrl+Alt+Super+Right"
+  },
+  {
+   "input": "Ctrl+Alt+Super+Home",
+   "output": "Ctrl+Alt+Super+Home"
+  },
+  {
+   "input": "Super+Alt+Ctrl+Home",
+   "output": "Ctrl+Alt+Super+Home"
+  },
+  {
+   "input": "Ctrl+Alt+Super+End",
+   "output": "Ctrl+Alt+Super+End"
+  },
+  {
+   "input": "Super+Alt+Ctrl+End",
+   "output": "Ctrl+Alt+Super+End"
+  },
+  {
+   "input": "Ctrl+Alt+Super+PageUp",
+   "output": "Ctrl+Alt+Super+PageUp"
+  },
+  {
+   "input": "Super+Alt+Ctrl+PageUp",
+   "output": "Ctrl+Alt+Super+PageUp"
+  },
+  {
+   "input": "Ctrl+Alt+Super+PageDown",
+   "output": "Ctrl+Alt+Super+PageDown"
+  },
+  {
+   "input": "Super+Alt+Ctrl+PageDown",
+   "output": "Ctrl+Alt+Super+PageDown"
+  },
+  {
+   "input": "Ctrl+Alt+Super+Insert",
+   "output": "Ctrl+Alt+Super+Insert"
+  },
+  {
+   "input": "Super+Alt+Ctrl+Insert",
+   "output": "Ctrl+Alt+Super+Insert"
+  },
+  {
+   "input": "Ctrl+Alt+Super+Delete",
+   "output": "Ctrl+Alt+Super+Delete"
+  },
+  {
+   "input": "Super+Alt+Ctrl+Delete",
+   "output": "Ctrl+Alt+Super+Delete"
+  },
+  {
+   "input": "Shift+Super+A",
+   "output": "Shift+Super+A"
+  },
+  {
+   "input": "Super+Shift+A",
+   "output": "Shift+Super+A"
+  },
+  {
+   "input": "Shift+Super+Z",
+   "output": "Shift+Super+Z"
+  },
+  {
+   "input": "Super+Shift+Z",
+   "output": "Shift+Super+Z"
+  },
+  {
+   "input": "Shift+Super+0",
+   "output": "Shift+Super+0"
+  },
+  {
+   "input": "Super+Shift+0",
+   "output": "Shift+Super+0"
+  },
+  {
+   "input": "Shift+Super+9",
+   "output": "Shift+Super+9"
+  },
+  {
+   "input": "Super+Shift+9",
+   "output": "Shift+Super+9"
+  },
+  {
+   "input": "Shift+Super+F1",
+   "output": "Shift+Super+F1"
+  },
+  {
+   "input": "Super+Shift+F1",
+   "output": "Shift+Super+F1"
+  },
+  {
+   "input": "Shift+Super+F12",
+   "output": "Shift+Super+F12"
+  },
+  {
+   "input": "Super+Shift+F12",
+   "output": "Shift+Super+F12"
+  },
+  {
+   "input": "Shift+Super+F24",
+   "output": "Shift+Super+F24"
+  },
+  {
+   "input": "Super+Shift+F24",
+   "output": "Shift+Super+F24"
+  },
+  {
+   "input": "Shift+Super+Space",
+   "output": "Shift+Super+Space"
+  },
+  {
+   "input": "Super+Shift+Space",
+   "output": "Shift+Super+Space"
+  },
+  {
+   "input": "Shift+Super+Up",
+   "output": "Shift+Super+Up"
+  },
+  {
+   "input": "Super+Shift+Up",
+   "output": "Shift+Super+Up"
+  },
+  {
+   "input": "Shift+Super+Down",
+   "output": "Shift+Super+Down"
+  },
+  {
+   "input": "Super+Shift+Down",
+   "output": "Shift+Super+Down"
+  },
+  {
+   "input": "Shift+Super+Left",
+   "output": "Shift+Super+Left"
+  },
+  {
+   "input": "Super+Shift+Left",
+   "output": "Shift+Super+Left"
+  },
+  {
+   "input": "Shift+Super+Right",
+   "output": "Shift+Super+Right"
+  },
+  {
+   "input": "Super+Shift+Right",
+   "output": "Shift+Super+Right"
+  },
+  {
+   "input": "Shift+Super+Home",
+   "output": "Shift+Super+Home"
+  },
+  {
+   "input": "Super+Shift+Home",
+   "output": "Shift+Super+Home"
+  },
+  {
+   "input": "Shift+Super+End",
+   "output": "Shift+Super+End"
+  },
+  {
+   "input": "Super+Shift+End",
+   "output": "Shift+Super+End"
+  },
+  {
+   "input": "Shift+Super+PageUp",
+   "output": "Shift+Super+PageUp"
+  },
+  {
+   "input": "Super+Shift+PageUp",
+   "output": "Shift+Super+PageUp"
+  },
+  {
+   "input": "Shift+Super+PageDown",
+   "output": "Shift+Super+PageDown"
+  },
+  {
+   "input": "Super+Shift+PageDown",
+   "output": "Shift+Super+PageDown"
+  },
+  {
+   "input": "Shift+Super+Insert",
+   "output": "Shift+Super+Insert"
+  },
+  {
+   "input": "Super+Shift+Insert",
+   "output": "Shift+Super+Insert"
+  },
+  {
+   "input": "Shift+Super+Delete",
+   "output": "Shift+Super+Delete"
+  },
+  {
+   "input": "Super+Shift+Delete",
+   "output": "Shift+Super+Delete"
+  },
+  {
+   "input": "Ctrl+Shift+Super+A",
+   "output": "Ctrl+Shift+Super+A"
+  },
+  {
+   "input": "Super+Shift+Ctrl+A",
+   "output": "Ctrl+Shift+Super+A"
+  },
+  {
+   "input": "Ctrl+Shift+Super+Z",
+   "output": "Ctrl+Shift+Super+Z"
+  },
+  {
+   "input": "Super+Shift+Ctrl+Z",
+   "output": "Ctrl+Shift+Super+Z"
+  },
+  {
+   "input": "Ctrl+Shift+Super+0",
+   "output": "Ctrl+Shift+Super+0"
+  },
+  {
+   "input": "Super+Shift+Ctrl+0",
+   "output": "Ctrl+Shift+Super+0"
+  },
+  {
+   "input": "Ctrl+Shift+Super+9",
+   "output": "Ctrl+Shift+Super+9"
+  },
+  {
+   "input": "Super+Shift+Ctrl+9",
+   "output": "Ctrl+Shift+Super+9"
+  },
+  {
+   "input": "Ctrl+Shift+Super+F1",
+   "output": "Ctrl+Shift+Super+F1"
+  },
+  {
+   "input": "Super+Shift+Ctrl+F1",
+   "output": "Ctrl+Shift+Super+F1"
+  },
+  {
+   "input": "Ctrl+Shift+Super+F12",
+   "output": "Ctrl+Shift+Super+F12"
+  },
+  {
+   "input": "Super+Shift+Ctrl+F12",
+   "output": "Ctrl+Shift+Super+F12"
+  },
+  {
+   "input": "Ctrl+Shift+Super+F24",
+   "output": "Ctrl+Shift+Super+F24"
+  },
+  {
+   "input": "Super+Shift+Ctrl+F24",
+   "output": "Ctrl+Shift+Super+F24"
+  },
+  {
+   "input": "Ctrl+Shift+Super+Space",
+   "output": "Ctrl+Shift+Super+Space"
+  },
+  {
+   "input": "Super+Shift+Ctrl+Space",
+   "output": "Ctrl+Shift+Super+Space"
+  },
+  {
+   "input": "Ctrl+Shift+Super+Up",
+   "output": "Ctrl+Shift+Super+Up"
+  },
+  {
+   "input": "Super+Shift+Ctrl+Up",
+   "output": "Ctrl+Shift+Super+Up"
+  },
+  {
+   "input": "Ctrl+Shift+Super+Down",
+   "output": "Ctrl+Shift+Super+Down"
+  },
+  {
+   "input": "Super+Shift+Ctrl+Down",
+   "output": "Ctrl+Shift+Super+Down"
+  },
+  {
+   "input": "Ctrl+Shift+Super+Left",
+   "output": "Ctrl+Shift+Super+Left"
+  },
+  {
+   "input": "Super+Shift+Ctrl+Left",
+   "output": "Ctrl+Shift+Super+Left"
+  },
+  {
+   "input": "Ctrl+Shift+Super+Right",
+   "output": "Ctrl+Shift+Super+Right"
+  },
+  {
+   "input": "Super+Shift+Ctrl+Right",
+   "output": "Ctrl+Shift+Super+Right"
+  },
+  {
+   "input": "Ctrl+Shift+Super+Home",
+   "output": "Ctrl+Shift+Super+Home"
+  },
+  {
+   "input": "Super+Shift+Ctrl+Home",
+   "output": "Ctrl+Shift+Super+Home"
+  },
+  {
+   "input": "Ctrl+Shift+Super+End",
+   "output": "Ctrl+Shift+Super+End"
+  },
+  {
+   "input": "Super+Shift+Ctrl+End",
+   "output": "Ctrl+Shift+Super+End"
+  },
+  {
+   "input": "Ctrl+Shift+Super+PageUp",
+   "output": "Ctrl+Shift+Super+PageUp"
+  },
+  {
+   "input": "Super+Shift+Ctrl+PageUp",
+   "output": "Ctrl+Shift+Super+PageUp"
+  },
+  {
+   "input": "Ctrl+Shift+Super+PageDown",
+   "output": "Ctrl+Shift+Super+PageDown"
+  },
+  {
+   "input": "Super+Shift+Ctrl+PageDown",
+   "output": "Ctrl+Shift+Super+PageDown"
+  },
+  {
+   "input": "Ctrl+Shift+Super+Insert",
+   "output": "Ctrl+Shift+Super+Insert"
+  },
+  {
+   "input": "Super+Shift+Ctrl+Insert",
+   "output": "Ctrl+Shift+Super+Insert"
+  },
+  {
+   "input": "Ctrl+Shift+Super+Delete",
+   "output": "Ctrl+Shift+Super+Delete"
+  },
+  {
+   "input": "Super+Shift+Ctrl+Delete",
+   "output": "Ctrl+Shift+Super+Delete"
+  },
+  {
+   "input": "Alt+Shift+Super+A",
+   "output": "Alt+Shift+Super+A"
+  },
+  {
+   "input": "Super+Shift+Alt+A",
+   "output": "Alt+Shift+Super+A"
+  },
+  {
+   "input": "Alt+Shift+Super+Z",
+   "output": "Alt+Shift+Super+Z"
+  },
+  {
+   "input": "Super+Shift+Alt+Z",
+   "output": "Alt+Shift+Super+Z"
+  },
+  {
+   "input": "Alt+Shift+Super+0",
+   "output": "Alt+Shift+Super+0"
+  },
+  {
+   "input": "Super+Shift+Alt+0",
+   "output": "Alt+Shift+Super+0"
+  },
+  {
+   "input": "Alt+Shift+Super+9",
+   "output": "Alt+Shift+Super+9"
+  },
+  {
+   "input": "Super+Shift+Alt+9",
+   "output": "Alt+Shift+Super+9"
+  },
+  {
+   "input": "Alt+Shift+Super+F1",
+   "output": "Alt+Shift+Super+F1"
+  },
+  {
+   "input": "Super+Shift+Alt+F1",
+   "output": "Alt+Shift+Super+F1"
+  },
+  {
+   "input": "Alt+Shift+Super+F12",
+   "output": "Alt+Shift+Super+F12"
+  },
+  {
+   "input": "Super+Shift+Alt+F12",
+   "output": "Alt+Shift+Super+F12"
+  },
+  {
+   "input": "Alt+Shift+Super+F24",
+   "output": "Alt+Shift+Super+F24"
+  },
+  {
+   "input": "Super+Shift+Alt+F24",
+   "output": "Alt+Shift+Super+F24"
+  },
+  {
+   "input": "Alt+Shift+Super+Space",
+   "output": "Alt+Shift+Super+Space"
+  },
+  {
+   "input": "Super+Shift+Alt+Space",
+   "output": "Alt+Shift+Super+Space"
+  },
+  {
+   "input": "Alt+Shift+Super+Up",
+   "output": "Alt+Shift+Super+Up"
+  },
+  {
+   "input": "Super+Shift+Alt+Up",
+   "output": "Alt+Shift+Super+Up"
+  },
+  {
+   "input": "Alt+Shift+Super+Down",
+   "output": "Alt+Shift+Super+Down"
+  },
+  {
+   "input": "Super+Shift+Alt+Down",
+   "output": "Alt+Shift+Super+Down"
+  },
+  {
+   "input": "Alt+Shift+Super+Left",
+   "output": "Alt+Shift+Super+Left"
+  },
+  {
+   "input": "Super+Shift+Alt+Left",
+   "output": "Alt+Shift+Super+Left"
+  },
+  {
+   "input": "Alt+Shift+Super+Right",
+   "output": "Alt+Shift+Super+Right"
+  },
+  {
+   "input": "Super+Shift+Alt+Right",
+   "output": "Alt+Shift+Super+Right"
+  },
+  {
+   "input": "Alt+Shift+Super+Home",
+   "output": "Alt+Shift+Super+Home"
+  },
+  {
+   "input": "Super+Shift+Alt+Home",
+   "output": "Alt+Shift+Super+Home"
+  },
+  {
+   "input": "Alt+Shift+Super+End",
+   "output": "Alt+Shift+Super+End"
+  },
+  {
+   "input": "Super+Shift+Alt+End",
+   "output": "Alt+Shift+Super+End"
+  },
+  {
+   "input": "Alt+Shift+Super+PageUp",
+   "output": "Alt+Shift+Super+PageUp"
+  },
+  {
+   "input": "Super+Shift+Alt+PageUp",
+   "output": "Alt+Shift+Super+PageUp"
+  },
+  {
+   "input": "Alt+Shift+Super+PageDown",
+   "output": "Alt+Shift+Super+PageDown"
+  },
+  {
+   "input": "Super+Shift+Alt+PageDown",
+   "output": "Alt+Shift+Super+PageDown"
+  },
+  {
+   "input": "Alt+Shift+Super+Insert",
+   "output": "Alt+Shift+Super+Insert"
+  },
+  {
+   "input": "Super+Shift+Alt+Insert",
+   "output": "Alt+Shift+Super+Insert"
+  },
+  {
+   "input": "Alt+Shift+Super+Delete",
+   "output": "Alt+Shift+Super+Delete"
+  },
+  {
+   "input": "Super+Shift+Alt+Delete",
+   "output": "Alt+Shift+Super+Delete"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Super+A",
+   "output": "Ctrl+Alt+Shift+Super+A"
+  },
+  {
+   "input": "Super+Shift+Alt+Ctrl+A",
+   "output": "Ctrl+Alt+Shift+Super+A"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Super+Z",
+   "output": "Ctrl+Alt+Shift+Super+Z"
+  },
+  {
+   "input": "Super+Shift+Alt+Ctrl+Z",
+   "output": "Ctrl+Alt+Shift+Super+Z"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Super+0",
+   "output": "Ctrl+Alt+Shift+Super+0"
+  },
+  {
+   "input": "Super+Shift+Alt+Ctrl+0",
+   "output": "Ctrl+Alt+Shift+Super+0"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Super+9",
+   "output": "Ctrl+Alt+Shift+Super+9"
+  },
+  {
+   "input": "Super+Shift+Alt+Ctrl+9",
+   "output": "Ctrl+Alt+Shift+Super+9"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Super+F1",
+   "output": "Ctrl+Alt+Shift+Super+F1"
+  },
+  {
+   "input": "Super+Shift+Alt+Ctrl+F1",
+   "output": "Ctrl+Alt+Shift+Super+F1"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Super+F12",
+   "output": "Ctrl+Alt+Shift+Super+F12"
+  },
+  {
+   "input": "Super+Shift+Alt+Ctrl+F12",
+   "output": "Ctrl+Alt+Shift+Super+F12"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Super+F24",
+   "output": "Ctrl+Alt+Shift+Super+F24"
+  },
+  {
+   "input": "Super+Shift+Alt+Ctrl+F24",
+   "output": "Ctrl+Alt+Shift+Super+F24"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Super+Space",
+   "output": "Ctrl+Alt+Shift+Super+Space"
+  },
+  {
+   "input": "Super+Shift+Alt+Ctrl+Space",
+   "output": "Ctrl+Alt+Shift+Super+Space"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Super+Up",
+   "output": "Ctrl+Alt+Shift+Super+Up"
+  },
+  {
+   "input": "Super+Shift+Alt+Ctrl+Up",
+   "output": "Ctrl+Alt+Shift+Super+Up"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Super+Down",
+   "output": "Ctrl+Alt+Shift+Super+Down"
+  },
+  {
+   "input": "Super+Shift+Alt+Ctrl+Down",
+   "output": "Ctrl+Alt+Shift+Super+Down"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Super+Left",
+   "output": "Ctrl+Alt+Shift+Super+Left"
+  },
+  {
+   "input": "Super+Shift+Alt+Ctrl+Left",
+   "output": "Ctrl+Alt+Shift+Super+Left"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Super+Right",
+   "output": "Ctrl+Alt+Shift+Super+Right"
+  },
+  {
+   "input": "Super+Shift+Alt+Ctrl+Right",
+   "output": "Ctrl+Alt+Shift+Super+Right"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Super+Home",
+   "output": "Ctrl+Alt+Shift+Super+Home"
+  },
+  {
+   "input": "Super+Shift+Alt+Ctrl+Home",
+   "output": "Ctrl+Alt+Shift+Super+Home"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Super+End",
+   "output": "Ctrl+Alt+Shift+Super+End"
+  },
+  {
+   "input": "Super+Shift+Alt+Ctrl+End",
+   "output": "Ctrl+Alt+Shift+Super+End"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Super+PageUp",
+   "output": "Ctrl+Alt+Shift+Super+PageUp"
+  },
+  {
+   "input": "Super+Shift+Alt+Ctrl+PageUp",
+   "output": "Ctrl+Alt+Shift+Super+PageUp"
+  },
+  {
+   "input": "Super+Shift+Alt+Ctrl+PageDown",
+   "output": "Ctrl+Alt+Shift+Super+PageDown"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Super+Insert",
+   "output": "Ctrl+Alt+Shift+Super+Insert"
+  },
+  {
+   "input": "Super+Shift+Alt+Ctrl+Insert",
+   "output": "Ctrl+Alt+Shift+Super+Insert"
+  },
+  {
+   "input": "Ctrl+Alt+Shift+Super+Delete",
+   "output": "Ctrl+Alt+Shift+Super+Delete"
+  },
+  {
+   "input": "Super+Shift+Alt+Ctrl+Delete",
+   "output": "Ctrl+Alt+Shift+Super+Delete"
+  }
+ ],
+ "nonString": [
+  {
+   "kind": "object",
+   "output": ""
+  },
+  {
+   "kind": "number",
+   "output": ""
+  },
+  {
+   "kind": "object",
+   "output": ""
+  },
+  {
+   "kind": "object",
+   "output": ""
+  },
+  {
+   "kind": "boolean",
+   "output": ""
+  }
+ ]
+}

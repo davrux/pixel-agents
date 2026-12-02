@@ -1,0 +1,37 @@
+[package]
+name = "pa-matrix-model"
+description = "View models over matrix-sdk-ui Timeline with matrix-js-sdk algorithms in compat"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pa-matrix-session.workspace = true
+pa-media.workspace = true
+tokio = { workspace = true, features = ["sync", "rt", "time", "macros"] }
+matrix-sdk.workspace = true
+matrix-sdk-ui.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+futures-util.workspace = true
+tracing.workspace = true
+thiserror.workspace = true
+sha2.workspace = true
+base64.workspace = true
+getrandom.workspace = true
+reqwest.workspace = true
+unicode-normalization = "0.1.26"
+# Attachment decryption (AES-256-CTR, 64-bit counter): the versions already in the lock through matrix-sdk-crypto.
+aes = "0.9.4"
+ctr = "0.10.1"
+
+[dev-dependencies]
+matrix-sdk = { workspace = true, features = ["testing"] }
+matrix-sdk-test.workspace = true
+wiremock = "0.6.5"
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "test-util", "time", "sync"] }

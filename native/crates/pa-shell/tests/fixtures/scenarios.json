@@ -1,0 +1,7200 @@
+{
+ "zone": "Europe/Berlin",
+ "source": "desktop/src/timetracking/{client,service,settings}.ts",
+ "scenarios": [
+  {
+   "name": "boot configured, then status cached, then refreshed",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331200000,
+      "error": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331200000,
+      "error": null
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    },
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 61000,
+     "result": {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331261000,
+      "error": null
+     },
+     "requests": [
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "working",
+       "runningSince": 1710313200000,
+       "completedMs": 5400000,
+       "can": {
+        "start": false,
+        "pause": true,
+        "end": true
+       },
+       "asOf": 1710331261000,
+       "error": null
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "not configured",
+   "now": 1710331200000,
+   "settings": null,
+   "keychain": true,
+   "routes": {},
+   "boot": {
+    "requests": [],
+    "pushes": []
+   },
+   "steps": [
+    {
+     "call": "getSettings",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "baseUrl": "",
+      "username": "",
+      "hasPassword": false,
+      "keychainAvailable": true,
+      "configured": false
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": null,
+      "password": null
+     }
+    },
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "configured": false,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": null
+     },
+     "requests": [],
+     "pushes": [
+      {
+       "configured": false,
+       "status": "",
+       "runningSince": null,
+       "completedMs": 0,
+       "can": {
+        "start": false,
+        "pause": false,
+        "end": false
+       },
+       "asOf": 0,
+       "error": null
+      }
+     ],
+     "files": {
+      "settings": null,
+      "password": null
+     }
+    },
+    {
+     "call": "book",
+     "arg": "start",
+     "advanceMs": 0,
+     "result": {
+      "ok": false,
+      "error": "TimeTracking is not configured."
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": null,
+      "password": null
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "settings without a password",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve"
+   },
+   "keychain": true,
+   "routes": {},
+   "boot": {
+    "requests": [],
+    "pushes": []
+   },
+   "steps": [
+    {
+     "call": "getSettings",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "baseUrl": "https://tt.example.com",
+      "username": "eve",
+      "hasPassword": false,
+      "keychainAvailable": true,
+      "configured": false
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": null
+     }
+    },
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "configured": false,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": null
+     },
+     "requests": [],
+     "pushes": [
+      {
+       "configured": false,
+       "status": "",
+       "runningSince": null,
+       "completedMs": 0,
+       "can": {
+        "start": false,
+        "pause": false,
+        "end": false
+       },
+       "asOf": 0,
+       "error": null
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": null
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "login rejected",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "status": 401
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": "TimeTracking rejected the stored login — re-enter your password."
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "configured": true,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": "TimeTracking rejected the stored login — re-enter your password."
+     },
+     "requests": [
+      {
+       "method": "POST",
+       "target": "/api/auth/authorize",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": null,
+       "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+      },
+      {
+       "method": "POST",
+       "target": "/api/auth/authorize",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": null,
+       "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "",
+       "runningSince": null,
+       "completedMs": 0,
+       "can": {
+        "start": false,
+        "pause": false,
+        "end": false
+       },
+       "asOf": 0,
+       "error": "TimeTracking rejected the stored login — re-enter your password."
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    },
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "configured": true,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": "TimeTracking rejected the stored login — re-enter your password."
+     },
+     "requests": [
+      {
+       "method": "POST",
+       "target": "/api/auth/authorize",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": null,
+       "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+      },
+      {
+       "method": "POST",
+       "target": "/api/auth/authorize",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": null,
+       "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "",
+       "runningSince": null,
+       "completedMs": 0,
+       "can": {
+        "start": false,
+        "pause": false,
+        "end": false
+       },
+       "asOf": 0,
+       "error": "TimeTracking rejected the stored login — re-enter your password."
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "login 500",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "status": 500
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": "TimeTracking returned 500."
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "configured": true,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": "TimeTracking returned 500."
+     },
+     "requests": [
+      {
+       "method": "POST",
+       "target": "/api/auth/authorize",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": null,
+       "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "",
+       "runningSince": null,
+       "completedMs": 0,
+       "can": {
+        "start": false,
+        "pause": false,
+        "end": false
+       },
+       "asOf": 0,
+       "error": "TimeTracking returned 500."
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "login without an access token",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "refresh_token": "x"
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": "The TimeTracking server sent an unexpected response."
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "configured": true,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": "The TimeTracking server sent an unexpected response."
+     },
+     "requests": [
+      {
+       "method": "POST",
+       "target": "/api/auth/authorize",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": null,
+       "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "",
+       "runningSince": null,
+       "completedMs": 0,
+       "can": {
+        "start": false,
+        "pause": false,
+        "end": false
+       },
+       "asOf": 0,
+       "error": "The TimeTracking server sent an unexpected response."
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "user without an id",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {}
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": "The TimeTracking server sent an unexpected response."
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "configured": true,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": "The TimeTracking server sent an unexpected response."
+     },
+     "requests": [
+      {
+       "method": "POST",
+       "target": "/api/auth/authorize",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": null,
+       "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+      },
+      {
+       "method": "GET",
+       "target": "/api/users/my",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "",
+       "runningSince": null,
+       "completedMs": 0,
+       "can": {
+        "start": false,
+        "pause": false,
+        "end": false
+       },
+       "asOf": 0,
+       "error": "The TimeTracking server sent an unexpected response."
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "refresh after expiry",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ],
+    "POST /api/auth/authorize#refresh_token": [
+     {
+      "json": {
+       "access_token": "AT2",
+       "refresh_token": "RT2",
+       "expires_in": 300
+      }
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331200000,
+      "error": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331200000,
+      "error": null
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    },
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 271000,
+     "result": {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331471000,
+      "error": null
+     },
+     "requests": [
+      {
+       "method": "POST",
+       "target": "/api/auth/authorize",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": null,
+       "body": "{\"grant_type\":\"refresh_token\",\"refresh_token\":\"RT1\"}"
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT2",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT2",
+       "body": null
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "working",
+       "runningSince": 1710313200000,
+       "completedMs": 5400000,
+       "can": {
+        "start": false,
+        "pause": true,
+        "end": true
+       },
+       "asOf": 1710331471000,
+       "error": null
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "refresh fails then login",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ],
+    "POST /api/auth/authorize#refresh_token": [
+     {
+      "status": 401
+     }
+    ],
+    "POST /api/auth/authorize#password": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     },
+     {
+      "json": {
+       "access_token": "AT3",
+       "refresh_token": "RT3",
+       "expires_in": 300
+      }
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331200000,
+      "error": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331200000,
+      "error": null
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    },
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 271000,
+     "result": {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331471000,
+      "error": null
+     },
+     "requests": [
+      {
+       "method": "POST",
+       "target": "/api/auth/authorize",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": null,
+       "body": "{\"grant_type\":\"refresh_token\",\"refresh_token\":\"RT1\"}"
+      },
+      {
+       "method": "POST",
+       "target": "/api/auth/authorize",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": null,
+       "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT3",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT3",
+       "body": null
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "working",
+       "runningSince": 1710313200000,
+       "completedMs": 5400000,
+       "can": {
+        "start": false,
+        "pause": true,
+        "end": true
+       },
+       "asOf": 1710331471000,
+       "error": null
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "no refresh token falls back to login",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "A1",
+       "expires_in": 100
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer A1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer A1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer A1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331200000,
+      "error": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331200000,
+      "error": null
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    },
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 71000,
+     "result": {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331271000,
+      "error": null
+     },
+     "requests": [
+      {
+       "method": "POST",
+       "target": "/api/auth/authorize",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": null,
+       "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer A1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer A1",
+       "body": null
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "working",
+       "runningSince": 1710313200000,
+       "completedMs": 5400000,
+       "can": {
+        "start": false,
+        "pause": true,
+        "end": true
+       },
+       "asOf": 1710331271000,
+       "error": null
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "401 on a data call retries once",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     },
+     {
+      "json": {
+       "access_token": "AT2",
+       "refresh_token": "RT2",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "status": 401
+     },
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT2",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT2",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT2",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331200000,
+      "error": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331200000,
+      "error": null
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "401 twice is an error",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "status": 401
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": "TimeTracking rejected the stored login — re-enter your password."
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "configured": true,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": "TimeTracking rejected the stored login — re-enter your password."
+     },
+     "requests": [
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "POST",
+       "target": "/api/auth/authorize",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": null,
+       "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+      },
+      {
+       "method": "GET",
+       "target": "/api/users/my",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "",
+       "runningSince": null,
+       "completedMs": 0,
+       "can": {
+        "start": false,
+        "pause": false,
+        "end": false
+       },
+       "asOf": 0,
+       "error": "TimeTracking rejected the stored login — re-enter your password."
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "403 on a data call",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "status": 403
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": "Your TimeTracking account lacks the permission to book its own working time."
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "configured": true,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": "Your TimeTracking account lacks the permission to book its own working time."
+     },
+     "requests": [
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "",
+       "runningSince": null,
+       "completedMs": 0,
+       "can": {
+        "start": false,
+        "pause": false,
+        "end": false
+       },
+       "asOf": 0,
+       "error": "Your TimeTracking account lacks the permission to book its own working time."
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "500 on a data call keeps the last good status",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     },
+     {
+      "status": 500
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331200000,
+      "error": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331200000,
+      "error": null
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    },
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 61000,
+     "result": {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331200000,
+      "error": "TimeTracking returned 500."
+     },
+     "requests": [
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "working",
+       "runningSince": 1710313200000,
+       "completedMs": 5400000,
+       "can": {
+        "start": false,
+        "pause": true,
+        "end": true
+       },
+       "asOf": 1710331200000,
+       "error": "TimeTracking returned 500."
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    },
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331200000,
+      "error": "TimeTracking returned 500."
+     },
+     "requests": [
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "working",
+       "runningSince": 1710313200000,
+       "completedMs": 5400000,
+       "can": {
+        "start": false,
+        "pause": true,
+        "end": true
+       },
+       "asOf": 1710331200000,
+       "error": "TimeTracking returned 500."
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "network failure",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "throw": "fetch failed"
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": "Could not reach the TimeTracking server."
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "configured": true,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": "Could not reach the TimeTracking server."
+     },
+     "requests": [
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "",
+       "runningSince": null,
+       "completedMs": 0,
+       "can": {
+        "start": false,
+        "pause": false,
+        "end": false
+       },
+       "asOf": 0,
+       "error": "Could not reach the TimeTracking server."
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "timeout",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     },
+     {
+      "hang": true
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331200000,
+      "error": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 61000,
+     "result": {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331200000,
+      "error": "Could not reach the TimeTracking server."
+     },
+     "requests": [
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "working",
+       "runningSince": 1710313200000,
+       "completedMs": 5400000,
+       "can": {
+        "start": false,
+        "pause": true,
+        "end": true
+       },
+       "asOf": 1710331200000,
+       "error": "Could not reach the TimeTracking server."
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": 10000
+  },
+  {
+   "name": "empty current and not-an-array day",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "status": 204
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": {}
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "away",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 1710331200000,
+      "error": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "configured": true,
+      "status": "away",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 1710331200000,
+      "error": null
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "non-JSON answer",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "text": "<html>"
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": "The TimeTracking server sent an unexpected response."
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "configured": true,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": "The TimeTracking server sent an unexpected response."
+     },
+     "requests": [
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "",
+       "runningSince": null,
+       "completedMs": 0,
+       "can": {
+        "start": false,
+        "pause": false,
+        "end": false
+       },
+       "asOf": 0,
+       "error": "The TimeTracking server sent an unexpected response."
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "answer too large (declared)",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "text": "{}",
+      "headers": {
+       "content-length": "2097153"
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": "The TimeTracking server sent an unexpected response."
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "configured": true,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": "The TimeTracking server sent an unexpected response."
+     },
+     "requests": [
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "",
+       "runningSince": null,
+       "completedMs": 0,
+       "can": {
+        "start": false,
+        "pause": false,
+        "end": false
+       },
+       "asOf": 0,
+       "error": "The TimeTracking server sent an unexpected response."
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "answer too large (read)",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "pad": 2097200
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": "The TimeTracking server sent an unexpected response."
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "configured": true,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": "The TimeTracking server sent an unexpected response."
+     },
+     "requests": [
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "",
+       "runningSince": null,
+       "completedMs": 0,
+       "can": {
+        "start": false,
+        "pause": false,
+        "end": false
+       },
+       "asOf": 0,
+       "error": "The TimeTracking server sent an unexpected response."
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "closed break entry",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "lastBookingType": "BREAK",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "endingDate": "2024-03-13T10:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "COMING",
+         "bookingDirection": "BEGINNING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "break",
+      "runningSince": null,
+      "completedMs": 5400000,
+      "can": {
+       "start": true,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 1710331200000,
+      "error": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "configured": true,
+      "status": "break",
+      "runningSince": null,
+      "completedMs": 5400000,
+      "can": {
+       "start": true,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 1710331200000,
+      "error": null
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "book start",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "lastBookingType": "BREAK",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "endingDate": "2024-03-13T10:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "COMING",
+         "bookingDirection": "BEGINNING"
+        }
+       ]
+      }
+     },
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "lastBookingType": "BREAK",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "endingDate": "2024-03-13T10:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "COMING",
+         "bookingDirection": "BEGINNING"
+        }
+       ]
+      }
+     },
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "lastBookingType": "BREAK",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "endingDate": "2024-03-13T10:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "COMING",
+         "bookingDirection": "BEGINNING"
+        }
+       ]
+      }
+     },
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ],
+    "POST /api/working_time/entries/my": [
+     {
+      "json": {
+       "id": 9
+      }
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "break",
+      "runningSince": null,
+      "completedMs": 5400000,
+      "can": {
+       "start": true,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 1710331200000,
+      "error": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "book",
+     "arg": "start",
+     "advanceMs": 0,
+     "result": {
+      "ok": true,
+      "snapshot": {
+       "configured": true,
+       "status": "working",
+       "runningSince": 1710313200000,
+       "completedMs": 5400000,
+       "can": {
+        "start": false,
+        "pause": true,
+        "end": true
+       },
+       "asOf": 1710331200000,
+       "error": null
+      }
+     },
+     "requests": [
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "POST",
+       "target": "/api/working_time/entries/my",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": "Bearer AT1",
+       "body": "{\"accountId\":42,\"beginningDate\":\"2024-03-13T13:00:00+01:00\",\"firstBookingType\":\"COMING\",\"bookingSourceBegin\":\"APP\",\"balanceDay\":\"2024-03-13\",\"manualBooking\":\"N\"}"
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "break",
+       "runningSince": null,
+       "completedMs": 5400000,
+       "can": {
+        "start": true,
+        "pause": false,
+        "end": false
+       },
+       "asOf": 1710331200000,
+       "error": null
+      },
+      {
+       "configured": true,
+       "status": "working",
+       "runningSince": 1710313200000,
+       "completedMs": 5400000,
+       "can": {
+        "start": false,
+        "pause": true,
+        "end": true
+       },
+       "asOf": 1710331200000,
+       "error": null
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "book start offers only home office",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "endingDate": "2024-03-13T08:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "HOMEOFFICE",
+         "bookingDirection": "BEGINNING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ],
+    "POST /api/working_time/entries/my": [
+     {
+      "status": 204
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "away",
+      "runningSince": null,
+      "completedMs": 5400000,
+      "can": {
+       "start": true,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 1710331200000,
+      "error": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "book",
+     "arg": "start",
+     "advanceMs": 0,
+     "result": {
+      "ok": true,
+      "snapshot": {
+       "configured": true,
+       "status": "away",
+       "runningSince": null,
+       "completedMs": 5400000,
+       "can": {
+        "start": true,
+        "pause": false,
+        "end": false
+       },
+       "asOf": 1710331200000,
+       "error": null
+      }
+     },
+     "requests": [
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "POST",
+       "target": "/api/working_time/entries/my",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": "Bearer AT1",
+       "body": "{\"accountId\":42,\"beginningDate\":\"2024-03-13T13:00:00+01:00\",\"firstBookingType\":\"HOMEOFFICE\",\"bookingSourceBegin\":\"APP\",\"balanceDay\":\"2024-03-13\",\"manualBooking\":\"N\"}"
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "away",
+       "runningSince": null,
+       "completedMs": 5400000,
+       "can": {
+        "start": true,
+        "pause": false,
+        "end": false
+       },
+       "asOf": 1710331200000,
+       "error": null
+      },
+      {
+       "configured": true,
+       "status": "away",
+       "runningSince": null,
+       "completedMs": 5400000,
+       "can": {
+        "start": true,
+        "pause": false,
+        "end": false
+       },
+       "asOf": 1710331200000,
+       "error": null
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "book pause",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ],
+    "PUT /api/working_time/entries/complete/7/my": [
+     {
+      "json": {
+       "id": 7
+      }
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331200000,
+      "error": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "book",
+     "arg": "pause",
+     "advanceMs": 0,
+     "result": {
+      "ok": true,
+      "snapshot": {
+       "configured": true,
+       "status": "working",
+       "runningSince": 1710313200000,
+       "completedMs": 5400000,
+       "can": {
+        "start": false,
+        "pause": true,
+        "end": true
+       },
+       "asOf": 1710331200000,
+       "error": null
+      }
+     },
+     "requests": [
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "PUT",
+       "target": "/api/working_time/entries/complete/7/my?adoptWorkingTime=false",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": "Bearer AT1",
+       "body": "{\"endingDate\":\"2024-03-13T13:00:00+01:00\",\"lastBookingType\":\"BREAK\",\"bookingSourceEnd\":\"APP\"}"
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "working",
+       "runningSince": 1710313200000,
+       "completedMs": 5400000,
+       "can": {
+        "start": false,
+        "pause": true,
+        "end": true
+       },
+       "asOf": 1710331200000,
+       "error": null
+      },
+      {
+       "configured": true,
+       "status": "working",
+       "runningSince": 1710313200000,
+       "completedMs": 5400000,
+       "can": {
+        "start": false,
+        "pause": true,
+        "end": true
+       },
+       "asOf": 1710331200000,
+       "error": null
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "book end",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ],
+    "PUT /api/working_time/entries/complete/7/my": [
+     {
+      "status": 204
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331200000,
+      "error": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "book",
+     "arg": "end",
+     "advanceMs": 0,
+     "result": {
+      "ok": true,
+      "snapshot": {
+       "configured": true,
+       "status": "working",
+       "runningSince": 1710313200000,
+       "completedMs": 5400000,
+       "can": {
+        "start": false,
+        "pause": true,
+        "end": true
+       },
+       "asOf": 1710331200000,
+       "error": null
+      }
+     },
+     "requests": [
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "PUT",
+       "target": "/api/working_time/entries/complete/7/my?adoptWorkingTime=false",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": "Bearer AT1",
+       "body": "{\"endingDate\":\"2024-03-13T13:00:00+01:00\",\"lastBookingType\":\"LEAVING\",\"bookingSourceEnd\":\"APP\"}"
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "working",
+       "runningSince": 1710313200000,
+       "completedMs": 5400000,
+       "can": {
+        "start": false,
+        "pause": true,
+        "end": true
+       },
+       "asOf": 1710331200000,
+       "error": null
+      },
+      {
+       "configured": true,
+       "status": "working",
+       "runningSince": 1710313200000,
+       "completedMs": 5400000,
+       "can": {
+        "start": false,
+        "pause": true,
+        "end": true
+       },
+       "asOf": 1710331200000,
+       "error": null
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "book not allowed",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331200000,
+      "error": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "book",
+     "arg": "start",
+     "advanceMs": 0,
+     "result": {
+      "ok": false,
+      "error": "TimeTracking does not allow \"start\" right now."
+     },
+     "requests": [
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "working",
+       "runningSince": 1710313200000,
+       "completedMs": 5400000,
+       "can": {
+        "start": false,
+        "pause": true,
+        "end": true
+       },
+       "asOf": 1710331200000,
+       "error": null
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "book with no open entry",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "endingDate": "2024-03-13T08:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "away",
+      "runningSince": null,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": false
+      },
+      "asOf": 1710331200000,
+      "error": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "book",
+     "arg": "pause",
+     "advanceMs": 0,
+     "result": {
+      "ok": false,
+      "error": "no open entry to complete"
+     },
+     "requests": [
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "away",
+       "runningSince": null,
+       "completedMs": 5400000,
+       "can": {
+        "start": false,
+        "pause": true,
+        "end": false
+       },
+       "asOf": 1710331200000,
+       "error": null
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "book unknown action",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331200000,
+      "error": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "book",
+     "arg": "rest",
+     "advanceMs": 0,
+     "result": {
+      "ok": false,
+      "error": "Unknown action."
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    },
+    {
+     "call": "book",
+     "arg": 5,
+     "advanceMs": 0,
+     "result": {
+      "ok": false,
+      "error": "Unknown action."
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    },
+    {
+     "call": "book",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "ok": false,
+      "error": "Unknown action."
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "book fails on the post",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ],
+    "PUT /api/working_time/entries/complete/7/my": [
+     {
+      "status": 500
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331200000,
+      "error": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "book",
+     "arg": "pause",
+     "advanceMs": 0,
+     "result": {
+      "ok": false,
+      "error": "HTTP 500"
+     },
+     "requests": [
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "PUT",
+       "target": "/api/working_time/entries/complete/7/my?adoptWorkingTime=false",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": "Bearer AT1",
+       "body": "{\"endingDate\":\"2024-03-13T13:00:00+01:00\",\"lastBookingType\":\"BREAK\",\"bookingSourceEnd\":\"APP\"}"
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "working",
+       "runningSince": 1710313200000,
+       "completedMs": 5400000,
+       "can": {
+        "start": false,
+        "pause": true,
+        "end": true
+       },
+       "asOf": 1710331200000,
+       "error": null
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "book forbidden on the put",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ],
+    "PUT /api/working_time/entries/complete/7/my": [
+     {
+      "status": 403
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331200000,
+      "error": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "book",
+     "arg": "pause",
+     "advanceMs": 0,
+     "result": {
+      "ok": false,
+      "error": "Your TimeTracking account lacks the permission to book its own working time."
+     },
+     "requests": [
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "PUT",
+       "target": "/api/working_time/entries/complete/7/my?adoptWorkingTime=false",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": "Bearer AT1",
+       "body": "{\"endingDate\":\"2024-03-13T13:00:00+01:00\",\"lastBookingType\":\"BREAK\",\"bookingSourceEnd\":\"APP\"}"
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "working",
+       "runningSince": 1710313200000,
+       "completedMs": 5400000,
+       "can": {
+        "start": false,
+        "pause": true,
+        "end": true
+       },
+       "asOf": 1710331200000,
+       "error": null
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "book with the pre-read failing",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "status": 500
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": "TimeTracking returned 500."
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "book",
+     "arg": "pause",
+     "advanceMs": 0,
+     "result": {
+      "ok": false,
+      "error": "TimeTracking returned 500."
+     },
+     "requests": [
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "",
+       "runningSince": null,
+       "completedMs": 0,
+       "can": {
+        "start": false,
+        "pause": false,
+        "end": false
+       },
+       "asOf": 0,
+       "error": "TimeTracking returned 500."
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "book retries a 401 on the put with a fresh login",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     },
+     {
+      "json": {
+       "access_token": "AT2",
+       "refresh_token": "RT2",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ],
+    "PUT /api/working_time/entries/complete/7/my": [
+     {
+      "status": 401
+     },
+     {
+      "json": {
+       "id": 7
+      }
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331200000,
+      "error": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "book",
+     "arg": "pause",
+     "advanceMs": 0,
+     "result": {
+      "ok": true,
+      "snapshot": {
+       "configured": true,
+       "status": "working",
+       "runningSince": 1710313200000,
+       "completedMs": 5400000,
+       "can": {
+        "start": false,
+        "pause": true,
+        "end": true
+       },
+       "asOf": 1710331200000,
+       "error": null
+      }
+     },
+     "requests": [
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "PUT",
+       "target": "/api/working_time/entries/complete/7/my?adoptWorkingTime=false",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": "Bearer AT1",
+       "body": "{\"endingDate\":\"2024-03-13T13:00:00+01:00\",\"lastBookingType\":\"BREAK\",\"bookingSourceEnd\":\"APP\"}"
+      },
+      {
+       "method": "POST",
+       "target": "/api/auth/authorize",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": null,
+       "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+      },
+      {
+       "method": "GET",
+       "target": "/api/users/my",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT2",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT2",
+       "body": null
+      },
+      {
+       "method": "PUT",
+       "target": "/api/working_time/entries/complete/7/my?adoptWorkingTime=false",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": "Bearer AT2",
+       "body": "{\"endingDate\":\"2024-03-13T13:00:00+01:00\",\"lastBookingType\":\"BREAK\",\"bookingSourceEnd\":\"APP\"}"
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT2",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT2",
+       "body": null
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "working",
+       "runningSince": 1710313200000,
+       "completedMs": 5400000,
+       "can": {
+        "start": false,
+        "pause": true,
+        "end": true
+       },
+       "asOf": 1710331200000,
+       "error": null
+      },
+      {
+       "configured": true,
+       "status": "working",
+       "runningSince": 1710313200000,
+       "completedMs": 5400000,
+       "can": {
+        "start": false,
+        "pause": true,
+        "end": true
+       },
+       "asOf": 1710331200000,
+       "error": null
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "set settings ok",
+   "now": 1710331200000,
+   "settings": null,
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "boot": {
+    "requests": [],
+    "pushes": []
+   },
+   "steps": [
+    {
+     "call": "getSettings",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "baseUrl": "",
+      "username": "",
+      "hasPassword": false,
+      "keychainAvailable": true,
+      "configured": false
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": null,
+      "password": null
+     }
+    },
+    {
+     "call": "setSettings",
+     "arg": {
+      "baseUrl": " HTTPS://TT.Example.com:443/api/ ",
+      "username": "  eve  ",
+      "password": "pw1"
+     },
+     "advanceMs": 0,
+     "result": {
+      "ok": true,
+      "view": {
+       "baseUrl": "https://tt.example.com",
+       "username": "eve",
+       "hasPassword": true,
+       "keychainAvailable": true,
+       "configured": true
+      },
+      "displayName": "Eve"
+     },
+     "requests": [
+      {
+       "method": "POST",
+       "target": "/api/auth/authorize",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": null,
+       "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"pw1\"}"
+      },
+      {
+       "method": "GET",
+       "target": "/api/users/my",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "POST",
+       "target": "/api/auth/authorize",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": null,
+       "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"pw1\"}"
+      },
+      {
+       "method": "GET",
+       "target": "/api/users/my",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "working",
+       "runningSince": 1710313200000,
+       "completedMs": 5400000,
+       "can": {
+        "start": false,
+        "pause": true,
+        "end": true
+       },
+       "asOf": 1710331200000,
+       "error": null
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "pw1"
+     }
+    },
+    {
+     "call": "getSettings",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "baseUrl": "https://tt.example.com",
+      "username": "eve",
+      "hasPassword": true,
+      "keychainAvailable": true,
+      "configured": true
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "pw1"
+     }
+    },
+    {
+     "call": "setSettings",
+     "arg": {
+      "username": "eve2"
+     },
+     "advanceMs": 0,
+     "result": {
+      "ok": true,
+      "view": {
+       "baseUrl": "https://tt.example.com",
+       "username": "eve2",
+       "hasPassword": true,
+       "keychainAvailable": true,
+       "configured": true
+      },
+      "displayName": "Eve"
+     },
+     "requests": [
+      {
+       "method": "POST",
+       "target": "/api/auth/authorize",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": null,
+       "body": "{\"grant_type\":\"password\",\"username\":\"eve2\",\"password\":\"pw1\"}"
+      },
+      {
+       "method": "GET",
+       "target": "/api/users/my",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "POST",
+       "target": "/api/auth/authorize",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": null,
+       "body": "{\"grant_type\":\"password\",\"username\":\"eve2\",\"password\":\"pw1\"}"
+      },
+      {
+       "method": "GET",
+       "target": "/api/users/my",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "working",
+       "runningSince": 1710313200000,
+       "completedMs": 5400000,
+       "can": {
+        "start": false,
+        "pause": true,
+        "end": true
+       },
+       "asOf": 1710331200000,
+       "error": null
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve2\"}",
+      "password": "pw1"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "set settings validation order",
+   "now": 1710331200000,
+   "settings": null,
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "boot": {
+    "requests": [],
+    "pushes": []
+   },
+   "steps": [
+    {
+     "call": "setSettings",
+     "arg": {},
+     "advanceMs": 0,
+     "result": {
+      "ok": false,
+      "error": "Enter the TimeTracking server address as a full http(s) URL."
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": null,
+      "password": null
+     }
+    },
+    {
+     "call": "setSettings",
+     "arg": {
+      "baseUrl": "https://tt.example.com"
+     },
+     "advanceMs": 0,
+     "result": {
+      "ok": false,
+      "error": "Enter your TimeTracking username."
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": null,
+      "password": null
+     }
+    },
+    {
+     "call": "setSettings",
+     "arg": {
+      "baseUrl": "https://tt.example.com",
+      "username": "eve"
+     },
+     "advanceMs": 0,
+     "result": {
+      "ok": false,
+      "error": "Enter your TimeTracking password."
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": null,
+      "password": null
+     }
+    },
+    {
+     "call": "setSettings",
+     "arg": {
+      "baseUrl": "https://tt.example.com",
+      "username": "eve",
+      "password": ""
+     },
+     "advanceMs": 0,
+     "result": {
+      "ok": false,
+      "error": "Enter your TimeTracking password."
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": null,
+      "password": null
+     }
+    },
+    {
+     "call": "setSettings",
+     "arg": "junk",
+     "advanceMs": 0,
+     "result": {
+      "ok": false,
+      "error": "Enter the TimeTracking server address as a full http(s) URL."
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": null,
+      "password": null
+     }
+    },
+    {
+     "call": "setSettings",
+     "arg": null,
+     "advanceMs": 0,
+     "result": {
+      "ok": false,
+      "error": "Enter the TimeTracking server address as a full http(s) URL."
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": null,
+      "password": null
+     }
+    },
+    {
+     "call": "setSettings",
+     "arg": {
+      "baseUrl": "ftp://x",
+      "username": "eve",
+      "password": "p"
+     },
+     "advanceMs": 0,
+     "result": {
+      "ok": false,
+      "error": "Enter the TimeTracking server address as a full http(s) URL."
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": "{\"baseUrl\":\"\",\"username\":\"eve\"}",
+      "password": null
+     }
+    },
+    {
+     "call": "setSettings",
+     "arg": {
+      "baseUrl": 5,
+      "username": "eve",
+      "password": "p"
+     },
+     "advanceMs": 0,
+     "result": {
+      "ok": false,
+      "error": "Enter the TimeTracking server address as a full http(s) URL."
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": "{\"baseUrl\":\"\",\"username\":\"eve\"}",
+      "password": null
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "set settings without a keychain",
+   "now": 1710331200000,
+   "settings": null,
+   "keychain": false,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "boot": {
+    "requests": [],
+    "pushes": []
+   },
+   "steps": [
+    {
+     "call": "getSettings",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "baseUrl": "",
+      "username": "",
+      "hasPassword": false,
+      "keychainAvailable": false,
+      "configured": false
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": null,
+      "password": null
+     }
+    },
+    {
+     "call": "setSettings",
+     "arg": {
+      "baseUrl": "https://tt.example.com",
+      "username": "eve",
+      "password": "p"
+     },
+     "advanceMs": 0,
+     "result": {
+      "ok": false,
+      "error": "This system has no keychain, so the password cannot be stored securely."
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": null,
+      "password": null
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "set settings login rejected keeps the old password",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "status": 401
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": "TimeTracking rejected the stored login — re-enter your password."
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "setSettings",
+     "arg": {
+      "baseUrl": "https://other.example.com",
+      "username": "bob",
+      "password": "new"
+     },
+     "advanceMs": 0,
+     "result": {
+      "ok": false,
+      "error": "TimeTracking rejected that username or password."
+     },
+     "requests": [
+      {
+       "method": "POST",
+       "target": "/api/auth/authorize",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": null,
+       "body": "{\"grant_type\":\"password\",\"username\":\"bob\",\"password\":\"new\"}"
+      }
+     ],
+     "pushes": [],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://other.example.com\",\"username\":\"bob\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "set settings unreachable",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "throw": "fetch failed"
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": "Could not reach the TimeTracking server."
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "setSettings",
+     "arg": {
+      "username": "bob"
+     },
+     "advanceMs": 0,
+     "result": {
+      "ok": false,
+      "error": "Could not reach the TimeTracking server."
+     },
+     "requests": [
+      {
+       "method": "POST",
+       "target": "/api/auth/authorize",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": null,
+       "body": "{\"grant_type\":\"password\",\"username\":\"bob\",\"password\":\"secret\"}"
+      }
+     ],
+     "pushes": [],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"bob\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "set settings 403",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "status": 403
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": "Your TimeTracking account lacks the permission to book its own working time."
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "setSettings",
+     "arg": {
+      "username": "bob"
+     },
+     "advanceMs": 0,
+     "result": {
+      "ok": false,
+      "error": "Your TimeTracking account lacks the permission to book its own working time."
+     },
+     "requests": [
+      {
+       "method": "POST",
+       "target": "/api/auth/authorize",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": null,
+       "body": "{\"grant_type\":\"password\",\"username\":\"bob\",\"password\":\"secret\"}"
+      },
+      {
+       "method": "GET",
+       "target": "/api/users/my",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      }
+     ],
+     "pushes": [],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"bob\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "set settings keeps the stored password",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331200000,
+      "error": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "setSettings",
+     "arg": {
+      "username": "frank"
+     },
+     "advanceMs": 0,
+     "result": {
+      "ok": true,
+      "view": {
+       "baseUrl": "https://tt.example.com",
+       "username": "frank",
+       "hasPassword": true,
+       "keychainAvailable": true,
+       "configured": true
+      },
+      "displayName": "Eve"
+     },
+     "requests": [
+      {
+       "method": "POST",
+       "target": "/api/auth/authorize",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": null,
+       "body": "{\"grant_type\":\"password\",\"username\":\"frank\",\"password\":\"secret\"}"
+      },
+      {
+       "method": "GET",
+       "target": "/api/users/my",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "POST",
+       "target": "/api/auth/authorize",
+       "accept": "application/json",
+       "contentType": "application/json",
+       "authorization": null,
+       "body": "{\"grant_type\":\"password\",\"username\":\"frank\",\"password\":\"secret\"}"
+      },
+      {
+       "method": "GET",
+       "target": "/api/users/my",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries/current",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      },
+      {
+       "method": "GET",
+       "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+       "accept": "application/json",
+       "contentType": null,
+       "authorization": "Bearer AT1",
+       "body": null
+      }
+     ],
+     "pushes": [
+      {
+       "configured": true,
+       "status": "working",
+       "runningSince": 1710313200000,
+       "completedMs": 5400000,
+       "can": {
+        "start": false,
+        "pause": true,
+        "end": true
+       },
+       "asOf": 1710331200000,
+       "error": null
+      }
+     ],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"frank\"}",
+      "password": "secret"
+     }
+    }
+   ],
+   "timeoutMs": null
+  },
+  {
+   "name": "disconnect",
+   "now": 1710331200000,
+   "settings": {
+    "baseUrl": "https://tt.example.com",
+    "username": "eve",
+    "password": "secret"
+   },
+   "keychain": true,
+   "routes": {
+    "POST /api/auth/authorize": [
+     {
+      "json": {
+       "access_token": "AT1",
+       "refresh_token": "RT1",
+       "expires_in": 300
+      }
+     }
+    ],
+    "GET /api/users/my": [
+     {
+      "json": {
+       "id": 42,
+       "displayName": "Eve"
+      }
+     }
+    ],
+    "GET /api/working_time/entries/current": [
+     {
+      "json": {
+       "id": 7,
+       "account": {
+        "id": 42
+       },
+       "firstBookingType": "COMING",
+       "beginningDate": "2024-03-13T07:00:00Z",
+       "allowedBookings": [
+        {
+         "bookingType": "BREAK",
+         "bookingDirection": "ENDING"
+        },
+        {
+         "bookingType": "LEAVING",
+         "bookingDirection": "ENDING"
+        }
+       ]
+      }
+     }
+    ],
+    "GET /api/working_time/entries": [
+     {
+      "json": [
+       {
+        "id": 6,
+        "beginningDate": "2024-03-13T05:00:00Z",
+        "endingDate": "2024-03-13T06:30:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "boot": {
+    "requests": [
+     {
+      "method": "POST",
+      "target": "/api/auth/authorize",
+      "accept": "application/json",
+      "contentType": "application/json",
+      "authorization": null,
+      "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"secret\"}"
+     },
+     {
+      "method": "GET",
+      "target": "/api/users/my",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries/current",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     },
+     {
+      "method": "GET",
+      "target": "/api/working_time/entries?fromDate=2024-03-13T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-13T23%3A59%3A59%2B01%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-13&toBalanceDate=2024-03-13",
+      "accept": "application/json",
+      "contentType": null,
+      "authorization": "Bearer AT1",
+      "body": null
+     }
+    ],
+    "pushes": [
+     {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331200000,
+      "error": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "configured": true,
+      "status": "working",
+      "runningSince": 1710313200000,
+      "completedMs": 5400000,
+      "can": {
+       "start": false,
+       "pause": true,
+       "end": true
+      },
+      "asOf": 1710331200000,
+      "error": null
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": "{\"baseUrl\":\"https://tt.example.com\",\"username\":\"eve\"}",
+      "password": "secret"
+     }
+    },
+    {
+     "call": "disconnect",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "baseUrl": "",
+      "username": "",
+      "hasPassword": false,
+      "keychainAvailable": true,
+      "configured": false
+     },
+     "requests": [],
+     "pushes": [
+      {
+       "configured": false,
+       "status": "",
+       "runningSince": null,
+       "completedMs": 0,
+       "can": {
+        "start": false,
+        "pause": false,
+        "end": false
+       },
+       "asOf": 0,
+       "error": null
+      }
+     ],
+     "files": {
+      "settings": null,
+      "password": null
+     }
+    },
+    {
+     "call": "getStatus",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "configured": false,
+      "status": "",
+      "runningSince": null,
+      "completedMs": 0,
+      "can": {
+       "start": false,
+       "pause": false,
+       "end": false
+      },
+      "asOf": 0,
+      "error": null
+     },
+     "requests": [],
+     "pushes": [
+      {
+       "configured": false,
+       "status": "",
+       "runningSince": null,
+       "completedMs": 0,
+       "can": {
+        "start": false,
+        "pause": false,
+        "end": false
+       },
+       "asOf": 0,
+       "error": null
+      }
+     ],
+     "files": {
+      "settings": null,
+      "password": null
+     }
+    },
+    {
+     "call": "getSettings",
+     "arg": {
+      "$undefined": true
+     },
+     "advanceMs": 0,
+     "result": {
+      "baseUrl": "",
+      "username": "",
+      "hasPassword": false,
+      "keychainAvailable": true,
+      "configured": false
+     },
+     "requests": [],
+     "pushes": [],
+     "files": {
+      "settings": null,
+      "password": null
+     }
+    }
+   ],
+   "timeoutMs": null
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+# Read only where rustup is installed (CI). This machine uses the system toolchain 1.100.0.
+[toolchain]
+channel = "1.100"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

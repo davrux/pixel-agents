@@ -1,0 +1,89 @@
+{
+ "source": "desktop/src: main.ts readConfig, certTrust.ts loadTrustedCerts, timetracking/settings.ts loadTimeTrackingSettings",
+ "cases": {
+  "profile-full": {
+   "serverUrl": "https://pixel.example.org",
+   "closeToTray": true,
+   "trusted": [
+    [
+     "pixel.example.org",
+     "sha256/AAAA"
+    ],
+    [
+     "pixel.example.org",
+     "sha256/BBBB"
+    ],
+    [
+     "voice.example.org:64738",
+     "sha256/CCCC"
+    ]
+   ],
+   "ttBaseUrl": "https://tt.example.org",
+   "ttUsername": "erika"
+  },
+  "profile-quirks": {
+   "serverUrl": null,
+   "closeToTray": null,
+   "trusted": [
+    [
+     "0",
+     "sha256/ZZZZ"
+    ],
+    [
+     "0",
+     "sha256/YYYY"
+    ]
+   ],
+   "ttBaseUrl": null,
+   "ttUsername": null
+  },
+  "profile-mixed": {
+   "serverUrl": "http://127.0.0.1:2700",
+   "closeToTray": false,
+   "trusted": [
+    [
+     "2",
+     "sha256/U"
+    ],
+    [
+     "10",
+     "sha256/T"
+    ],
+    [
+     "b",
+     "sha256/1"
+    ],
+    [
+     "a",
+     "sha256/2"
+    ],
+    [
+     "a",
+     "sha256/3"
+    ]
+   ],
+   "ttBaseUrl": null,
+   "ttUsername": null
+  },
+  "profile-corrupt": {
+   "serverUrl": null,
+   "closeToTray": null,
+   "trusted": [],
+   "ttBaseUrl": null,
+   "ttUsername": null
+  },
+  "profile-empty": {
+   "serverUrl": null,
+   "closeToTray": null,
+   "trusted": [],
+   "ttBaseUrl": null,
+   "ttUsername": null
+  }
+ },
+ "secrets": {
+  "profile-full": {
+   "token": "tok_0123456789abcdef",
+   "ttPassword": "tt-secret"
+  }
+ }
+}

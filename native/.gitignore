@@ -1,0 +1,18 @@
+# Build output, including native/target/test-data/<port> (isolated test servers) and
+# native/target/tools (hash-pinned build-prep downloads: libwebrtc, Playwright, livekit-server).
+/target/
+/crates/pa-webhost/target/
+/spikes/*/target/
+# Test and fuzz leftovers
+/test-data/
+/crates/*/fuzz/target/
+/crates/*/fuzz/artifacts/
+/crates/*/fuzz/corpus/
+**/*.profraw
+**/*.snap.new
+**/tests/snapshots/*.new.png
+**/tests/snapshots/*.diff.png
+# Local tool state
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,3751 @@
+[
+ {
+  "name": "health",
+  "request": {
+   "method": "GET",
+   "path": "/health",
+   "headers": {},
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "11",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:38 GMT",
+    "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "ok": true
+    }
+   },
+   "elapsedMs": 36
+  }
+ },
+ {
+  "name": "setup: sign in fixtureuser",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "fixtureuser",
+    "password": "<REDACTED>",
+    "token": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "55",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:38 GMT",
+    "etag": "W/\"37-pFRiAEdUlMdutAN7oVVkdpSlxwI\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "token": "<REDACTED>"
+    }
+   },
+   "elapsedMs": 18
+  }
+ },
+ {
+  "name": "sign-in again without the admin token",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "fixtureuser",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "55",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"37-PtEo37VzgDR3M27wVanFTBjtZi8\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "token": "<REDACTED>"
+    }
+   },
+   "elapsedMs": 48
+  }
+ },
+ {
+  "name": "sign-in: normalised login id (upper case, spaces)",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "  FixtureUser ",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "55",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"37-kmVQtfXT63STa73VgcRr9083nNk\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "token": "<REDACTED>"
+    }
+   },
+   "elapsedMs": 42
+  }
+ },
+ {
+  "name": "wrong password",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "fixtureuser",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "41",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"29-nIL+s572W50stiAmKZIStyGWUSs\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "Invalid login id or password."
+    }
+   },
+   "elapsedMs": 31
+  }
+ },
+ {
+  "name": "unknown account",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "nobody-here",
+    "password": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "41",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"29-nIL+s572W50stiAmKZIStyGWUSs\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "Invalid login id or password."
+    }
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "empty body",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {}
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "29",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"1d-cE7OpzmfuoPJRV5OcyZhNWs6ofc\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "Enter a login id."
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "wrong admin token on a new account",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "newbie",
+    "password": "<REDACTED>",
+    "token": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "32",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"20-XWO6EL2h10FC1zgUJPxz2wWwtow\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "Invalid admin token."
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "right admin token, password too short",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "newbie",
+    "password": "<REDACTED>",
+    "token": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "66",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"42-V/0Dv6b4DpNPFu8jcgrTXnhUxeI\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "A password (min 6 chars) is required to create a user."
+    }
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "right admin token, password 129 chars",
+  "request": {
+   "method": "POST",
+   "path": "/desktop/token",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "username": "newbie",
+    "password": "<REDACTED>",
+    "token": "<REDACTED>"
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "66",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"42-V/0Dv6b4DpNPFu8jcgrTXnhUxeI\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "A password (min 6 chars) is required to create a user."
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "sets.json without a bearer (JSON client)",
+  "request": {
+   "method": "GET",
+   "path": "/assets/tiled/sets.json",
+   "headers": {},
+   "body": null
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "24",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"18-gH7/fIZxPCVRh6TuPVNAgHt/40I\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "unauthorized"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "sets.json with a bearer",
+  "request": {
+   "method": "GET",
+   "path": "/assets/tiled/sets.json",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "1496",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"5d8-/Bt1pLLCnGKXASuolayetYl2gPw\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "sheets": [
+      {
+       "name": "collision",
+       "columns": 1,
+       "spacing": 0,
+       "margin": 0,
+       "img": "png/src/collision.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "decal-overworld",
+       "columns": 40,
+       "spacing": 2,
+       "margin": 0,
+       "img": "png/src/sheets/decal-overworld.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "decal-roads",
+       "columns": 20,
+       "spacing": 2,
+       "margin": 0,
+       "img": "png/src/sheets/decal-roads.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "floor-endesga",
+       "columns": 65,
+       "spacing": 2,
+       "margin": 0,
+       "img": "png/baked/floor-endesga.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "floor-metro-endesga",
+       "columns": 65,
+       "spacing": 2,
+       "margin": 0,
+       "img": "png/baked/floor-metro-endesga.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "floor-metro-resurrect64",
+       "columns": 65,
+       "spacing": 2,
+       "margin": 0,
+       "img": "png/baked/floor-metro-resurrect64.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "floor-resurrect64",
+       "columns": 65,
+       "spacing": 2,
+       "margin": 0,
+       "img": "png/baked/floor-resurrect64.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "scenery",
+       "columns": 12,
+       "spacing": 2,
+       "margin": 1,
+       "img": "png/src/scenery.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "track",
+       "columns": 36,
+       "spacing": 2,
+       "margin": 1,
+       "img": "png/src/track.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "wall-metro-endesga",
+       "columns": 65,
+       "spacing": 6,
+       "margin": 0,
+       "img": "png/baked/wall-metro-endesga.png",
+       "tileWidth": 16,
+       "tileHeight": 32
+      },
+      {
+       "name": "wall-metro-resurrect64",
+       "columns": 65,
+       "spacing": 6,
+       "margin": 0,
+       "img": "png/baked/wall-metro-resurrect64.png",
+       "tileWidth": 16,
+       "tileHeight": 32
+      }
+     ],
+     "atlas": "png/baked/atlas-furniture.json"
+    }
+   },
+   "elapsedMs": 11
+  }
+ },
+ {
+  "name": "sets.json, HTML navigation, no bearer",
+  "request": {
+   "method": "GET",
+   "path": "/assets/tiled/sets.json",
+   "headers": {
+    "accept": "text/html"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "3462",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "text/html; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"d86-b3LengwsMJJ96C2Wqk29XGE6Be0\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "text",
+    "value": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>pixel-agents — Login</title>\n<style>\n/* The house chrome (AGENTS.md \"UI — one look for all chrome\"), because this page is the FIRST\n   thing anybody sees and it was the last surface still wearing the pre-restyle palette: panel\n   #1b1f2a, 1px-ish borders #3a4150, accent #3a6df0 — all three are listed there under\n   \"Deprecated — do not use\". Values copied from the canonical rules rather than re-picked, and\n   kept in step with the desktop's own sign-in screen (client/src/screens/signin.ts), which the\n   Electron app shows instead of this page.\n   The font is declared here too: this page is served by the server, so it inherits no CSS from\n   the client build — but /fonts/ is on the public allow-list, so the file is reachable. */\n@font-face{font-family:'FS Pixel Sans';src:url('/fonts/FSPixelSansUnicode-Regular.ttf') format('truetype');\nfont-weight:400;font-display:swap}\nhtml,body{height:100%;margin:0}body{background:#141312;color:#f1efec;\nfont-family:'FS Pixel Sans',ui-monospace,monospace;display:flex;align-items:center;justify-content:center}\nform{background:#1c1a19;border:2px solid #0a0908;border-radius:0.6rem;padding:24px 28px;\nbox-shadow:inset 0 2px 0 #292725,inset 0 -3px 0 #030303,0 12px 28px rgba(0,0,0,.55)}\nh3{margin:0 0 14px;color:#f5f3f0}.err{color:#f6cdd4;min-height:1.2em;margin:6px 0}\nlabel{font-size:12px;color:#818586;display:block;margin:8px 0 2px;letter-spacing:1px;text-transform:uppercase}\ninput{background:#262422;color:#f1efec;border:2px solid #0a0908;border-radius:0.35rem;padding:9px;width:300px;\nfont:14px 'FS Pixel Sans',ui-monospace,monospace;display:block;\nbox-shadow:inset 0 2px 0 #4a4744,inset 0 -3px 0 #050505}\ninput:focus-visible{outline:3px solid #4998c0;outline-offset:2px}\n.hint{color:#818586;font-size:11px;margin-top:4px;max-width:320px}\n.alt{color:#adb0b2;font-size:11px;margin-top:14px;max-width:320px}\n.alt a{color:#4998c0}\nbutton{margin-top:14px;background:#c51a1b;color:#fff;border:2px solid #0a0908;border-radius:0.45rem;padding:10px 18px;\nfont:bold 14px 'FS Pixel Sans',ui-monospace,monospace;cursor:pointer;\nbox-shadow:inset 0 2px 0 #e2585a,inset 0 -3px 0 #5c0f10}\nbutton:hover{background:#d42021}\nbutton:focus-visible{outline:3px solid #4998c0;outline-offset:2px}\na.oauth{display:block;box-sizing:border-box;width:300px;margin:0 0 4px;padding:10px 18px;text-align:center;\ntext-decoration:none;background:#37342f;color:#f1efec;border:2px solid #0a0908;border-radius:0.45rem;\nfont:bold 14px 'FS Pixel Sans',ui-monospace,monospace;\nbox-shadow:inset 0 2px 0 #4a4744,inset 0 -3px 0 #050505}\na.oauth:hover{background:#413d38}\na.oauth:focus-visible{outline:3px solid #4998c0;outline-offset:2px}\n.or{width:300px;text-align:center;color:#818586;font-size:11px;margin:10px 0 2px;letter-spacing:1px;text-transform:uppercase}\n</style></head><body>\n<form method=\"post\" action=\"/login\"><h3>pixel-agents</h3><div class=\"err\"></div>\n<label for=\"u\">Login id</label>\n<input id=\"u\" name=\"username\" type=\"text\" placeholder=\"your login id\" maxlength=\"32\" autofocus autocomplete=\"username\">\n<label for=\"p\">Password</label>\n<input id=\"p\" name=\"password\" type=\"password\" placeholder=\"password\" autocomplete=\"current-password\">\n<div><button type=\"submit\">Sign in</button></div>\n<div class=\"alt\">First time here? <a href=\"/register\">Create an account</a>.</div></form></body></html>"
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "sets.json with a bad bearer",
+  "request": {
+   "method": "GET",
+   "path": "/assets/tiled/sets.json",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "24",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"18-gH7/fIZxPCVRh6TuPVNAgHt/40I\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "unauthorized"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "sets.json again (revalidation headers)",
+  "request": {
+   "method": "GET",
+   "path": "/assets/tiled/sets.json",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "1496",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"5d8-/Bt1pLLCnGKXASuolayetYl2gPw\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "sheets": [
+      {
+       "name": "collision",
+       "columns": 1,
+       "spacing": 0,
+       "margin": 0,
+       "img": "png/src/collision.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "decal-overworld",
+       "columns": 40,
+       "spacing": 2,
+       "margin": 0,
+       "img": "png/src/sheets/decal-overworld.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "decal-roads",
+       "columns": 20,
+       "spacing": 2,
+       "margin": 0,
+       "img": "png/src/sheets/decal-roads.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "floor-endesga",
+       "columns": 65,
+       "spacing": 2,
+       "margin": 0,
+       "img": "png/baked/floor-endesga.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "floor-metro-endesga",
+       "columns": 65,
+       "spacing": 2,
+       "margin": 0,
+       "img": "png/baked/floor-metro-endesga.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "floor-metro-resurrect64",
+       "columns": 65,
+       "spacing": 2,
+       "margin": 0,
+       "img": "png/baked/floor-metro-resurrect64.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "floor-resurrect64",
+       "columns": 65,
+       "spacing": 2,
+       "margin": 0,
+       "img": "png/baked/floor-resurrect64.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "scenery",
+       "columns": 12,
+       "spacing": 2,
+       "margin": 1,
+       "img": "png/src/scenery.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "track",
+       "columns": 36,
+       "spacing": 2,
+       "margin": 1,
+       "img": "png/src/track.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "wall-metro-endesga",
+       "columns": 65,
+       "spacing": 6,
+       "margin": 0,
+       "img": "png/baked/wall-metro-endesga.png",
+       "tileWidth": 16,
+       "tileHeight": 32
+      },
+      {
+       "name": "wall-metro-resurrect64",
+       "columns": 65,
+       "spacing": 6,
+       "margin": 0,
+       "img": "png/baked/wall-metro-resurrect64.png",
+       "tileWidth": 16,
+       "tileHeight": 32
+      }
+     ],
+     "atlas": "png/baked/atlas-furniture.json"
+    }
+   },
+   "elapsedMs": 10
+  }
+ },
+ {
+  "name": "sets.json If-None-Match",
+  "request": {
+   "method": "GET",
+   "path": "/assets/tiled/sets.json",
+   "headers": {
+    "if-none-match": "W/\"5d8-/Bt1pLLCnGKXASuolayetYl2gPw\"",
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "1496",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"5d8-/Bt1pLLCnGKXASuolayetYl2gPw\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "sheets": [
+      {
+       "name": "collision",
+       "columns": 1,
+       "spacing": 0,
+       "margin": 0,
+       "img": "png/src/collision.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "decal-overworld",
+       "columns": 40,
+       "spacing": 2,
+       "margin": 0,
+       "img": "png/src/sheets/decal-overworld.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "decal-roads",
+       "columns": 20,
+       "spacing": 2,
+       "margin": 0,
+       "img": "png/src/sheets/decal-roads.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "floor-endesga",
+       "columns": 65,
+       "spacing": 2,
+       "margin": 0,
+       "img": "png/baked/floor-endesga.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "floor-metro-endesga",
+       "columns": 65,
+       "spacing": 2,
+       "margin": 0,
+       "img": "png/baked/floor-metro-endesga.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "floor-metro-resurrect64",
+       "columns": 65,
+       "spacing": 2,
+       "margin": 0,
+       "img": "png/baked/floor-metro-resurrect64.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "floor-resurrect64",
+       "columns": 65,
+       "spacing": 2,
+       "margin": 0,
+       "img": "png/baked/floor-resurrect64.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "scenery",
+       "columns": 12,
+       "spacing": 2,
+       "margin": 1,
+       "img": "png/src/scenery.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "track",
+       "columns": 36,
+       "spacing": 2,
+       "margin": 1,
+       "img": "png/src/track.png",
+       "tileWidth": 16,
+       "tileHeight": 16
+      },
+      {
+       "name": "wall-metro-endesga",
+       "columns": 65,
+       "spacing": 6,
+       "margin": 0,
+       "img": "png/baked/wall-metro-endesga.png",
+       "tileWidth": 16,
+       "tileHeight": 32
+      },
+      {
+       "name": "wall-metro-resurrect64",
+       "columns": 65,
+       "spacing": 6,
+       "margin": 0,
+       "img": "png/baked/wall-metro-resurrect64.png",
+       "tileWidth": 16,
+       "tileHeight": 32
+      }
+     ],
+     "atlas": "png/baked/atlas-furniture.json"
+    }
+   },
+   "elapsedMs": 13
+  }
+ },
+ {
+  "name": "sheet collision",
+  "request": {
+   "method": "GET",
+   "path": "/assets/tiled/png/src/collision.png",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "accept-ranges": "bytes",
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "public, max-age=0",
+    "connection": "keep-alive",
+    "content-length": "252",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"fc-1a01535f3ed\"",
+    "keep-alive": "timeout=5",
+    "last-modified": "Tue, 18 Aug 2026 14:10:52 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/2820e7f7da72861169238d52b2bf7fcbf45b0e0a78fcbc69e979f22b0252416a.png",
+    "sha256": "2820e7f7da72861169238d52b2bf7fcbf45b0e0a78fcbc69e979f22b0252416a",
+    "bytes": 252
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "sheet decal-overworld",
+  "request": {
+   "method": "GET",
+   "path": "/assets/tiled/png/src/sheets/decal-overworld.png",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "accept-ranges": "bytes",
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "public, max-age=0",
+    "connection": "keep-alive",
+    "content-length": "215471",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "image/png",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"349af-1a01535f3f6\"",
+    "keep-alive": "timeout=5",
+    "last-modified": "Tue, 18 Aug 2026 14:10:52 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/2e8866f50a87a33dfa53ef033c8ba4f28730428b572c3977f581f7d1e7b993aa.png",
+    "sha256": "2e8866f50a87a33dfa53ef033c8ba4f28730428b572c3977f581f7d1e7b993aa",
+    "bytes": 215471
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "atlas manifest",
+  "request": {
+   "method": "GET",
+   "path": "/assets/tiled/png/baked/atlas-furniture.json",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "accept-ranges": "bytes",
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "public, max-age=0",
+    "connection": "keep-alive",
+    "content-length": "37261",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"918d-1a2174df203\"",
+    "keep-alive": "timeout=5",
+    "last-modified": "Thu, 26 Nov 2026 10:01:53 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "image": "png/baked/atlas-furniture.png",
+     "width": 1024,
+     "height": 784,
+     "gap": 2,
+     "extrude": 1,
+     "sourceKey": "44e5cbeebc7f28397c5cc045ef2d6c7e",
+     "frames": {
+      "ARCADE": {
+       "x": 537,
+       "y": 563,
+       "w": 16,
+       "h": 32
+      },
+      "BEAM_PAD": {
+       "x": 817,
+       "y": 715,
+       "w": 16,
+       "h": 16
+      },
+      "BIN": {
+       "x": 835,
+       "y": 715,
+       "w": 16,
+       "h": 16
+      },
+      "BOOKSHELF": {
+       "x": 853,
+       "y": 715,
+       "w": 32,
+       "h": 16
+      },
+      "BUSH": {
+       "x": 887,
+       "y": 715,
+       "w": 16,
+       "h": 16
+      },
+      "CACTUS": {
+       "x": 555,
+       "y": 563,
+       "w": 16,
+       "h": 32
+      },
+      "CAR_RACE_29": {
+       "x": 899,
+       "y": 197,
+       "w": 96,
+       "h": 48
+      },
+      "CLOCK": {
+       "x": 573,
+       "y": 563,
+       "w": 16,
+       "h": 32
+      },
+      "COFFEE": {
+       "x": 905,
+       "y": 715,
+       "w": 16,
+       "h": 16
+      },
+      "COFFEE_MACHINE": {
+       "x": 923,
+       "y": 715,
+       "w": 16,
+       "h": 16
+      },
+      "COFFEE_TABLE": {
+       "x": 591,
+       "y": 563,
+       "w": 32,
+       "h": 32
+      },
+      "CRT_TV": {
+       "x": 1,
+       "y": 263,
+       "w": 48,
+       "h": 48
+      },
+      "CUSHIONED_BENCH": {
+       "x": 941,
+       "y": 715,
+       "w": 16,
+       "h": 16
+      },
+      "CUSHIONED_CHAIR_BACK": {
+       "x": 959,
+       "y": 715,
+       "w": 16,
+       "h": 16
+      },
+      "CUSHIONED_CHAIR_FRONT": {
+       "x": 977,
+       "y": 715,
+       "w": 16,
+       "h": 16
+      },
+      "CUSHIONED_CHAIR_SIDE": {
+       "x": 995,
+       "y": 715,
+       "w": 16,
+       "h": 16
+      },
+      "DESK_FRONT": {
+       "x": 625,
+       "y": 563,
+       "w": 48,
+       "h": 32
+      },
+      "DESK_SIDE": {
+       "x": 165,
+       "y": 115,
+       "w": 16,
+       "h": 64
+      },
+      "DOOR": {
+       "x": 799,
+       "y": 715,
+       "w": 16,
+       "h": 24
+      },
+      "DOUBLE_BOOKSHELF": {
+       "x": 675,
+       "y": 563,
+       "w": 32,
+       "h": 32
+      },
+      "DRINKING_FOUNTAIN": {
+       "x": 709,
+       "y": 563,
+       "w": 16,
+       "h": 32
+      },
+      "ESPRESSO_MACHINE": {
+       "x": 727,
+       "y": 563,
+       "w": 32,
+       "h": 32
+      },
+      "FLAG_1": {
+       "x": 761,
+       "y": 563,
+       "w": 32,
+       "h": 32
+      },
+      "FLAG_2": {
+       "x": 795,
+       "y": 563,
+       "w": 32,
+       "h": 32
+      },
+      "FLAG_3": {
+       "x": 829,
+       "y": 563,
+       "w": 32,
+       "h": 32
+      },
+      "FLAG_4": {
+       "x": 863,
+       "y": 563,
+       "w": 32,
+       "h": 32
+      },
+      "FLAG_5": {
+       "x": 897,
+       "y": 563,
+       "w": 32,
+       "h": 32
+      },
+      "FLOWER_PATCH": {
+       "x": 1,
+       "y": 749,
+       "w": 32,
+       "h": 16
+      },
+      "FLOWER_PINK": {
+       "x": 35,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "FLOWER_PURPLE": {
+       "x": 53,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "FLOWER_RED": {
+       "x": 71,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "FLOWER_WHITE": {
+       "x": 89,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "FLOWER_YELLOW": {
+       "x": 107,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "FOUNTAIN_1": {
+       "x": 51,
+       "y": 263,
+       "w": 48,
+       "h": 48
+      },
+      "FOUNTAIN_2": {
+       "x": 101,
+       "y": 263,
+       "w": 48,
+       "h": 48
+      },
+      "FOUNTAIN_3": {
+       "x": 151,
+       "y": 263,
+       "w": 48,
+       "h": 48
+      },
+      "FRIDGE": {
+       "x": 931,
+       "y": 563,
+       "w": 16,
+       "h": 32
+      },
+      "FRUIT_BASKET": {
+       "x": 125,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "GOLDFISH_1": {
+       "x": 143,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "GOLDFISH_2": {
+       "x": 161,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "GOLDFISH_3": {
+       "x": 179,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "GOLDFISH_BOWL_1": {
+       "x": 197,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "GOLDFISH_BOWL_2": {
+       "x": 215,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "GOLDFISH_BOWL_3": {
+       "x": 233,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "HANGING_PLANT": {
+       "x": 949,
+       "y": 563,
+       "w": 16,
+       "h": 32
+      },
+      "KITCHEN_COUNTER_FRONT": {
+       "x": 251,
+       "y": 749,
+       "w": 32,
+       "h": 16
+      },
+      "KITCHEN_COUNTER_SIDE": {
+       "x": 967,
+       "y": 563,
+       "w": 16,
+       "h": 32
+      },
+      "KITCHEN_SINK": {
+       "x": 285,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "LAPTOP_BACK": {
+       "x": 303,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "LAPTOP_FRONT_OFF": {
+       "x": 321,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "LAPTOP_FRONT_ON_1": {
+       "x": 339,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "LAPTOP_FRONT_ON_2": {
+       "x": 357,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "LAPTOP_FRONT_ON_3": {
+       "x": 375,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "LAPTOP_SIDE": {
+       "x": 393,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "LARGE_PAINTING": {
+       "x": 985,
+       "y": 563,
+       "w": 32,
+       "h": 32
+      },
+      "LARGE_PLANT": {
+       "x": 201,
+       "y": 263,
+       "w": 32,
+       "h": 48
+      },
+      "LEADERBOARD": {
+       "x": 183,
+       "y": 115,
+       "w": 48,
+       "h": 64
+      },
+      "MEETING_KIOSK": {
+       "x": 1,
+       "y": 613,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_BATH_01": {
+       "x": 19,
+       "y": 613,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_BATH_02": {
+       "x": 235,
+       "y": 263,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_BATH_03": {
+       "x": 233,
+       "y": 115,
+       "w": 32,
+       "h": 64
+      },
+      "METRO_BATH_04": {
+       "x": 269,
+       "y": 263,
+       "w": 80,
+       "h": 48
+      },
+      "METRO_BATH_05": {
+       "x": 53,
+       "y": 613,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_BATH_06": {
+       "x": 87,
+       "y": 613,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_BATH_07": {
+       "x": 411,
+       "y": 749,
+       "w": 32,
+       "h": 16
+      },
+      "METRO_BED_01": {
+       "x": 351,
+       "y": 263,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_BED_02": {
+       "x": 401,
+       "y": 263,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_BED_03": {
+       "x": 451,
+       "y": 263,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_BED_04": {
+       "x": 485,
+       "y": 263,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_BED_05": {
+       "x": 519,
+       "y": 263,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_BED_06": {
+       "x": 569,
+       "y": 263,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_BED_07": {
+       "x": 619,
+       "y": 263,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_BED_08": {
+       "x": 653,
+       "y": 263,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_BED_09": {
+       "x": 687,
+       "y": 263,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_BED_10": {
+       "x": 737,
+       "y": 263,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_BED_11": {
+       "x": 787,
+       "y": 263,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_BED_12": {
+       "x": 821,
+       "y": 263,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_BED_13": {
+       "x": 855,
+       "y": 263,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_BED_14": {
+       "x": 905,
+       "y": 263,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_BED_15": {
+       "x": 955,
+       "y": 263,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_BED_16": {
+       "x": 989,
+       "y": 263,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_BED2_01": {
+       "x": 1,
+       "y": 313,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_BED2_02": {
+       "x": 35,
+       "y": 313,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_BED2_03": {
+       "x": 69,
+       "y": 313,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_BED2_04": {
+       "x": 103,
+       "y": 313,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_BED2_05": {
+       "x": 137,
+       "y": 313,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_BED2_06": {
+       "x": 171,
+       "y": 313,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_BED2_07": {
+       "x": 205,
+       "y": 313,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_BED2_08": {
+       "x": 239,
+       "y": 313,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_BED2_09": {
+       "x": 273,
+       "y": 313,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_BED2_10": {
+       "x": 307,
+       "y": 313,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_BED2_11": {
+       "x": 341,
+       "y": 313,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_BED2_12": {
+       "x": 391,
+       "y": 313,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_BED2_13": {
+       "x": 441,
+       "y": 313,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_BED2_14": {
+       "x": 491,
+       "y": 313,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_BED2_15": {
+       "x": 541,
+       "y": 313,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_BED2_16": {
+       "x": 591,
+       "y": 313,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_BED2_17": {
+       "x": 641,
+       "y": 313,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_BED2_18": {
+       "x": 691,
+       "y": 313,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_BED2_19": {
+       "x": 741,
+       "y": 313,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_BED2_20": {
+       "x": 791,
+       "y": 313,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_CAR_01": {
+       "x": 51,
+       "y": 1,
+       "w": 48,
+       "h": 96
+      },
+      "METRO_CAR_02": {
+       "x": 185,
+       "y": 1,
+       "w": 48,
+       "h": 80
+      },
+      "METRO_CAR_03": {
+       "x": 235,
+       "y": 1,
+       "w": 48,
+       "h": 80
+      },
+      "METRO_CAR_04": {
+       "x": 285,
+       "y": 1,
+       "w": 48,
+       "h": 80
+      },
+      "METRO_CAR_05": {
+       "x": 267,
+       "y": 115,
+       "w": 48,
+       "h": 64
+      },
+      "METRO_CAR_06": {
+       "x": 841,
+       "y": 313,
+       "w": 64,
+       "h": 48
+      },
+      "METRO_CAR_07": {
+       "x": 907,
+       "y": 313,
+       "w": 64,
+       "h": 48
+      },
+      "METRO_CAR_08": {
+       "x": 1,
+       "y": 363,
+       "w": 64,
+       "h": 48
+      },
+      "METRO_CAR_09": {
+       "x": 67,
+       "y": 363,
+       "w": 64,
+       "h": 48
+      },
+      "METRO_CAR_10": {
+       "x": 335,
+       "y": 1,
+       "w": 48,
+       "h": 80
+      },
+      "METRO_CAR_11": {
+       "x": 385,
+       "y": 1,
+       "w": 48,
+       "h": 80
+      },
+      "METRO_CAR_12": {
+       "x": 435,
+       "y": 1,
+       "w": 48,
+       "h": 80
+      },
+      "METRO_CAR_13": {
+       "x": 317,
+       "y": 115,
+       "w": 48,
+       "h": 64
+      },
+      "METRO_CAR_14": {
+       "x": 133,
+       "y": 363,
+       "w": 96,
+       "h": 48
+      },
+      "METRO_CAR_15": {
+       "x": 231,
+       "y": 363,
+       "w": 64,
+       "h": 48
+      },
+      "METRO_CAR_16": {
+       "x": 297,
+       "y": 363,
+       "w": 64,
+       "h": 48
+      },
+      "METRO_CAR_17": {
+       "x": 363,
+       "y": 363,
+       "w": 64,
+       "h": 48
+      },
+      "METRO_CAR_18": {
+       "x": 429,
+       "y": 363,
+       "w": 80,
+       "h": 48
+      },
+      "METRO_CAR_19": {
+       "x": 1,
+       "y": 1,
+       "w": 48,
+       "h": 112
+      },
+      "METRO_CAR_20": {
+       "x": 485,
+       "y": 1,
+       "w": 48,
+       "h": 80
+      },
+      "METRO_CAR_21": {
+       "x": 535,
+       "y": 1,
+       "w": 48,
+       "h": 80
+      },
+      "METRO_CAR_22": {
+       "x": 585,
+       "y": 1,
+       "w": 48,
+       "h": 80
+      },
+      "METRO_CAR_23": {
+       "x": 635,
+       "y": 1,
+       "w": 48,
+       "h": 80
+      },
+      "METRO_CAR_24": {
+       "x": 511,
+       "y": 363,
+       "w": 64,
+       "h": 48
+      },
+      "METRO_CAR_25": {
+       "x": 577,
+       "y": 363,
+       "w": 64,
+       "h": 48
+      },
+      "METRO_CAR_26": {
+       "x": 643,
+       "y": 363,
+       "w": 64,
+       "h": 48
+      },
+      "METRO_CAR_27": {
+       "x": 709,
+       "y": 363,
+       "w": 64,
+       "h": 48
+      },
+      "METRO_CAR_28": {
+       "x": 685,
+       "y": 1,
+       "w": 48,
+       "h": 80
+      },
+      "METRO_CAR_29": {
+       "x": 735,
+       "y": 1,
+       "w": 48,
+       "h": 80
+      },
+      "METRO_CAR_30": {
+       "x": 785,
+       "y": 1,
+       "w": 48,
+       "h": 80
+      },
+      "METRO_CAR_31": {
+       "x": 367,
+       "y": 115,
+       "w": 48,
+       "h": 64
+      },
+      "METRO_CAR_32": {
+       "x": 775,
+       "y": 363,
+       "w": 96,
+       "h": 48
+      },
+      "METRO_CAR_33": {
+       "x": 873,
+       "y": 363,
+       "w": 64,
+       "h": 48
+      },
+      "METRO_CAR_34": {
+       "x": 939,
+       "y": 363,
+       "w": 64,
+       "h": 48
+      },
+      "METRO_CAR_35": {
+       "x": 1,
+       "y": 413,
+       "w": 64,
+       "h": 48
+      },
+      "METRO_CAR_36": {
+       "x": 67,
+       "y": 413,
+       "w": 80,
+       "h": 48
+      },
+      "METRO_CHIMNEY_01": {
+       "x": 149,
+       "y": 413,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_CHIMNEY_02": {
+       "x": 199,
+       "y": 413,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_CHIMNEY_03": {
+       "x": 249,
+       "y": 413,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_CHIMNEY_04": {
+       "x": 299,
+       "y": 413,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_CHIMNEY_05": {
+       "x": 349,
+       "y": 413,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_CHIMNEY_06": {
+       "x": 399,
+       "y": 413,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_CHIMNEY_07": {
+       "x": 449,
+       "y": 413,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_CHIMNEY_08": {
+       "x": 499,
+       "y": 413,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_CHIMNEY2_01": {
+       "x": 121,
+       "y": 613,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_CHIMNEY2_02": {
+       "x": 155,
+       "y": 613,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_CHIMNEY2_03": {
+       "x": 189,
+       "y": 613,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_CHIMNEY2_04": {
+       "x": 223,
+       "y": 613,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_CHIMNEY2_05": {
+       "x": 257,
+       "y": 613,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_CHIMNEY2_06": {
+       "x": 291,
+       "y": 613,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_CHIMNEY2_07": {
+       "x": 325,
+       "y": 613,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_CHIMNEY2_08": {
+       "x": 359,
+       "y": 613,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_CUPBOARD_01": {
+       "x": 549,
+       "y": 413,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_CUPBOARD_02": {
+       "x": 583,
+       "y": 413,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_CUPBOARD_03": {
+       "x": 417,
+       "y": 115,
+       "w": 48,
+       "h": 64
+      },
+      "METRO_CUPBOARD_04": {
+       "x": 393,
+       "y": 613,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_CUPBOARD_05": {
+       "x": 427,
+       "y": 613,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_CUPBOARD_06": {
+       "x": 461,
+       "y": 613,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_CUPBOARD_07": {
+       "x": 511,
+       "y": 613,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_CUPBOARD_08": {
+       "x": 617,
+       "y": 413,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_CUPBOARD_09": {
+       "x": 667,
+       "y": 413,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_DOOR_01": {
+       "x": 467,
+       "y": 115,
+       "w": 48,
+       "h": 64
+      },
+      "METRO_DOOR_02": {
+       "x": 517,
+       "y": 115,
+       "w": 48,
+       "h": 64
+      },
+      "METRO_DOOR_03": {
+       "x": 567,
+       "y": 115,
+       "w": 16,
+       "h": 64
+      },
+      "METRO_DOOR_04": {
+       "x": 585,
+       "y": 115,
+       "w": 32,
+       "h": 64
+      },
+      "METRO_DOOR_05": {
+       "x": 619,
+       "y": 115,
+       "w": 32,
+       "h": 64
+      },
+      "METRO_DOOR_06": {
+       "x": 653,
+       "y": 115,
+       "w": 48,
+       "h": 64
+      },
+      "METRO_DOOR_07": {
+       "x": 703,
+       "y": 115,
+       "w": 48,
+       "h": 64
+      },
+      "METRO_DOOR_08": {
+       "x": 753,
+       "y": 115,
+       "w": 48,
+       "h": 64
+      },
+      "METRO_DOOR_09": {
+       "x": 803,
+       "y": 115,
+       "w": 48,
+       "h": 64
+      },
+      "METRO_DOOR_10": {
+       "x": 853,
+       "y": 115,
+       "w": 48,
+       "h": 64
+      },
+      "METRO_DOOR_11": {
+       "x": 903,
+       "y": 115,
+       "w": 48,
+       "h": 64
+      },
+      "METRO_DOOR_12": {
+       "x": 953,
+       "y": 115,
+       "w": 48,
+       "h": 64
+      },
+      "METRO_DOOR_13": {
+       "x": 1,
+       "y": 197,
+       "w": 48,
+       "h": 64
+      },
+      "METRO_DOOR_14": {
+       "x": 51,
+       "y": 197,
+       "w": 48,
+       "h": 64
+      },
+      "METRO_HBED_01": {
+       "x": 717,
+       "y": 413,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_HBED_02": {
+       "x": 751,
+       "y": 413,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_HDOOR_01": {
+       "x": 835,
+       "y": 1,
+       "w": 16,
+       "h": 80
+      },
+      "METRO_HDOOR_02": {
+       "x": 853,
+       "y": 1,
+       "w": 16,
+       "h": 80
+      },
+      "METRO_HDOOR_03": {
+       "x": 871,
+       "y": 1,
+       "w": 48,
+       "h": 80
+      },
+      "METRO_HDOOR_04": {
+       "x": 785,
+       "y": 413,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_HDOOR_05": {
+       "x": 921,
+       "y": 1,
+       "w": 48,
+       "h": 80
+      },
+      "METRO_HDOOR_06": {
+       "x": 101,
+       "y": 197,
+       "w": 16,
+       "h": 64
+      },
+      "METRO_HDOOR_07": {
+       "x": 119,
+       "y": 197,
+       "w": 80,
+       "h": 64
+      },
+      "METRO_HDOOR_08": {
+       "x": 201,
+       "y": 197,
+       "w": 48,
+       "h": 64
+      },
+      "METRO_HDOOR_09": {
+       "x": 251,
+       "y": 197,
+       "w": 80,
+       "h": 64
+      },
+      "METRO_HDOOR_10": {
+       "x": 333,
+       "y": 197,
+       "w": 80,
+       "h": 64
+      },
+      "METRO_HMISC_01": {
+       "x": 415,
+       "y": 197,
+       "w": 16,
+       "h": 64
+      },
+      "METRO_HMISC_02": {
+       "x": 835,
+       "y": 413,
+       "w": 16,
+       "h": 48
+      },
+      "METRO_HMISC_03": {
+       "x": 561,
+       "y": 613,
+       "w": 64,
+       "h": 32
+      },
+      "METRO_HMISC_04": {
+       "x": 853,
+       "y": 413,
+       "w": 128,
+       "h": 48
+      },
+      "METRO_HMISC_05": {
+       "x": 1,
+       "y": 463,
+       "w": 128,
+       "h": 48
+      },
+      "METRO_HMISC_06": {
+       "x": 131,
+       "y": 463,
+       "w": 128,
+       "h": 48
+      },
+      "METRO_HMISC_07": {
+       "x": 627,
+       "y": 613,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_HMISC_08": {
+       "x": 645,
+       "y": 613,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_HMISC_09": {
+       "x": 679,
+       "y": 613,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_HMISC_10": {
+       "x": 261,
+       "y": 463,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_HMISC_11": {
+       "x": 713,
+       "y": 613,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_HMISC_12": {
+       "x": 731,
+       "y": 613,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_HMISC_13": {
+       "x": 765,
+       "y": 613,
+       "w": 64,
+       "h": 32
+      },
+      "METRO_HMISC_14": {
+       "x": 831,
+       "y": 613,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_HMISC_15": {
+       "x": 445,
+       "y": 749,
+       "w": 32,
+       "h": 16
+      },
+      "METRO_HMISC_16": {
+       "x": 479,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "METRO_HMISC_17": {
+       "x": 849,
+       "y": 613,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_HMISC_18": {
+       "x": 883,
+       "y": 613,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_HMISC_19": {
+       "x": 497,
+       "y": 749,
+       "w": 48,
+       "h": 16
+      },
+      "METRO_HMISC_20": {
+       "x": 547,
+       "y": 749,
+       "w": 48,
+       "h": 16
+      },
+      "METRO_HMISC_21": {
+       "x": 597,
+       "y": 749,
+       "w": 48,
+       "h": 16
+      },
+      "METRO_HMISC_22": {
+       "x": 647,
+       "y": 749,
+       "w": 48,
+       "h": 16
+      },
+      "METRO_HMISC_23": {
+       "x": 697,
+       "y": 749,
+       "w": 32,
+       "h": 16
+      },
+      "METRO_HMISC_24": {
+       "x": 731,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "METRO_KITCHEN_01": {
+       "x": 295,
+       "y": 463,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_KITCHEN_02": {
+       "x": 329,
+       "y": 463,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_KITCHEN_03": {
+       "x": 101,
+       "y": 1,
+       "w": 32,
+       "h": 96
+      },
+      "METRO_KITCHEN_04": {
+       "x": 901,
+       "y": 613,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_KITCHEN_05": {
+       "x": 935,
+       "y": 613,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_KITCHEN_06": {
+       "x": 749,
+       "y": 749,
+       "w": 32,
+       "h": 16
+      },
+      "METRO_KITCHEN_07": {
+       "x": 363,
+       "y": 463,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_KITCHEN_08": {
+       "x": 413,
+       "y": 463,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_KITCHEN_09": {
+       "x": 463,
+       "y": 463,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_KITCHEN_10": {
+       "x": 513,
+       "y": 463,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_KITCHEN_11": {
+       "x": 783,
+       "y": 749,
+       "w": 32,
+       "h": 16
+      },
+      "METRO_KITCHEN_12": {
+       "x": 953,
+       "y": 613,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_KITCHEN2_01": {
+       "x": 1003,
+       "y": 613,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_KITCHEN2_02": {
+       "x": 1,
+       "y": 647,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_KITCHEN2_03": {
+       "x": 19,
+       "y": 647,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_KITCHEN2_04": {
+       "x": 37,
+       "y": 647,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_KITCHEN2_05": {
+       "x": 563,
+       "y": 463,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_KITCHEN2_06": {
+       "x": 55,
+       "y": 647,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_LAMP_01": {
+       "x": 105,
+       "y": 647,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_LAMP_02": {
+       "x": 123,
+       "y": 647,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_LAMP_03": {
+       "x": 141,
+       "y": 647,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_LAMP_04": {
+       "x": 159,
+       "y": 647,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_LAMP_05": {
+       "x": 177,
+       "y": 647,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_LAMP_06": {
+       "x": 195,
+       "y": 647,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_LIVING_01": {
+       "x": 613,
+       "y": 463,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_LIVING_02": {
+       "x": 213,
+       "y": 647,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_LIVING2_01": {
+       "x": 663,
+       "y": 463,
+       "w": 16,
+       "h": 48
+      },
+      "METRO_LIVING2_02": {
+       "x": 681,
+       "y": 463,
+       "w": 16,
+       "h": 48
+      },
+      "METRO_LIVING2_03": {
+       "x": 263,
+       "y": 647,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_LIVING2_04": {
+       "x": 313,
+       "y": 647,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_LIVING2_05": {
+       "x": 699,
+       "y": 463,
+       "w": 16,
+       "h": 48
+      },
+      "METRO_LIVING2_06": {
+       "x": 717,
+       "y": 463,
+       "w": 16,
+       "h": 48
+      },
+      "METRO_LIVING2_07": {
+       "x": 363,
+       "y": 647,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_LIVING2_08": {
+       "x": 413,
+       "y": 647,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_LIVING2_09": {
+       "x": 735,
+       "y": 463,
+       "w": 16,
+       "h": 48
+      },
+      "METRO_LIVING2_10": {
+       "x": 753,
+       "y": 463,
+       "w": 16,
+       "h": 48
+      },
+      "METRO_LIVING2_11": {
+       "x": 463,
+       "y": 647,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_LIVING2_12": {
+       "x": 513,
+       "y": 647,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_LIVING2_13": {
+       "x": 771,
+       "y": 463,
+       "w": 16,
+       "h": 48
+      },
+      "METRO_LIVING2_14": {
+       "x": 789,
+       "y": 463,
+       "w": 16,
+       "h": 48
+      },
+      "METRO_LIVING2_15": {
+       "x": 563,
+       "y": 647,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_LIVING2_16": {
+       "x": 613,
+       "y": 647,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_LIVING2_17": {
+       "x": 807,
+       "y": 463,
+       "w": 16,
+       "h": 48
+      },
+      "METRO_LIVING2_18": {
+       "x": 825,
+       "y": 463,
+       "w": 16,
+       "h": 48
+      },
+      "METRO_LIVING2_19": {
+       "x": 663,
+       "y": 647,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_LIVING2_20": {
+       "x": 713,
+       "y": 647,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_LIVING2_21": {
+       "x": 843,
+       "y": 463,
+       "w": 16,
+       "h": 48
+      },
+      "METRO_LIVING2_22": {
+       "x": 861,
+       "y": 463,
+       "w": 16,
+       "h": 48
+      },
+      "METRO_LIVING2_23": {
+       "x": 763,
+       "y": 647,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_LIVING2_24": {
+       "x": 813,
+       "y": 647,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_LIVING2_25": {
+       "x": 879,
+       "y": 463,
+       "w": 16,
+       "h": 48
+      },
+      "METRO_LIVING2_26": {
+       "x": 897,
+       "y": 463,
+       "w": 16,
+       "h": 48
+      },
+      "METRO_LIVING2_27": {
+       "x": 863,
+       "y": 647,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_LIVING2_28": {
+       "x": 913,
+       "y": 647,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_LIVING2_29": {
+       "x": 915,
+       "y": 463,
+       "w": 16,
+       "h": 48
+      },
+      "METRO_LIVING2_30": {
+       "x": 933,
+       "y": 463,
+       "w": 16,
+       "h": 48
+      },
+      "METRO_LIVING2_31": {
+       "x": 963,
+       "y": 647,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_LIVING2_32": {
+       "x": 1,
+       "y": 681,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_LIVING2_33": {
+       "x": 951,
+       "y": 463,
+       "w": 16,
+       "h": 48
+      },
+      "METRO_LIVING2_34": {
+       "x": 969,
+       "y": 463,
+       "w": 16,
+       "h": 48
+      },
+      "METRO_LIVING2_35": {
+       "x": 51,
+       "y": 681,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_LIVING2_36": {
+       "x": 101,
+       "y": 681,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_LIVING2_37": {
+       "x": 987,
+       "y": 463,
+       "w": 16,
+       "h": 48
+      },
+      "METRO_LIVING2_38": {
+       "x": 1005,
+       "y": 463,
+       "w": 16,
+       "h": 48
+      },
+      "METRO_LIVING2_39": {
+       "x": 151,
+       "y": 681,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_LIVING2_40": {
+       "x": 201,
+       "y": 681,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_MISC_01": {
+       "x": 251,
+       "y": 681,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_MISC_02": {
+       "x": 1,
+       "y": 513,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_MISC_03": {
+       "x": 35,
+       "y": 513,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_MISC_04": {
+       "x": 69,
+       "y": 513,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_MISC_05": {
+       "x": 103,
+       "y": 513,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_MISC_06": {
+       "x": 137,
+       "y": 513,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_MISC_07": {
+       "x": 269,
+       "y": 681,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_MISC_08": {
+       "x": 319,
+       "y": 681,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_MISC_09": {
+       "x": 337,
+       "y": 681,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_MISC_10": {
+       "x": 355,
+       "y": 681,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_OUT_01": {
+       "x": 1,
+       "y": 115,
+       "w": 80,
+       "h": 80
+      },
+      "METRO_OUT_02": {
+       "x": 187,
+       "y": 513,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_OUT_03": {
+       "x": 237,
+       "y": 513,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_OUT_04": {
+       "x": 287,
+       "y": 513,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_OUT_05": {
+       "x": 405,
+       "y": 681,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_OUT_06": {
+       "x": 83,
+       "y": 115,
+       "w": 80,
+       "h": 80
+      },
+      "METRO_OUT_07": {
+       "x": 337,
+       "y": 513,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_OUT_08": {
+       "x": 387,
+       "y": 513,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_OUT_09": {
+       "x": 135,
+       "y": 1,
+       "w": 48,
+       "h": 96
+      },
+      "METRO_OUT_10": {
+       "x": 817,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "METRO_OUT_11": {
+       "x": 455,
+       "y": 681,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_OUT_12": {
+       "x": 437,
+       "y": 513,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_OUT_13": {
+       "x": 835,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "METRO_OUT_14": {
+       "x": 487,
+       "y": 513,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_OUT_15": {
+       "x": 853,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "METRO_OUT_16": {
+       "x": 871,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "METRO_OUT_17": {
+       "x": 537,
+       "y": 513,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_OUT_18": {
+       "x": 889,
+       "y": 749,
+       "w": 32,
+       "h": 16
+      },
+      "METRO_OUT_19": {
+       "x": 923,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "METRO_OUT_20": {
+       "x": 941,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "METRO_OUT_21": {
+       "x": 489,
+       "y": 681,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_OUT_22": {
+       "x": 587,
+       "y": 513,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_OUT_23": {
+       "x": 959,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "METRO_OUT_24": {
+       "x": 977,
+       "y": 749,
+       "w": 16,
+       "h": 16
+      },
+      "METRO_OUT_25": {
+       "x": 523,
+       "y": 681,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_OUT_26": {
+       "x": 1,
+       "y": 767,
+       "w": 48,
+       "h": 16
+      },
+      "METRO_OUT_27": {
+       "x": 433,
+       "y": 197,
+       "w": 48,
+       "h": 64
+      },
+      "METRO_OUT_28": {
+       "x": 51,
+       "y": 767,
+       "w": 16,
+       "h": 16
+      },
+      "METRO_OUT_29": {
+       "x": 573,
+       "y": 681,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_OUT_30": {
+       "x": 69,
+       "y": 767,
+       "w": 16,
+       "h": 16
+      },
+      "METRO_OUT_31": {
+       "x": 87,
+       "y": 767,
+       "w": 32,
+       "h": 16
+      },
+      "METRO_OUT_32": {
+       "x": 121,
+       "y": 767,
+       "w": 112,
+       "h": 16
+      },
+      "METRO_PAINTING_01": {
+       "x": 623,
+       "y": 681,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_PAINTING_02": {
+       "x": 641,
+       "y": 681,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_PAINTING_03": {
+       "x": 659,
+       "y": 681,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_PAINTING_04": {
+       "x": 677,
+       "y": 681,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_PAINTING_05": {
+       "x": 695,
+       "y": 681,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_PAINTING_06": {
+       "x": 713,
+       "y": 681,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_PAINTING_07": {
+       "x": 731,
+       "y": 681,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_PAINTING_08": {
+       "x": 765,
+       "y": 681,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_PAINTING_09": {
+       "x": 799,
+       "y": 681,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_PAINTING_10": {
+       "x": 833,
+       "y": 681,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_PAINTING2_01": {
+       "x": 867,
+       "y": 681,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_PAINTING2_02": {
+       "x": 901,
+       "y": 681,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_PAINTING2_03": {
+       "x": 919,
+       "y": 681,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_PAINTING2_04": {
+       "x": 937,
+       "y": 681,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_PAINTING2_05": {
+       "x": 955,
+       "y": 681,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_PLANT_01": {
+       "x": 637,
+       "y": 513,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_PLANT_02": {
+       "x": 973,
+       "y": 681,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_PLANT_03": {
+       "x": 991,
+       "y": 681,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_PLANT_04": {
+       "x": 1,
+       "y": 715,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_PLANT_05": {
+       "x": 19,
+       "y": 715,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_PLANT_06": {
+       "x": 37,
+       "y": 715,
+       "w": 16,
+       "h": 32
+      },
+      "METRO_RUG_01": {
+       "x": 483,
+       "y": 197,
+       "w": 48,
+       "h": 64
+      },
+      "METRO_RUG_02": {
+       "x": 533,
+       "y": 197,
+       "w": 48,
+       "h": 64
+      },
+      "METRO_RUG_03": {
+       "x": 583,
+       "y": 197,
+       "w": 64,
+       "h": 64
+      },
+      "METRO_RUG_04": {
+       "x": 649,
+       "y": 197,
+       "w": 64,
+       "h": 64
+      },
+      "METRO_RUG_05": {
+       "x": 715,
+       "y": 197,
+       "w": 64,
+       "h": 64
+      },
+      "METRO_TREE_01": {
+       "x": 781,
+       "y": 197,
+       "w": 32,
+       "h": 64
+      },
+      "METRO_TREE_02": {
+       "x": 815,
+       "y": 197,
+       "w": 32,
+       "h": 64
+      },
+      "METRO_TREE_03": {
+       "x": 671,
+       "y": 513,
+       "w": 32,
+       "h": 48
+      },
+      "METRO_TREE_04": {
+       "x": 55,
+       "y": 715,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_TV_01": {
+       "x": 89,
+       "y": 715,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_TV_02": {
+       "x": 123,
+       "y": 715,
+       "w": 32,
+       "h": 32
+      },
+      "METRO_TV_03": {
+       "x": 157,
+       "y": 715,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_TV_04": {
+       "x": 207,
+       "y": 715,
+       "w": 48,
+       "h": 32
+      },
+      "METRO_WINDOW_01": {
+       "x": 235,
+       "y": 767,
+       "w": 64,
+       "h": 16
+      },
+      "METRO_WINDOW_02": {
+       "x": 705,
+       "y": 513,
+       "w": 16,
+       "h": 48
+      },
+      "METRO_WINDOW_03": {
+       "x": 723,
+       "y": 513,
+       "w": 16,
+       "h": 48
+      },
+      "METRO_WINDOW_04": {
+       "x": 741,
+       "y": 513,
+       "w": 128,
+       "h": 48
+      },
+      "METRO_WINDOW_05": {
+       "x": 871,
+       "y": 513,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_WINDOW_06": {
+       "x": 921,
+       "y": 513,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_WINDOW_07": {
+       "x": 971,
+       "y": 513,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_WINDOW_08": {
+       "x": 1,
+       "y": 563,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_WINDOW_09": {
+       "x": 51,
+       "y": 563,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_WINDOW_10": {
+       "x": 101,
+       "y": 563,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_WINDOW_11": {
+       "x": 151,
+       "y": 563,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_WINDOW_12": {
+       "x": 201,
+       "y": 563,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_WINDOW_13": {
+       "x": 251,
+       "y": 563,
+       "w": 48,
+       "h": 48
+      },
+      "METRO_WINDOW_14": {
+       "x": 301,
+       "y": 563,
+       "w": 48,
+       "h": 48
+      },
+      "MICROWAVE": {
+       "x": 301,
+       "y": 767,
+       "w": 16,
+       "h": 16
+      },
+      "MONITOR": {
+       "x": 257,
+       "y": 715,
+       "w": 32,
+       "h": 32
+      },
+      "PC_BACK": {
+       "x": 291,
+       "y": 715,
+       "w": 16,
+       "h": 32
+      },
+      "PC_FRONT_OFF": {
+       "x": 309,
+       "y": 715,
+       "w": 16,
+       "h": 32
+      },
+      "PC_FRONT_ON_1": {
+       "x": 327,
+       "y": 715,
+       "w": 16,
+       "h": 32
+      },
+      "PC_FRONT_ON_2": {
+       "x": 345,
+       "y": 715,
+       "w": 16,
+       "h": 32
+      },
+      "PC_FRONT_ON_3": {
+       "x": 363,
+       "y": 715,
+       "w": 16,
+       "h": 32
+      },
+      "PC_SIDE": {
+       "x": 381,
+       "y": 715,
+       "w": 16,
+       "h": 32
+      },
+      "PINE_TREE": {
+       "x": 351,
+       "y": 563,
+       "w": 32,
+       "h": 48
+      },
+      "PLANT": {
+       "x": 399,
+       "y": 715,
+       "w": 16,
+       "h": 32
+      },
+      "PLANT_2": {
+       "x": 417,
+       "y": 715,
+       "w": 16,
+       "h": 32
+      },
+      "POT": {
+       "x": 319,
+       "y": 767,
+       "w": 16,
+       "h": 16
+      },
+      "PRODUCT_VALIDATION": {
+       "x": 385,
+       "y": 563,
+       "w": 48,
+       "h": 48
+      },
+      "RACE_BRAKE_SIGN": {
+       "x": 337,
+       "y": 767,
+       "w": 32,
+       "h": 16
+      },
+      "RACE_BUSH": {
+       "x": 435,
+       "y": 715,
+       "w": 32,
+       "h": 32
+      },
+      "RACE_PLANT": {
+       "x": 371,
+       "y": 767,
+       "w": 16,
+       "h": 16
+      },
+      "RACE_ROCK": {
+       "x": 389,
+       "y": 767,
+       "w": 16,
+       "h": 16
+      },
+      "RACE_TREE": {
+       "x": 469,
+       "y": 715,
+       "w": 32,
+       "h": 32
+      },
+      "RACE_TYRE": {
+       "x": 407,
+       "y": 767,
+       "w": 16,
+       "h": 16
+      },
+      "SMALL_PAINTING": {
+       "x": 503,
+       "y": 715,
+       "w": 16,
+       "h": 32
+      },
+      "SMALL_PAINTING_2": {
+       "x": 521,
+       "y": 715,
+       "w": 16,
+       "h": 32
+      },
+      "SMALL_TABLE_FRONT": {
+       "x": 539,
+       "y": 715,
+       "w": 32,
+       "h": 32
+      },
+      "SMALL_TABLE_SIDE": {
+       "x": 435,
+       "y": 563,
+       "w": 16,
+       "h": 48
+      },
+      "SOFA_BACK": {
+       "x": 425,
+       "y": 767,
+       "w": 32,
+       "h": 16
+      },
+      "SOFA_FRONT": {
+       "x": 459,
+       "y": 767,
+       "w": 32,
+       "h": 16
+      },
+      "SOFA_SIDE": {
+       "x": 573,
+       "y": 715,
+       "w": 16,
+       "h": 32
+      },
+      "STOVE": {
+       "x": 591,
+       "y": 715,
+       "w": 16,
+       "h": 32
+      },
+      "TABLE_FRONT": {
+       "x": 849,
+       "y": 197,
+       "w": 48,
+       "h": 64
+      },
+      "TALKING_WHALE": {
+       "x": 453,
+       "y": 563,
+       "w": 48,
+       "h": 48
+      },
+      "TIME_CLOCK": {
+       "x": 609,
+       "y": 715,
+       "w": 16,
+       "h": 32
+      },
+      "TOASTER": {
+       "x": 493,
+       "y": 767,
+       "w": 16,
+       "h": 16
+      },
+      "TREE": {
+       "x": 503,
+       "y": 563,
+       "w": 32,
+       "h": 48
+      },
+      "UPONU_LOGO": {
+       "x": 627,
+       "y": 715,
+       "w": 48,
+       "h": 32
+      },
+      "UPONU_LOGO_DARK": {
+       "x": 677,
+       "y": 715,
+       "w": 32,
+       "h": 32
+      },
+      "WHITEBOARD": {
+       "x": 711,
+       "y": 715,
+       "w": 32,
+       "h": 32
+      },
+      "WOODEN_BENCH": {
+       "x": 511,
+       "y": 767,
+       "w": 16,
+       "h": 16
+      },
+      "WOODEN_CHAIR_BACK": {
+       "x": 745,
+       "y": 715,
+       "w": 16,
+       "h": 32
+      },
+      "WOODEN_CHAIR_FRONT": {
+       "x": 763,
+       "y": 715,
+       "w": 16,
+       "h": 32
+      },
+      "WOODEN_CHAIR_SIDE": {
+       "x": 781,
+       "y": 715,
+       "w": 16,
+       "h": 32
+      }
+     }
+    }
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "tiled assets without bearer (gated)",
+  "request": {
+   "method": "GET",
+   "path": "/assets/tiled/sets.json?x=1",
+   "headers": {},
+   "body": null
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "24",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"18-gH7/fIZxPCVRh6TuPVNAgHt/40I\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "unauthorized"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "client build file, no bearer (public)",
+  "request": {
+   "method": "GET",
+   "path": "/assets/ConferenceUI-CfUQpekD.js",
+   "headers": {},
+   "body": null
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "accept-ranges": "bytes",
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "cache-control": "public, max-age=0",
+    "connection": "keep-alive",
+    "content-length": "562071",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "text/javascript; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"89397-1a2173ccdd2\"",
+    "keep-alive": "timeout=5",
+    "last-modified": "Thu, 26 Nov 2026 09:43:10 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/f72eda4ecae4538c68adbcfb7f11859ed8ed676489da1e7e946b9e2e07165f4d.bin",
+    "sha256": "f72eda4ecae4538c68adbcfb7f11859ed8ed676489da1e7e946b9e2e07165f4d",
+    "bytes": 562071
+   },
+   "elapsedMs": 4
+  }
+ },
+ {
+  "name": "matchmake without a bearer",
+  "request": {
+   "method": "POST",
+   "path": "/matchmake/joinOrCreate/world",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "zone": "uponu"
+   }
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "85",
+    "content-type": "application/json",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "keep-alive": "timeout=5"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "name": "world",
+     "sessionId": "s1WAGwtQ8",
+     "roomId": "sP7bv1abd",
+     "processId": "ATSxtKRs3"
+    }
+   },
+   "elapsedMs": 8
+  }
+ },
+ {
+  "name": "matchmake with a bearer",
+  "request": {
+   "method": "POST",
+   "path": "/matchmake/joinOrCreate/world",
+   "headers": {
+    "authorization": "Bearer <REDACTED>",
+    "content-type": "application/json"
+   },
+   "body": {
+    "zone": "uponu"
+   }
+  },
+  "response": {
+   "status": 200,
+   "statusText": "OK",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "85",
+    "content-type": "application/json",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "keep-alive": "timeout=5"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "name": "world",
+     "sessionId": "N_-RYA5e-",
+     "roomId": "sP7bv1abd",
+     "processId": "ATSxtKRs3"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "matchmake unknown method",
+  "request": {
+   "method": "POST",
+   "path": "/matchmake/nosuchmethod/world",
+   "headers": {
+    "authorization": "Bearer <REDACTED>",
+    "content-type": "application/json"
+   },
+   "body": {}
+  },
+  "response": {
+   "status": 520,
+   "statusText": "unknown",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-type": "application/json",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "keep-alive": "timeout=5",
+    "transfer-encoding": "chunked"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "code": 520,
+     "error": "invalid method \"nosuchmethod\""
+    }
+   },
+   "elapsedMs": 3
+  }
+ },
+ {
+  "name": "matchmake unknown room",
+  "request": {
+   "method": "POST",
+   "path": "/matchmake/joinOrCreate/nosuchroom",
+   "headers": {
+    "authorization": "Bearer <REDACTED>",
+    "content-type": "application/json"
+   },
+   "body": {}
+  },
+  "response": {
+   "status": 520,
+   "statusText": "unknown",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-type": "application/json",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "keep-alive": "timeout=5",
+    "transfer-encoding": "chunked"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "code": 520,
+     "error": "provided room name \"nosuchroom\" not defined"
+    }
+   },
+   "elapsedMs": 1
+  }
+ }
+]

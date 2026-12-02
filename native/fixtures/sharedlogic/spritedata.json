@@ -1,0 +1,4408 @@
+{
+ "meta": {
+  "functions": [
+   "setCharacterTemplates",
+   "upsertCharacterTemplate",
+   "removeCharacterTemplate",
+   "firstSkinId",
+   "getSkinIds",
+   "getLoadedCharacterCount",
+   "getSkinSpec",
+   "getCharacterSize",
+   "setPetTemplates",
+   "getPetSpec",
+   "getPetRoster",
+   "getPetConfig",
+   "getLoadedPetVariantCount",
+   "getPetPosePlaybackLength"
+  ],
+  "fedWith": "inputs/characterSpritesLoaded.json, inputs/petSpritesLoaded.json (metadata only, as bridge.ts does)"
+ },
+ "sequence": [
+  {
+   "label": "before any load",
+   "skinIds": [],
+   "firstSkinId": "char_0",
+   "loadedCharacterCount": 6,
+   "templates": null,
+   "skinSpecUnknown": {
+    "frame": {
+     "w": 16,
+     "h": 32
+    },
+    "tracks": [
+     {
+      "name": "walk",
+      "frames": 3,
+      "play": "pingpong"
+     },
+     {
+      "name": "typing",
+      "frames": 2,
+      "play": "loop"
+     },
+     {
+      "name": "reading",
+      "frames": 2,
+      "play": "loop"
+     },
+     {
+      "name": "coffee",
+      "frames": 2,
+      "play": "loop"
+     }
+    ]
+   },
+   "sizeUnknown": {
+    "w": 16,
+    "h": 32
+   },
+   "petSpecUnloaded": {
+    "ok": true,
+    "value": {
+     "frame": {
+      "w": 16,
+      "h": 16
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "sit",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "idle",
+       "frames": 1,
+       "play": "loop"
+      },
+      {
+       "name": "talk",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    }
+   },
+   "petCountUnloaded": 0
+  },
+  {
+   "label": "after characterSpritesLoaded + petSpritesLoaded",
+   "skinIds": [
+    "char_0",
+    "char_1",
+    "char_2",
+    "char_3",
+    "char_4",
+    "char_5",
+    "char_6"
+   ],
+   "firstSkinId": "char_0",
+   "loadedCharacterCount": 7,
+   "specs": {
+    "char_0": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "typing",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "reading",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "coffee",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    },
+    "char_1": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "typing",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "reading",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "coffee",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    },
+    "char_2": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "typing",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "reading",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "coffee",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    },
+    "char_3": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "typing",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "reading",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "coffee",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    },
+    "char_4": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "typing",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "reading",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "coffee",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    },
+    "char_5": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "typing",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "reading",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "coffee",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    },
+    "char_6": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "typing",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "reading",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "coffee",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    },
+    "nope": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "typing",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "reading",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "coffee",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    },
+    "pa:zed": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "typing",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "reading",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "coffee",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    }
+   },
+   "sizes": {
+    "char_0": {
+     "w": 16,
+     "h": 32
+    },
+    "char_1": {
+     "w": 16,
+     "h": 32
+    },
+    "char_2": {
+     "w": 16,
+     "h": 32
+    },
+    "char_3": {
+     "w": 16,
+     "h": 32
+    },
+    "char_4": {
+     "w": 16,
+     "h": 32
+    },
+    "char_5": {
+     "w": 16,
+     "h": 32
+    },
+    "char_6": {
+     "w": 16,
+     "h": 32
+    },
+    "nope": {
+     "w": 16,
+     "h": 32
+    }
+   },
+   "petSpecs": {
+    "dog:0": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "dog:1": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "dog:2": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "dog:3": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "dog:5": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "dog:-1": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "cat:0": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "cat:1": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "cat:2": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "cat:3": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "cat:5": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "cat:-1": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "bird:0": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "bird:1": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "bird:2": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "bird:3": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "bird:5": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "bird:-1": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    }
+   },
+   "petCounts": {
+    "dog": 2,
+    "cat": 2,
+    "bird": 2
+   },
+   "petConfigs": {
+    "dog:0": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "dog:1": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "dog:2": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "dog:5": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "cat:0": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "cat:1": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "cat:2": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "cat:5": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "bird:0": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "bird:1": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "bird:2": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "bird:5": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    }
+   },
+   "petRoster": [
+    {
+     "kind": "dog",
+     "variant": 0,
+     "data": {
+      "down": {
+       "$undefined": true
+      },
+      "up": {
+       "$undefined": true
+      },
+      "right": {
+       "$undefined": true
+      },
+      "left": {
+       "$undefined": true
+      },
+      "name": "Emma",
+      "spec": {
+       "frame": {
+        "w": 16,
+        "h": 16
+       },
+       "tracks": [
+        {
+         "name": "walk",
+         "frames": 3,
+         "play": "pingpong"
+        },
+        {
+         "name": "sit",
+         "frames": 2,
+         "play": "loop"
+        },
+        {
+         "name": "idle",
+         "frames": 1,
+         "play": "loop"
+        },
+        {
+         "name": "talk",
+         "frames": 2,
+         "play": "loop"
+        }
+       ]
+      },
+      "petConfig": {
+       "$undefined": true
+      }
+     }
+    },
+    {
+     "kind": "dog",
+     "variant": 1,
+     "data": {
+      "down": {
+       "$undefined": true
+      },
+      "up": {
+       "$undefined": true
+      },
+      "right": {
+       "$undefined": true
+      },
+      "left": {
+       "$undefined": true
+      },
+      "name": "DackelPomm",
+      "spec": {
+       "frame": {
+        "w": 16,
+        "h": 16
+       },
+       "tracks": [
+        {
+         "name": "walk",
+         "frames": 3,
+         "play": "pingpong"
+        },
+        {
+         "name": "sit",
+         "frames": 2,
+         "play": "loop"
+        },
+        {
+         "name": "idle",
+         "frames": 1,
+         "play": "loop"
+        },
+        {
+         "name": "talk",
+         "frames": 2,
+         "play": "loop"
+        }
+       ]
+      },
+      "petConfig": {
+       "$undefined": true
+      }
+     }
+    },
+    {
+     "kind": "cat",
+     "variant": 0,
+     "data": {
+      "down": {
+       "$undefined": true
+      },
+      "up": {
+       "$undefined": true
+      },
+      "right": {
+       "$undefined": true
+      },
+      "left": {
+       "$undefined": true
+      },
+      "name": "Loui",
+      "spec": {
+       "frame": {
+        "w": 16,
+        "h": 16
+       },
+       "tracks": [
+        {
+         "name": "walk",
+         "frames": 3,
+         "play": "pingpong"
+        },
+        {
+         "name": "sit",
+         "frames": 2,
+         "play": "loop"
+        },
+        {
+         "name": "idle",
+         "frames": 1,
+         "play": "loop"
+        },
+        {
+         "name": "talk",
+         "frames": 2,
+         "play": "loop"
+        }
+       ]
+      },
+      "petConfig": {
+       "$undefined": true
+      }
+     }
+    },
+    {
+     "kind": "cat",
+     "variant": 1,
+     "data": {
+      "down": {
+       "$undefined": true
+      },
+      "up": {
+       "$undefined": true
+      },
+      "right": {
+       "$undefined": true
+      },
+      "left": {
+       "$undefined": true
+      },
+      "name": "Daisy",
+      "spec": {
+       "frame": {
+        "w": 16,
+        "h": 16
+       },
+       "tracks": [
+        {
+         "name": "walk",
+         "frames": 3,
+         "play": "pingpong"
+        },
+        {
+         "name": "sit",
+         "frames": 2,
+         "play": "loop"
+        },
+        {
+         "name": "idle",
+         "frames": 1,
+         "play": "loop"
+        },
+        {
+         "name": "talk",
+         "frames": 2,
+         "play": "loop"
+        }
+       ]
+      },
+      "petConfig": {
+       "$undefined": true
+      }
+     }
+    },
+    {
+     "kind": "bird",
+     "variant": 0,
+     "data": {
+      "down": {
+       "$undefined": true
+      },
+      "up": {
+       "$undefined": true
+      },
+      "right": {
+       "$undefined": true
+      },
+      "left": {
+       "$undefined": true
+      },
+      "name": "Rudi",
+      "spec": {
+       "frame": {
+        "w": 16,
+        "h": 16
+       },
+       "tracks": [
+        {
+         "name": "walk",
+         "frames": 3,
+         "play": "pingpong"
+        },
+        {
+         "name": "sit",
+         "frames": 2,
+         "play": "loop"
+        },
+        {
+         "name": "idle",
+         "frames": 1,
+         "play": "loop"
+        },
+        {
+         "name": "talk",
+         "frames": 2,
+         "play": "loop"
+        }
+       ]
+      },
+      "petConfig": {
+       "$undefined": true
+      }
+     }
+    },
+    {
+     "kind": "bird",
+     "variant": 1,
+     "data": {
+      "down": {
+       "$undefined": true
+      },
+      "up": {
+       "$undefined": true
+      },
+      "right": {
+       "$undefined": true
+      },
+      "left": {
+       "$undefined": true
+      },
+      "name": "Frieda",
+      "spec": {
+       "frame": {
+        "w": 16,
+        "h": 16
+       },
+       "tracks": [
+        {
+         "name": "walk",
+         "frames": 3,
+         "play": "pingpong"
+        },
+        {
+         "name": "sit",
+         "frames": 2,
+         "play": "loop"
+        },
+        {
+         "name": "idle",
+         "frames": 1,
+         "play": "loop"
+        },
+        {
+         "name": "talk",
+         "frames": 2,
+         "play": "loop"
+        }
+       ]
+      },
+      "petConfig": {
+       "$undefined": true
+      }
+     }
+    }
+   ],
+   "petPlayback": {
+    "dog:0:walk": {
+     "ok": true,
+     "value": 4
+    },
+    "dog:0:sit": {
+     "ok": true,
+     "value": 2
+    },
+    "dog:0:idle": {
+     "ok": true,
+     "value": 1
+    },
+    "dog:0:talk": {
+     "ok": true,
+     "value": 2
+    },
+    "dog:0:drink": {
+     "ok": true,
+     "value": 1
+    },
+    "dog:0:feed": {
+     "ok": true,
+     "value": 1
+    },
+    "cat:0:walk": {
+     "ok": true,
+     "value": 4
+    },
+    "cat:0:sit": {
+     "ok": true,
+     "value": 2
+    },
+    "cat:0:idle": {
+     "ok": true,
+     "value": 1
+    },
+    "cat:0:talk": {
+     "ok": true,
+     "value": 2
+    },
+    "cat:0:drink": {
+     "ok": true,
+     "value": 1
+    },
+    "cat:0:feed": {
+     "ok": true,
+     "value": 1
+    },
+    "bird:0:walk": {
+     "ok": true,
+     "value": 4
+    },
+    "bird:0:sit": {
+     "ok": true,
+     "value": 2
+    },
+    "bird:0:idle": {
+     "ok": true,
+     "value": 1
+    },
+    "bird:0:talk": {
+     "ok": true,
+     "value": 2
+    },
+    "bird:0:drink": {
+     "ok": true,
+     "value": 1
+    },
+    "bird:0:feed": {
+     "ok": true,
+     "value": 1
+    }
+   }
+  },
+  {
+   "label": "after upsert pa:fixtureuser (append) and char_1 (replace in place)",
+   "skinIds": [
+    "char_0",
+    "char_1",
+    "char_2",
+    "char_3",
+    "char_4",
+    "char_5",
+    "char_6",
+    "pa:fixtureuser"
+   ],
+   "firstSkinId": "char_0",
+   "loadedCharacterCount": 8,
+   "specs": {
+    "char_0": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "typing",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "reading",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "coffee",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    },
+    "char_1": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      }
+     ]
+    },
+    "char_2": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "typing",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "reading",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "coffee",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    },
+    "char_3": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "typing",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "reading",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "coffee",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    },
+    "char_4": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "typing",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "reading",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "coffee",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    },
+    "char_5": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "typing",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "reading",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "coffee",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    },
+    "char_6": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "typing",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "reading",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "coffee",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    },
+    "pa:fixtureuser": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "typing",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "reading",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "coffee",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    },
+    "nope": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "typing",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "reading",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "coffee",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    },
+    "pa:zed": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "typing",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "reading",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "coffee",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    }
+   },
+   "sizes": {
+    "char_0": {
+     "w": 16,
+     "h": 32
+    },
+    "char_1": {
+     "w": 16,
+     "h": 32
+    },
+    "char_2": {
+     "w": 16,
+     "h": 32
+    },
+    "char_3": {
+     "w": 16,
+     "h": 32
+    },
+    "char_4": {
+     "w": 16,
+     "h": 32
+    },
+    "char_5": {
+     "w": 16,
+     "h": 32
+    },
+    "char_6": {
+     "w": 16,
+     "h": 32
+    },
+    "pa:fixtureuser": {
+     "w": 16,
+     "h": 32
+    },
+    "nope": {
+     "w": 16,
+     "h": 32
+    }
+   },
+   "petSpecs": {
+    "dog:0": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "dog:1": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "dog:2": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "dog:3": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "dog:5": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "dog:-1": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "cat:0": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "cat:1": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "cat:2": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "cat:3": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "cat:5": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "cat:-1": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "bird:0": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "bird:1": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "bird:2": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "bird:3": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "bird:5": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "bird:-1": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    }
+   },
+   "petCounts": {
+    "dog": 2,
+    "cat": 2,
+    "bird": 2
+   },
+   "petConfigs": {
+    "dog:0": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "dog:1": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "dog:2": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "dog:5": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "cat:0": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "cat:1": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "cat:2": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "cat:5": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "bird:0": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "bird:1": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "bird:2": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "bird:5": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    }
+   },
+   "petRoster": [
+    {
+     "kind": "dog",
+     "variant": 0,
+     "data": {
+      "down": {
+       "$undefined": true
+      },
+      "up": {
+       "$undefined": true
+      },
+      "right": {
+       "$undefined": true
+      },
+      "left": {
+       "$undefined": true
+      },
+      "name": "Emma",
+      "spec": {
+       "frame": {
+        "w": 16,
+        "h": 16
+       },
+       "tracks": [
+        {
+         "name": "walk",
+         "frames": 3,
+         "play": "pingpong"
+        },
+        {
+         "name": "sit",
+         "frames": 2,
+         "play": "loop"
+        },
+        {
+         "name": "idle",
+         "frames": 1,
+         "play": "loop"
+        },
+        {
+         "name": "talk",
+         "frames": 2,
+         "play": "loop"
+        }
+       ]
+      },
+      "petConfig": {
+       "$undefined": true
+      }
+     }
+    },
+    {
+     "kind": "dog",
+     "variant": 1,
+     "data": {
+      "down": {
+       "$undefined": true
+      },
+      "up": {
+       "$undefined": true
+      },
+      "right": {
+       "$undefined": true
+      },
+      "left": {
+       "$undefined": true
+      },
+      "name": "DackelPomm",
+      "spec": {
+       "frame": {
+        "w": 16,
+        "h": 16
+       },
+       "tracks": [
+        {
+         "name": "walk",
+         "frames": 3,
+         "play": "pingpong"
+        },
+        {
+         "name": "sit",
+         "frames": 2,
+         "play": "loop"
+        },
+        {
+         "name": "idle",
+         "frames": 1,
+         "play": "loop"
+        },
+        {
+         "name": "talk",
+         "frames": 2,
+         "play": "loop"
+        }
+       ]
+      },
+      "petConfig": {
+       "$undefined": true
+      }
+     }
+    },
+    {
+     "kind": "cat",
+     "variant": 0,
+     "data": {
+      "down": {
+       "$undefined": true
+      },
+      "up": {
+       "$undefined": true
+      },
+      "right": {
+       "$undefined": true
+      },
+      "left": {
+       "$undefined": true
+      },
+      "name": "Loui",
+      "spec": {
+       "frame": {
+        "w": 16,
+        "h": 16
+       },
+       "tracks": [
+        {
+         "name": "walk",
+         "frames": 3,
+         "play": "pingpong"
+        },
+        {
+         "name": "sit",
+         "frames": 2,
+         "play": "loop"
+        },
+        {
+         "name": "idle",
+         "frames": 1,
+         "play": "loop"
+        },
+        {
+         "name": "talk",
+         "frames": 2,
+         "play": "loop"
+        }
+       ]
+      },
+      "petConfig": {
+       "$undefined": true
+      }
+     }
+    },
+    {
+     "kind": "cat",
+     "variant": 1,
+     "data": {
+      "down": {
+       "$undefined": true
+      },
+      "up": {
+       "$undefined": true
+      },
+      "right": {
+       "$undefined": true
+      },
+      "left": {
+       "$undefined": true
+      },
+      "name": "Daisy",
+      "spec": {
+       "frame": {
+        "w": 16,
+        "h": 16
+       },
+       "tracks": [
+        {
+         "name": "walk",
+         "frames": 3,
+         "play": "pingpong"
+        },
+        {
+         "name": "sit",
+         "frames": 2,
+         "play": "loop"
+        },
+        {
+         "name": "idle",
+         "frames": 1,
+         "play": "loop"
+        },
+        {
+         "name": "talk",
+         "frames": 2,
+         "play": "loop"
+        }
+       ]
+      },
+      "petConfig": {
+       "$undefined": true
+      }
+     }
+    },
+    {
+     "kind": "bird",
+     "variant": 0,
+     "data": {
+      "down": {
+       "$undefined": true
+      },
+      "up": {
+       "$undefined": true
+      },
+      "right": {
+       "$undefined": true
+      },
+      "left": {
+       "$undefined": true
+      },
+      "name": "Rudi",
+      "spec": {
+       "frame": {
+        "w": 16,
+        "h": 16
+       },
+       "tracks": [
+        {
+         "name": "walk",
+         "frames": 3,
+         "play": "pingpong"
+        },
+        {
+         "name": "sit",
+         "frames": 2,
+         "play": "loop"
+        },
+        {
+         "name": "idle",
+         "frames": 1,
+         "play": "loop"
+        },
+        {
+         "name": "talk",
+         "frames": 2,
+         "play": "loop"
+        }
+       ]
+      },
+      "petConfig": {
+       "$undefined": true
+      }
+     }
+    },
+    {
+     "kind": "bird",
+     "variant": 1,
+     "data": {
+      "down": {
+       "$undefined": true
+      },
+      "up": {
+       "$undefined": true
+      },
+      "right": {
+       "$undefined": true
+      },
+      "left": {
+       "$undefined": true
+      },
+      "name": "Frieda",
+      "spec": {
+       "frame": {
+        "w": 16,
+        "h": 16
+       },
+       "tracks": [
+        {
+         "name": "walk",
+         "frames": 3,
+         "play": "pingpong"
+        },
+        {
+         "name": "sit",
+         "frames": 2,
+         "play": "loop"
+        },
+        {
+         "name": "idle",
+         "frames": 1,
+         "play": "loop"
+        },
+        {
+         "name": "talk",
+         "frames": 2,
+         "play": "loop"
+        }
+       ]
+      },
+      "petConfig": {
+       "$undefined": true
+      }
+     }
+    }
+   ],
+   "petPlayback": {
+    "dog:0:walk": {
+     "ok": true,
+     "value": 4
+    },
+    "dog:0:sit": {
+     "ok": true,
+     "value": 2
+    },
+    "dog:0:idle": {
+     "ok": true,
+     "value": 1
+    },
+    "dog:0:talk": {
+     "ok": true,
+     "value": 2
+    },
+    "dog:0:drink": {
+     "ok": true,
+     "value": 1
+    },
+    "dog:0:feed": {
+     "ok": true,
+     "value": 1
+    },
+    "cat:0:walk": {
+     "ok": true,
+     "value": 4
+    },
+    "cat:0:sit": {
+     "ok": true,
+     "value": 2
+    },
+    "cat:0:idle": {
+     "ok": true,
+     "value": 1
+    },
+    "cat:0:talk": {
+     "ok": true,
+     "value": 2
+    },
+    "cat:0:drink": {
+     "ok": true,
+     "value": 1
+    },
+    "cat:0:feed": {
+     "ok": true,
+     "value": 1
+    },
+    "bird:0:walk": {
+     "ok": true,
+     "value": 4
+    },
+    "bird:0:sit": {
+     "ok": true,
+     "value": 2
+    },
+    "bird:0:idle": {
+     "ok": true,
+     "value": 1
+    },
+    "bird:0:talk": {
+     "ok": true,
+     "value": 2
+    },
+    "bird:0:drink": {
+     "ok": true,
+     "value": 1
+    },
+    "bird:0:feed": {
+     "ok": true,
+     "value": 1
+    }
+   }
+  },
+  {
+   "label": "after remove",
+   "skinIds": [
+    "char_0",
+    "char_1",
+    "char_2",
+    "char_3",
+    "char_4",
+    "char_5",
+    "char_6"
+   ],
+   "firstSkinId": "char_0",
+   "loadedCharacterCount": 7,
+   "specs": {
+    "char_0": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "typing",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "reading",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "coffee",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    },
+    "char_1": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      }
+     ]
+    },
+    "char_2": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "typing",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "reading",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "coffee",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    },
+    "char_3": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "typing",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "reading",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "coffee",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    },
+    "char_4": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "typing",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "reading",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "coffee",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    },
+    "char_5": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "typing",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "reading",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "coffee",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    },
+    "char_6": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "typing",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "reading",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "coffee",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    },
+    "nope": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "typing",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "reading",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "coffee",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    },
+    "pa:zed": {
+     "frame": {
+      "w": 16,
+      "h": 32
+     },
+     "tracks": [
+      {
+       "name": "walk",
+       "frames": 3,
+       "play": "pingpong"
+      },
+      {
+       "name": "typing",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "reading",
+       "frames": 2,
+       "play": "loop"
+      },
+      {
+       "name": "coffee",
+       "frames": 2,
+       "play": "loop"
+      }
+     ]
+    }
+   },
+   "sizes": {
+    "char_0": {
+     "w": 16,
+     "h": 32
+    },
+    "char_1": {
+     "w": 16,
+     "h": 32
+    },
+    "char_2": {
+     "w": 16,
+     "h": 32
+    },
+    "char_3": {
+     "w": 16,
+     "h": 32
+    },
+    "char_4": {
+     "w": 16,
+     "h": 32
+    },
+    "char_5": {
+     "w": 16,
+     "h": 32
+    },
+    "char_6": {
+     "w": 16,
+     "h": 32
+    },
+    "nope": {
+     "w": 16,
+     "h": 32
+    }
+   },
+   "petSpecs": {
+    "dog:0": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "dog:1": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "dog:2": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "dog:3": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "dog:5": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "dog:-1": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "cat:0": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "cat:1": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "cat:2": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "cat:3": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "cat:5": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "cat:-1": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "bird:0": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "bird:1": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "bird:2": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "bird:3": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "bird:5": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    },
+    "bird:-1": {
+     "ok": true,
+     "value": {
+      "frame": {
+       "w": 16,
+       "h": 16
+      },
+      "tracks": [
+       {
+        "name": "walk",
+        "frames": 3,
+        "play": "pingpong"
+       },
+       {
+        "name": "sit",
+        "frames": 2,
+        "play": "loop"
+       },
+       {
+        "name": "idle",
+        "frames": 1,
+        "play": "loop"
+       },
+       {
+        "name": "talk",
+        "frames": 2,
+        "play": "loop"
+       }
+      ]
+     }
+    }
+   },
+   "petCounts": {
+    "dog": 2,
+    "cat": 2,
+    "bird": 2
+   },
+   "petConfigs": {
+    "dog:0": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "dog:1": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "dog:2": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "dog:5": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "cat:0": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "cat:1": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "cat:2": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "cat:5": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "bird:0": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "bird:1": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "bird:2": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    },
+    "bird:5": {
+     "ok": true,
+     "value": {
+      "active": true,
+      "minSec": 60,
+      "maxSec": 180,
+      "maxConcurrent": 1,
+      "behaviors": {
+       "rest": true,
+       "chase": true,
+       "flee": true,
+       "feedDrink": true,
+       "talk": true
+      }
+     }
+    }
+   },
+   "petRoster": [
+    {
+     "kind": "dog",
+     "variant": 0,
+     "data": {
+      "down": {
+       "$undefined": true
+      },
+      "up": {
+       "$undefined": true
+      },
+      "right": {
+       "$undefined": true
+      },
+      "left": {
+       "$undefined": true
+      },
+      "name": "Emma",
+      "spec": {
+       "frame": {
+        "w": 16,
+        "h": 16
+       },
+       "tracks": [
+        {
+         "name": "walk",
+         "frames": 3,
+         "play": "pingpong"
+        },
+        {
+         "name": "sit",
+         "frames": 2,
+         "play": "loop"
+        },
+        {
+         "name": "idle",
+         "frames": 1,
+         "play": "loop"
+        },
+        {
+         "name": "talk",
+         "frames": 2,
+         "play": "loop"
+        }
+       ]
+      },
+      "petConfig": {
+       "$undefined": true
+      }
+     }
+    },
+    {
+     "kind": "dog",
+     "variant": 1,
+     "data": {
+      "down": {
+       "$undefined": true
+      },
+      "up": {
+       "$undefined": true
+      },
+      "right": {
+       "$undefined": true
+      },
+      "left": {
+       "$undefined": true
+      },
+      "name": "DackelPomm",
+      "spec": {
+       "frame": {
+        "w": 16,
+        "h": 16
+       },
+       "tracks": [
+        {
+         "name": "walk",
+         "frames": 3,
+         "play": "pingpong"
+        },
+        {
+         "name": "sit",
+         "frames": 2,
+         "play": "loop"
+        },
+        {
+         "name": "idle",
+         "frames": 1,
+         "play": "loop"
+        },
+        {
+         "name": "talk",
+         "frames": 2,
+         "play": "loop"
+        }
+       ]
+      },
+      "petConfig": {
+       "$undefined": true
+      }
+     }
+    },
+    {
+     "kind": "cat",
+     "variant": 0,
+     "data": {
+      "down": {
+       "$undefined": true
+      },
+      "up": {
+       "$undefined": true
+      },
+      "right": {
+       "$undefined": true
+      },
+      "left": {
+       "$undefined": true
+      },
+      "name": "Loui",
+      "spec": {
+       "frame": {
+        "w": 16,
+        "h": 16
+       },
+       "tracks": [
+        {
+         "name": "walk",
+         "frames": 3,
+         "play": "pingpong"
+        },
+        {
+         "name": "sit",
+         "frames": 2,
+         "play": "loop"
+        },
+        {
+         "name": "idle",
+         "frames": 1,
+         "play": "loop"
+        },
+        {
+         "name": "talk",
+         "frames": 2,
+         "play": "loop"
+        }
+       ]
+      },
+      "petConfig": {
+       "$undefined": true
+      }
+     }
+    },
+    {
+     "kind": "cat",
+     "variant": 1,
+     "data": {
+      "down": {
+       "$undefined": true
+      },
+      "up": {
+       "$undefined": true
+      },
+      "right": {
+       "$undefined": true
+      },
+      "left": {
+       "$undefined": true
+      },
+      "name": "Daisy",
+      "spec": {
+       "frame": {
+        "w": 16,
+        "h": 16
+       },
+       "tracks": [
+        {
+         "name": "walk",
+         "frames": 3,
+         "play": "pingpong"
+        },
+        {
+         "name": "sit",
+         "frames": 2,
+         "play": "loop"
+        },
+        {
+         "name": "idle",
+         "frames": 1,
+         "play": "loop"
+        },
+        {
+         "name": "talk",
+         "frames": 2,
+         "play": "loop"
+        }
+       ]
+      },
+      "petConfig": {
+       "$undefined": true
+      }
+     }
+    },
+    {
+     "kind": "bird",
+     "variant": 0,
+     "data": {
+      "down": {
+       "$undefined": true
+      },
+      "up": {
+       "$undefined": true
+      },
+      "right": {
+       "$undefined": true
+      },
+      "left": {
+       "$undefined": true
+      },
+      "name": "Rudi",
+      "spec": {
+       "frame": {
+        "w": 16,
+        "h": 16
+       },
+       "tracks": [
+        {
+         "name": "walk",
+         "frames": 3,
+         "play": "pingpong"
+        },
+        {
+         "name": "sit",
+         "frames": 2,
+         "play": "loop"
+        },
+        {
+         "name": "idle",
+         "frames": 1,
+         "play": "loop"
+        },
+        {
+         "name": "talk",
+         "frames": 2,
+         "play": "loop"
+        }
+       ]
+      },
+      "petConfig": {
+       "$undefined": true
+      }
+     }
+    },
+    {
+     "kind": "bird",
+     "variant": 1,
+     "data": {
+      "down": {
+       "$undefined": true
+      },
+      "up": {
+       "$undefined": true
+      },
+      "right": {
+       "$undefined": true
+      },
+      "left": {
+       "$undefined": true
+      },
+      "name": "Frieda",
+      "spec": {
+       "frame": {
+        "w": 16,
+        "h": 16
+       },
+       "tracks": [
+        {
+         "name": "walk",
+         "frames": 3,
+         "play": "pingpong"
+        },
+        {
+         "name": "sit",
+         "frames": 2,
+         "play": "loop"
+        },
+        {
+         "name": "idle",
+         "frames": 1,
+         "play": "loop"
+        },
+        {
+         "name": "talk",
+         "frames": 2,
+         "play": "loop"
+        }
+       ]
+      },
+      "petConfig": {
+       "$undefined": true
+      }
+     }
+    }
+   ],
+   "petPlayback": {
+    "dog:0:walk": {
+     "ok": true,
+     "value": 4
+    },
+    "dog:0:sit": {
+     "ok": true,
+     "value": 2
+    },
+    "dog:0:idle": {
+     "ok": true,
+     "value": 1
+    },
+    "dog:0:talk": {
+     "ok": true,
+     "value": 2
+    },
+    "dog:0:drink": {
+     "ok": true,
+     "value": 1
+    },
+    "dog:0:feed": {
+     "ok": true,
+     "value": 1
+    },
+    "cat:0:walk": {
+     "ok": true,
+     "value": 4
+    },
+    "cat:0:sit": {
+     "ok": true,
+     "value": 2
+    },
+    "cat:0:idle": {
+     "ok": true,
+     "value": 1
+    },
+    "cat:0:talk": {
+     "ok": true,
+     "value": 2
+    },
+    "cat:0:drink": {
+     "ok": true,
+     "value": 1
+    },
+    "cat:0:feed": {
+     "ok": true,
+     "value": 1
+    },
+    "bird:0:walk": {
+     "ok": true,
+     "value": 4
+    },
+    "bird:0:sit": {
+     "ok": true,
+     "value": 2
+    },
+    "bird:0:idle": {
+     "ok": true,
+     "value": 1
+    },
+    "bird:0:talk": {
+     "ok": true,
+     "value": 2
+    },
+    "bird:0:drink": {
+     "ok": true,
+     "value": 1
+    },
+    "bird:0:feed": {
+     "ok": true,
+     "value": 1
+    }
+   }
+  }
+ ]
+}

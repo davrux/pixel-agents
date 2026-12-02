@@ -1,0 +1,18 @@
+[package]
+name = "pa-motion"
+description = "Time and camera: Phaser camera, clocks, interpolation, idle machine, FrameScheduler"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pa-shared.workspace = true
+
+[dev-dependencies]
+# The recorded fixtures are JSON; the TypeScript's NaN/undefined are tagged, see tests/common.
+serde_json.workspace = true

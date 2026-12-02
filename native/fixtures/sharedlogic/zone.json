@@ -1,0 +1,172 @@
+{
+ "meta": {
+  "functions": [
+   "isZoneId",
+   "migrateSkin"
+  ],
+  "note": "both are private to client/src/scenes/OfficeScene.ts; their source text was sliced out and executed",
+  "defaultZone": "uponu"
+ },
+ "sources": {
+  "isZoneId": "function isZoneId(z: string | null | undefined): z is string {\n  return !!z && /^[a-z0-9-]{1,32}$/.test(z);\n}",
+  "migrateSkin": "function migrateSkin(raw: string | null): string | null {\n  if (raw === null || raw === '') return null;\n  if (/^char_\\d+$/.test(raw)) return raw;\n  if (/^\\d+$/.test(raw)) return `char_${raw}`;\n  return null;\n}"
+ },
+ "isZoneId": [
+  {
+   "input": "uponu",
+   "expect": true
+  },
+  {
+   "input": "",
+   "expect": false
+  },
+  {
+   "input": "a",
+   "expect": true
+  },
+  {
+   "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "expect": true
+  },
+  {
+   "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "expect": false
+  },
+  {
+   "input": "Uponu",
+   "expect": false
+  },
+  {
+   "input": "my_zone",
+   "expect": false
+  },
+  {
+   "input": "my-zone",
+   "expect": true
+  },
+  {
+   "input": "12345",
+   "expect": true
+  },
+  {
+   "input": "-",
+   "expect": true
+  },
+  {
+   "input": "--",
+   "expect": true
+  },
+  {
+   "input": "zone ",
+   "expect": false
+  },
+  {
+   "input": " zone",
+   "expect": false
+  },
+  {
+   "input": "zöne",
+   "expect": false
+  },
+  {
+   "input": "a.b",
+   "expect": false
+  },
+  {
+   "input": null,
+   "expect": false
+  },
+  {
+   "input": {
+    "$undefined": true
+   },
+   "expect": false
+  },
+  {
+   "input": "raceway",
+   "expect": true
+  },
+  {
+   "input": "monza",
+   "expect": true
+  },
+  {
+   "input": "x\n",
+   "expect": false
+  }
+ ],
+ "migrateSkin": [
+  {
+   "input": null,
+   "expect": null
+  },
+  {
+   "input": "",
+   "expect": null
+  },
+  {
+   "input": "char_0",
+   "expect": "char_0"
+  },
+  {
+   "input": "char_7",
+   "expect": "char_7"
+  },
+  {
+   "input": "char_12",
+   "expect": "char_12"
+  },
+  {
+   "input": "char_",
+   "expect": null
+  },
+  {
+   "input": "char_a",
+   "expect": null
+  },
+  {
+   "input": "3",
+   "expect": "char_3"
+  },
+  {
+   "input": "03",
+   "expect": "char_03"
+  },
+  {
+   "input": "10",
+   "expect": "char_10"
+  },
+  {
+   "input": "-1",
+   "expect": null
+  },
+  {
+   "input": "1.5",
+   "expect": null
+  },
+  {
+   "input": "pa:x",
+   "expect": null
+  },
+  {
+   "input": "CHAR_1",
+   "expect": null
+  },
+  {
+   "input": " 1",
+   "expect": null
+  },
+  {
+   "input": "1 ",
+   "expect": null
+  },
+  {
+   "input": "char_1 ",
+   "expect": null
+  },
+  {
+   "input": "٣",
+   "expect": null
+  }
+ ]
+}

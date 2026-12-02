@@ -1,0 +1,3344 @@
+{
+ "meta": {
+  "source": "OfficeScene.updateTooltip / updateNameLabels / onChat / onFurnitureSay / showBubble / updateChatBubbles / raceModel run from their own source"
+ },
+ "view": {
+  "w": 1400,
+  "h": 813
+ },
+ "skins": {
+  "char_0": {
+   "w": 16,
+   "h": 32
+  },
+  "char_big": {
+   "w": 24,
+   "h": 48
+  }
+ },
+ "tooltips": [
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 1,
+    "folderName": "alice",
+    "agentName": "Rocket"
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": null,
+   "name": "alice",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 1,
+    "folderName": "",
+    "agentName": "Rocket"
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": null,
+   "name": "Rocket",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 1,
+    "folderName": "",
+    "agentName": ""
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": null,
+   "name": "Player",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "alice",
+    "agentName": "Rocket"
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "alice-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "",
+    "agentName": "Rocket"
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "Rocket-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "",
+    "agentName": ""
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "agent 5",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 4,
+    "folderName": "alice",
+    "agentName": "Rocket"
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "alice",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 4,
+    "folderName": "",
+    "agentName": "Rocket"
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "agent 5",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 4,
+    "folderName": "",
+    "agentName": ""
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "agent 5",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 3,
+    "folderName": "alice",
+    "agentName": "Rocket"
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "alice-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 3,
+    "folderName": "",
+    "agentName": "Rocket"
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "Rocket-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 3,
+    "folderName": "",
+    "agentName": ""
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "agent 5",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "a",
+    "inputTokens": 0,
+    "outputTokens": 0
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "a-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "a",
+    "inputTokens": 0,
+    "outputTokens": 0
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "a-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "a",
+    "inputTokens": 59999,
+    "outputTokens": 0
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "a-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": "29.9995%",
+   "fuelColor": "#44cc44"
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "a",
+    "inputTokens": 29999,
+    "outputTokens": 30000
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "a-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": "29.9995%",
+   "fuelColor": "#44cc44"
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "a",
+    "inputTokens": 119999,
+    "outputTokens": 0
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "a-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": "59.9995%",
+   "fuelColor": "#44cc44"
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "a",
+    "inputTokens": 59999,
+    "outputTokens": 60000
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "a-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": "59.9995%",
+   "fuelColor": "#44cc44"
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "a",
+    "inputTokens": 120000,
+    "outputTokens": 0
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "a-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": "60%",
+   "fuelColor": "#ffcc00"
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "a",
+    "inputTokens": 60000,
+    "outputTokens": 60000
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "a-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": "60%",
+   "fuelColor": "#ffcc00"
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "a",
+    "inputTokens": 159999,
+    "outputTokens": 0
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "a-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": "79.9995%",
+   "fuelColor": "#ffcc00"
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "a",
+    "inputTokens": 79999,
+    "outputTokens": 80000
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "a-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": "79.9995%",
+   "fuelColor": "#ffcc00"
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "a",
+    "inputTokens": 160000,
+    "outputTokens": 0
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "a-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": "80%",
+   "fuelColor": "#ff8800"
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "a",
+    "inputTokens": 80000,
+    "outputTokens": 80000
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "a-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": "80%",
+   "fuelColor": "#ff8800"
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "a",
+    "inputTokens": 190000,
+    "outputTokens": 0
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "a-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": "95%",
+   "fuelColor": "#ff2222"
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "a",
+    "inputTokens": 95000,
+    "outputTokens": 95000
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "a-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": "95%",
+   "fuelColor": "#ff2222"
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "a",
+    "inputTokens": 200000,
+    "outputTokens": 0
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "a-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": "100%",
+   "fuelColor": "#ff2222"
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "a",
+    "inputTokens": 100000,
+    "outputTokens": 100000
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "a-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": "100%",
+   "fuelColor": "#ff2222"
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "a",
+    "inputTokens": 240000,
+    "outputTokens": 0
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "a-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": "100%",
+   "fuelColor": "#ff2222"
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "a",
+    "inputTokens": 120000,
+    "outputTokens": 120000
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "a-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": "100%",
+   "fuelColor": "#ff2222"
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 1,
+    "folderName": "p",
+    "workStatus": ""
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": null,
+   "name": "p",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 1,
+    "folderName": "p",
+    "workStatus": "working"
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": null,
+   "name": "p",
+   "dot": null,
+   "voice": null,
+   "workIcon": "🟢",
+   "workTitle": "Working",
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 1,
+    "folderName": "p",
+    "workStatus": "break"
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": null,
+   "name": "p",
+   "dot": null,
+   "voice": null,
+   "workIcon": "⏸",
+   "workTitle": "On a break",
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 1,
+    "folderName": "p",
+    "workStatus": "homeoffice"
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": null,
+   "name": "p",
+   "dot": null,
+   "voice": null,
+   "workIcon": "🏠",
+   "workTitle": "Home office",
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 1,
+    "folderName": "p",
+    "workStatus": "trip"
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": null,
+   "name": "p",
+   "dot": null,
+   "voice": null,
+   "workIcon": "✈",
+   "workTitle": "Business trip",
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 1,
+    "folderName": "p",
+    "workStatus": "away"
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": null,
+   "name": "p",
+   "dot": null,
+   "voice": null,
+   "workIcon": "🔴",
+   "workTitle": "Off the clock",
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 1,
+    "folderName": "p",
+    "workStatus": "nonsense"
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": null,
+   "name": "p",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "a",
+    "bubbleType": "permission",
+    "isActive": true,
+    "activity": "x"
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Needs approval",
+   "name": "a-Agent",
+   "dot": "#ffcc00",
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "a",
+    "isActive": true,
+    "activity": "Running <b>tests</b> & \"more\""
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Running <b>tests</b> & \"more\"",
+   "name": "a-Agent",
+   "dot": "#4caf3f",
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "a",
+    "isActive": true
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Working…",
+   "name": "a-Agent",
+   "dot": "#4caf3f",
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "a",
+    "isSubagent": true
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Subtask",
+   "name": "a-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "a"
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "a-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "idle",
+    "controller": 1,
+    "folderName": "P\"<>&",
+    "voiceChannel": "Room <1>"
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": null,
+   "name": "P\"<>&",
+   "dot": null,
+   "voice": "🎧 Room <1>",
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_big",
+    "state": "type",
+    "controller": 2,
+    "folderName": "a"
+   },
+   "left": "479px",
+   "top": "80px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "a-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_0",
+    "state": "type",
+    "controller": 2,
+    "folderName": "a"
+   },
+   "left": "479px",
+   "top": "104px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "a-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "char": {
+    "id": 5,
+    "x": 300.4,
+    "y": 280.6,
+    "skin": "char_unknown",
+    "state": "idle",
+    "controller": 2,
+    "folderName": "a"
+   },
+   "left": "479px",
+   "top": "95px",
+   "display": "flex",
+   "act": "Idle",
+   "name": "a-Agent",
+   "dot": null,
+   "voice": null,
+   "workIcon": null,
+   "workTitle": null,
+   "fuelWidth": null,
+   "fuelColor": null
+  },
+  {
+   "selectionOnly": {
+    "display": "flex",
+    "left": "479px"
+   },
+   "cleared": "none"
+  }
+ ],
+ "labels": [
+  {
+   "id": 1,
+   "text": "alice",
+   "left": "178px",
+   "top": "-157px"
+  },
+  {
+   "id": 2,
+   "text": "Bob",
+   "left": "238px",
+   "top": "-163px"
+  },
+  {
+   "off": 0
+  }
+ ],
+ "bubbles": [
+  {
+   "len": 0,
+   "id": 1,
+   "state": "idle",
+   "life": 5000,
+   "shown": "",
+   "left": "328px",
+   "top": "-25px"
+  },
+  {
+   "len": 10,
+   "id": 1,
+   "state": "idle",
+   "life": 5000,
+   "shown": "éééééééééé",
+   "left": "328px",
+   "top": "-25px"
+  },
+  {
+   "len": 50,
+   "id": 1,
+   "state": "type",
+   "life": 5250,
+   "shown": "éééééééééééééééééééééééééééééééééééééééééééééééééé",
+   "left": "328px",
+   "top": "-16px"
+  },
+  {
+   "len": 120,
+   "id": 1,
+   "state": "idle",
+   "life": 9100,
+   "shown": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+   "left": "328px",
+   "top": "-25px"
+  },
+  {
+   "len": 121,
+   "id": 2,
+   "state": "idle",
+   "life": 9155,
+   "shown": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé…",
+   "left": "358px",
+   "top": "-49px"
+  },
+  {
+   "len": 500,
+   "id": 1,
+   "state": "idle",
+   "life": 12000,
+   "shown": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé…",
+   "left": "328px",
+   "top": "-25px"
+  },
+  {
+   "pairs": 60,
+   "life": 9100,
+   "shownUnits": 120
+  },
+  {
+   "seq": [
+    {
+     "t": 2000,
+     "keys": [
+      "c:1"
+     ],
+     "text": "second",
+     "until": 7000
+    },
+    {
+     "t": 4999,
+     "n": 1
+    },
+    {
+     "t": 6999,
+     "n": 1
+    },
+    {
+     "t": 7000,
+     "n": 0
+    },
+    {
+     "t": 7001,
+     "n": 0
+    },
+    {
+     "t": 8000,
+     "afterGhost": 0
+    }
+   ],
+   "furniture": {
+    "col": 26,
+    "row": 50,
+    "footprintW": 6,
+    "bubbles": [
+     {
+      "key": "f:26,50",
+      "text": "again2",
+      "left": "724px",
+      "top": "920px"
+     }
+    ],
+    "lines": [
+     {
+      "from": "The Clock",
+      "text": "quack",
+      "ambient": true
+     },
+     {
+      "from": "Talking object",
+      "text": "orphan",
+      "ambient": true
+     },
+     {
+      "from": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+      "text": "again",
+      "ambient": true
+     },
+     {
+      "from": "Talking object",
+      "text": "again2",
+      "ambient": true
+     }
+    ]
+   }
+  }
+ ],
+ "races": [
+  {
+   "case": {
+    "race": {
+     "phase": 0,
+     "timerMs": 0,
+     "laps": 3,
+     "sprint": false,
+     "setupLaps": 3,
+     "setupBots": 2,
+     "setupCountdown": 5,
+     "setupDifficulty": 1,
+     "gridSlots": 0,
+     "setupGadgets": 7,
+     "entries": 0,
+     "finalLap": false,
+     "recordLapMs": 0,
+     "recordLapBy": "",
+     "recordRaceMs": 0,
+     "recordRaceBy": ""
+    },
+    "karts": [],
+    "me": 2000001
+   },
+   "kartFields": [],
+   "model": null
+  },
+  {
+   "case": {
+    "race": {
+     "phase": 0,
+     "timerMs": 0,
+     "laps": 3,
+     "sprint": false,
+     "setupLaps": 3,
+     "setupBots": 2,
+     "setupCountdown": 5,
+     "setupDifficulty": 1,
+     "gridSlots": 8,
+     "setupGadgets": 7,
+     "entries": 0,
+     "finalLap": false,
+     "recordLapMs": 0,
+     "recordLapBy": "",
+     "recordRaceMs": 0,
+     "recordRaceBy": ""
+    },
+    "karts": [],
+    "me": 2000001
+   },
+   "kartFields": [],
+   "model": {
+    "phase": "idle",
+    "timerMs": 0,
+    "laps": 3,
+    "sprint": false,
+    "setup": {
+     "laps": 3,
+     "bots": 2,
+     "countdownSec": 5,
+     "difficulty": "medium"
+    },
+    "gridSlots": 8,
+    "humansInKarts": 0,
+    "here": true,
+    "sound": true,
+    "kartSpec": "balanced",
+    "gadgets": 7,
+    "entries": 0,
+    "lit": 0,
+    "go": false,
+    "finalLap": false,
+    "recordLapMs": 0,
+    "recordLapBy": "",
+    "recordRaceMs": 0,
+    "recordRaceBy": "",
+    "own": null,
+    "drivers": []
+   }
+  },
+  {
+   "case": {
+    "race": {
+     "phase": 1,
+     "timerMs": 3500,
+     "laps": 3,
+     "sprint": false,
+     "setupLaps": 3,
+     "setupBots": 2,
+     "setupCountdown": 5,
+     "setupDifficulty": 1,
+     "gridSlots": 0,
+     "setupGadgets": 7,
+     "entries": 0,
+     "finalLap": false,
+     "recordLapMs": 0,
+     "recordLapBy": "",
+     "recordRaceMs": 0,
+     "recordRaceBy": ""
+    },
+    "karts": [],
+    "me": 2000001
+   },
+   "kartFields": [],
+   "model": {
+    "phase": "countdown",
+    "timerMs": 3500,
+    "laps": 3,
+    "sprint": false,
+    "setup": {
+     "laps": 3,
+     "bots": 2,
+     "countdownSec": 5,
+     "difficulty": "medium"
+    },
+    "gridSlots": 0,
+    "humansInKarts": 0,
+    "here": true,
+    "sound": true,
+    "kartSpec": "balanced",
+    "gadgets": 7,
+    "entries": 0,
+    "lit": 1,
+    "go": false,
+    "finalLap": false,
+    "recordLapMs": 0,
+    "recordLapBy": "",
+    "recordRaceMs": 0,
+    "recordRaceBy": "",
+    "own": null,
+    "drivers": []
+   }
+  },
+  {
+   "case": {
+    "race": {
+     "phase": 0,
+     "timerMs": 0,
+     "laps": 3,
+     "sprint": false,
+     "setupLaps": 3,
+     "setupBots": 2,
+     "setupCountdown": 5,
+     "setupDifficulty": 1,
+     "gridSlots": 0,
+     "setupGadgets": 7,
+     "entries": 0,
+     "finalLap": false,
+     "recordLapMs": 0,
+     "recordLapBy": "",
+     "recordRaceMs": 0,
+     "recordRaceBy": ""
+    },
+    "karts": [
+     {
+      "id": 3000001,
+      "x": 100,
+      "y": 100,
+      "heading100": 0,
+      "owner": 2000001,
+      "driver": 2000001,
+      "art": 0
+     }
+    ],
+    "me": 2000001
+   },
+   "kartFields": [
+    {
+     "lap": 1,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "totalMs": 0,
+     "progress": 1.5,
+     "wrongWay": false,
+     "item": 2,
+     "shieldTenths": 25
+    }
+   ],
+   "model": {
+    "phase": "idle",
+    "timerMs": 0,
+    "laps": 3,
+    "sprint": false,
+    "setup": {
+     "laps": 3,
+     "bots": 2,
+     "countdownSec": 5,
+     "difficulty": "medium"
+    },
+    "gridSlots": 0,
+    "humansInKarts": 1,
+    "here": true,
+    "sound": true,
+    "kartSpec": "balanced",
+    "gadgets": 7,
+    "entries": 0,
+    "lit": 0,
+    "go": false,
+    "finalLap": false,
+    "recordLapMs": 0,
+    "recordLapBy": "",
+    "recordRaceMs": 0,
+    "recordRaceBy": "",
+    "own": {
+     "lap": 1,
+     "progress": 0.015,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "wrongWay": false,
+     "item": 2,
+     "shieldSec": 2.5,
+     "rescued": false
+    },
+    "drivers": [
+     {
+      "name": "eric",
+      "place": 1,
+      "lap": 1,
+      "finishedMs": 0,
+      "bestLapMs": 40000,
+      "progress": 1.5,
+      "me": true,
+      "bot": false
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "race": {
+     "phase": 1,
+     "timerMs": 0,
+     "laps": 3,
+     "sprint": false,
+     "setupLaps": 3,
+     "setupBots": 2,
+     "setupCountdown": 5,
+     "setupDifficulty": 1,
+     "gridSlots": 8,
+     "setupGadgets": 7,
+     "entries": 0,
+     "finalLap": false,
+     "recordLapMs": 0,
+     "recordLapBy": "",
+     "recordRaceMs": 0,
+     "recordRaceBy": ""
+    },
+    "karts": [
+     {
+      "id": 3000001,
+      "x": 100,
+      "y": 100,
+      "heading100": 0,
+      "owner": 2000001,
+      "driver": 2000001,
+      "art": 0
+     }
+    ],
+    "me": 2000001
+   },
+   "kartFields": [
+    {
+     "lap": 1,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "totalMs": 0,
+     "progress": 1.5,
+     "wrongWay": false,
+     "item": 2,
+     "shieldTenths": 25
+    }
+   ],
+   "model": {
+    "phase": "countdown",
+    "timerMs": 0,
+    "laps": 3,
+    "sprint": false,
+    "setup": {
+     "laps": 3,
+     "bots": 2,
+     "countdownSec": 5,
+     "difficulty": "medium"
+    },
+    "gridSlots": 8,
+    "humansInKarts": 1,
+    "here": true,
+    "sound": true,
+    "kartSpec": "balanced",
+    "gadgets": 7,
+    "entries": 0,
+    "lit": 3,
+    "go": true,
+    "finalLap": false,
+    "recordLapMs": 0,
+    "recordLapBy": "",
+    "recordRaceMs": 0,
+    "recordRaceBy": "",
+    "own": {
+     "lap": 1,
+     "progress": 0.015,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "wrongWay": false,
+     "item": 2,
+     "shieldSec": 2.5,
+     "rescued": false
+    },
+    "drivers": [
+     {
+      "name": "eric",
+      "place": 1,
+      "lap": 1,
+      "finishedMs": 0,
+      "bestLapMs": 40000,
+      "progress": 1.5,
+      "me": true,
+      "bot": false
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "race": {
+     "phase": 1,
+     "timerMs": 699,
+     "laps": 3,
+     "sprint": false,
+     "setupLaps": 3,
+     "setupBots": 2,
+     "setupCountdown": 5,
+     "setupDifficulty": 1,
+     "gridSlots": 8,
+     "setupGadgets": 7,
+     "entries": 0,
+     "finalLap": false,
+     "recordLapMs": 0,
+     "recordLapBy": "",
+     "recordRaceMs": 0,
+     "recordRaceBy": ""
+    },
+    "karts": [
+     {
+      "id": 3000001,
+      "x": 100,
+      "y": 100,
+      "heading100": 0,
+      "owner": 2000001,
+      "driver": 2000001,
+      "art": 0
+     }
+    ],
+    "me": 2000001
+   },
+   "kartFields": [
+    {
+     "lap": 1,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "totalMs": 0,
+     "progress": 1.5,
+     "wrongWay": false,
+     "item": 2,
+     "shieldTenths": 25
+    }
+   ],
+   "model": {
+    "phase": "countdown",
+    "timerMs": 699,
+    "laps": 3,
+    "sprint": false,
+    "setup": {
+     "laps": 3,
+     "bots": 2,
+     "countdownSec": 5,
+     "difficulty": "medium"
+    },
+    "gridSlots": 8,
+    "humansInKarts": 1,
+    "here": true,
+    "sound": true,
+    "kartSpec": "balanced",
+    "gadgets": 7,
+    "entries": 0,
+    "lit": 3,
+    "go": true,
+    "finalLap": false,
+    "recordLapMs": 0,
+    "recordLapBy": "",
+    "recordRaceMs": 0,
+    "recordRaceBy": "",
+    "own": {
+     "lap": 1,
+     "progress": 0.015,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "wrongWay": false,
+     "item": 2,
+     "shieldSec": 2.5,
+     "rescued": false
+    },
+    "drivers": [
+     {
+      "name": "eric",
+      "place": 1,
+      "lap": 1,
+      "finishedMs": 0,
+      "bestLapMs": 40000,
+      "progress": 1.5,
+      "me": true,
+      "bot": false
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "race": {
+     "phase": 1,
+     "timerMs": 700,
+     "laps": 3,
+     "sprint": false,
+     "setupLaps": 3,
+     "setupBots": 2,
+     "setupCountdown": 5,
+     "setupDifficulty": 1,
+     "gridSlots": 8,
+     "setupGadgets": 7,
+     "entries": 0,
+     "finalLap": false,
+     "recordLapMs": 0,
+     "recordLapBy": "",
+     "recordRaceMs": 0,
+     "recordRaceBy": ""
+    },
+    "karts": [
+     {
+      "id": 3000001,
+      "x": 100,
+      "y": 100,
+      "heading100": 0,
+      "owner": 2000001,
+      "driver": 2000001,
+      "art": 0
+     }
+    ],
+    "me": 2000001
+   },
+   "kartFields": [
+    {
+     "lap": 1,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "totalMs": 0,
+     "progress": 1.5,
+     "wrongWay": false,
+     "item": 2,
+     "shieldTenths": 25
+    }
+   ],
+   "model": {
+    "phase": "countdown",
+    "timerMs": 700,
+    "laps": 3,
+    "sprint": false,
+    "setup": {
+     "laps": 3,
+     "bots": 2,
+     "countdownSec": 5,
+     "difficulty": "medium"
+    },
+    "gridSlots": 8,
+    "humansInKarts": 1,
+    "here": true,
+    "sound": true,
+    "kartSpec": "balanced",
+    "gadgets": 7,
+    "entries": 0,
+    "lit": 3,
+    "go": true,
+    "finalLap": false,
+    "recordLapMs": 0,
+    "recordLapBy": "",
+    "recordRaceMs": 0,
+    "recordRaceBy": "",
+    "own": {
+     "lap": 1,
+     "progress": 0.015,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "wrongWay": false,
+     "item": 2,
+     "shieldSec": 2.5,
+     "rescued": false
+    },
+    "drivers": [
+     {
+      "name": "eric",
+      "place": 1,
+      "lap": 1,
+      "finishedMs": 0,
+      "bestLapMs": 40000,
+      "progress": 1.5,
+      "me": true,
+      "bot": false
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "race": {
+     "phase": 1,
+     "timerMs": 701,
+     "laps": 3,
+     "sprint": false,
+     "setupLaps": 3,
+     "setupBots": 2,
+     "setupCountdown": 5,
+     "setupDifficulty": 1,
+     "gridSlots": 8,
+     "setupGadgets": 7,
+     "entries": 0,
+     "finalLap": false,
+     "recordLapMs": 0,
+     "recordLapBy": "",
+     "recordRaceMs": 0,
+     "recordRaceBy": ""
+    },
+    "karts": [
+     {
+      "id": 3000001,
+      "x": 100,
+      "y": 100,
+      "heading100": 0,
+      "owner": 2000001,
+      "driver": 2000001,
+      "art": 0
+     }
+    ],
+    "me": 2000001
+   },
+   "kartFields": [
+    {
+     "lap": 1,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "totalMs": 0,
+     "progress": 1.5,
+     "wrongWay": false,
+     "item": 2,
+     "shieldTenths": 25
+    }
+   ],
+   "model": {
+    "phase": "countdown",
+    "timerMs": 701,
+    "laps": 3,
+    "sprint": false,
+    "setup": {
+     "laps": 3,
+     "bots": 2,
+     "countdownSec": 5,
+     "difficulty": "medium"
+    },
+    "gridSlots": 8,
+    "humansInKarts": 1,
+    "here": true,
+    "sound": true,
+    "kartSpec": "balanced",
+    "gadgets": 7,
+    "entries": 0,
+    "lit": 3,
+    "go": false,
+    "finalLap": false,
+    "recordLapMs": 0,
+    "recordLapBy": "",
+    "recordRaceMs": 0,
+    "recordRaceBy": "",
+    "own": {
+     "lap": 1,
+     "progress": 0.015,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "wrongWay": false,
+     "item": 2,
+     "shieldSec": 2.5,
+     "rescued": false
+    },
+    "drivers": [
+     {
+      "name": "eric",
+      "place": 1,
+      "lap": 1,
+      "finishedMs": 0,
+      "bestLapMs": 40000,
+      "progress": 1.5,
+      "me": true,
+      "bot": false
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "race": {
+     "phase": 1,
+     "timerMs": 1699,
+     "laps": 3,
+     "sprint": false,
+     "setupLaps": 3,
+     "setupBots": 2,
+     "setupCountdown": 5,
+     "setupDifficulty": 1,
+     "gridSlots": 8,
+     "setupGadgets": 7,
+     "entries": 0,
+     "finalLap": false,
+     "recordLapMs": 0,
+     "recordLapBy": "",
+     "recordRaceMs": 0,
+     "recordRaceBy": ""
+    },
+    "karts": [
+     {
+      "id": 3000001,
+      "x": 100,
+      "y": 100,
+      "heading100": 0,
+      "owner": 2000001,
+      "driver": 2000001,
+      "art": 0
+     }
+    ],
+    "me": 2000001
+   },
+   "kartFields": [
+    {
+     "lap": 1,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "totalMs": 0,
+     "progress": 1.5,
+     "wrongWay": false,
+     "item": 2,
+     "shieldTenths": 25
+    }
+   ],
+   "model": {
+    "phase": "countdown",
+    "timerMs": 1699,
+    "laps": 3,
+    "sprint": false,
+    "setup": {
+     "laps": 3,
+     "bots": 2,
+     "countdownSec": 5,
+     "difficulty": "medium"
+    },
+    "gridSlots": 8,
+    "humansInKarts": 1,
+    "here": true,
+    "sound": true,
+    "kartSpec": "balanced",
+    "gadgets": 7,
+    "entries": 0,
+    "lit": 3,
+    "go": false,
+    "finalLap": false,
+    "recordLapMs": 0,
+    "recordLapBy": "",
+    "recordRaceMs": 0,
+    "recordRaceBy": "",
+    "own": {
+     "lap": 1,
+     "progress": 0.015,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "wrongWay": false,
+     "item": 2,
+     "shieldSec": 2.5,
+     "rescued": false
+    },
+    "drivers": [
+     {
+      "name": "eric",
+      "place": 1,
+      "lap": 1,
+      "finishedMs": 0,
+      "bestLapMs": 40000,
+      "progress": 1.5,
+      "me": true,
+      "bot": false
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "race": {
+     "phase": 1,
+     "timerMs": 1700,
+     "laps": 3,
+     "sprint": false,
+     "setupLaps": 3,
+     "setupBots": 2,
+     "setupCountdown": 5,
+     "setupDifficulty": 1,
+     "gridSlots": 8,
+     "setupGadgets": 7,
+     "entries": 0,
+     "finalLap": false,
+     "recordLapMs": 0,
+     "recordLapBy": "",
+     "recordRaceMs": 0,
+     "recordRaceBy": ""
+    },
+    "karts": [
+     {
+      "id": 3000001,
+      "x": 100,
+      "y": 100,
+      "heading100": 0,
+      "owner": 2000001,
+      "driver": 2000001,
+      "art": 0
+     }
+    ],
+    "me": 2000001
+   },
+   "kartFields": [
+    {
+     "lap": 1,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "totalMs": 0,
+     "progress": 1.5,
+     "wrongWay": false,
+     "item": 2,
+     "shieldTenths": 25
+    }
+   ],
+   "model": {
+    "phase": "countdown",
+    "timerMs": 1700,
+    "laps": 3,
+    "sprint": false,
+    "setup": {
+     "laps": 3,
+     "bots": 2,
+     "countdownSec": 5,
+     "difficulty": "medium"
+    },
+    "gridSlots": 8,
+    "humansInKarts": 1,
+    "here": true,
+    "sound": true,
+    "kartSpec": "balanced",
+    "gadgets": 7,
+    "entries": 0,
+    "lit": 3,
+    "go": false,
+    "finalLap": false,
+    "recordLapMs": 0,
+    "recordLapBy": "",
+    "recordRaceMs": 0,
+    "recordRaceBy": "",
+    "own": {
+     "lap": 1,
+     "progress": 0.015,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "wrongWay": false,
+     "item": 2,
+     "shieldSec": 2.5,
+     "rescued": false
+    },
+    "drivers": [
+     {
+      "name": "eric",
+      "place": 1,
+      "lap": 1,
+      "finishedMs": 0,
+      "bestLapMs": 40000,
+      "progress": 1.5,
+      "me": true,
+      "bot": false
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "race": {
+     "phase": 1,
+     "timerMs": 1701,
+     "laps": 3,
+     "sprint": false,
+     "setupLaps": 3,
+     "setupBots": 2,
+     "setupCountdown": 5,
+     "setupDifficulty": 1,
+     "gridSlots": 8,
+     "setupGadgets": 7,
+     "entries": 0,
+     "finalLap": false,
+     "recordLapMs": 0,
+     "recordLapBy": "",
+     "recordRaceMs": 0,
+     "recordRaceBy": ""
+    },
+    "karts": [
+     {
+      "id": 3000001,
+      "x": 100,
+      "y": 100,
+      "heading100": 0,
+      "owner": 2000001,
+      "driver": 2000001,
+      "art": 0
+     }
+    ],
+    "me": 2000001
+   },
+   "kartFields": [
+    {
+     "lap": 1,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "totalMs": 0,
+     "progress": 1.5,
+     "wrongWay": false,
+     "item": 2,
+     "shieldTenths": 25
+    }
+   ],
+   "model": {
+    "phase": "countdown",
+    "timerMs": 1701,
+    "laps": 3,
+    "sprint": false,
+    "setup": {
+     "laps": 3,
+     "bots": 2,
+     "countdownSec": 5,
+     "difficulty": "medium"
+    },
+    "gridSlots": 8,
+    "humansInKarts": 1,
+    "here": true,
+    "sound": true,
+    "kartSpec": "balanced",
+    "gadgets": 7,
+    "entries": 0,
+    "lit": 2,
+    "go": false,
+    "finalLap": false,
+    "recordLapMs": 0,
+    "recordLapBy": "",
+    "recordRaceMs": 0,
+    "recordRaceBy": "",
+    "own": {
+     "lap": 1,
+     "progress": 0.015,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "wrongWay": false,
+     "item": 2,
+     "shieldSec": 2.5,
+     "rescued": false
+    },
+    "drivers": [
+     {
+      "name": "eric",
+      "place": 1,
+      "lap": 1,
+      "finishedMs": 0,
+      "bestLapMs": 40000,
+      "progress": 1.5,
+      "me": true,
+      "bot": false
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "race": {
+     "phase": 1,
+     "timerMs": 2699,
+     "laps": 3,
+     "sprint": false,
+     "setupLaps": 3,
+     "setupBots": 2,
+     "setupCountdown": 5,
+     "setupDifficulty": 1,
+     "gridSlots": 8,
+     "setupGadgets": 7,
+     "entries": 0,
+     "finalLap": false,
+     "recordLapMs": 0,
+     "recordLapBy": "",
+     "recordRaceMs": 0,
+     "recordRaceBy": ""
+    },
+    "karts": [
+     {
+      "id": 3000001,
+      "x": 100,
+      "y": 100,
+      "heading100": 0,
+      "owner": 2000001,
+      "driver": 2000001,
+      "art": 0
+     }
+    ],
+    "me": 2000001
+   },
+   "kartFields": [
+    {
+     "lap": 1,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "totalMs": 0,
+     "progress": 1.5,
+     "wrongWay": false,
+     "item": 2,
+     "shieldTenths": 25
+    }
+   ],
+   "model": {
+    "phase": "countdown",
+    "timerMs": 2699,
+    "laps": 3,
+    "sprint": false,
+    "setup": {
+     "laps": 3,
+     "bots": 2,
+     "countdownSec": 5,
+     "difficulty": "medium"
+    },
+    "gridSlots": 8,
+    "humansInKarts": 1,
+    "here": true,
+    "sound": true,
+    "kartSpec": "balanced",
+    "gadgets": 7,
+    "entries": 0,
+    "lit": 2,
+    "go": false,
+    "finalLap": false,
+    "recordLapMs": 0,
+    "recordLapBy": "",
+    "recordRaceMs": 0,
+    "recordRaceBy": "",
+    "own": {
+     "lap": 1,
+     "progress": 0.015,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "wrongWay": false,
+     "item": 2,
+     "shieldSec": 2.5,
+     "rescued": false
+    },
+    "drivers": [
+     {
+      "name": "eric",
+      "place": 1,
+      "lap": 1,
+      "finishedMs": 0,
+      "bestLapMs": 40000,
+      "progress": 1.5,
+      "me": true,
+      "bot": false
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "race": {
+     "phase": 1,
+     "timerMs": 2700,
+     "laps": 3,
+     "sprint": false,
+     "setupLaps": 3,
+     "setupBots": 2,
+     "setupCountdown": 5,
+     "setupDifficulty": 1,
+     "gridSlots": 8,
+     "setupGadgets": 7,
+     "entries": 0,
+     "finalLap": false,
+     "recordLapMs": 0,
+     "recordLapBy": "",
+     "recordRaceMs": 0,
+     "recordRaceBy": ""
+    },
+    "karts": [
+     {
+      "id": 3000001,
+      "x": 100,
+      "y": 100,
+      "heading100": 0,
+      "owner": 2000001,
+      "driver": 2000001,
+      "art": 0
+     }
+    ],
+    "me": 2000001
+   },
+   "kartFields": [
+    {
+     "lap": 1,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "totalMs": 0,
+     "progress": 1.5,
+     "wrongWay": false,
+     "item": 2,
+     "shieldTenths": 25
+    }
+   ],
+   "model": {
+    "phase": "countdown",
+    "timerMs": 2700,
+    "laps": 3,
+    "sprint": false,
+    "setup": {
+     "laps": 3,
+     "bots": 2,
+     "countdownSec": 5,
+     "difficulty": "medium"
+    },
+    "gridSlots": 8,
+    "humansInKarts": 1,
+    "here": true,
+    "sound": true,
+    "kartSpec": "balanced",
+    "gadgets": 7,
+    "entries": 0,
+    "lit": 2,
+    "go": false,
+    "finalLap": false,
+    "recordLapMs": 0,
+    "recordLapBy": "",
+    "recordRaceMs": 0,
+    "recordRaceBy": "",
+    "own": {
+     "lap": 1,
+     "progress": 0.015,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "wrongWay": false,
+     "item": 2,
+     "shieldSec": 2.5,
+     "rescued": false
+    },
+    "drivers": [
+     {
+      "name": "eric",
+      "place": 1,
+      "lap": 1,
+      "finishedMs": 0,
+      "bestLapMs": 40000,
+      "progress": 1.5,
+      "me": true,
+      "bot": false
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "race": {
+     "phase": 1,
+     "timerMs": 2701,
+     "laps": 3,
+     "sprint": false,
+     "setupLaps": 3,
+     "setupBots": 2,
+     "setupCountdown": 5,
+     "setupDifficulty": 1,
+     "gridSlots": 8,
+     "setupGadgets": 7,
+     "entries": 0,
+     "finalLap": false,
+     "recordLapMs": 0,
+     "recordLapBy": "",
+     "recordRaceMs": 0,
+     "recordRaceBy": ""
+    },
+    "karts": [
+     {
+      "id": 3000001,
+      "x": 100,
+      "y": 100,
+      "heading100": 0,
+      "owner": 2000001,
+      "driver": 2000001,
+      "art": 0
+     }
+    ],
+    "me": 2000001
+   },
+   "kartFields": [
+    {
+     "lap": 1,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "totalMs": 0,
+     "progress": 1.5,
+     "wrongWay": false,
+     "item": 2,
+     "shieldTenths": 25
+    }
+   ],
+   "model": {
+    "phase": "countdown",
+    "timerMs": 2701,
+    "laps": 3,
+    "sprint": false,
+    "setup": {
+     "laps": 3,
+     "bots": 2,
+     "countdownSec": 5,
+     "difficulty": "medium"
+    },
+    "gridSlots": 8,
+    "humansInKarts": 1,
+    "here": true,
+    "sound": true,
+    "kartSpec": "balanced",
+    "gadgets": 7,
+    "entries": 0,
+    "lit": 1,
+    "go": false,
+    "finalLap": false,
+    "recordLapMs": 0,
+    "recordLapBy": "",
+    "recordRaceMs": 0,
+    "recordRaceBy": "",
+    "own": {
+     "lap": 1,
+     "progress": 0.015,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "wrongWay": false,
+     "item": 2,
+     "shieldSec": 2.5,
+     "rescued": false
+    },
+    "drivers": [
+     {
+      "name": "eric",
+      "place": 1,
+      "lap": 1,
+      "finishedMs": 0,
+      "bestLapMs": 40000,
+      "progress": 1.5,
+      "me": true,
+      "bot": false
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "race": {
+     "phase": 1,
+     "timerMs": 3699,
+     "laps": 3,
+     "sprint": false,
+     "setupLaps": 3,
+     "setupBots": 2,
+     "setupCountdown": 5,
+     "setupDifficulty": 1,
+     "gridSlots": 8,
+     "setupGadgets": 7,
+     "entries": 0,
+     "finalLap": false,
+     "recordLapMs": 0,
+     "recordLapBy": "",
+     "recordRaceMs": 0,
+     "recordRaceBy": ""
+    },
+    "karts": [
+     {
+      "id": 3000001,
+      "x": 100,
+      "y": 100,
+      "heading100": 0,
+      "owner": 2000001,
+      "driver": 2000001,
+      "art": 0
+     }
+    ],
+    "me": 2000001
+   },
+   "kartFields": [
+    {
+     "lap": 1,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "totalMs": 0,
+     "progress": 1.5,
+     "wrongWay": false,
+     "item": 2,
+     "shieldTenths": 25
+    }
+   ],
+   "model": {
+    "phase": "countdown",
+    "timerMs": 3699,
+    "laps": 3,
+    "sprint": false,
+    "setup": {
+     "laps": 3,
+     "bots": 2,
+     "countdownSec": 5,
+     "difficulty": "medium"
+    },
+    "gridSlots": 8,
+    "humansInKarts": 1,
+    "here": true,
+    "sound": true,
+    "kartSpec": "balanced",
+    "gadgets": 7,
+    "entries": 0,
+    "lit": 1,
+    "go": false,
+    "finalLap": false,
+    "recordLapMs": 0,
+    "recordLapBy": "",
+    "recordRaceMs": 0,
+    "recordRaceBy": "",
+    "own": {
+     "lap": 1,
+     "progress": 0.015,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "wrongWay": false,
+     "item": 2,
+     "shieldSec": 2.5,
+     "rescued": false
+    },
+    "drivers": [
+     {
+      "name": "eric",
+      "place": 1,
+      "lap": 1,
+      "finishedMs": 0,
+      "bestLapMs": 40000,
+      "progress": 1.5,
+      "me": true,
+      "bot": false
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "race": {
+     "phase": 1,
+     "timerMs": 3700,
+     "laps": 3,
+     "sprint": false,
+     "setupLaps": 3,
+     "setupBots": 2,
+     "setupCountdown": 5,
+     "setupDifficulty": 1,
+     "gridSlots": 8,
+     "setupGadgets": 7,
+     "entries": 0,
+     "finalLap": false,
+     "recordLapMs": 0,
+     "recordLapBy": "",
+     "recordRaceMs": 0,
+     "recordRaceBy": ""
+    },
+    "karts": [
+     {
+      "id": 3000001,
+      "x": 100,
+      "y": 100,
+      "heading100": 0,
+      "owner": 2000001,
+      "driver": 2000001,
+      "art": 0
+     }
+    ],
+    "me": 2000001
+   },
+   "kartFields": [
+    {
+     "lap": 1,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "totalMs": 0,
+     "progress": 1.5,
+     "wrongWay": false,
+     "item": 2,
+     "shieldTenths": 25
+    }
+   ],
+   "model": {
+    "phase": "countdown",
+    "timerMs": 3700,
+    "laps": 3,
+    "sprint": false,
+    "setup": {
+     "laps": 3,
+     "bots": 2,
+     "countdownSec": 5,
+     "difficulty": "medium"
+    },
+    "gridSlots": 8,
+    "humansInKarts": 1,
+    "here": true,
+    "sound": true,
+    "kartSpec": "balanced",
+    "gadgets": 7,
+    "entries": 0,
+    "lit": 1,
+    "go": false,
+    "finalLap": false,
+    "recordLapMs": 0,
+    "recordLapBy": "",
+    "recordRaceMs": 0,
+    "recordRaceBy": "",
+    "own": {
+     "lap": 1,
+     "progress": 0.015,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "wrongWay": false,
+     "item": 2,
+     "shieldSec": 2.5,
+     "rescued": false
+    },
+    "drivers": [
+     {
+      "name": "eric",
+      "place": 1,
+      "lap": 1,
+      "finishedMs": 0,
+      "bestLapMs": 40000,
+      "progress": 1.5,
+      "me": true,
+      "bot": false
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "race": {
+     "phase": 1,
+     "timerMs": 3701,
+     "laps": 3,
+     "sprint": false,
+     "setupLaps": 3,
+     "setupBots": 2,
+     "setupCountdown": 5,
+     "setupDifficulty": 1,
+     "gridSlots": 8,
+     "setupGadgets": 7,
+     "entries": 0,
+     "finalLap": false,
+     "recordLapMs": 0,
+     "recordLapBy": "",
+     "recordRaceMs": 0,
+     "recordRaceBy": ""
+    },
+    "karts": [
+     {
+      "id": 3000001,
+      "x": 100,
+      "y": 100,
+      "heading100": 0,
+      "owner": 2000001,
+      "driver": 2000001,
+      "art": 0
+     }
+    ],
+    "me": 2000001
+   },
+   "kartFields": [
+    {
+     "lap": 1,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "totalMs": 0,
+     "progress": 1.5,
+     "wrongWay": false,
+     "item": 2,
+     "shieldTenths": 25
+    }
+   ],
+   "model": {
+    "phase": "countdown",
+    "timerMs": 3701,
+    "laps": 3,
+    "sprint": false,
+    "setup": {
+     "laps": 3,
+     "bots": 2,
+     "countdownSec": 5,
+     "difficulty": "medium"
+    },
+    "gridSlots": 8,
+    "humansInKarts": 1,
+    "here": true,
+    "sound": true,
+    "kartSpec": "balanced",
+    "gadgets": 7,
+    "entries": 0,
+    "lit": 0,
+    "go": false,
+    "finalLap": false,
+    "recordLapMs": 0,
+    "recordLapBy": "",
+    "recordRaceMs": 0,
+    "recordRaceBy": "",
+    "own": {
+     "lap": 1,
+     "progress": 0.015,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "wrongWay": false,
+     "item": 2,
+     "shieldSec": 2.5,
+     "rescued": false
+    },
+    "drivers": [
+     {
+      "name": "eric",
+      "place": 1,
+      "lap": 1,
+      "finishedMs": 0,
+      "bestLapMs": 40000,
+      "progress": 1.5,
+      "me": true,
+      "bot": false
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "race": {
+     "phase": 1,
+     "timerMs": 5000,
+     "laps": 3,
+     "sprint": false,
+     "setupLaps": 3,
+     "setupBots": 2,
+     "setupCountdown": 5,
+     "setupDifficulty": 1,
+     "gridSlots": 8,
+     "setupGadgets": 7,
+     "entries": 0,
+     "finalLap": false,
+     "recordLapMs": 0,
+     "recordLapBy": "",
+     "recordRaceMs": 0,
+     "recordRaceBy": ""
+    },
+    "karts": [
+     {
+      "id": 3000001,
+      "x": 100,
+      "y": 100,
+      "heading100": 0,
+      "owner": 2000001,
+      "driver": 2000001,
+      "art": 0
+     }
+    ],
+    "me": 2000001
+   },
+   "kartFields": [
+    {
+     "lap": 1,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "totalMs": 0,
+     "progress": 1.5,
+     "wrongWay": false,
+     "item": 2,
+     "shieldTenths": 25
+    }
+   ],
+   "model": {
+    "phase": "countdown",
+    "timerMs": 5000,
+    "laps": 3,
+    "sprint": false,
+    "setup": {
+     "laps": 3,
+     "bots": 2,
+     "countdownSec": 5,
+     "difficulty": "medium"
+    },
+    "gridSlots": 8,
+    "humansInKarts": 1,
+    "here": true,
+    "sound": true,
+    "kartSpec": "balanced",
+    "gadgets": 7,
+    "entries": 0,
+    "lit": 0,
+    "go": false,
+    "finalLap": false,
+    "recordLapMs": 0,
+    "recordLapBy": "",
+    "recordRaceMs": 0,
+    "recordRaceBy": "",
+    "own": {
+     "lap": 1,
+     "progress": 0.015,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "wrongWay": false,
+     "item": 2,
+     "shieldSec": 2.5,
+     "rescued": false
+    },
+    "drivers": [
+     {
+      "name": "eric",
+      "place": 1,
+      "lap": 1,
+      "finishedMs": 0,
+      "bestLapMs": 40000,
+      "progress": 1.5,
+      "me": true,
+      "bot": false
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "race": {
+     "phase": 1,
+     "timerMs": 10700,
+     "laps": 3,
+     "sprint": false,
+     "setupLaps": 3,
+     "setupBots": 2,
+     "setupCountdown": 5,
+     "setupDifficulty": 1,
+     "gridSlots": 8,
+     "setupGadgets": 7,
+     "entries": 0,
+     "finalLap": false,
+     "recordLapMs": 0,
+     "recordLapBy": "",
+     "recordRaceMs": 0,
+     "recordRaceBy": ""
+    },
+    "karts": [
+     {
+      "id": 3000001,
+      "x": 100,
+      "y": 100,
+      "heading100": 0,
+      "owner": 2000001,
+      "driver": 2000001,
+      "art": 0
+     }
+    ],
+    "me": 2000001
+   },
+   "kartFields": [
+    {
+     "lap": 1,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "totalMs": 0,
+     "progress": 1.5,
+     "wrongWay": false,
+     "item": 2,
+     "shieldTenths": 25
+    }
+   ],
+   "model": {
+    "phase": "countdown",
+    "timerMs": 10700,
+    "laps": 3,
+    "sprint": false,
+    "setup": {
+     "laps": 3,
+     "bots": 2,
+     "countdownSec": 5,
+     "difficulty": "medium"
+    },
+    "gridSlots": 8,
+    "humansInKarts": 1,
+    "here": true,
+    "sound": true,
+    "kartSpec": "balanced",
+    "gadgets": 7,
+    "entries": 0,
+    "lit": 0,
+    "go": false,
+    "finalLap": false,
+    "recordLapMs": 0,
+    "recordLapBy": "",
+    "recordRaceMs": 0,
+    "recordRaceBy": "",
+    "own": {
+     "lap": 1,
+     "progress": 0.015,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "wrongWay": false,
+     "item": 2,
+     "shieldSec": 2.5,
+     "rescued": false
+    },
+    "drivers": [
+     {
+      "name": "eric",
+      "place": 1,
+      "lap": 1,
+      "finishedMs": 0,
+      "bestLapMs": 40000,
+      "progress": 1.5,
+      "me": true,
+      "bot": false
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "race": {
+     "phase": 2,
+     "timerMs": 41000,
+     "laps": 3,
+     "sprint": true,
+     "setupLaps": 3,
+     "setupBots": 2,
+     "setupCountdown": 5,
+     "setupDifficulty": 1,
+     "gridSlots": 8,
+     "setupGadgets": 7,
+     "entries": 3,
+     "finalLap": true,
+     "recordLapMs": 40111,
+     "recordLapBy": "ann",
+     "recordRaceMs": 130999,
+     "recordRaceBy": "bo"
+    },
+    "karts": [
+     {
+      "id": 3000001,
+      "x": 100,
+      "y": 100,
+      "heading100": 0,
+      "owner": 2000001,
+      "driver": 2000001,
+      "art": 0
+     },
+     {
+      "id": 3000002,
+      "x": 100,
+      "y": 100,
+      "heading100": 0,
+      "owner": 2000001,
+      "driver": 2000002,
+      "art": 0
+     },
+     {
+      "id": 3000003,
+      "x": 100,
+      "y": 100,
+      "heading100": 0,
+      "owner": 2000001,
+      "driver": 2000003,
+      "art": 0
+     },
+     {
+      "id": 3000004,
+      "x": 100,
+      "y": 100,
+      "heading100": 0,
+      "owner": 2000001,
+      "driver": 2000099,
+      "art": 0
+     }
+    ],
+    "me": 2000001
+   },
+   "kartFields": [
+    {
+     "lap": 1,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "totalMs": 0,
+     "progress": 1.5,
+     "wrongWay": true,
+     "item": 2,
+     "shieldTenths": 25
+    },
+    {
+     "lap": 2,
+     "place": 2,
+     "lastLapMs": 41001,
+     "bestLapMs": 40001,
+     "totalMs": 130000,
+     "progress": 2.5,
+     "wrongWay": false,
+     "item": 0,
+     "shieldTenths": 0
+    },
+    {
+     "lap": 3,
+     "place": 3,
+     "lastLapMs": 41002,
+     "bestLapMs": 40002,
+     "totalMs": 0,
+     "progress": 3.5,
+     "wrongWay": false,
+     "item": 0,
+     "shieldTenths": 0
+    },
+    {
+     "lap": 4,
+     "place": 4,
+     "lastLapMs": 41003,
+     "bestLapMs": 40003,
+     "totalMs": 0,
+     "progress": 4.5,
+     "wrongWay": false,
+     "item": 0,
+     "shieldTenths": 0
+    }
+   ],
+   "model": {
+    "phase": "racing",
+    "timerMs": 41000,
+    "laps": 3,
+    "sprint": true,
+    "setup": {
+     "laps": 3,
+     "bots": 2,
+     "countdownSec": 5,
+     "difficulty": "medium"
+    },
+    "gridSlots": 8,
+    "humansInKarts": 3,
+    "here": true,
+    "sound": true,
+    "kartSpec": "balanced",
+    "gadgets": 7,
+    "entries": 3,
+    "lit": 0,
+    "go": false,
+    "finalLap": true,
+    "recordLapMs": 40111,
+    "recordLapBy": "ann",
+    "recordRaceMs": 130999,
+    "recordRaceBy": "bo",
+    "own": {
+     "lap": 1,
+     "progress": 0.015,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "wrongWay": true,
+     "item": 2,
+     "shieldSec": 2.5,
+     "rescued": false
+    },
+    "drivers": [
+     {
+      "name": "eric",
+      "place": 1,
+      "lap": 1,
+      "finishedMs": 0,
+      "bestLapMs": 40000,
+      "progress": 1.5,
+      "me": true,
+      "bot": false
+     },
+     {
+      "name": "ann",
+      "place": 2,
+      "lap": 2,
+      "finishedMs": 130000,
+      "bestLapMs": 40001,
+      "progress": 2.5,
+      "me": false,
+      "bot": false
+     },
+     {
+      "name": "Rocket",
+      "place": 3,
+      "lap": 3,
+      "finishedMs": 0,
+      "bestLapMs": 40002,
+      "progress": 3.5,
+      "me": false,
+      "bot": true
+     },
+     {
+      "name": "driver",
+      "place": 4,
+      "lap": 4,
+      "finishedMs": 0,
+      "bestLapMs": 40003,
+      "progress": 4.5,
+      "me": false,
+      "bot": false
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "race": {
+     "phase": 3,
+     "timerMs": 0,
+     "laps": 3,
+     "sprint": false,
+     "setupLaps": 3,
+     "setupBots": 2,
+     "setupCountdown": 5,
+     "setupDifficulty": 0,
+     "gridSlots": 8,
+     "setupGadgets": 7,
+     "entries": 0,
+     "finalLap": false,
+     "recordLapMs": 0,
+     "recordLapBy": "",
+     "recordRaceMs": 0,
+     "recordRaceBy": ""
+    },
+    "karts": [
+     {
+      "id": 3000001,
+      "x": 100,
+      "y": 100,
+      "heading100": 0,
+      "owner": 2000001,
+      "driver": 2000001,
+      "art": 0
+     }
+    ],
+    "me": 2000001
+   },
+   "kartFields": [
+    {
+     "lap": 1,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "totalMs": 0,
+     "progress": 1.5,
+     "wrongWay": false,
+     "item": 2,
+     "shieldTenths": 25
+    }
+   ],
+   "model": {
+    "phase": "done",
+    "timerMs": 0,
+    "laps": 3,
+    "sprint": false,
+    "setup": {
+     "laps": 3,
+     "bots": 2,
+     "countdownSec": 5,
+     "difficulty": "easy"
+    },
+    "gridSlots": 8,
+    "humansInKarts": 1,
+    "here": true,
+    "sound": true,
+    "kartSpec": "balanced",
+    "gadgets": 7,
+    "entries": 0,
+    "lit": 0,
+    "go": false,
+    "finalLap": false,
+    "recordLapMs": 0,
+    "recordLapBy": "",
+    "recordRaceMs": 0,
+    "recordRaceBy": "",
+    "own": {
+     "lap": 1,
+     "progress": 0.015,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "wrongWay": false,
+     "item": 2,
+     "shieldSec": 2.5,
+     "rescued": false
+    },
+    "drivers": [
+     {
+      "name": "eric",
+      "place": 1,
+      "lap": 1,
+      "finishedMs": 0,
+      "bestLapMs": 40000,
+      "progress": 1.5,
+      "me": true,
+      "bot": false
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "race": {
+     "phase": 7,
+     "timerMs": 0,
+     "laps": 3,
+     "sprint": false,
+     "setupLaps": 3,
+     "setupBots": 2,
+     "setupCountdown": 5,
+     "setupDifficulty": 5,
+     "gridSlots": 8,
+     "setupGadgets": 7,
+     "entries": 0,
+     "finalLap": false,
+     "recordLapMs": 0,
+     "recordLapBy": "",
+     "recordRaceMs": 0,
+     "recordRaceBy": ""
+    },
+    "karts": [
+     {
+      "id": 3000001,
+      "x": 100,
+      "y": 100,
+      "heading100": 0,
+      "owner": 2000001,
+      "driver": 2000001,
+      "art": 0
+     }
+    ],
+    "me": 2000001
+   },
+   "kartFields": [
+    {
+     "lap": 1,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "totalMs": 0,
+     "progress": 1.5,
+     "wrongWay": false,
+     "item": 2,
+     "shieldTenths": 25
+    }
+   ],
+   "model": {
+    "phase": "idle",
+    "timerMs": 0,
+    "laps": 3,
+    "sprint": false,
+    "setup": {
+     "laps": 3,
+     "bots": 2,
+     "countdownSec": 5,
+     "difficulty": "medium"
+    },
+    "gridSlots": 8,
+    "humansInKarts": 1,
+    "here": true,
+    "sound": true,
+    "kartSpec": "balanced",
+    "gadgets": 7,
+    "entries": 0,
+    "lit": 0,
+    "go": false,
+    "finalLap": false,
+    "recordLapMs": 0,
+    "recordLapBy": "",
+    "recordRaceMs": 0,
+    "recordRaceBy": "",
+    "own": {
+     "lap": 1,
+     "progress": 0.015,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "wrongWay": false,
+     "item": 2,
+     "shieldSec": 2.5,
+     "rescued": false
+    },
+    "drivers": [
+     {
+      "name": "eric",
+      "place": 1,
+      "lap": 1,
+      "finishedMs": 0,
+      "bestLapMs": 40000,
+      "progress": 1.5,
+      "me": true,
+      "bot": false
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "race": {
+     "phase": 0,
+     "timerMs": 0,
+     "laps": 3,
+     "sprint": false,
+     "setupLaps": 3,
+     "setupBots": 2,
+     "setupCountdown": 5,
+     "setupDifficulty": 1,
+     "gridSlots": 0,
+     "setupGadgets": 7,
+     "entries": 0,
+     "finalLap": false,
+     "recordLapMs": 0,
+     "recordLapBy": "",
+     "recordRaceMs": 0,
+     "recordRaceBy": ""
+    },
+    "karts": [
+     {
+      "id": 3000001,
+      "x": 100,
+      "y": 100,
+      "heading100": 0,
+      "owner": 2000001,
+      "driver": 2000002,
+      "art": 0
+     }
+    ],
+    "me": null
+   },
+   "kartFields": [
+    {
+     "lap": 1,
+     "place": 1,
+     "lastLapMs": 41000,
+     "bestLapMs": 40000,
+     "totalMs": 0,
+     "progress": 1.5,
+     "wrongWay": false,
+     "item": 2,
+     "shieldTenths": 25
+    }
+   ],
+   "model": null
+  }
+ ]
+}

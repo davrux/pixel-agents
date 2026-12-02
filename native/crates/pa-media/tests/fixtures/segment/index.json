@@ -1,0 +1,236 @@
+{
+ "browser": "156.0.8078.4",
+ "mediapipe": "@mediapipe/tasks-vision 1.0.1 (client/public/mediapipe/wasm)",
+ "delegate": "CPU (XNNPACK), IMAGE mode",
+ "maskCount": 1,
+ "maskSize": [
+  256,
+  256
+ ],
+ "gpuNote": "GPU delegate ran (20 frames, not recorded)",
+ "source": "https://storage.googleapis.com/mediapipe-assets/<name> (Apache-2.0 MediaPipe test assets), sha256 pinned in tools/oracle-segment.mts",
+ "frames": [
+  {
+   "index": 0,
+   "name": "portrait",
+   "kind": "person",
+   "recipe": {
+    "src": "portrait.jpg",
+    "fx": 0.5,
+    "fy": 0.35
+   }
+  },
+  {
+   "index": 1,
+   "name": "portrait_rotated",
+   "kind": "person",
+   "recipe": {
+    "src": "portrait_rotated.jpg",
+    "fx": 0.5,
+    "fy": 0.5
+   }
+  },
+  {
+   "index": 2,
+   "name": "pose_full_body",
+   "kind": "person",
+   "recipe": {
+    "src": "pose.jpg",
+    "fx": 0.5,
+    "fy": 0.5
+   }
+  },
+  {
+   "index": 3,
+   "name": "standing_man",
+   "kind": "person",
+   "recipe": {
+    "src": "male_full_height_hands.jpg",
+    "fx": 0.5,
+    "fy": 0.4
+   }
+  },
+  {
+   "index": 4,
+   "name": "woman_hands",
+   "kind": "person",
+   "recipe": {
+    "src": "woman_hands.jpg",
+    "fx": 0.5,
+    "fy": 0.35
+   }
+  },
+  {
+   "index": 5,
+   "name": "thumb_up",
+   "kind": "person",
+   "recipe": {
+    "src": "thumb_up.jpg",
+    "fx": 0.5,
+    "fy": 0.5
+   }
+  },
+  {
+   "index": 6,
+   "name": "victory",
+   "kind": "person",
+   "recipe": {
+    "src": "victory.jpg",
+    "fx": 0.5,
+    "fy": 0.5
+   }
+  },
+  {
+   "index": 7,
+   "name": "fist",
+   "kind": "person",
+   "recipe": {
+    "src": "fist.jpg",
+    "fx": 0.5,
+    "fy": 0.5
+   }
+  },
+  {
+   "index": 8,
+   "name": "pointing_up",
+   "kind": "person",
+   "recipe": {
+    "src": "pointing_up.jpg",
+    "fx": 0.5,
+    "fy": 0.5
+   }
+  },
+  {
+   "index": 9,
+   "name": "portrait_flipped",
+   "kind": "person",
+   "recipe": {
+    "src": "portrait.jpg",
+    "fx": 0.5,
+    "fy": 0.35,
+    "flip": true
+   }
+  },
+  {
+   "index": 10,
+   "name": "children_and_horse",
+   "kind": "two-people",
+   "recipe": {
+    "src": "segmentation_input_rotation0.jpg",
+    "fx": 0.5,
+    "fy": 0.5
+   }
+  },
+  {
+   "index": 11,
+   "name": "portrait_and_pose",
+   "kind": "two-people",
+   "recipe": {
+    "composite": [
+     {
+      "src": "portrait.jpg",
+      "fx": 0.5,
+      "fy": 0.3
+     },
+     {
+      "src": "pose.jpg",
+      "fx": 0.5,
+      "fy": 0.5
+     }
+    ]
+   }
+  },
+  {
+   "index": 12,
+   "name": "thumb_and_victory",
+   "kind": "two-people",
+   "recipe": {
+    "composite": [
+     {
+      "src": "thumb_up.jpg",
+      "fx": 0.5,
+      "fy": 0.5
+     },
+     {
+      "src": "victory.jpg",
+      "fx": 0.5,
+      "fy": 0.5
+     }
+    ]
+   }
+  },
+  {
+   "index": 13,
+   "name": "portrait_backlit",
+   "kind": "backlit",
+   "recipe": {
+    "src": "portrait.jpg",
+    "fx": 0.5,
+    "fy": 0.35,
+    "filter": "brightness(0.4) contrast(1.5)",
+    "glare": true
+   }
+  },
+  {
+   "index": 14,
+   "name": "standing_man_backlit",
+   "kind": "backlit",
+   "recipe": {
+    "src": "male_full_height_hands.jpg",
+    "fx": 0.5,
+    "fy": 0.4,
+    "filter": "brightness(0.45) contrast(1.4)",
+    "glare": true
+   }
+  },
+  {
+   "index": 15,
+   "name": "pose_low_light",
+   "kind": "low-light",
+   "recipe": {
+    "src": "pose.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "filter": "brightness(0.3)"
+   }
+  },
+  {
+   "index": 16,
+   "name": "burger",
+   "kind": "no-person",
+   "recipe": {
+    "src": "burger.jpg",
+    "fx": 0.5,
+    "fy": 0.5
+   }
+  },
+  {
+   "index": 17,
+   "name": "cats_and_dogs",
+   "kind": "no-person",
+   "recipe": {
+    "src": "cats_and_dogs.jpg",
+    "fx": 0.5,
+    "fy": 0.5
+   }
+  },
+  {
+   "index": 18,
+   "name": "multi_objects",
+   "kind": "no-person",
+   "recipe": {
+    "src": "multi_objects.jpg",
+    "fx": 0.4,
+    "fy": 0.5
+   }
+  },
+  {
+   "index": 19,
+   "name": "room_synthetic",
+   "kind": "empty",
+   "recipe": {
+    "synthetic": "room"
+   }
+  }
+ ]
+}

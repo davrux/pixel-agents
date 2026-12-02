@@ -1,0 +1,65 @@
+# pa-media on the three desktops, plus the 10-minute fuzz acceptance run.
+#
+# DRAFT, kept under native/ because package work may not touch .github/. Installing it is a copy:
+#   cp native/ci/pa-media.yml .github/workflows/native-pa-media.yml
+# (the macOS job is the first one that COMPILES pa-media for another target; until it has run, the
+# crate is "resolves for macOS and Windows, compiles in CI, unverified until run").
+name: native pa-media
+
+on:
+  schedule:
+    - cron: "17 3 * * 0"
+  push:
+    paths: ["native/crates/pa-media/**", "native/Cargo.toml", "native/Cargo.lock", ".github/workflows/native-pa-media.yml"]
+  pull_request:
+    paths: ["native/crates/pa-media/**", "native/Cargo.toml", "native/Cargo.lock"]
+  workflow_dispatch: {}
+
+concurrency:
+  group: native-pa-media-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-14, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.100"
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: native
+      # Every fixture is committed (tests/fixtures), so no TypeScript, Chromium or MediaPipe is
+      # needed to run the acceptance tests.
+      - run: cargo clippy -p pa-media --all-targets --features segment -- -D warnings
+      - run: cargo test -p pa-media --release
+      # Gate S7 (IoU, tail equality, timing). Timing is asserted at the 15 ms failure bar only;
+      # the 8 ms target is measured on a quiet machine by `segment_profile` (see OPEN.md).
+      - run: cargo test -p pa-media --release --features segment
+
+  fuzz:
+    # Acceptance: cargo-fuzz runs the GIF and PNG decoders (and the packer) for 10 minutes each
+    # with no panic. Only on a schedule and by hand: 30 minutes of nightly toolchain per push is
+    # not what a pull request should wait for.
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@nightly
+      - run: cargo install cargo-fuzz --locked
+      - name: fuzz gif, png, pack for 600 s each
+        run: native/crates/pa-media/fuzz/run.sh 600
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: pa-media-fuzz-crashes
+          path: native/crates/pa-media/fuzz/artifacts/

@@ -1,0 +1,27 @@
+[package]
+name = "pa-text"
+description = "Text stack for user and server strings: parley layout, bidi, fallback, swash raster"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+parley = { workspace = true, features = ["complex-scripts"] }
+# `fontconfig-dlopen`: libfontconfig is opened at run time, so a host without it still starts and
+# pa-text runs on its bundled fonts (see tests/fontconfig.rs). Without it the library is a hard
+# NEEDED entry and the process does not start at all.
+fontique = { workspace = true, features = ["fontconfig-dlopen"] }
+swash.workspace = true
+etagere.workspace = true
+unicode-bidi.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+png.workspace = true
+serde.workspace = true
+serde_json.workspace = true

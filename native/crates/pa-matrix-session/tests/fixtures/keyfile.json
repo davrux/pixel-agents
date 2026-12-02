@@ -1,0 +1,180 @@
+{
+ "source": "client/src/matrix/keyfile.ts",
+ "plain": "[{\"algorithm\":\"m.megolm.v1.aes-sha2\",\"room_id\":\"!r:example.org\",\"sender_key\":\"ccccccccccccccccccccccccccccccccccccccccccc\",\"session_id\":\"sssssssssssssssssssssssssssssssssssssssssss\",\"session_key\":\"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk\",\"sender_claimed_keys\":{\"ed25519\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\"},\"forwarding_curve25519_key_chain\":[]}]",
+ "files": [
+  {
+   "rounds": 1000,
+   "passphrase": "correct horse",
+   "plaintext": "[{\"algorithm\":\"m.megolm.v1.aes-sha2\",\"room_id\":\"!r:example.org\",\"sender_key\":\"ccccccccccccccccccccccccccccccccccccccccccc\",\"session_id\":\"sssssssssssssssssssssssssssssssssssssssssss\",\"session_key\":\"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk\",\"sender_claimed_keys\":{\"ed25519\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\"},\"forwarding_curve25519_key_chain\":[]}]",
+   "file": "-----BEGIN MEGOLM SESSION DATA-----\nAVyKp+BvugpAZkaeg8u2LnFX8bs80Cxf30weQv2ZC0s8AAAD6PBnNw+L2VwufA/d\nzJlJtVzbEkZD7ZTvl1+4qQpvF8iYTxNL8aDlzmaQvUSmhFDVd0s2B391cRIEA1nA\ncBA2H5htGWQsSgATji/diRP+t1+N8Z9Uv6vnvxSSbMugwGCPKapOS/DOggDIzLXp\nLTsVdqSbSN/WAf9uPJVZgSB2r3KDeOa6bK2cR5Ap6mQWJehGGo0ZkSzObuKf2bml\nqFEfQSWNUpGr7JipTvls9aWC/oWDbMSuMEGT8ack6ndCWA+61eEmTcUAiYcgrmMt\n6LvQttc9WIJgFiRBPK9sWjOF9K/xg7j+RcxMCm8b/M+wkfd3Av8ByggJsYjRAt5z\nMCTIBIeW4kLHWPT2i9SPvYy0XBH6P3k2WiVdaJY5nwD4gXIjrptEhBf0ZfWKy5qb\nntp2uTvWRJ8Aknb4iImef7yGTqFu+zZUn+wv86NwhlyBvAmrlT+X61ctF9VQkT1g\nrLa0SHKEThs5+8LS3nmNazaJ+DPXK2OGL3NH35f0BGDbHuMxYncAGrPCfFbBq8VX\nEwo1JfFdj+N66AlMaplIdw/vyS83iO/t4MWqvlaYli7Kvjh8vfAE/MyWHJfHUqce\nHbR9KvMFy7OcYydmrwEi3bNobt+0q0qYtd8CyP4Fok2iK03K+l7UdZybScZ0EEGf\ntCpFXVCnV6zVicwvhuX6Cw0U7JaHtEOoJZf7HJXYOcB1WVJreCx/FaqFhTtuPCdm\nAImylHFMqA6k8pWIScrG56TQGo+KFiWxHh+ZDva9XGHNdcKDel7uOfbLINd2JfVP\nMd0HBh2RGCVM7HtcBbj6efCLt9/ZqTBCsFdhb/VleTuhEQkqZ1zWvPdMaBRcT4l7\n6T8eW5mqBESUXHtKisE=\n-----END MEGOLM SESSION DATA-----"
+  },
+  {
+   "rounds": 500000,
+   "passphrase": "fixture passphrase",
+   "plaintext": "[]",
+   "file": "-----BEGIN MEGOLM SESSION DATA-----\nATUIkvotRrYhEI8K1nnXkMm/dgCFCMSzPS2A+CjWwYngAAehIAzu7zY3lrZoszKR\nwuqNnNZ2bY7RgD5c9fXxNXGrV7Jn3Xg=\n-----END MEGOLM SESSION DATA-----"
+  },
+  {
+   "rounds": 1,
+   "passphrase": "ü€ pass",
+   "plaintext": "[{\"algorithm\":\"m.megolm.v1.aes-sha2\",\"room_id\":\"!r:example.org\",\"sender_key\":\"ccccccccccccccccccccccccccccccccccccccccccc\",\"session_id\":\"sssssssssssssssssssssssssssssssssssssssssss\",\"session_key\":\"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk\",\"sender_claimed_keys\":{\"ed25519\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\"},\"forwarding_curve25519_key_chain\":[]}]",
+   "file": "-----BEGIN MEGOLM SESSION DATA-----\nAYE+FvKLLRqSalV3H8SHsJlYTNqVsV0+fQJigsBZs63UAAAAAVmFoSME/Ji765Al\nGwgEBmJLDySCDzslE2UV6HoBT/dNoV1bNtXswEqofnVp23f6NVz93XGRks9LCnZl\na59aw2az5y5LRsPx6Ifrhj+nFqTBbgWO2edc46mGZFLvv6cD7XPgasVHw64IxVr/\nVjx2MhmBmzVbPu+voQQH6kC2EhmSae4cIRfU/WeC22HxWJ5izeWbxOtNL30BNViF\nNGYDUwnvEea2rk3QJ95YX1BBBD6McmzRM6gUECMSYiCbaYQA4TBeG8xVaXUMgdur\nx6+54UP8EsgJ1ce58RdqnznCrZkAuV7/CzFGW1u6rGkQ/MCpbYLmTn85vU22Tynm\nNGHUrKURCAMOpbWNmwJ22VC7rrfRupVFI2/kymHQ/BKn1HnJfk8peHFRrYP7e0PM\ntjXl/SjNNwZknuRZ/Ck9FmBkEOKJ2X/aXmPXFnl5anVJkB1b3XloAYc34aQjugZx\niiPf/9/HTBsgjZT1p4dCa0od9Lk7PqWe4y8iszVhdWlywuffXrBaG0mCg1necLYH\nzrY2vEGysUpXcPrRtBUj8V8V2BDYzqzB6hKznRiC/4QxnayG+fEHrpn0IDN7oTcL\n/60vxg3q4ln38kMDJiMDomtHhM0JyDcyRyIijNLe+MSJLqtC+JuqxxKZyMb9Tsz6\noUqbpEt8Cu4KCP5Xl8WiYbatjhOopRvdBUrEnFU3o8GvMPbSr5iI6RWKDK7VGuoE\nJBp+1vJE7Vh9l5JQUQ1ZLGNVTHDspOwIvfmJYPBRV7jFwPKwl5lA5uZcpXCHz5nZ\nJDkTreiggVP+A2j7ZEPF541W3aUxNHbpIYmd9Pf/6+7sZB1QS62HzdXz5cnNwzKb\nVjZloC3f/K1QoMPlga0=\n-----END MEGOLM SESSION DATA-----"
+  },
+  {
+   "rounds": 2000000,
+   "passphrase": "p",
+   "plaintext": "[]",
+   "file": "-----BEGIN MEGOLM SESSION DATA-----\nAWDOU4wQ4zeDawPNznLRd+e6L5hzha8+GzgYQaTslpbfAB6EgFbR2+bkLysyJSJM\naZPzbGDMa25N7OaSZLBttzGuc/mERjE=\n-----END MEGOLM SESSION DATA-----"
+  }
+ ],
+ "decrypts": [
+  {
+   "name": "good",
+   "text": "-----BEGIN MEGOLM SESSION DATA-----\nAVyKp+BvugpAZkaeg8u2LnFX8bs80Cxf30weQv2ZC0s8AAAD6PBnNw+L2VwufA/d\nzJlJtVzbEkZD7ZTvl1+4qQpvF8iYTxNL8aDlzmaQvUSmhFDVd0s2B391cRIEA1nA\ncBA2H5htGWQsSgATji/diRP+t1+N8Z9Uv6vnvxSSbMugwGCPKapOS/DOggDIzLXp\nLTsVdqSbSN/WAf9uPJVZgSB2r3KDeOa6bK2cR5Ap6mQWJehGGo0ZkSzObuKf2bml\nqFEfQSWNUpGr7JipTvls9aWC/oWDbMSuMEGT8ack6ndCWA+61eEmTcUAiYcgrmMt\n6LvQttc9WIJgFiRBPK9sWjOF9K/xg7j+RcxMCm8b/M+wkfd3Av8ByggJsYjRAt5z\nMCTIBIeW4kLHWPT2i9SPvYy0XBH6P3k2WiVdaJY5nwD4gXIjrptEhBf0ZfWKy5qb\nntp2uTvWRJ8Aknb4iImef7yGTqFu+zZUn+wv86NwhlyBvAmrlT+X61ctF9VQkT1g\nrLa0SHKEThs5+8LS3nmNazaJ+DPXK2OGL3NH35f0BGDbHuMxYncAGrPCfFbBq8VX\nEwo1JfFdj+N66AlMaplIdw/vyS83iO/t4MWqvlaYli7Kvjh8vfAE/MyWHJfHUqce\nHbR9KvMFy7OcYydmrwEi3bNobt+0q0qYtd8CyP4Fok2iK03K+l7UdZybScZ0EEGf\ntCpFXVCnV6zVicwvhuX6Cw0U7JaHtEOoJZf7HJXYOcB1WVJreCx/FaqFhTtuPCdm\nAImylHFMqA6k8pWIScrG56TQGo+KFiWxHh+ZDva9XGHNdcKDel7uOfbLINd2JfVP\nMd0HBh2RGCVM7HtcBbj6efCLt9/ZqTBCsFdhb/VleTuhEQkqZ1zWvPdMaBRcT4l7\n6T8eW5mqBESUXHtKisE=\n-----END MEGOLM SESSION DATA-----",
+   "passphrase": "correct horse",
+   "ok": true,
+   "plaintext": "[{\"algorithm\":\"m.megolm.v1.aes-sha2\",\"room_id\":\"!r:example.org\",\"sender_key\":\"ccccccccccccccccccccccccccccccccccccccccccc\",\"session_id\":\"sssssssssssssssssssssssssssssssssssssssssss\",\"session_key\":\"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk\",\"sender_claimed_keys\":{\"ed25519\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\"},\"forwarding_curve25519_key_chain\":[]}]"
+  },
+  {
+   "name": "wrong passphrase",
+   "text": "-----BEGIN MEGOLM SESSION DATA-----\nAVyKp+BvugpAZkaeg8u2LnFX8bs80Cxf30weQv2ZC0s8AAAD6PBnNw+L2VwufA/d\nzJlJtVzbEkZD7ZTvl1+4qQpvF8iYTxNL8aDlzmaQvUSmhFDVd0s2B391cRIEA1nA\ncBA2H5htGWQsSgATji/diRP+t1+N8Z9Uv6vnvxSSbMugwGCPKapOS/DOggDIzLXp\nLTsVdqSbSN/WAf9uPJVZgSB2r3KDeOa6bK2cR5Ap6mQWJehGGo0ZkSzObuKf2bml\nqFEfQSWNUpGr7JipTvls9aWC/oWDbMSuMEGT8ack6ndCWA+61eEmTcUAiYcgrmMt\n6LvQttc9WIJgFiRBPK9sWjOF9K/xg7j+RcxMCm8b/M+wkfd3Av8ByggJsYjRAt5z\nMCTIBIeW4kLHWPT2i9SPvYy0XBH6P3k2WiVdaJY5nwD4gXIjrptEhBf0ZfWKy5qb\nntp2uTvWRJ8Aknb4iImef7yGTqFu+zZUn+wv86NwhlyBvAmrlT+X61ctF9VQkT1g\nrLa0SHKEThs5+8LS3nmNazaJ+DPXK2OGL3NH35f0BGDbHuMxYncAGrPCfFbBq8VX\nEwo1JfFdj+N66AlMaplIdw/vyS83iO/t4MWqvlaYli7Kvjh8vfAE/MyWHJfHUqce\nHbR9KvMFy7OcYydmrwEi3bNobt+0q0qYtd8CyP4Fok2iK03K+l7UdZybScZ0EEGf\ntCpFXVCnV6zVicwvhuX6Cw0U7JaHtEOoJZf7HJXYOcB1WVJreCx/FaqFhTtuPCdm\nAImylHFMqA6k8pWIScrG56TQGo+KFiWxHh+ZDva9XGHNdcKDel7uOfbLINd2JfVP\nMd0HBh2RGCVM7HtcBbj6efCLt9/ZqTBCsFdhb/VleTuhEQkqZ1zWvPdMaBRcT4l7\n6T8eW5mqBESUXHtKisE=\n-----END MEGOLM SESSION DATA-----",
+   "passphrase": "nope",
+   "ok": false,
+   "kind": "bad-passphrase",
+   "message": "That passphrase didn't open the file."
+  },
+  {
+   "name": "empty text",
+   "text": "",
+   "passphrase": "x",
+   "ok": false,
+   "kind": "not-a-key-file",
+   "message": "That doesn't look like an Element room-key export."
+  },
+  {
+   "name": "no header",
+   "text": "x\nAVyKp+BvugpAZkaeg8u2LnFX8bs80Cxf30weQv2ZC0s8AAAD6PBnNw+L2VwufA/d\nzJlJtVzbEkZD7ZTvl1+4qQpvF8iYTxNL8aDlzmaQvUSmhFDVd0s2B391cRIEA1nA\ncBA2H5htGWQsSgATji/diRP+t1+N8Z9Uv6vnvxSSbMugwGCPKapOS/DOggDIzLXp\nLTsVdqSbSN/WAf9uPJVZgSB2r3KDeOa6bK2cR5Ap6mQWJehGGo0ZkSzObuKf2bml\nqFEfQSWNUpGr7JipTvls9aWC/oWDbMSuMEGT8ack6ndCWA+61eEmTcUAiYcgrmMt\n6LvQttc9WIJgFiRBPK9sWjOF9K/xg7j+RcxMCm8b/M+wkfd3Av8ByggJsYjRAt5z\nMCTIBIeW4kLHWPT2i9SPvYy0XBH6P3k2WiVdaJY5nwD4gXIjrptEhBf0ZfWKy5qb\nntp2uTvWRJ8Aknb4iImef7yGTqFu+zZUn+wv86NwhlyBvAmrlT+X61ctF9VQkT1g\nrLa0SHKEThs5+8LS3nmNazaJ+DPXK2OGL3NH35f0BGDbHuMxYncAGrPCfFbBq8VX\nEwo1JfFdj+N66AlMaplIdw/vyS83iO/t4MWqvlaYli7Kvjh8vfAE/MyWHJfHUqce\nHbR9KvMFy7OcYydmrwEi3bNobt+0q0qYtd8CyP4Fok2iK03K+l7UdZybScZ0EEGf\ntCpFXVCnV6zVicwvhuX6Cw0U7JaHtEOoJZf7HJXYOcB1WVJreCx/FaqFhTtuPCdm\nAImylHFMqA6k8pWIScrG56TQGo+KFiWxHh+ZDva9XGHNdcKDel7uOfbLINd2JfVP\nMd0HBh2RGCVM7HtcBbj6efCLt9/ZqTBCsFdhb/VleTuhEQkqZ1zWvPdMaBRcT4l7\n6T8eW5mqBESUXHtKisE=\n-----END MEGOLM SESSION DATA-----",
+   "passphrase": "correct horse",
+   "ok": false,
+   "kind": "not-a-key-file",
+   "message": "That doesn't look like an Element room-key export."
+  },
+  {
+   "name": "no footer",
+   "text": "-----BEGIN MEGOLM SESSION DATA-----\nAVyKp+BvugpAZkaeg8u2LnFX8bs80Cxf30weQv2ZC0s8AAAD6PBnNw+L2VwufA/d\nzJlJtVzbEkZD7ZTvl1+4qQpvF8iYTxNL8aDlzmaQvUSmhFDVd0s2B391cRIEA1nA\ncBA2H5htGWQsSgATji/diRP+t1+N8Z9Uv6vnvxSSbMugwGCPKapOS/DOggDIzLXp\nLTsVdqSbSN/WAf9uPJVZgSB2r3KDeOa6bK2cR5Ap6mQWJehGGo0ZkSzObuKf2bml\nqFEfQSWNUpGr7JipTvls9aWC/oWDbMSuMEGT8ack6ndCWA+61eEmTcUAiYcgrmMt\n6LvQttc9WIJgFiRBPK9sWjOF9K/xg7j+RcxMCm8b/M+wkfd3Av8ByggJsYjRAt5z\nMCTIBIeW4kLHWPT2i9SPvYy0XBH6P3k2WiVdaJY5nwD4gXIjrptEhBf0ZfWKy5qb\nntp2uTvWRJ8Aknb4iImef7yGTqFu+zZUn+wv86NwhlyBvAmrlT+X61ctF9VQkT1g\nrLa0SHKEThs5+8LS3nmNazaJ+DPXK2OGL3NH35f0BGDbHuMxYncAGrPCfFbBq8VX\nEwo1JfFdj+N66AlMaplIdw/vyS83iO/t4MWqvlaYli7Kvjh8vfAE/MyWHJfHUqce\nHbR9KvMFy7OcYydmrwEi3bNobt+0q0qYtd8CyP4Fok2iK03K+l7UdZybScZ0EEGf\ntCpFXVCnV6zVicwvhuX6Cw0U7JaHtEOoJZf7HJXYOcB1WVJreCx/FaqFhTtuPCdm\nAImylHFMqA6k8pWIScrG56TQGo+KFiWxHh+ZDva9XGHNdcKDel7uOfbLINd2JfVP\nMd0HBh2RGCVM7HtcBbj6efCLt9/ZqTBCsFdhb/VleTuhEQkqZ1zWvPdMaBRcT4l7\n6T8eW5mqBESUXHtKisE=\nx",
+   "passphrase": "correct horse",
+   "ok": false,
+   "kind": "not-a-key-file",
+   "message": "That doesn't look like an Element room-key export."
+  },
+  {
+   "name": "footer before header",
+   "text": "-----END MEGOLM SESSION DATA-----\n-----BEGIN MEGOLM SESSION DATA-----",
+   "passphrase": "x",
+   "ok": false,
+   "kind": "not-a-key-file",
+   "message": "That doesn't look like an Element room-key export."
+  },
+  {
+   "name": "bad base64",
+   "text": "-----BEGIN MEGOLM SESSION DATA-----\n!!!!\n-----END MEGOLM SESSION DATA-----",
+   "passphrase": "x",
+   "ok": false,
+   "kind": "corrupt",
+   "message": "The key file is corrupt."
+  },
+  {
+   "name": "too short",
+   "text": "-----BEGIN MEGOLM SESSION DATA-----\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\nAAAAAAAAAAAAAAAAAAAAAAAAAAA=\n-----END MEGOLM SESSION DATA-----",
+   "passphrase": "x",
+   "ok": false,
+   "kind": "corrupt",
+   "message": "The key file is corrupt."
+  },
+  {
+   "name": "exactly min length",
+   "text": "-----BEGIN MEGOLM SESSION DATA-----\nAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAA\nAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n-----END MEGOLM SESSION DATA-----",
+   "passphrase": "x",
+   "ok": false,
+   "kind": "bad-passphrase",
+   "message": "That passphrase didn't open the file."
+  },
+  {
+   "name": "version 2",
+   "text": "-----BEGIN MEGOLM SESSION DATA-----\nAlyKp+BvugpAZkaeg8u2LnFX8bs80Cxf30weQv2ZC0s8AAAD6PBnNw+L2VwufA/d\nzJlJtVzbEkZD7ZTvl1+4qQpvF8iYTxNL8aDlzmaQvUSmhFDVd0s2B391cRIEA1nA\ncBA2H5htGWQsSgATji/diRP+t1+N8Z9Uv6vnvxSSbMugwGCPKapOS/DOggDIzLXp\nLTsVdqSbSN/WAf9uPJVZgSB2r3KDeOa6bK2cR5Ap6mQWJehGGo0ZkSzObuKf2bml\nqFEfQSWNUpGr7JipTvls9aWC/oWDbMSuMEGT8ack6ndCWA+61eEmTcUAiYcgrmMt\n6LvQttc9WIJgFiRBPK9sWjOF9K/xg7j+RcxMCm8b/M+wkfd3Av8ByggJsYjRAt5z\nMCTIBIeW4kLHWPT2i9SPvYy0XBH6P3k2WiVdaJY5nwD4gXIjrptEhBf0ZfWKy5qb\nntp2uTvWRJ8Aknb4iImef7yGTqFu+zZUn+wv86NwhlyBvAmrlT+X61ctF9VQkT1g\nrLa0SHKEThs5+8LS3nmNazaJ+DPXK2OGL3NH35f0BGDbHuMxYncAGrPCfFbBq8VX\nEwo1JfFdj+N66AlMaplIdw/vyS83iO/t4MWqvlaYli7Kvjh8vfAE/MyWHJfHUqce\nHbR9KvMFy7OcYydmrwEi3bNobt+0q0qYtd8CyP4Fok2iK03K+l7UdZybScZ0EEGf\ntCpFXVCnV6zVicwvhuX6Cw0U7JaHtEOoJZf7HJXYOcB1WVJreCx/FaqFhTtuPCdm\nAImylHFMqA6k8pWIScrG56TQGo+KFiWxHh+ZDva9XGHNdcKDel7uOfbLINd2JfVP\nMd0HBh2RGCVM7HtcBbj6efCLt9/ZqTBCsFdhb/VleTuhEQkqZ1zWvPdMaBRcT4l7\n6T8eW5mqBESUXHtKisE=\n-----END MEGOLM SESSION DATA-----",
+   "passphrase": "correct horse",
+   "ok": false,
+   "kind": "corrupt",
+   "message": "The key file is corrupt."
+  },
+  {
+   "name": "version 0",
+   "text": "-----BEGIN MEGOLM SESSION DATA-----\nAFyKp+BvugpAZkaeg8u2LnFX8bs80Cxf30weQv2ZC0s8AAAD6PBnNw+L2VwufA/d\nzJlJtVzbEkZD7ZTvl1+4qQpvF8iYTxNL8aDlzmaQvUSmhFDVd0s2B391cRIEA1nA\ncBA2H5htGWQsSgATji/diRP+t1+N8Z9Uv6vnvxSSbMugwGCPKapOS/DOggDIzLXp\nLTsVdqSbSN/WAf9uPJVZgSB2r3KDeOa6bK2cR5Ap6mQWJehGGo0ZkSzObuKf2bml\nqFEfQSWNUpGr7JipTvls9aWC/oWDbMSuMEGT8ack6ndCWA+61eEmTcUAiYcgrmMt\n6LvQttc9WIJgFiRBPK9sWjOF9K/xg7j+RcxMCm8b/M+wkfd3Av8ByggJsYjRAt5z\nMCTIBIeW4kLHWPT2i9SPvYy0XBH6P3k2WiVdaJY5nwD4gXIjrptEhBf0ZfWKy5qb\nntp2uTvWRJ8Aknb4iImef7yGTqFu+zZUn+wv86NwhlyBvAmrlT+X61ctF9VQkT1g\nrLa0SHKEThs5+8LS3nmNazaJ+DPXK2OGL3NH35f0BGDbHuMxYncAGrPCfFbBq8VX\nEwo1JfFdj+N66AlMaplIdw/vyS83iO/t4MWqvlaYli7Kvjh8vfAE/MyWHJfHUqce\nHbR9KvMFy7OcYydmrwEi3bNobt+0q0qYtd8CyP4Fok2iK03K+l7UdZybScZ0EEGf\ntCpFXVCnV6zVicwvhuX6Cw0U7JaHtEOoJZf7HJXYOcB1WVJreCx/FaqFhTtuPCdm\nAImylHFMqA6k8pWIScrG56TQGo+KFiWxHh+ZDva9XGHNdcKDel7uOfbLINd2JfVP\nMd0HBh2RGCVM7HtcBbj6efCLt9/ZqTBCsFdhb/VleTuhEQkqZ1zWvPdMaBRcT4l7\n6T8eW5mqBESUXHtKisE=\n-----END MEGOLM SESSION DATA-----",
+   "passphrase": "correct horse",
+   "ok": false,
+   "kind": "corrupt",
+   "message": "The key file is corrupt."
+  },
+  {
+   "name": "rounds 0",
+   "text": "-----BEGIN MEGOLM SESSION DATA-----\nAVyKp+BvugpAZkaeg8u2LnFX8bs80Cxf30weQv2ZC0s8AAAAAPBnNw+L2VwufA/d\nzJlJtVzbEkZD7ZTvl1+4qQpvF8iYTxNL8aDlzmaQvUSmhFDVd0s2B391cRIEA1nA\ncBA2H5htGWQsSgATji/diRP+t1+N8Z9Uv6vnvxSSbMugwGCPKapOS/DOggDIzLXp\nLTsVdqSbSN/WAf9uPJVZgSB2r3KDeOa6bK2cR5Ap6mQWJehGGo0ZkSzObuKf2bml\nqFEfQSWNUpGr7JipTvls9aWC/oWDbMSuMEGT8ack6ndCWA+61eEmTcUAiYcgrmMt\n6LvQttc9WIJgFiRBPK9sWjOF9K/xg7j+RcxMCm8b/M+wkfd3Av8ByggJsYjRAt5z\nMCTIBIeW4kLHWPT2i9SPvYy0XBH6P3k2WiVdaJY5nwD4gXIjrptEhBf0ZfWKy5qb\nntp2uTvWRJ8Aknb4iImef7yGTqFu+zZUn+wv86NwhlyBvAmrlT+X61ctF9VQkT1g\nrLa0SHKEThs5+8LS3nmNazaJ+DPXK2OGL3NH35f0BGDbHuMxYncAGrPCfFbBq8VX\nEwo1JfFdj+N66AlMaplIdw/vyS83iO/t4MWqvlaYli7Kvjh8vfAE/MyWHJfHUqce\nHbR9KvMFy7OcYydmrwEi3bNobt+0q0qYtd8CyP4Fok2iK03K+l7UdZybScZ0EEGf\ntCpFXVCnV6zVicwvhuX6Cw0U7JaHtEOoJZf7HJXYOcB1WVJreCx/FaqFhTtuPCdm\nAImylHFMqA6k8pWIScrG56TQGo+KFiWxHh+ZDva9XGHNdcKDel7uOfbLINd2JfVP\nMd0HBh2RGCVM7HtcBbj6efCLt9/ZqTBCsFdhb/VleTuhEQkqZ1zWvPdMaBRcT4l7\n6T8eW5mqBESUXHtKisE=\n-----END MEGOLM SESSION DATA-----",
+   "passphrase": "correct horse",
+   "ok": false,
+   "kind": "corrupt",
+   "message": "The key file is corrupt."
+  },
+  {
+   "name": "rounds 2000001",
+   "text": "-----BEGIN MEGOLM SESSION DATA-----\nAVyKp+BvugpAZkaeg8u2LnFX8bs80Cxf30weQv2ZC0s8AB6EgfBnNw+L2VwufA/d\nzJlJtVzbEkZD7ZTvl1+4qQpvF8iYTxNL8aDlzmaQvUSmhFDVd0s2B391cRIEA1nA\ncBA2H5htGWQsSgATji/diRP+t1+N8Z9Uv6vnvxSSbMugwGCPKapOS/DOggDIzLXp\nLTsVdqSbSN/WAf9uPJVZgSB2r3KDeOa6bK2cR5Ap6mQWJehGGo0ZkSzObuKf2bml\nqFEfQSWNUpGr7JipTvls9aWC/oWDbMSuMEGT8ack6ndCWA+61eEmTcUAiYcgrmMt\n6LvQttc9WIJgFiRBPK9sWjOF9K/xg7j+RcxMCm8b/M+wkfd3Av8ByggJsYjRAt5z\nMCTIBIeW4kLHWPT2i9SPvYy0XBH6P3k2WiVdaJY5nwD4gXIjrptEhBf0ZfWKy5qb\nntp2uTvWRJ8Aknb4iImef7yGTqFu+zZUn+wv86NwhlyBvAmrlT+X61ctF9VQkT1g\nrLa0SHKEThs5+8LS3nmNazaJ+DPXK2OGL3NH35f0BGDbHuMxYncAGrPCfFbBq8VX\nEwo1JfFdj+N66AlMaplIdw/vyS83iO/t4MWqvlaYli7Kvjh8vfAE/MyWHJfHUqce\nHbR9KvMFy7OcYydmrwEi3bNobt+0q0qYtd8CyP4Fok2iK03K+l7UdZybScZ0EEGf\ntCpFXVCnV6zVicwvhuX6Cw0U7JaHtEOoJZf7HJXYOcB1WVJreCx/FaqFhTtuPCdm\nAImylHFMqA6k8pWIScrG56TQGo+KFiWxHh+ZDva9XGHNdcKDel7uOfbLINd2JfVP\nMd0HBh2RGCVM7HtcBbj6efCLt9/ZqTBCsFdhb/VleTuhEQkqZ1zWvPdMaBRcT4l7\n6T8eW5mqBESUXHtKisE=\n-----END MEGOLM SESSION DATA-----",
+   "passphrase": "correct horse",
+   "ok": false,
+   "kind": "corrupt",
+   "message": "The key file is corrupt."
+  },
+  {
+   "name": "rounds 4294967295",
+   "text": "-----BEGIN MEGOLM SESSION DATA-----\nAVyKp+BvugpAZkaeg8u2LnFX8bs80Cxf30weQv2ZC0s8//////BnNw+L2VwufA/d\nzJlJtVzbEkZD7ZTvl1+4qQpvF8iYTxNL8aDlzmaQvUSmhFDVd0s2B391cRIEA1nA\ncBA2H5htGWQsSgATji/diRP+t1+N8Z9Uv6vnvxSSbMugwGCPKapOS/DOggDIzLXp\nLTsVdqSbSN/WAf9uPJVZgSB2r3KDeOa6bK2cR5Ap6mQWJehGGo0ZkSzObuKf2bml\nqFEfQSWNUpGr7JipTvls9aWC/oWDbMSuMEGT8ack6ndCWA+61eEmTcUAiYcgrmMt\n6LvQttc9WIJgFiRBPK9sWjOF9K/xg7j+RcxMCm8b/M+wkfd3Av8ByggJsYjRAt5z\nMCTIBIeW4kLHWPT2i9SPvYy0XBH6P3k2WiVdaJY5nwD4gXIjrptEhBf0ZfWKy5qb\nntp2uTvWRJ8Aknb4iImef7yGTqFu+zZUn+wv86NwhlyBvAmrlT+X61ctF9VQkT1g\nrLa0SHKEThs5+8LS3nmNazaJ+DPXK2OGL3NH35f0BGDbHuMxYncAGrPCfFbBq8VX\nEwo1JfFdj+N66AlMaplIdw/vyS83iO/t4MWqvlaYli7Kvjh8vfAE/MyWHJfHUqce\nHbR9KvMFy7OcYydmrwEi3bNobt+0q0qYtd8CyP4Fok2iK03K+l7UdZybScZ0EEGf\ntCpFXVCnV6zVicwvhuX6Cw0U7JaHtEOoJZf7HJXYOcB1WVJreCx/FaqFhTtuPCdm\nAImylHFMqA6k8pWIScrG56TQGo+KFiWxHh+ZDva9XGHNdcKDel7uOfbLINd2JfVP\nMd0HBh2RGCVM7HtcBbj6efCLt9/ZqTBCsFdhb/VleTuhEQkqZ1zWvPdMaBRcT4l7\n6T8eW5mqBESUXHtKisE=\n-----END MEGOLM SESSION DATA-----",
+   "passphrase": "correct horse",
+   "ok": false,
+   "kind": "corrupt",
+   "message": "The key file is corrupt."
+  },
+  {
+   "name": "tampered ciphertext",
+   "text": "-----BEGIN MEGOLM SESSION DATA-----\nAVyKp+BvugpAZkaeg8u2LnFX8bs80Cxf30weQv2ZC0s8AAAD6PBnNw+L2VwufA/d\nzJlJtVzbEkZD7ZTvl1+4qQpvF8iYTxNL8aDlzmaQvUSmhFDVd0s2B391cRIEA1nA\ncBA2H5htGWQsSgATji/diRP+t1+N8Z9Uv6vnvxSSbMugwGCPKapOS/DOggDIzLXp\nLTsVdqSbSN/WAf9uPJVZgSB2r3KDeOa6bK2cR5Ap6mQWJehGGo0ZkSzObuKf2bml\nqFEfQSWNUpGr7JipTvls9aWC/oWDbMSuMEGT8ack6ndCWA+61eEmTcUAiYcgrmMt\n6LvQttc9WIJgFiRBPK9sWjOF9K/xg7j+RcxMCm8b/M+wkfd3Av8ByggJsYjRAt5z\nMCTIBIeW4kLHWPT2i9SPvYy0XBH6P3k2WiVdaJY5nwD4gXIjrptEhBf0ZfWKy5qb\nntp2uTvWRJ8Aknb4iImef7yGTqFu+zZUn+wv86NwhlyBvAmrlT+X61ctF9VQkT1g\nrLa0SHKEThs5+8LS3nmNazaJ+DPXK2OGL3NH35f0BGDbHuMxYncAGrPCfFbBq8VX\nEwo1JfFdj+N66AlMaplIdw/vyS83iO/t4MWqvlaYli7Kvjh8vfAE/MyWHJfHUqce\nHbR9KvMFy7OcYydmrwEi3bNobt+0q0qYtd8CyP4Fok2iK03K+l7UdZybScZ0EEGf\ntCpFXVCnV6zVicwvhuX6Cw0U7JaHtEOoJZf7HJXYOcB1WVJreCx/FaqFhTtuPCdm\nAImylHFMqA6k8pWIScrG56TQGo+KFiWxHh+ZDva9XGHNdcKDel7uOfbLINd2JfVP\nMd0HBh2RGCVM7HtcBbj6efCLt9/ZqTBCsFdhb/VleTuhEQkqZ1zWvPdMaBRcT4l7\n6T8eW5mqBESUXHtAisE=\n-----END MEGOLM SESSION DATA-----",
+   "passphrase": "correct horse",
+   "ok": false,
+   "kind": "bad-passphrase",
+   "message": "That passphrase didn't open the file."
+  },
+  {
+   "name": "leading and trailing junk",
+   "text": "junk\n-----BEGIN MEGOLM SESSION DATA-----\nAVyKp+BvugpAZkaeg8u2LnFX8bs80Cxf30weQv2ZC0s8AAAD6PBnNw+L2VwufA/d\nzJlJtVzbEkZD7ZTvl1+4qQpvF8iYTxNL8aDlzmaQvUSmhFDVd0s2B391cRIEA1nA\ncBA2H5htGWQsSgATji/diRP+t1+N8Z9Uv6vnvxSSbMugwGCPKapOS/DOggDIzLXp\nLTsVdqSbSN/WAf9uPJVZgSB2r3KDeOa6bK2cR5Ap6mQWJehGGo0ZkSzObuKf2bml\nqFEfQSWNUpGr7JipTvls9aWC/oWDbMSuMEGT8ack6ndCWA+61eEmTcUAiYcgrmMt\n6LvQttc9WIJgFiRBPK9sWjOF9K/xg7j+RcxMCm8b/M+wkfd3Av8ByggJsYjRAt5z\nMCTIBIeW4kLHWPT2i9SPvYy0XBH6P3k2WiVdaJY5nwD4gXIjrptEhBf0ZfWKy5qb\nntp2uTvWRJ8Aknb4iImef7yGTqFu+zZUn+wv86NwhlyBvAmrlT+X61ctF9VQkT1g\nrLa0SHKEThs5+8LS3nmNazaJ+DPXK2OGL3NH35f0BGDbHuMxYncAGrPCfFbBq8VX\nEwo1JfFdj+N66AlMaplIdw/vyS83iO/t4MWqvlaYli7Kvjh8vfAE/MyWHJfHUqce\nHbR9KvMFy7OcYydmrwEi3bNobt+0q0qYtd8CyP4Fok2iK03K+l7UdZybScZ0EEGf\ntCpFXVCnV6zVicwvhuX6Cw0U7JaHtEOoJZf7HJXYOcB1WVJreCx/FaqFhTtuPCdm\nAImylHFMqA6k8pWIScrG56TQGo+KFiWxHh+ZDva9XGHNdcKDel7uOfbLINd2JfVP\nMd0HBh2RGCVM7HtcBbj6efCLt9/ZqTBCsFdhb/VleTuhEQkqZ1zWvPdMaBRcT4l7\n6T8eW5mqBESUXHtKisE=\n-----END MEGOLM SESSION DATA-----\nmore junk",
+   "passphrase": "correct horse",
+   "ok": true,
+   "plaintext": "[{\"algorithm\":\"m.megolm.v1.aes-sha2\",\"room_id\":\"!r:example.org\",\"sender_key\":\"ccccccccccccccccccccccccccccccccccccccccccc\",\"session_id\":\"sssssssssssssssssssssssssssssssssssssssssss\",\"session_key\":\"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk\",\"sender_claimed_keys\":{\"ed25519\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\"},\"forwarding_curve25519_key_chain\":[]}]"
+  },
+  {
+   "name": "crlf and spaces",
+   "text": "-----BEGIN MEGOLM SESSION DATA-----\r\n  AVyKp+BvugpAZkaeg8u2LnFX8bs80Cxf30weQv2ZC0s8AAAD6PBnNw+L2VwufA/d\r\n  zJlJtVzbEkZD7ZTvl1+4qQpvF8iYTxNL8aDlzmaQvUSmhFDVd0s2B391cRIEA1nA\r\n  cBA2H5htGWQsSgATji/diRP+t1+N8Z9Uv6vnvxSSbMugwGCPKapOS/DOggDIzLXp\r\n  LTsVdqSbSN/WAf9uPJVZgSB2r3KDeOa6bK2cR5Ap6mQWJehGGo0ZkSzObuKf2bml\r\n  qFEfQSWNUpGr7JipTvls9aWC/oWDbMSuMEGT8ack6ndCWA+61eEmTcUAiYcgrmMt\r\n  6LvQttc9WIJgFiRBPK9sWjOF9K/xg7j+RcxMCm8b/M+wkfd3Av8ByggJsYjRAt5z\r\n  MCTIBIeW4kLHWPT2i9SPvYy0XBH6P3k2WiVdaJY5nwD4gXIjrptEhBf0ZfWKy5qb\r\n  ntp2uTvWRJ8Aknb4iImef7yGTqFu+zZUn+wv86NwhlyBvAmrlT+X61ctF9VQkT1g\r\n  rLa0SHKEThs5+8LS3nmNazaJ+DPXK2OGL3NH35f0BGDbHuMxYncAGrPCfFbBq8VX\r\n  Ewo1JfFdj+N66AlMaplIdw/vyS83iO/t4MWqvlaYli7Kvjh8vfAE/MyWHJfHUqce\r\n  HbR9KvMFy7OcYydmrwEi3bNobt+0q0qYtd8CyP4Fok2iK03K+l7UdZybScZ0EEGf\r\n  tCpFXVCnV6zVicwvhuX6Cw0U7JaHtEOoJZf7HJXYOcB1WVJreCx/FaqFhTtuPCdm\r\n  AImylHFMqA6k8pWIScrG56TQGo+KFiWxHh+ZDva9XGHNdcKDel7uOfbLINd2JfVP\r\n  Md0HBh2RGCVM7HtcBbj6efCLt9/ZqTBCsFdhb/VleTuhEQkqZ1zWvPdMaBRcT4l7\r\n  6T8eW5mqBESUXHtKisE=\r\n  -----END MEGOLM SESSION DATA-----",
+   "passphrase": "correct horse",
+   "ok": true,
+   "plaintext": "[{\"algorithm\":\"m.megolm.v1.aes-sha2\",\"room_id\":\"!r:example.org\",\"sender_key\":\"ccccccccccccccccccccccccccccccccccccccccccc\",\"session_id\":\"sssssssssssssssssssssssssssssssssssssssssss\",\"session_key\":\"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk\",\"sender_claimed_keys\":{\"ed25519\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\"},\"forwarding_curve25519_key_chain\":[]}]"
+  },
+  {
+   "name": "unicode passphrase",
+   "text": "-----BEGIN MEGOLM SESSION DATA-----\nAYE+FvKLLRqSalV3H8SHsJlYTNqVsV0+fQJigsBZs63UAAAAAVmFoSME/Ji765Al\nGwgEBmJLDySCDzslE2UV6HoBT/dNoV1bNtXswEqofnVp23f6NVz93XGRks9LCnZl\na59aw2az5y5LRsPx6Ifrhj+nFqTBbgWO2edc46mGZFLvv6cD7XPgasVHw64IxVr/\nVjx2MhmBmzVbPu+voQQH6kC2EhmSae4cIRfU/WeC22HxWJ5izeWbxOtNL30BNViF\nNGYDUwnvEea2rk3QJ95YX1BBBD6McmzRM6gUECMSYiCbaYQA4TBeG8xVaXUMgdur\nx6+54UP8EsgJ1ce58RdqnznCrZkAuV7/CzFGW1u6rGkQ/MCpbYLmTn85vU22Tynm\nNGHUrKURCAMOpbWNmwJ22VC7rrfRupVFI2/kymHQ/BKn1HnJfk8peHFRrYP7e0PM\ntjXl/SjNNwZknuRZ/Ck9FmBkEOKJ2X/aXmPXFnl5anVJkB1b3XloAYc34aQjugZx\niiPf/9/HTBsgjZT1p4dCa0od9Lk7PqWe4y8iszVhdWlywuffXrBaG0mCg1necLYH\nzrY2vEGysUpXcPrRtBUj8V8V2BDYzqzB6hKznRiC/4QxnayG+fEHrpn0IDN7oTcL\n/60vxg3q4ln38kMDJiMDomtHhM0JyDcyRyIijNLe+MSJLqtC+JuqxxKZyMb9Tsz6\noUqbpEt8Cu4KCP5Xl8WiYbatjhOopRvdBUrEnFU3o8GvMPbSr5iI6RWKDK7VGuoE\nJBp+1vJE7Vh9l5JQUQ1ZLGNVTHDspOwIvfmJYPBRV7jFwPKwl5lA5uZcpXCHz5nZ\nJDkTreiggVP+A2j7ZEPF541W3aUxNHbpIYmd9Pf/6+7sZB1QS62HzdXz5cnNwzKb\nVjZloC3f/K1QoMPlga0=\n-----END MEGOLM SESSION DATA-----",
+   "passphrase": "ü€ pass",
+   "ok": true,
+   "plaintext": "[{\"algorithm\":\"m.megolm.v1.aes-sha2\",\"room_id\":\"!r:example.org\",\"sender_key\":\"ccccccccccccccccccccccccccccccccccccccccccc\",\"session_id\":\"sssssssssssssssssssssssssssssssssssssssssss\",\"session_key\":\"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk\",\"sender_claimed_keys\":{\"ed25519\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\"},\"forwarding_curve25519_key_chain\":[]}]"
+  },
+  {
+   "name": "unicode passphrase wrong normalisation",
+   "text": "-----BEGIN MEGOLM SESSION DATA-----\nAYE+FvKLLRqSalV3H8SHsJlYTNqVsV0+fQJigsBZs63UAAAAAVmFoSME/Ji765Al\nGwgEBmJLDySCDzslE2UV6HoBT/dNoV1bNtXswEqofnVp23f6NVz93XGRks9LCnZl\na59aw2az5y5LRsPx6Ifrhj+nFqTBbgWO2edc46mGZFLvv6cD7XPgasVHw64IxVr/\nVjx2MhmBmzVbPu+voQQH6kC2EhmSae4cIRfU/WeC22HxWJ5izeWbxOtNL30BNViF\nNGYDUwnvEea2rk3QJ95YX1BBBD6McmzRM6gUECMSYiCbaYQA4TBeG8xVaXUMgdur\nx6+54UP8EsgJ1ce58RdqnznCrZkAuV7/CzFGW1u6rGkQ/MCpbYLmTn85vU22Tynm\nNGHUrKURCAMOpbWNmwJ22VC7rrfRupVFI2/kymHQ/BKn1HnJfk8peHFRrYP7e0PM\ntjXl/SjNNwZknuRZ/Ck9FmBkEOKJ2X/aXmPXFnl5anVJkB1b3XloAYc34aQjugZx\niiPf/9/HTBsgjZT1p4dCa0od9Lk7PqWe4y8iszVhdWlywuffXrBaG0mCg1necLYH\nzrY2vEGysUpXcPrRtBUj8V8V2BDYzqzB6hKznRiC/4QxnayG+fEHrpn0IDN7oTcL\n/60vxg3q4ln38kMDJiMDomtHhM0JyDcyRyIijNLe+MSJLqtC+JuqxxKZyMb9Tsz6\noUqbpEt8Cu4KCP5Xl8WiYbatjhOopRvdBUrEnFU3o8GvMPbSr5iI6RWKDK7VGuoE\nJBp+1vJE7Vh9l5JQUQ1ZLGNVTHDspOwIvfmJYPBRV7jFwPKwl5lA5uZcpXCHz5nZ\nJDkTreiggVP+A2j7ZEPF541W3aUxNHbpIYmd9Pf/6+7sZB1QS62HzdXz5cnNwzKb\nVjZloC3f/K1QoMPlga0=\n-----END MEGOLM SESSION DATA-----",
+   "passphrase": "ü€ pass",
+   "ok": false,
+   "kind": "bad-passphrase",
+   "message": "That passphrase didn't open the file."
+  }
+ ]
+}

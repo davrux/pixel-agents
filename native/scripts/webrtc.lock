@@ -1,0 +1,13 @@
+# The prebuilt libwebrtc that livekit 0.12.1 / libwebrtc 0.4.2 / webrtc-sys-build 0.3.21 link (tag
+# `webrtc-a545de4`, `WEBRTC_TAG` in webrtc-sys-build). One line per platform: <triple> <size> <sha256>.
+# The digests were computed on 2026-11-30 from the release assets themselves (there is no upstream
+# checksum file), so they pin "what this effort built against", not "what upstream vouches for": a
+# changed asset fails the fetch instead of being linked. Bumping livekit means bumping this file in the
+# same change.
+#
+# url: https://github.com/livekit/rust-sdks/releases/download/webrtc-a545de4/webrtc-<triple>.zip
+tag webrtc-a545de4
+linux-x64-release 156115675 2ece73b9a72a2cacd73d0c62ac3a414e202f37885c3c8f49dddb43c1443ac0bd
+mac-arm64-release 277130371 153a1f1a268b812b4a501deda6505037f29481691efec52be817f560ff09e206
+mac-x64-release 234306750 c53d7d20277f7729956854f1268c372360f08732520136b559034eedae0980a2
+win-x64-release 114348165 862403fcb248c7d8803487e4c22b8821c6130e89100cb9c69be95ef45ff46146

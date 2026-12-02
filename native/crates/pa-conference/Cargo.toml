@@ -1,0 +1,81 @@
+[package]
+name = "pa-conference"
+description = "LiveKit engine: publish, remote media, data channel, devices, background filters"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pa-audio.workspace = true
+# Only for `install_transports` (feature `transports`): the engine itself never names pa-net, so a
+# default `cargo tree -e normal` carries no HTTP client of the workspace's own (reqwest).
+pa-net = { workspace = true, optional = true }
+pa-media.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+tokio = { workspace = true, features = ["sync", "rt", "rt-multi-thread", "time", "macros"] }
+# The engine (feature `livekit`, A5): the SDK without its own transports (pa-net's are registered
+# with livekit-net) and the prebuilt libwebrtc named by LK_CUSTOM_WEBRTC.
+livekit = { workspace = true, optional = true }
+futures-util = { workspace = true, optional = true }
+# MJPEG frames of a webcam, decoded in pure Rust (see the workspace note on nokhwa).
+image = { workspace = true, features = ["jpeg"], optional = true }
+
+# libwebrtc's portal screen capturer (Wayland) calls into GLib/GIO; `glib-main-loop` runs the main loop
+# its D-Bus callbacks need. build.rs links GIO, which libwebrtc's own build script leaves to the user.
+[target.'cfg(target_os = "linux")'.dependencies]
+libwebrtc = { workspace = true, optional = true, features = ["glib-main-loop"] }
+[target.'cfg(not(target_os = "linux"))'.dependencies]
+libwebrtc = { workspace = true, optional = true }
+
+# The platform camera (feature `camera`), one nokhwa backend per OS.
+[target.'cfg(target_os = "linux")'.dependencies.nokhwa]
+workspace = true
+optional = true
+features = ["input-v4l"]
+[target.'cfg(target_os = "macos")'.dependencies.nokhwa]
+workspace = true
+optional = true
+features = ["input-avfoundation"]
+[target.'cfg(target_os = "windows")'.dependencies.nokhwa]
+workspace = true
+optional = true
+features = ["input-msmf"]
+
+[features]
+# The LiveKit engine itself (needs the pre-fetched libwebrtc, LK_CUSTOM_WEBRTC).
+livekit = ["dep:livekit", "dep:libwebrtc", "dep:futures-util"]
+# `install_transports`: registers pa-net's TLS/HTTP/WebSocket transports with livekit-net. The app may
+# equally call `pa_net::livekit_transports` itself.
+transports = ["dep:pa-net"]
+# The platform camera through nokhwa (V4L2 / AVFoundation / Media Foundation).
+camera = ["dep:nokhwa", "dep:image"]
+# Camera background filters (masks from pa-media's segmenter).
+bgfilter = ["pa-media/segment"]
+
+[dev-dependencies]
+pa-net.workspace = true
+# The S3 gate talks to a local livekit-server through the same transports the app registers.
+livekit-net.workspace = true
+sha2.workspace = true
+base64.workspace = true
+tokio = { workspace = true, features = ["sync", "rt", "rt-multi-thread", "time", "macros", "net", "io-util"] }
+
+[[test]]
+name = "s3_join"
+required-features = ["livekit"]
+
+[[test]]
+name = "s3_filter"
+required-features = ["livekit", "bgfilter"]
+
+[[test]]
+name = "s3_resilience"
+required-features = ["livekit"]

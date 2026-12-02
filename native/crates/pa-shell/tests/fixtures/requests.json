@@ -1,0 +1,994 @@
+{
+ "zone": "Europe/Berlin",
+ "source": "desktop/src/timetracking/{client,service,settings}.ts",
+ "tokens": [
+  {
+   "expiresIn": {
+    "$undefined": true
+   },
+   "expiresAtMinusNow": 270000,
+   "refreshToken": ""
+  },
+  {
+   "expiresIn": 0,
+   "expiresAtMinusNow": 30000,
+   "refreshToken": ""
+  },
+  {
+   "expiresIn": 29,
+   "expiresAtMinusNow": 30000,
+   "refreshToken": ""
+  },
+  {
+   "expiresIn": 30,
+   "expiresAtMinusNow": 30000,
+   "refreshToken": ""
+  },
+  {
+   "expiresIn": 31,
+   "expiresAtMinusNow": 30000,
+   "refreshToken": ""
+  },
+  {
+   "expiresIn": 59,
+   "expiresAtMinusNow": 30000,
+   "refreshToken": ""
+  },
+  {
+   "expiresIn": 60,
+   "expiresAtMinusNow": 30000,
+   "refreshToken": ""
+  },
+  {
+   "expiresIn": 300,
+   "expiresAtMinusNow": 270000,
+   "refreshToken": ""
+  },
+  {
+   "expiresIn": 301,
+   "expiresAtMinusNow": 271000,
+   "refreshToken": ""
+  },
+  {
+   "expiresIn": 1000,
+   "expiresAtMinusNow": 970000,
+   "refreshToken": ""
+  },
+  {
+   "expiresIn": "300",
+   "expiresAtMinusNow": 270000,
+   "refreshToken": ""
+  },
+  {
+   "expiresIn": null,
+   "expiresAtMinusNow": 270000,
+   "refreshToken": ""
+  },
+  {
+   "expiresIn": -5,
+   "expiresAtMinusNow": 30000,
+   "refreshToken": ""
+  },
+  {
+   "expiresIn": 1.5,
+   "expiresAtMinusNow": 30000,
+   "refreshToken": ""
+  },
+  {
+   "expiresIn": 3600,
+   "expiresAtMinusNow": 3570000,
+   "refreshToken": ""
+  }
+ ],
+ "tokenBodies": [
+  {
+   "body": {},
+   "kind": "malformed",
+   "message": "no access token in response"
+  },
+  {
+   "body": {
+    "access_token": ""
+   },
+   "kind": "malformed",
+   "message": "no access token in response"
+  },
+  {
+   "body": {
+    "access_token": 5
+   },
+   "kind": "malformed",
+   "message": "no access token in response"
+  },
+  {
+   "body": null,
+   "kind": "malformed",
+   "message": "no access token in response"
+  },
+  {
+   "body": "x",
+   "kind": "malformed",
+   "message": "no access token in response"
+  },
+  {
+   "body": [],
+   "kind": "malformed",
+   "message": "no access token in response"
+  },
+  {
+   "body": {
+    "access_token": "A",
+    "refresh_token": 7
+   },
+   "ok": {
+    "refreshToken": ""
+   }
+  }
+ ],
+ "entries": [
+  {
+   "body": {
+    "id": 1
+   },
+   "parsed": {
+    "id": 1,
+    "accountId": null,
+    "firstBookingType": null,
+    "lastBookingType": null,
+    "beginningDate": null,
+    "endingDate": null,
+    "running": false,
+    "allowedBookings": []
+   }
+  },
+  {
+   "body": {
+    "id": "1"
+   },
+   "parsed": null
+  },
+  {
+   "body": {},
+   "parsed": null
+  },
+  {
+   "body": null,
+   "parsed": null
+  },
+  {
+   "body": [],
+   "parsed": null
+  },
+  {
+   "body": "str",
+   "parsed": null
+  },
+  {
+   "body": 5,
+   "parsed": null
+  },
+  {
+   "body": {
+    "id": 1,
+    "account": null
+   },
+   "parsed": {
+    "id": 1,
+    "accountId": null,
+    "firstBookingType": null,
+    "lastBookingType": null,
+    "beginningDate": null,
+    "endingDate": null,
+    "running": false,
+    "allowedBookings": []
+   }
+  },
+  {
+   "body": {
+    "id": 1,
+    "account": {
+     "id": "x"
+    }
+   },
+   "parsed": {
+    "id": 1,
+    "accountId": null,
+    "firstBookingType": null,
+    "lastBookingType": null,
+    "beginningDate": null,
+    "endingDate": null,
+    "running": false,
+    "allowedBookings": []
+   }
+  },
+  {
+   "body": {
+    "id": 1,
+    "account": "acc"
+   },
+   "parsed": {
+    "id": 1,
+    "accountId": null,
+    "firstBookingType": null,
+    "lastBookingType": null,
+    "beginningDate": null,
+    "endingDate": null,
+    "running": false,
+    "allowedBookings": []
+   }
+  },
+  {
+   "body": {
+    "id": 1,
+    "account": []
+   },
+   "parsed": {
+    "id": 1,
+    "accountId": null,
+    "firstBookingType": null,
+    "lastBookingType": null,
+    "beginningDate": null,
+    "endingDate": null,
+    "running": false,
+    "allowedBookings": []
+   }
+  },
+  {
+   "body": {
+    "id": 1,
+    "account": {
+     "id": 9
+    }
+   },
+   "parsed": {
+    "id": 1,
+    "accountId": 9,
+    "firstBookingType": null,
+    "lastBookingType": null,
+    "beginningDate": null,
+    "endingDate": null,
+    "running": false,
+    "allowedBookings": []
+   }
+  },
+  {
+   "body": {
+    "id": 1.5,
+    "beginningDate": "a",
+    "endingDate": "b"
+   },
+   "parsed": {
+    "id": 1.5,
+    "accountId": null,
+    "firstBookingType": null,
+    "lastBookingType": null,
+    "beginningDate": "a",
+    "endingDate": "b",
+    "running": false,
+    "allowedBookings": []
+   }
+  },
+  {
+   "body": {
+    "id": 1,
+    "beginningDate": "x"
+   },
+   "parsed": {
+    "id": 1,
+    "accountId": null,
+    "firstBookingType": null,
+    "lastBookingType": null,
+    "beginningDate": "x",
+    "endingDate": null,
+    "running": true,
+    "allowedBookings": []
+   }
+  },
+  {
+   "body": {
+    "id": 1,
+    "beginningDate": "",
+    "endingDate": "y"
+   },
+   "parsed": {
+    "id": 1,
+    "accountId": null,
+    "firstBookingType": null,
+    "lastBookingType": null,
+    "beginningDate": null,
+    "endingDate": "y",
+    "running": false,
+    "allowedBookings": []
+   }
+  },
+  {
+   "body": {
+    "id": 1,
+    "beginningDate": "x",
+    "endingDate": ""
+   },
+   "parsed": {
+    "id": 1,
+    "accountId": null,
+    "firstBookingType": null,
+    "lastBookingType": null,
+    "beginningDate": "x",
+    "endingDate": null,
+    "running": true,
+    "allowedBookings": []
+   }
+  },
+  {
+   "body": {
+    "id": 1,
+    "firstBookingType": "COMING",
+    "lastBookingType": "LEAVING"
+   },
+   "parsed": {
+    "id": 1,
+    "accountId": null,
+    "firstBookingType": "COMING",
+    "lastBookingType": "LEAVING",
+    "beginningDate": null,
+    "endingDate": null,
+    "running": false,
+    "allowedBookings": []
+   }
+  },
+  {
+   "body": {
+    "id": 1,
+    "firstBookingType": 5,
+    "lastBookingType": ""
+   },
+   "parsed": {
+    "id": 1,
+    "accountId": null,
+    "firstBookingType": null,
+    "lastBookingType": null,
+    "beginningDate": null,
+    "endingDate": null,
+    "running": false,
+    "allowedBookings": []
+   }
+  },
+  {
+   "body": {
+    "id": 1,
+    "allowedBookings": "x"
+   },
+   "parsed": {
+    "id": 1,
+    "accountId": null,
+    "firstBookingType": null,
+    "lastBookingType": null,
+    "beginningDate": null,
+    "endingDate": null,
+    "running": false,
+    "allowedBookings": []
+   }
+  },
+  {
+   "body": {
+    "id": 1,
+    "allowedBookings": {}
+   },
+   "parsed": {
+    "id": 1,
+    "accountId": null,
+    "firstBookingType": null,
+    "lastBookingType": null,
+    "beginningDate": null,
+    "endingDate": null,
+    "running": false,
+    "allowedBookings": []
+   }
+  },
+  {
+   "body": {
+    "id": 1,
+    "allowedBookings": []
+   },
+   "parsed": {
+    "id": 1,
+    "accountId": null,
+    "firstBookingType": null,
+    "lastBookingType": null,
+    "beginningDate": null,
+    "endingDate": null,
+    "running": false,
+    "allowedBookings": []
+   }
+  },
+  {
+   "body": {
+    "id": 1,
+    "allowedBookings": [
+     null,
+     5,
+     "x",
+     [],
+     {},
+     {
+      "bookingType": ""
+     },
+     {
+      "bookingType": 5
+     },
+     {
+      "bookingType": "A"
+     },
+     {
+      "bookingType": "B",
+      "bookingDirection": "ENDING"
+     },
+     {
+      "bookingType": "C",
+      "bookingDirection": "ending"
+     },
+     {
+      "bookingType": "D",
+      "bookingDirection": "WEIRD"
+     },
+     {
+      "bookingType": "E",
+      "bookingDirection": "BEGINNING"
+     }
+    ]
+   },
+   "parsed": {
+    "id": 1,
+    "accountId": null,
+    "firstBookingType": null,
+    "lastBookingType": null,
+    "beginningDate": null,
+    "endingDate": null,
+    "running": false,
+    "allowedBookings": [
+     {
+      "bookingType": "A",
+      "bookingDirection": "BEGINNING"
+     },
+     {
+      "bookingType": "B",
+      "bookingDirection": "ENDING"
+     },
+     {
+      "bookingType": "C",
+      "bookingDirection": "BEGINNING"
+     },
+     {
+      "bookingType": "D",
+      "bookingDirection": "BEGINNING"
+     },
+     {
+      "bookingType": "E",
+      "bookingDirection": "BEGINNING"
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "id": 1,
+    "allowedBookings": [
+     {
+      "bookingType": "COMING",
+      "bookingDirection": "BEGINNING"
+     },
+     {
+      "bookingType": "COMING",
+      "bookingDirection": "BEGINNING"
+     }
+    ]
+   },
+   "parsed": {
+    "id": 1,
+    "accountId": null,
+    "firstBookingType": null,
+    "lastBookingType": null,
+    "beginningDate": null,
+    "endingDate": null,
+    "running": false,
+    "allowedBookings": [
+     {
+      "bookingType": "COMING",
+      "bookingDirection": "BEGINNING"
+     },
+     {
+      "bookingType": "COMING",
+      "bookingDirection": "BEGINNING"
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "id": 1e+308
+   },
+   "parsed": {
+    "id": 1e+308,
+    "accountId": null,
+    "firstBookingType": null,
+    "lastBookingType": null,
+    "beginningDate": null,
+    "endingDate": null,
+    "running": false,
+    "allowedBookings": []
+   }
+  },
+  {
+   "body": {
+    "id": -1
+   },
+   "parsed": {
+    "id": -1,
+    "accountId": null,
+    "firstBookingType": null,
+    "lastBookingType": null,
+    "beginningDate": null,
+    "endingDate": null,
+    "running": false,
+    "allowedBookings": []
+   }
+  },
+  {
+   "body": {
+    "id": 0
+   },
+   "parsed": {
+    "id": 0,
+    "accountId": null,
+    "firstBookingType": null,
+    "lastBookingType": null,
+    "beginningDate": null,
+    "endingDate": null,
+    "running": false,
+    "allowedBookings": []
+   }
+  }
+ ],
+ "entryLists": [
+  {
+   "body": [],
+   "parsed": []
+  },
+  {
+   "body": [
+    {
+     "id": 1
+    },
+    {
+     "nope": 1
+    },
+    null,
+    {
+     "id": 2,
+     "beginningDate": "b"
+    }
+   ],
+   "parsed": [
+    {
+     "id": 1,
+     "accountId": null,
+     "firstBookingType": null,
+     "lastBookingType": null,
+     "beginningDate": null,
+     "endingDate": null,
+     "running": false,
+     "allowedBookings": []
+    },
+    {
+     "id": 2,
+     "accountId": null,
+     "firstBookingType": null,
+     "lastBookingType": null,
+     "beginningDate": "b",
+     "endingDate": null,
+     "running": true,
+     "allowedBookings": []
+    }
+   ]
+  },
+  {
+   "body": {},
+   "parsed": []
+  },
+  {
+   "body": null,
+   "parsed": []
+  },
+  {
+   "body": "x",
+   "parsed": []
+  },
+  {
+   "body": [
+    []
+   ],
+   "parsed": []
+  },
+  {
+   "body": 5,
+   "parsed": []
+  }
+ ],
+ "users": [
+  {
+   "body": {
+    "id": 3,
+    "displayName": "D",
+    "userName": "U"
+   },
+   "user": {
+    "id": 3,
+    "displayName": "D"
+   }
+  },
+  {
+   "body": {
+    "id": 3,
+    "userName": "U"
+   },
+   "user": {
+    "id": 3,
+    "displayName": "U"
+   }
+  },
+  {
+   "body": {
+    "id": 3
+   },
+   "user": {
+    "id": 3,
+    "displayName": ""
+   }
+  },
+  {
+   "body": {
+    "id": 3,
+    "displayName": "",
+    "userName": "U"
+   },
+   "user": {
+    "id": 3,
+    "displayName": "U"
+   }
+  },
+  {
+   "body": {
+    "id": "3"
+   },
+   "kind": "malformed",
+   "message": "no user id in response"
+  },
+  {
+   "body": {},
+   "kind": "malformed",
+   "message": "no user id in response"
+  },
+  {
+   "body": null,
+   "kind": "malformed",
+   "message": "no user id in response"
+  },
+  {
+   "body": [],
+   "kind": "malformed",
+   "message": "no user id in response"
+  },
+  {
+   "body": "x",
+   "kind": "malformed",
+   "message": "no user id in response"
+  }
+ ],
+ "transport": [
+  {
+   "name": "401",
+   "kind": "auth",
+   "message": "not authorized",
+   "status": 401
+  },
+  {
+   "name": "403",
+   "kind": "forbidden",
+   "message": "missing permission",
+   "status": 403
+  },
+  {
+   "name": "404",
+   "kind": "http",
+   "message": "HTTP 404",
+   "status": 404
+  },
+  {
+   "name": "500",
+   "kind": "http",
+   "message": "HTTP 500",
+   "status": 500
+  },
+  {
+   "name": "302 without location",
+   "kind": "http",
+   "message": "HTTP 302",
+   "status": 302
+  },
+  {
+   "name": "200 empty",
+   "ok": null
+  },
+  {
+   "name": "200 whitespace",
+   "ok": null
+  },
+  {
+   "name": "204",
+   "ok": null
+  },
+  {
+   "name": "not json",
+   "kind": "malformed",
+   "message": "response was not JSON",
+   "status": null
+  },
+  {
+   "name": "json null",
+   "ok": null
+  },
+  {
+   "name": "declared too large",
+   "kind": "malformed",
+   "message": "response too large",
+   "status": null
+  },
+  {
+   "name": "declared at the cap",
+   "ok": {
+    "id": 1,
+    "accountId": null,
+    "firstBookingType": null,
+    "lastBookingType": null,
+    "beginningDate": null,
+    "endingDate": null,
+    "running": false,
+    "allowedBookings": []
+   }
+  },
+  {
+   "name": "body too large",
+   "kind": "malformed",
+   "message": "response too large",
+   "status": null
+  },
+  {
+   "name": "body at the cap",
+   "ok": {
+    "id": 1,
+    "accountId": null,
+    "firstBookingType": null,
+    "lastBookingType": null,
+    "beginningDate": null,
+    "endingDate": null,
+    "running": false,
+    "allowedBookings": []
+   }
+  },
+  {
+   "name": "network",
+   "kind": "network",
+   "message": "fetch failed",
+   "status": null
+  }
+ ],
+ "requests": [
+  {
+   "name": "authorize",
+   "request": [
+    {
+     "method": "POST",
+     "target": "/api/auth/authorize",
+     "accept": "application/json",
+     "contentType": "application/json",
+     "authorization": null,
+     "body": "{\"grant_type\":\"password\",\"username\":\"eve\",\"password\":\"pw \\\"q\\\" \\\\ é 😀\"}"
+    }
+   ],
+   "result": {
+    "accessToken": "AT",
+    "refreshToken": "RT",
+    "expiresAt": 1711883379500
+   },
+   "error": null
+  },
+  {
+   "name": "refresh",
+   "request": [
+    {
+     "method": "POST",
+     "target": "/api/auth/authorize",
+     "accept": "application/json",
+     "contentType": "application/json",
+     "authorization": null,
+     "body": "{\"grant_type\":\"refresh_token\",\"refresh_token\":\"RT\"}"
+    }
+   ],
+   "result": {
+    "accessToken": "AT2",
+    "refreshToken": "",
+    "expiresAt": 1711883179500
+   },
+   "error": null
+  },
+  {
+   "name": "getMyUser",
+   "request": [
+    {
+     "method": "GET",
+     "target": "/api/users/my",
+     "accept": "application/json",
+     "contentType": null,
+     "authorization": "Bearer AT",
+     "body": null
+    }
+   ],
+   "result": {
+    "id": 42,
+    "displayName": "Eve"
+   },
+   "error": null
+  },
+  {
+   "name": "getCurrentEntry",
+   "request": [
+    {
+     "method": "GET",
+     "target": "/api/working_time/entries/current",
+     "accept": "application/json",
+     "contentType": null,
+     "authorization": "Bearer AT",
+     "body": null
+    }
+   ],
+   "result": {
+    "id": 7,
+    "accountId": 42,
+    "firstBookingType": null,
+    "lastBookingType": null,
+    "beginningDate": "2024-03-31T08:00:00+02:00",
+    "endingDate": null,
+    "running": true,
+    "allowedBookings": [
+     {
+      "bookingType": "BREAK",
+      "bookingDirection": "ENDING"
+     }
+    ]
+   },
+   "error": null
+  },
+  {
+   "name": "getEntriesForDay",
+   "request": [
+    {
+     "method": "GET",
+     "target": "/api/working_time/entries?fromDate=2024-03-31T00%3A00%3A00%2B01%3A00%5BEurope%2FBerlin%5D&toDate=2024-03-31T23%3A59%3A59%2B02%3A00%5BEurope%2FBerlin%5D&fromBalanceDate=2024-03-31&toBalanceDate=2024-03-31",
+     "accept": "application/json",
+     "contentType": null,
+     "authorization": "Bearer AT",
+     "body": null
+    }
+   ],
+   "result": [],
+   "error": null
+  },
+  {
+   "name": "beginEntry",
+   "request": [
+    {
+     "method": "POST",
+     "target": "/api/working_time/entries/my",
+     "accept": "application/json",
+     "contentType": "application/json",
+     "authorization": "Bearer AT",
+     "body": "{\"accountId\":42,\"beginningDate\":\"2024-03-31T13:05:09+02:00\",\"firstBookingType\":\"COMING\",\"bookingSourceBegin\":\"APP\",\"balanceDay\":\"2024-03-31\",\"manualBooking\":\"N\"}"
+    }
+   ],
+   "result": {
+    "id": 8,
+    "accountId": null,
+    "firstBookingType": null,
+    "lastBookingType": null,
+    "beginningDate": null,
+    "endingDate": null,
+    "running": false,
+    "allowedBookings": []
+   },
+   "error": null
+  },
+  {
+   "name": "completeEntry",
+   "request": [
+    {
+     "method": "PUT",
+     "target": "/api/working_time/entries/complete/8/my?adoptWorkingTime=false",
+     "accept": "application/json",
+     "contentType": "application/json",
+     "authorization": "Bearer AT",
+     "body": "{\"endingDate\":\"2024-03-31T13:05:09+02:00\",\"lastBookingType\":\"BREAK\",\"bookingSourceEnd\":\"APP\"}"
+    }
+   ],
+   "result": {
+    "id": 8,
+    "accountId": null,
+    "firstBookingType": null,
+    "lastBookingType": null,
+    "beginningDate": null,
+    "endingDate": null,
+    "running": false,
+    "allowedBookings": []
+   },
+   "error": null
+  },
+  {
+   "name": "completeEntry fractional id",
+   "request": [
+    {
+     "method": "PUT",
+     "target": "/api/working_time/entries/complete/8.5/my?adoptWorkingTime=false",
+     "accept": "application/json",
+     "contentType": "application/json",
+     "authorization": "Bearer AT",
+     "body": "{\"endingDate\":\"2024-03-31T13:05:09+02:00\",\"lastBookingType\":\"LEAVING\",\"bookingSourceEnd\":\"APP\"}"
+    }
+   ],
+   "result": {
+    "id": 8,
+    "accountId": null,
+    "firstBookingType": null,
+    "lastBookingType": null,
+    "beginningDate": null,
+    "endingDate": null,
+    "running": false,
+    "allowedBookings": []
+   },
+   "error": null
+  },
+  {
+   "name": "base with path",
+   "request": [
+    {
+     "method": "GET",
+     "target": "/tt/api/users/my",
+     "accept": "application/json",
+     "contentType": null,
+     "authorization": "Bearer AT",
+     "body": null
+    }
+   ],
+   "result": {
+    "id": 1,
+    "displayName": ""
+   },
+   "error": null
+  },
+  {
+   "name": "empty token",
+   "request": [
+    {
+     "method": "GET",
+     "target": "/api/users/my",
+     "accept": "application/json",
+     "contentType": null,
+     "authorization": null,
+     "body": null
+    }
+   ],
+   "result": {
+    "id": 1,
+    "displayName": ""
+   },
+   "error": null
+  }
+ ]
+}

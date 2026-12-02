@@ -1,0 +1,14 @@
+@font-face{font-family:'FS Pixel Sans';src:url('/vendor/fonts/FSPixelSansUnicode-Regular.ttf');}
+/* actionIframe.ts, overlay shape: the window is the 80% box. */
+html,body{margin:0;height:100%;background:#1c1a19;overflow:hidden;}
+#pa-iframe-panel{display:flex;flex-direction:column;height:100%;background:#1c1a19;
+  font-family:'FS Pixel Sans',ui-monospace,monospace;}
+#pa-iframe-panel .pa-iframe-bar{display:flex;align-items:center;gap:0.6rem;padding:0.5rem 0.7rem;
+  background:#1c1a19;border-bottom:2px solid #0a0908;box-shadow:inset 0 -1px 0 #2c2a28;}
+#pa-iframe-panel .pa-iframe-url{flex:1;color:#818586;font-size:0.85rem;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap;}
+#pa-iframe-panel button{cursor:pointer;background:#242220;border:2px solid #0a0908;color:#f1efec;
+  border-radius:0.4rem;font:0.95rem 'FS Pixel Sans',monospace;padding:0.4rem 0.7rem;
+  box-shadow:inset 0 2px 0 #4a4744,inset 0 -3px 0 #050505;}
+#pa-iframe-panel button:hover{background:#2e2b28;}
+#pa-iframe-panel iframe{flex:1;min-height:0;border:0;background:#fff;}

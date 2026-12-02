@@ -1,0 +1,42 @@
+[package]
+name = "pa-media"
+description = "Image bytes in and out: PNG, the gifDecode.ts port, the TV packer, the person segmenter"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror.workspace = true
+png.workspace = true
+# Stills other than PNG and GIF (the browser opens JPEG, WebP, BMP, ICO through createImageBitmap)
+# and the EXIF orientation that createImageBitmap applies. PNG and GIF never go through it.
+image = { workspace = true, features = ["jpeg", "webp", "bmp", "ico"] }
+# The iCCP profile of a PNG, applied the way createImageBitmap applies it.
+moxcms.workspace = true
+# `segment`: the person segmenter (D22, A1, gate S7).
+tract-tflite = { workspace = true, optional = true }
+
+[dev-dependencies]
+serde_json.workspace = true
+sha2.workspace = true
+base64.workspace = true
+
+[features]
+# The person segmenter for camera background filters (D22, A1, gate S7).
+# tract-tflite ships the generated flatbuffer schema the loader walks (`tract_tflite::tflite`), so the
+# crate needs no flatbuffers dependency of its own.
+segment = ["dep:tract-tflite"]
+
+# The examples below need the segmenter.
+[[example]]
+name = "dump_tflite"
+required-features = ["segment"]
+
+[[example]]
+name = "segment_profile"
+required-features = ["segment"]

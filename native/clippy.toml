@@ -1,0 +1,6 @@
+msrv = "1.95"
+too-many-arguments-threshold = 9
+type-complexity-threshold = 300
+avoid-breaking-exported-api = false
+# Ported TS modules keep their names (D35); module-name repetition is expected.
+allow-mixed-uninlined-format-args = true

@@ -1,0 +1,4651 @@
+{
+ "source": "client/src/admin/main.ts checkQuotes",
+ "maxLen": 120,
+ "rows": [
+  {
+   "text": "",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "\n",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "one",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "one\ntwo\nthree",
+   "count": 3,
+   "rejected": []
+  },
+  {
+   "text": "one\r\ntwo\rthree\nfour",
+   "count": 4,
+   "rejected": []
+  },
+  {
+   "text": "# comment\nquote\n  # indented comment\n#\n",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "﻿first\nsecond",
+   "count": 2,
+   "rejected": []
+  },
+  {
+   "text": "﻿﻿x",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "a\n﻿b",
+   "count": 2,
+   "rejected": []
+  },
+  {
+   "text": "dup\ndup\ndup",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "dup",
+     "why": "the same quote as line 1"
+    },
+    {
+     "line": 3,
+     "text": "dup",
+     "why": "the same quote as line 1"
+    }
+   ]
+  },
+  {
+   "text": "dup\n dup \n\tdup\t",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "dup",
+     "why": "the same quote as line 1"
+    },
+    {
+     "line": 3,
+     "text": "dup",
+     "why": "the same quote as line 1"
+    }
+   ]
+  },
+  {
+   "text": "a\nb\na\nb\nc",
+   "count": 3,
+   "rejected": [
+    {
+     "line": 3,
+     "text": "a",
+     "why": "the same quote as line 1"
+    },
+    {
+     "line": 4,
+     "text": "b",
+     "why": "the same quote as line 2"
+    }
+   ]
+  },
+  {
+   "text": "ctrl\u0001x\nok",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "ctrl\u0001x",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "delx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "delx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "c1x",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "c1x",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "ok ",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": " ok ",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "　ok　",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": " ok ",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "᠎ok",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "​ok",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": " ok    ",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "\u000bok\f",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "a\u0000b\nb",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "a\u0000b",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "121 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀a",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀a",
+     "why": "121 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀ab",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀a",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\nyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+     "why": "121 characters, at most 120"
+    },
+    {
+     "line": 2,
+     "text": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+     "why": "121 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\u0001\nfine",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\u0001",
+     "why": "122 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": "bad\u0001line\nbad\u0001line",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "bad\u0001line",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "bad\u0001line",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong\nlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong",
+     "why": "160 characters, at most 120"
+    },
+    {
+     "line": 2,
+     "text": "longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong",
+     "why": "160 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": "first\nsecond\nfirst\nsecond\nfirst",
+   "count": 2,
+   "rejected": [
+    {
+     "line": 3,
+     "text": "first",
+     "why": "the same quote as line 1"
+    },
+    {
+     "line": 4,
+     "text": "second",
+     "why": "the same quote as line 2"
+    },
+    {
+     "line": 5,
+     "text": "first",
+     "why": "the same quote as line 1"
+    }
+   ]
+  },
+  {
+   "text": "rejected\u0001\nrejected\u0001\nrejected\u0001",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "rejected\u0001",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "rejected\u0001",
+     "why": "contains a control character"
+    },
+    {
+     "line": 3,
+     "text": "rejected\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nshort",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "why": "121 characters, at most 120"
+    },
+    {
+     "line": 2,
+     "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "why": "121 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": "\n\n\nonly",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "  \n \t \nx",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "#a\n#a\na\n#a\na",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 5,
+     "text": "a",
+     "why": "the same quote as line 3"
+    }
+   ]
+  },
+  {
+   "text": "café\ncafé\ncafé",
+   "count": 2,
+   "rejected": [
+    {
+     "line": 3,
+     "text": "café",
+     "why": "the same quote as line 1"
+    }
+   ]
+  },
+  {
+   "text": "Dup\ndup",
+   "count": 2,
+   "rejected": []
+  },
+  {
+   "text": "😀\n😀",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "😀",
+     "why": "the same quote as line 1"
+    }
+   ]
+  },
+  {
+   "text": "line1\n\nline3\n\n\nline6\nline1",
+   "count": 3,
+   "rejected": [
+    {
+     "line": 7,
+     "text": "line1",
+     "why": "the same quote as line 1"
+    }
+   ]
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+     "why": "121 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": "😀xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "😀xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "121 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": "😀xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "\r\r\r",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "\r\n\r\n",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "a\r\r\nb",
+   "count": 2,
+   "rejected": []
+  },
+  {
+   "text": "a\n\rb",
+   "count": 2,
+   "rejected": []
+  },
+  {
+   "text": "﻿",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "﻿#c\nq",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "#﻿\n",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": " \u0001aé\u0000 b　\nb﻿ ﻿",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0001aé\u0000 b",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "é\r\nb \u0000#  \u0001axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxa",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "b \u0000#  \u0001axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxa",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "a😀\r\t",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "a😀",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\r",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": " \r\n \u0000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n #　\r \u0000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "\u0000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    },
+    {
+     "line": 3,
+     "text": " #",
+     "why": "contains a control character"
+    },
+    {
+     "line": 4,
+     "text": "\u0000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "129 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": " \n a",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": " a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\r\txxxxxxxxxxxxxxxxxxxxxxxxxxxxxx bé",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": " ᠎😀é​xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": " ᠎😀é​xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "126 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": "\n﻿\r\n ​b a é",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 3,
+     "text": "​b a é",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "​é\r\n",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\u0000 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  a",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0000 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "😀\t \r\n　",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "😀",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "  é　   aa﻿ a😀#",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "  a\r\n😀 \u0000😀᠎\r \n",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "a",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "😀 \u0000😀᠎",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " \t\t\n\u0000\u0000",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "\u0000\u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " 😀​\n᠎é\r\n ​\u0000",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "᠎é",
+     "why": "contains a control character"
+    },
+    {
+     "line": 3,
+     "text": " ​\u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\u0001é \t\u0001\u0000\u0000😀",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0001é \t\u0001\u0000\u0000😀",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "﻿\u0000\r\n﻿ ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\t\r\n éa xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u0000 axxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u0001 ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "éa xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u0000 axxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u0001 ",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "​ ba😀 ᠎#é\t﻿a\t",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "​ ba😀 ᠎#é\t﻿a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "﻿xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#　#",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "a\r\né​\u0000\u0000a​\r\n　\r\n",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "é​\u0000\u0000a​",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "﻿ b\t",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "﻿ b",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "b\txxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "b\txxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\n ",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "b  \r　\r\n\t᠎xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 2,
+   "rejected": []
+  },
+  {
+   "text": " a　 \rb﻿\t \u0000",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "a　 ",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "b﻿\t \u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " \n\r\n\u0000​😀xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxé",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "",
+     "why": "contains a control character"
+    },
+    {
+     "line": 3,
+     "text": "\u0000​😀xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxé",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\r\n ﻿ \t#᠎é\r ",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "​é  ﻿​\r　",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "​é  ﻿​",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "﻿",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "᠎  ﻿ \r\n😀 \r\n",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "᠎ ",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "éxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "​ \t xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "​ \t xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " 😀bbé",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "\n #\r\n\u0000 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 3,
+     "text": "\u0000 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "😀 \n # 　\r\n　\rxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 2,
+   "rejected": []
+  },
+  {
+   "text": "​xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "​xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "122 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": "\r\naé\r\n\u0001 a😀\r᠎é",
+   "count": 2,
+   "rejected": [
+    {
+     "line": 3,
+     "text": "\u0001 a😀",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\r\r  axxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "\r",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "\r᠎ a\u0001é　xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "᠎ a\u0001é　xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\n ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\r ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "a#a",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "a#a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " \n xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "\n᠎  ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "᠎ ",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "a😀᠎xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx᠎\n",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "\r\n",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "a\réxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "éxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "125 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": "\u0000\r😀 ",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxb\r\n\u0001#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "\u0001#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\n​b😀\u0001é\u0000᠎é\r\r\n",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "​b😀\u0001é\u0000᠎é",
+     "why": "contains a control character"
+    },
+    {
+     "line": 3,
+     "text": "",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "　 \u0001 ​\r\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0001 ​",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "142 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": "\u0001\u0001\n\u0000😀 ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0001\u0001",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "\u0000😀",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "b#b axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxéa\u0001#",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "b#b axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxéa\u0001#",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "aéa\r\né#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "aéa",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "é#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "b",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "\u0001\u0001\t",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0001\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\r\né#\u0000  \r ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "é#\u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "﻿#é​b",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "  a\u0001",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": " a\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "  a\u0000 \u0000 ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "a\u0000 \u0000 ",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "᠎\ra\r\u0001  　\n##\u0000",
+   "count": 2,
+   "rejected": [
+    {
+     "line": 3,
+     "text": "\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\r\n ​#\u0001😀᠎  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#​b",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "​#\u0001😀᠎  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#​b",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "  ᠎﻿\n a᠎ #é\t",
+   "count": 2,
+   "rejected": []
+  },
+  {
+   "text": " ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " \r  é😀 ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "  é😀",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "᠎é\r\n\r\n😀\r\né",
+   "count": 3,
+   "rejected": []
+  },
+  {
+   "text": "    😀\u0000",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "😀\u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "#\u0001😀 #᠎᠎\u0000",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": " #",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "#",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\r\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u0000 ​\r b\r\n",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u0000 ​",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "  \u0000b",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0000b",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "#﻿ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "﻿b  #",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "#\u0000\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxa ᠎#᠎ \t",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "b​",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "b\r\n᠎\u0001a😀 ",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "᠎\u0001a😀",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\r\na\r\n\u0000᠎xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "a",
+     "why": "contains a control character"
+    },
+    {
+     "line": 3,
+     "text": "\u0000᠎xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "😀\na😀 a#　 \r #",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "a😀 a#",
+     "why": "contains a control character"
+    },
+    {
+     "line": 3,
+     "text": " #",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "a\r\t﻿ a",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "  a #xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  \t\r",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "  \n\ta",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "a",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "​",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "​",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\u0001#  \u0000",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0001#  \u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " \n\t\ra​\u0000## ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 3,
+     "text": "a​\u0000##",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\tba 😀baé\u0000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "ba 😀baé\u0000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\t \r\nb　᠎\n﻿\t",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "b　᠎",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " \r\n﻿bb xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "bb xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "135 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": "😀\r\n\u0001​",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "\u0001​",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\u0001xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \r\n\u0001  ​b\u0001a　",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0001xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "\u0001  ​b\u0001a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "﻿ ",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "　\r😀　 #  ᠎\r\n​​\r",
+   "count": 2,
+   "rejected": []
+  },
+  {
+   "text": "﻿\r﻿\u0001#   xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx​\n",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "\u0001#   xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx​",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\u0000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ​\t\t﻿xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ​\t\t﻿xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "159 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": "a\nb😀​a😀\té \u0000",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "b😀​a😀\té \u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "  😀 \u0001﻿\n😀",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "😀 \u0001",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "😀",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\t᠎\n　​\rb😀xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n﻿​xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 2,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "᠎",
+     "why": "contains a control character"
+    },
+    {
+     "line": 4,
+     "text": "﻿​xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\u0000\r\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx᠎​a",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0000",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx᠎​a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx# ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "😀\r​ 　​ 😀",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "😀",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\u0001　 \t \n#é😀᠎",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "﻿\r\n#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "﻿é\r᠎xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "é",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "᠎xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ​a᠎​bé  ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ​a᠎​bé  ",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "  ﻿​　😀 a b᠎b #xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": " \u0000# ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0000#",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "﻿\r᠎é",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "᠎é",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " b \u0001 \n﻿　 \t﻿\r ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "b \u0001",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "a﻿😀\u0001axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxéxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\t\n　",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "a﻿😀\u0001axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxéxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "a\u0001\t\t　　 \r\n　xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "a\u0001\t\t　",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "᠎\u0001",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "᠎\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " \n　　😀᠎",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "　😀᠎",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\u0001bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx​é",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0001bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx​é",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\n \u0001#é\t ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "\u0001#é",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "😀 ",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": " bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "😀\t᠎b　",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "😀\t᠎b",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "  😀bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n　　᠎ ᠎é",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "😀bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "᠎ ᠎é",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "😀﻿ 😀 　aa",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "\u0001\u0000᠎",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0001\u0000᠎",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "　 b\r\na \r\né😀\u0000 ",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "　 b",
+     "why": "contains a control character"
+    },
+    {
+     "line": 3,
+     "text": "é😀\u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "　é\na　\u0001﻿​ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx　﻿",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "a　\u0001﻿​ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "é​b xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx᠎😀᠎",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": " aéxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \u0001\t​😀bb\u0001",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": " aéxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \u0001\t​😀bb\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " 　\t  b",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": " b",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " a\u0000﻿\n",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "a\u0000",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\u0000a",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0000a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "  a᠎​   é\t",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "᠎\u0000​ a   a　é\u0001　\u0001",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "᠎\u0000​ a   a　é\u0001　\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " ᠎",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": " ᠎",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\té a\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx   \u0001",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\té a",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx   \u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "a",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": " ",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "​ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx᠎ axxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "​ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx᠎ axxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "a​# 😀　 ᠎  \r\n",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "axxxxxxxxxxxxxxxxxxxxxxxxxxxxxx bé😀​᠎",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "　#a\u0001\r\n\r​ \r\n \téé",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 4,
+     "text": " \téé",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\u0000\r  　xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\t\r ᠎\u0001",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0000",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\t",
+     "why": "contains a control character"
+    },
+    {
+     "line": 3,
+     "text": "᠎\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " axxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\r\n\n\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 2,
+   "rejected": []
+  },
+  {
+   "text": " 　b  \t",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "b",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "a \t\u0001\u0000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx## \t ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "a \t\u0001\u0000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx##",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "  ​é é\r \tb\t\u0000",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "b\t\u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "#\n#b \u0000",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": " \né\ra   é\t\u0000",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 3,
+     "text": "a   é\t\u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\r\n\n",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "​",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": " #é\u0001a\r\n﻿",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "\nb",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "b",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "﻿ #​  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx　 　",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "#​  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "😀😀#\u0000​ ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "😀😀#\u0000​",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "#\u0001é\ra\u0000  ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "a\u0000 ",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "﻿ é﻿   ​\r\n",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "é﻿   ​",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "  \t ",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "\u0000᠎xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx　\u0001a",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0000᠎xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx　\u0001a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " ᠎ # \t\u0001 ​xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \r",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": " ᠎ # \t\u0001 ​xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "😀bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxb　a​᠎",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "😀bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxb　a​᠎",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\u0000a a᠎\ra﻿xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0000a a᠎",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "a﻿xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "127 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": "#é　",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "a\u0001\r\néa ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "a\u0001",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "éa",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " \t #\u0001\r\né😀 a\t",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\t #\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "#​  \r😀 ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "😀",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\r\néxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": " ᠎bé  \ré 😀\r\n",
+   "count": 2,
+   "rejected": []
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a#\txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a#\txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "151 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": " xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#​b",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": " ﻿  \n# xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx﻿\ta﻿\u0001",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "\r\txxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\u0000　a ",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 3,
+     "text": "\u0000　a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀\u0001xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx #bb ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀\u0001xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx #bb ",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " \t\ra\taaaa\r\n",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "a\taaaa",
+     "why": "contains a control character"
+    },
+    {
+     "line": 3,
+     "text": "",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\u0001\r",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "﻿\r\txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "\txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "᠎b\u0001\t",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "᠎b\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "᠎​",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "﻿\n​é\u0000 　",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "​é\u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " ᠎​",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "᠎\na　  \n#\t﻿\u0001᠎",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " ",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "éa᠎\n\n​\r​",
+   "count": 2,
+   "rejected": [
+    {
+     "line": 4,
+     "text": "​",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\txxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n\u0000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx᠎",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "\u0000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx᠎",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "᠎​b\r\n​﻿a \r\naxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "᠎​b",
+     "why": "contains a control character"
+    },
+    {
+     "line": 3,
+     "text": "axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "125 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": "a",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "aa",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "\u0001᠎ ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0001᠎",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "﻿\r # ᠎",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "\r😀 \u0001b😀b\r\n# \u0001",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "😀 \u0001b😀b",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "᠎a\u0001b# \rxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "᠎a\u0001b#",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "　xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx​b᠎ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "　xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx​b᠎ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "178 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": " \r\n​\u0001᠎\t᠎\u0001#",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "​\u0001᠎\t᠎\u0001#",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "axxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\t﻿xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u0001\t a",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "axxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\t﻿xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u0001\t a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " ᠎",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "  \r\u0001 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "  ",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "\u0001 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "​",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "\n​##😀\u0000\r\n \u0001",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "​##😀\u0000",
+     "why": "contains a control character"
+    },
+    {
+     "line": 3,
+     "text": "\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\n ",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": " ​\r\u0001  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "\u0001  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\r 😀#😀#​",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": " 😀#😀#​",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "b﻿ é\n᠎😀xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "b﻿ é",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\u0000﻿​᠎\r😀 \r\n\r\n\t\u0001\u0000",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0000﻿​᠎",
+     "why": "contains a control character"
+    },
+    {
+     "line": 4,
+     "text": "\u0001\u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "　b xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "b xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "121 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": "᠎\r\n᠎ 😀😀  \u0000\r\n😀",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "᠎",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "᠎ 😀😀  \u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxb\u0001﻿\u0001\r a ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxb\u0001﻿\u0001",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "a ",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " \r\n😀xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  ",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": " \n 😀\u0001😀 ᠎😀a ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": " 😀\u0001😀 ᠎😀a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "  😀\n a 😀a\r",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "  😀",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "a 😀a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\n",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "  \u0001b#bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx﻿　xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": " \u0001b#bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx﻿　xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "191 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": " 😀 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n​## xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx᠎",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": " 😀 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "​## xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx᠎",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "﻿b\ta\u0000",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "b\ta\u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\t",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "\r\n\u0001﻿",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\t　a　​xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\na   ",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "a  ",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "  \ra​ \u0000",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "a​ \u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "᠎#　éé\u0000  　xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "᠎#　éé\u0000  　xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " ",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "\u0000😀 ​ #xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0000😀 ​ #xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "129 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": "#  \u0001\u0000᠎\u0000\t﻿a\t﻿ ",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "​　 \u0000\n\u0000😀\u0001 \u0000 ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "​　 \u0000",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "\u0000😀\u0001 \u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "aa　\u0001　\r\n​ ​",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "aa　\u0001　",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "a\r\n\u0001\u0000 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u0000\r \nb #",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "\u0001\u0000 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u0000",
+     "why": "contains a control character"
+    },
+    {
+     "line": 4,
+     "text": "b #",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "aé᠎﻿﻿​᠎﻿b\r \r᠎xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 2,
+   "rejected": []
+  },
+  {
+   "text": "a\r\n xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "129 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": " a᠎ a\u0001 \u0001#",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "a᠎ a\u0001 \u0001#",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "​",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "b᠎b😀\t😀\u0000\u0000 \nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "b᠎b😀\t😀\u0000\u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "😀a\n\r\n a",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "😀a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\n xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\t　😀a#\u0000　᠎é",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": " xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\t　😀a#\u0000　᠎é",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "​\ta",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "​\ta",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "᠎axxxxxxxxxxxxxxxxxxxxxxxxxxxxxx᠎ ",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "\té\u0001",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "é\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\u0000\r\u0000 ba ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0000",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "\u0000 ba",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\t　aa\u0001 ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "　aa\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\u0001​ ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0001​",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " 😀😀 ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "😀😀",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "é\t\r\n a\u0000  ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "é\t",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": " a\u0000  ",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\u0001  ​😀",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0001  ​😀",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "aéa \r\n",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "aéa",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\n\u0001é\u0001",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "\u0001é\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\rb　😀\r\n\u0000\n\u0000﻿　​",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "b　😀",
+     "why": "contains a control character"
+    },
+    {
+     "line": 3,
+     "text": "\u0000",
+     "why": "contains a control character"
+    },
+    {
+     "line": 4,
+     "text": "\u0000﻿　​",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "᠎\u0001",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "᠎\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "126 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": "\r\n\txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxa\u0000 😀　\t",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxa\u0000 😀",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "᠎\u0000 #\t\t",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "᠎\u0000 #",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\u0001",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\r é \n",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "😀a",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "\t😀\t ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "😀\t ",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\r\n \u0001 　xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "\u0001 　xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "　\u0000\r\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u0000 ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0000",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\r\na",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "",
+     "why": "contains a control character"
+    },
+    {
+     "line": 3,
+     "text": "a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " \u0000\rxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\n᠎\t ﻿aa",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "᠎\t ﻿aa",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "ab😀😀\r 　​#᠎  ",
+   "count": 2,
+   "rejected": []
+  },
+  {
+   "text": "#a ",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": " xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\t  ᠎",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\t  ᠎",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "😀\u0000é😀  ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "😀\u0000é😀",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "﻿​a᠎\t\ta　\r　",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "​a᠎\t\ta",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " \u0001",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": " \u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\r᠎\r\n\ra\n\u0000᠎",
+   "count": 2,
+   "rejected": [
+    {
+     "line": 5,
+     "text": "\u0000᠎",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "éxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx　 \u0001\n﻿#\u0000",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "éxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx　 \u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "​​a b xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "​​a b xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "131 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": "  éa",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": " éa",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "﻿ ᠎\u0001\r\n\n​xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": " ᠎\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  a\réa ﻿\r\n",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "éa",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "　　# ééxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "\n\u0001\r\naa\u0001bb aa",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "\u0001",
+     "why": "contains a control character"
+    },
+    {
+     "line": 3,
+     "text": "aa\u0001bb aa",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\n#b ​\r\n😀xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx᠎\u0001é b",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 3,
+     "text": "😀xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx᠎\u0001é b",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "a 　é\u0001ab",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "a 　é\u0001ab",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\t\n﻿​﻿\r\n a\r\n\r\n xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx᠎",
+   "count": 2,
+   "rejected": [
+    {
+     "line": 5,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx᠎",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "　\r\n",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "\r\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#\r aa　",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "é \n᠎﻿\u0001é  　",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "᠎﻿\u0001é ",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " \r﻿ ᠎\n 😀a​",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "﻿ ᠎",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " ",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "a xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n﻿\r\n ﻿",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "\u0000 \n\u0000\r\n\u0000 ᠎a",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0000",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "\u0000",
+     "why": "contains a control character"
+    },
+    {
+     "line": 3,
+     "text": "\u0000 ᠎a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "　 a ",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "\n\u0000\r\ra",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "\u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\r😀\u0000axxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \téa",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "😀\u0000axxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \téa",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "é\n",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "a",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "😀b﻿a#　 \u0000a \rxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "😀b﻿a#　 \u0000a",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "125 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": "a\u0000é \n﻿ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "a\u0000é",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "  ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": " ",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "​ \r\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 2,
+   "rejected": []
+  },
+  {
+   "text": "  #\nab\r éxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 2,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "  #",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "#\u0000\r\nb\nbb​ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 3,
+     "text": "bb​ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "124 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": "\u0000 \r\n#\u0001#  \t",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\r\n#",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "᠎b#a\na﻿ ",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "᠎b#a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " \u0001　xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0001　xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "　a",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "😀᠎abé xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "😀᠎abé xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\r\u0001\r\n\txxxxxxxxxxxxxxxxxxxxxxxxxxxxxx﻿ a​᠎ ",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " 😀\n\u0001#😀",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "😀",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "\u0001#😀",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " ﻿᠎a \t\r\n\r\u0000 ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": " ﻿᠎a",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "",
+     "why": "contains a control character"
+    },
+    {
+     "line": 3,
+     "text": "\u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "a　#\t",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "éxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n﻿xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxa\n",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "éxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\r\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "　😀# \r᠎😀\r😀\r\n᠎",
+   "count": 3,
+   "rejected": [
+    {
+     "line": 4,
+     "text": "᠎",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "b b\u0001aa",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "b b\u0001aa",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\nb\t\u0001xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx​\u0001😀#\r\n a",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "b\t\u0001xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx​\u0001😀#",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "  éé a\r \n",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": " éé a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "᠎\r\r\n᠎ \t​​\r\n​xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "᠎",
+     "why": "contains a control character"
+    },
+    {
+     "line": 3,
+     "text": "᠎ \t​​",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\n​",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "​",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\u0001",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "　﻿\r b \r\n\u0000",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "b ",
+     "why": "contains a control character"
+    },
+    {
+     "line": 3,
+     "text": "\u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " ba\ra#b﻿#᠎#",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "ba",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "#",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": " \u0001",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "bbxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "bbxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "125 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": " 😀#\t 😀a \n",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "😀#\t 😀a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\t\t",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "\u0001 \u0001",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0001 \u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\u0000a",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0000a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "b﻿xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ᠎a᠎\rxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n\r\n xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 2,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "b﻿xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ᠎a᠎",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "a\r\r😀é\r\n a᠎",
+   "count": 3,
+   "rejected": []
+  },
+  {
+   "text": "a\r\n\r\naé  ",
+   "count": 2,
+   "rejected": []
+  },
+  {
+   "text": "é\u0001\n﻿　​ \u0001\n\t\rxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "é\u0001",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "​ \u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " ᠎　 \r \u0001",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "​a\r \n \u0001﻿ ",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 3,
+     "text": "\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "éa​\u0000\té\r\n ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "éa​\u0000\té",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "b    ​",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "b    ​",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "​#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx᠎​a　",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "​#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx᠎​a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxa #b #a \u0000",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxa #b #a \u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "　😀  ᠎b ​ ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "😀  ᠎b ​",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " ​ \t\u0000\u0001",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "​ \t\u0000\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "a",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "b​#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx    xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx​ \r",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "b​#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx    xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx​",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx # \u0001​\tb﻿😀​\r\n",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx # \u0001​\tb﻿😀​",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "é᠎᠎😀\r\n a\u0001​xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxé",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "a\u0001​xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxé",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\u0001᠎\n  ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0001᠎",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\u0001\rxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\n　\u0001",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \u0001 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \u0001 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "😀   \r\n",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "᠎#　 é\u0000",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "᠎#　 é\u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "b 　\u0000\u0000 ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "b 　\u0000\u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "a\r᠎xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  aaxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "a",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "᠎xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  aaxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "162 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": "᠎é\r😀\u0000\u0000​﻿\n ",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "😀\u0000\u0000​",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " \r\n\na　  \r　\r\n xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 3,
+     "text": "a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxbaxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx　",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": " xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "aaa😀\u0000b\r\n😀",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "aaa😀\u0000b",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "﻿　\ta",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "😀　 a᠎xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "😀　 a᠎xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "135 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": "\u0000# b\u0000᠎é ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0000# b\u0000᠎é",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "#﻿a",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "#﻿a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "　　\n 　 \r\n ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "b\tb😀᠎éa​#é᠎\r\u0000",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "b\tb😀᠎éa​#é᠎",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "\u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "﻿ ​\u0001\t  \r#",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "​\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "b#　a #a﻿᠎axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "b#　a #a﻿᠎axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "123 characters, at most 120"
+    }
+   ]
+  },
+  {
+   "text": "\ta 😀\n﻿",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "​\n",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "\na\u0001xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx​﻿",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "a\u0001xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx​",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\u0001\r​",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0001",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "​",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\n᠎#　​\ta\r\na \u0001​xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "᠎#　​\ta",
+     "why": "contains a control character"
+    },
+    {
+     "line": 3,
+     "text": "a \u0001​xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": " a\n᠎᠎b \u0001 \n é",
+   "count": 2,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "᠎᠎b \u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "᠎",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "　a",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "　a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\r",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "\t",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "​　b#   ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "​　b#",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "﻿\u0000  \t #",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0000  \t #",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "# a\rxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxba﻿",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxba",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\ra ",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "\raa a    \r\nb\u0001xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 2,
+     "text": "aa a   ",
+     "why": "contains a control character"
+    },
+    {
+     "line": 3,
+     "text": "b\u0001xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u0000a",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u0000a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "a",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "😀a\té xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxé  \r\n　xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "😀a\té xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxé ",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "　xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "᠎\t é ",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "᠎\t é ",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀\u0000\txxxxxxxxxxxxxxxxxxxxxxxxxxxxxx​ \r\n",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀\u0000\txxxxxxxxxxxxxxxxxxxxxxxxxxxxxx​ ",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx﻿ \u0000\u0000 \r  \r",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx﻿ \u0000\u0000",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\u0001😀\n",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0001😀",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "a#﻿\ta\u0001\r",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "a#﻿\ta\u0001",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\u0000᠎",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0000᠎",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "a \t",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "a",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\u0001b",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "\u0001b",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "\raxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \n\r\u0001",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 4,
+     "text": "\u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "😀᠎aa᠎ aaé\u0000",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "😀᠎aa᠎ aaé\u0000",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "᠎# a a  \u0001\r",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "᠎# a a  \u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "​ bé😀　\r　 #\n#",
+   "count": 1,
+   "rejected": [
+    {
+     "line": 3,
+     "text": "#",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "  \u0001#",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "  \u0001#",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "　\ra​\r\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 2,
+   "rejected": []
+  },
+  {
+   "text": "\n 😀\u0001 \u0001\r",
+   "count": 0,
+   "rejected": [
+    {
+     "line": 1,
+     "text": "",
+     "why": "contains a control character"
+    },
+    {
+     "line": 2,
+     "text": "😀\u0001 \u0001",
+     "why": "contains a control character"
+    }
+   ]
+  },
+  {
+   "text": "﻿#a\r\n\r　",
+   "count": 0,
+   "rejected": []
+  },
+  {
+   "text": "᠎\r",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": "\txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "count": 1,
+   "rejected": []
+  },
+  {
+   "text": " ​\n\t\ré",
+   "count": 2,
+   "rejected": []
+  }
+ ]
+}

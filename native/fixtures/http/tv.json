@@ -1,0 +1,356 @@
+[
+ {
+  "name": "tv clear without ticket",
+  "request": {
+   "method": "POST",
+   "path": "/tv/screen/clear",
+   "headers": {
+    "x-pixel-tv": "{\"ticket\":\"<REDACTED>\"}",
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 403,
+   "statusText": "Forbidden",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "43",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"2b-R8m56UnCKLksyWfIgccFeVi67TY\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "walk up to the television again"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "tv clear without header",
+  "request": {
+   "method": "POST",
+   "path": "/tv/screen/clear",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 403,
+   "statusText": "Forbidden",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "43",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"2b-R8m56UnCKLksyWfIgccFeVi67TY\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "walk up to the television again"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "tv upload without header",
+  "request": {
+   "method": "POST",
+   "path": "/tv/screen",
+   "headers": {
+    "content-type": "image/png",
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/8de51d357e45d4f114868850ae8082cdcc484ece91dba6c8fa57ab05d25f7f22.req",
+    "sha256": "8de51d357e45d4f114868850ae8082cdcc484ece91dba6c8fa57ab05d25f7f22",
+    "bytes": 101
+   }
+  },
+  "response": {
+   "status": 400,
+   "statusText": "Bad Request",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "41",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"29-EiTphB0DTAQ4HRuNeM0hIv93p/w\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "missing or malformed metadata"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "tv upload with a bogus ticket",
+  "request": {
+   "method": "POST",
+   "path": "/tv/screen",
+   "headers": {
+    "content-type": "image/png",
+    "x-pixel-tv": "{\"ticket\":\"<REDACTED>\",\"frameW\":16,\"frameH\":16,\"delays\":[100]}",
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/8de51d357e45d4f114868850ae8082cdcc484ece91dba6c8fa57ab05d25f7f22.req",
+    "sha256": "8de51d357e45d4f114868850ae8082cdcc484ece91dba6c8fa57ab05d25f7f22",
+    "bytes": 101
+   }
+  },
+  "response": {
+   "status": 403,
+   "statusText": "Forbidden",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "43",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"2b-R8m56UnCKLksyWfIgccFeVi67TY\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "walk up to the television again"
+    }
+   },
+   "elapsedMs": 2
+  }
+ },
+ {
+  "name": "tv upload without bearer",
+  "request": {
+   "method": "POST",
+   "path": "/tv/screen",
+   "headers": {
+    "content-type": "image/png",
+    "x-pixel-tv": "{\"ticket\":\"<REDACTED>\",\"frameW\":16,\"frameH\":16,\"delays\":[100]}"
+   },
+   "body": {
+    "kind": "file",
+    "file": "bodies/8de51d357e45d4f114868850ae8082cdcc484ece91dba6c8fa57ab05d25f7f22.req",
+    "sha256": "8de51d357e45d4f114868850ae8082cdcc484ece91dba6c8fa57ab05d25f7f22",
+    "bytes": 101
+   }
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "24",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"18-gH7/fIZxPCVRh6TuPVNAgHt/40I\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "unauthorized"
+    }
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "tv picture GET, no screen there",
+  "request": {
+   "method": "GET",
+   "path": "/tv/uponu/5,14/000000000000000000000000",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 404,
+   "statusText": "Not Found",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "0",
+    "content-security-policy": "frame-ancestors 'none'",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "empty"
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "tv picture GET, bad screen key",
+  "request": {
+   "method": "GET",
+   "path": "/tv/uponu/x,y/000000000000000000000000",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 404,
+   "statusText": "Not Found",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "0",
+    "content-security-policy": "frame-ancestors 'none'",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "empty"
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "tv picture GET, bad hash",
+  "request": {
+   "method": "GET",
+   "path": "/tv/uponu/5,14/nothex",
+   "headers": {
+    "authorization": "Bearer <REDACTED>"
+   },
+   "body": null
+  },
+  "response": {
+   "status": 404,
+   "statusText": "Not Found",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "0",
+    "content-security-policy": "frame-ancestors 'none'",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "empty"
+   },
+   "elapsedMs": 1
+  }
+ },
+ {
+  "name": "tv picture GET, no bearer",
+  "request": {
+   "method": "GET",
+   "path": "/tv/uponu/5,14/000000000000000000000000",
+   "headers": {},
+   "body": null
+  },
+  "response": {
+   "status": 401,
+   "statusText": "Unauthorized",
+   "headers": {
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-pixel-sheet, x-pixel-tv",
+    "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+    "access-control-allow-origin": "*",
+    "access-control-max-age": "2592000",
+    "connection": "keep-alive",
+    "content-length": "24",
+    "content-security-policy": "frame-ancestors 'none'",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 27 Nov 2026 08:23:39 GMT",
+    "etag": "W/\"18-gH7/fIZxPCVRh6TuPVNAgHt/40I\"",
+    "keep-alive": "timeout=5",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-powered-by": "Express"
+   },
+   "body": {
+    "kind": "json",
+    "value": {
+     "error": "unauthorized"
+    }
+   },
+   "elapsedMs": 1
+  }
+ }
+]

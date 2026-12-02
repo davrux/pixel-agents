@@ -1,0 +1,568 @@
+{
+ "meta": {
+  "schema": "5.0.19",
+  "generatedBy": "Reflection.encode(new Encoder(new RoomState()))"
+ },
+ "handshakeB64": "gAH/AYAAAoABC4ACE4ADKoAEM4AFSIAGWv8CgACCA/8DgAAEgAEFgAIGgAMHgAQIgAUJgAYK/wSAqmNoYXJhY3RlcnOBo21hcIIB/wWApHBldHOBo21hcIID/waApWthcnRzgaNtYXCCBP8HgKRyYWNlgaNyZWaCBf8IgKtmdXJuaXR1cmVPboGlYXJyYXmC/4Omc3RyaW5n/wmApnNsaWNrc4GlYXJyYXmC/4OmdWludDMy/wqAqXR2U2NyZWVuc4GjbWFwggb/C4ACggz/DIAADYABDoACD4ADEIAEEYAFEv8NgKJpZIGlaW50MzL/DoCheIGmbnVtYmVy/w+AoXmBpm51bWJlcv8QgKNkaXKBpXVpbnQ4/xGApXN0YXRlgaZzdHJpbmf/EoCqY29udHJvbGxlcoGldWludDj/E4ABgQKCFP8UgAAVgAEWgAIXgAMYgAQZgAUagAYbgAccgAgdgAkegAofgAsggAwhgA0igA4jgA8kgBAlgBEmgBIngBMogBQp/xWApHBvc2WBpnN0cmluZ/8WgKRza2lugaZzdHJpbmf/F4CoaXNBY3RpdmWBp2Jvb2xlYW7/GICncmVhZGluZ4GnYm9vbGVhbv8ZgKZidWJibGWBpnN0cmluZ/8agKtidWJibGVUaW1lcoGmbnVtYmVy/xuArG1hdHJpeEVmZmVjdIGmc3RyaW5n/xyAsW1hdHJpeEVmZmVjdFRpbWVygaZudW1iZXL/HYCpd2FycFN0eWxlgaZzdHJpbmf/HoCmaGVsbWV0gaZzdHJpbmf/H4CqaXNTdWJhZ2VudIGnYm9vbGVhbv8ggKpmb2xkZXJOYW1lgaZzdHJpbmf/IYCodGVhbU5hbWWBpnN0cmluZ/8igKlhZ2VudE5hbWWBpnN0cmluZ/8jgKppc1RlYW1MZWFkgadib29sZWFu/ySAqGFjdGl2aXR5gaZzdHJpbmf/JYCraW5wdXRUb2tlbnOBpnVpbnQzMv8mgKxvdXRwdXRUb2tlbnOBpnVpbnQzMv8ngKNhZmuBp2Jvb2xlYW7/KICqd29ya1N0YXR1c4Gmc3RyaW5n/ymArHZvaWNlQ2hhbm5lbIGmc3RyaW5n/yqAA4ECgiv/K4AALIABLYACLoADL4AEMIAFMYAGMv8sgKRraW5kgaV1aW50OP8tgKd2YXJpYW50gaV1aW50OP8ugKVmcmFtZYGldWludDj/L4CmZWZmZWN0gaZzdHJpbmf/MICrZWZmZWN0VGltZXKBpm51bWJlcv8xgKhyZXN0TGlmdIGmdWludDE2/zKAsHNjdWZmbGVQYXJ0bmVySWSBpWludDMy/zOABIECgjT/NIAANYABNoACN4ADOIAEOYAFOoAGO4AHPIAIPYAJPoAKP4ALQIAMQYANQoAOQ4APRIAQRYARRoASR/81gKdoZWFkaW5ngaZ1aW50MTb/NoCoZHJpdmVySWSBpWludDMy/zeAo2xhcIGldWludDj/OICkZ2F0ZYGldWludDj/OYCoZmluaXNoZWSBp2Jvb2xlYW7/OoCnc2xpZGluZ4GnYm9vbGVhbv87gKVwbGFjZYGldWludDj/PICpbGFzdExhcE1zgaZ1aW50MzL/PYCpYmVzdExhcE1zgaZ1aW50MzL/PoCndG90YWxNc4GmdWludDMy/z+Ao2FydIGldWludDj/QICocHJvZ3Jlc3OBpnVpbnQxNv9BgKh3cm9uZ1dheYGnYm9vbGVhbv9CgKJ2eIGlaW50MTb/Q4CidnmBpWludDE2/0SApGl0ZW2BpXVpbnQ4/0WArHNoaWVsZFRlbnRoc4GldWludDj/RoCncmVzY3VlZIGnYm9vbGVhbv9HgKdvd25lcklkgaVpbnQzMv9IgAWCSf9JgABKgAFLgAJMgANNgAROgAVPgAZQgAdRgAhSgAlTgApUgAtVgAxWgA1XgA5YgA9Z/0qApXBoYXNlgaV1aW50OP9LgKd0aW1lck1zgaZ1aW50MzL/TICkbGFwc4GldWludDj/TYCmc3ByaW50gadib29sZWFu/06Ap2VudHJpZXOBpXVpbnQ4/0+AqGZpbmFsTGFwgadib29sZWFu/1CAq3JlY29yZExhcE1zgaZ1aW50MzL/UYCscmVjb3JkUmFjZU1zgaZ1aW50MzL/UoCrcmVjb3JkTGFwQnmBpnN0cmluZ/9TgKxyZWNvcmRSYWNlQnmBpnN0cmluZ/9UgKlzZXR1cExhcHOBpXVpbnQ4/1WAqXNldHVwQm90c4GldWludDj/VoCuc2V0dXBDb3VudGRvd26BpXVpbnQ4/1eAr3NldHVwRGlmZmljdWx0eYGldWludDj/WICpZ3JpZFNsb3RzgaV1aW50OP9ZgKxzZXR1cEdhZGdldHOBpXVpbnQ4/1qABoJb/1uAAFyAAV2AAl6AA1//XICjc3JjgaZzdHJpbmf/XYCmZnJhbWVXgaZ1aW50MTb/XoCmZnJhbWVIgaZ1aW50MTb/X4CmZGVsYXlzgaVhcnJheYL/g6Z1aW50MTY=",
+ "handshakeBytes": 1901,
+ "handshakeSha256": "f6c816454b0d1c64a00fa36ef69b7810128a59f8aa4afe74008a915f84a7afa9",
+ "identicalToLiveHandshake": {
+  "equal": true,
+  "liveBytes": 1901
+ },
+ "typeTable": [
+  {
+   "id": 0,
+   "className": "_",
+   "extendsId": {
+    "$undefined": true
+   },
+   "fields": [
+    {
+     "index": 0,
+     "name": "characters",
+     "type": "map"
+    },
+    {
+     "index": 1,
+     "name": "pets",
+     "type": "map"
+    },
+    {
+     "index": 2,
+     "name": "karts",
+     "type": "map"
+    },
+    {
+     "index": 3,
+     "name": "race",
+     "type": ""
+    },
+    {
+     "index": 4,
+     "name": "furnitureOn",
+     "type": "array"
+    },
+    {
+     "index": 5,
+     "name": "slicks",
+     "type": "array"
+    },
+    {
+     "index": 6,
+     "name": "tvScreens",
+     "type": "map"
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "className": "_",
+   "extendsId": {
+    "$undefined": true
+   },
+   "fields": [
+    {
+     "index": 0,
+     "name": "id",
+     "type": "int32"
+    },
+    {
+     "index": 1,
+     "name": "x",
+     "type": "number"
+    },
+    {
+     "index": 2,
+     "name": "y",
+     "type": "number"
+    },
+    {
+     "index": 3,
+     "name": "dir",
+     "type": "uint8"
+    },
+    {
+     "index": 4,
+     "name": "state",
+     "type": "string"
+    },
+    {
+     "index": 5,
+     "name": "controller",
+     "type": "uint8"
+    },
+    {
+     "index": 6,
+     "name": "pose",
+     "type": "string"
+    },
+    {
+     "index": 7,
+     "name": "skin",
+     "type": "string"
+    },
+    {
+     "index": 8,
+     "name": "isActive",
+     "type": "boolean"
+    },
+    {
+     "index": 9,
+     "name": "reading",
+     "type": "boolean"
+    },
+    {
+     "index": 10,
+     "name": "bubble",
+     "type": "string"
+    },
+    {
+     "index": 11,
+     "name": "bubbleTimer",
+     "type": "number"
+    },
+    {
+     "index": 12,
+     "name": "matrixEffect",
+     "type": "string"
+    },
+    {
+     "index": 13,
+     "name": "matrixEffectTimer",
+     "type": "number"
+    },
+    {
+     "index": 14,
+     "name": "warpStyle",
+     "type": "string"
+    },
+    {
+     "index": 15,
+     "name": "helmet",
+     "type": "string"
+    },
+    {
+     "index": 16,
+     "name": "isSubagent",
+     "type": "boolean"
+    },
+    {
+     "index": 17,
+     "name": "folderName",
+     "type": "string"
+    },
+    {
+     "index": 18,
+     "name": "teamName",
+     "type": "string"
+    },
+    {
+     "index": 19,
+     "name": "agentName",
+     "type": "string"
+    },
+    {
+     "index": 20,
+     "name": "isTeamLead",
+     "type": "boolean"
+    },
+    {
+     "index": 21,
+     "name": "activity",
+     "type": "string"
+    },
+    {
+     "index": 22,
+     "name": "inputTokens",
+     "type": "uint32"
+    },
+    {
+     "index": 23,
+     "name": "outputTokens",
+     "type": "uint32"
+    },
+    {
+     "index": 24,
+     "name": "afk",
+     "type": "boolean"
+    },
+    {
+     "index": 25,
+     "name": "workStatus",
+     "type": "string"
+    },
+    {
+     "index": 26,
+     "name": "voiceChannel",
+     "type": "string"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "className": "_",
+   "extendsId": {
+    "$undefined": true
+   },
+   "fields": [
+    {
+     "index": 0,
+     "name": "id",
+     "type": "int32"
+    },
+    {
+     "index": 1,
+     "name": "x",
+     "type": "number"
+    },
+    {
+     "index": 2,
+     "name": "y",
+     "type": "number"
+    },
+    {
+     "index": 3,
+     "name": "dir",
+     "type": "uint8"
+    },
+    {
+     "index": 4,
+     "name": "state",
+     "type": "string"
+    },
+    {
+     "index": 5,
+     "name": "controller",
+     "type": "uint8"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "className": "_",
+   "extendsId": {
+    "$undefined": true
+   },
+   "fields": [
+    {
+     "index": 0,
+     "name": "id",
+     "type": "int32"
+    },
+    {
+     "index": 1,
+     "name": "x",
+     "type": "number"
+    },
+    {
+     "index": 2,
+     "name": "y",
+     "type": "number"
+    },
+    {
+     "index": 3,
+     "name": "dir",
+     "type": "uint8"
+    },
+    {
+     "index": 4,
+     "name": "state",
+     "type": "string"
+    },
+    {
+     "index": 5,
+     "name": "controller",
+     "type": "uint8"
+    },
+    {
+     "index": 6,
+     "name": "kind",
+     "type": "uint8"
+    },
+    {
+     "index": 7,
+     "name": "variant",
+     "type": "uint8"
+    },
+    {
+     "index": 8,
+     "name": "frame",
+     "type": "uint8"
+    },
+    {
+     "index": 9,
+     "name": "effect",
+     "type": "string"
+    },
+    {
+     "index": 10,
+     "name": "effectTimer",
+     "type": "number"
+    },
+    {
+     "index": 11,
+     "name": "restLift",
+     "type": "uint16"
+    },
+    {
+     "index": 12,
+     "name": "scufflePartnerId",
+     "type": "int32"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "className": "_",
+   "extendsId": {
+    "$undefined": true
+   },
+   "fields": [
+    {
+     "index": 0,
+     "name": "id",
+     "type": "int32"
+    },
+    {
+     "index": 1,
+     "name": "x",
+     "type": "number"
+    },
+    {
+     "index": 2,
+     "name": "y",
+     "type": "number"
+    },
+    {
+     "index": 3,
+     "name": "dir",
+     "type": "uint8"
+    },
+    {
+     "index": 4,
+     "name": "state",
+     "type": "string"
+    },
+    {
+     "index": 5,
+     "name": "controller",
+     "type": "uint8"
+    },
+    {
+     "index": 6,
+     "name": "heading",
+     "type": "uint16"
+    },
+    {
+     "index": 7,
+     "name": "driverId",
+     "type": "int32"
+    },
+    {
+     "index": 8,
+     "name": "lap",
+     "type": "uint8"
+    },
+    {
+     "index": 9,
+     "name": "gate",
+     "type": "uint8"
+    },
+    {
+     "index": 10,
+     "name": "finished",
+     "type": "boolean"
+    },
+    {
+     "index": 11,
+     "name": "sliding",
+     "type": "boolean"
+    },
+    {
+     "index": 12,
+     "name": "place",
+     "type": "uint8"
+    },
+    {
+     "index": 13,
+     "name": "lastLapMs",
+     "type": "uint32"
+    },
+    {
+     "index": 14,
+     "name": "bestLapMs",
+     "type": "uint32"
+    },
+    {
+     "index": 15,
+     "name": "totalMs",
+     "type": "uint32"
+    },
+    {
+     "index": 16,
+     "name": "art",
+     "type": "uint8"
+    },
+    {
+     "index": 17,
+     "name": "progress",
+     "type": "uint16"
+    },
+    {
+     "index": 18,
+     "name": "wrongWay",
+     "type": "boolean"
+    },
+    {
+     "index": 19,
+     "name": "vx",
+     "type": "int16"
+    },
+    {
+     "index": 20,
+     "name": "vy",
+     "type": "int16"
+    },
+    {
+     "index": 21,
+     "name": "item",
+     "type": "uint8"
+    },
+    {
+     "index": 22,
+     "name": "shieldTenths",
+     "type": "uint8"
+    },
+    {
+     "index": 23,
+     "name": "rescued",
+     "type": "boolean"
+    },
+    {
+     "index": 24,
+     "name": "ownerId",
+     "type": "int32"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "className": "_",
+   "extendsId": {
+    "$undefined": true
+   },
+   "fields": [
+    {
+     "index": 0,
+     "name": "phase",
+     "type": "uint8"
+    },
+    {
+     "index": 1,
+     "name": "timerMs",
+     "type": "uint32"
+    },
+    {
+     "index": 2,
+     "name": "laps",
+     "type": "uint8"
+    },
+    {
+     "index": 3,
+     "name": "sprint",
+     "type": "boolean"
+    },
+    {
+     "index": 4,
+     "name": "entries",
+     "type": "uint8"
+    },
+    {
+     "index": 5,
+     "name": "finalLap",
+     "type": "boolean"
+    },
+    {
+     "index": 6,
+     "name": "recordLapMs",
+     "type": "uint32"
+    },
+    {
+     "index": 7,
+     "name": "recordRaceMs",
+     "type": "uint32"
+    },
+    {
+     "index": 8,
+     "name": "recordLapBy",
+     "type": "string"
+    },
+    {
+     "index": 9,
+     "name": "recordRaceBy",
+     "type": "string"
+    },
+    {
+     "index": 10,
+     "name": "setupLaps",
+     "type": "uint8"
+    },
+    {
+     "index": 11,
+     "name": "setupBots",
+     "type": "uint8"
+    },
+    {
+     "index": 12,
+     "name": "setupCountdown",
+     "type": "uint8"
+    },
+    {
+     "index": 13,
+     "name": "setupDifficulty",
+     "type": "uint8"
+    },
+    {
+     "index": 14,
+     "name": "gridSlots",
+     "type": "uint8"
+    },
+    {
+     "index": 15,
+     "name": "setupGadgets",
+     "type": "uint8"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "className": "_",
+   "extendsId": {
+    "$undefined": true
+   },
+   "fields": [
+    {
+     "index": 0,
+     "name": "src",
+     "type": "string"
+    },
+    {
+     "index": 1,
+     "name": "frameW",
+     "type": "uint16"
+    },
+    {
+     "index": 2,
+     "name": "frameH",
+     "type": "uint16"
+    },
+    {
+     "index": 3,
+     "name": "delays",
+     "type": "array"
+    }
+   ]
+  }
+ ]
+}

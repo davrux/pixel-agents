@@ -1,0 +1,41 @@
+[package]
+name = "pa-shell"
+description = "Desktop shell behaviour: window policy, tray model, config, prefs, TOFU dialog, TimeTracking"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pa-platform.workspace = true
+pa-net.workspace = true
+pa-kit.workspace = true
+pa-wire.workspace = true
+pa-text.workspace = true
+# `js::number_to_string` (JSON numbers print as JavaScript prints them), `worktime::format_worked_time`.
+pa-shared.workspace = true
+egui.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+url.workspace = true
+# The TimeTracking server is the user's own install, reached with the OS trust store only
+# (shell.md 3.7): its own client, not pa-net's TOFU one.
+reqwest.workspace = true
+jiff.workspace = true
+tokio = { workspace = true, features = ["sync", "rt", "time", "macros"] }
+
+[dev-dependencies]
+egui_kittest.workspace = true
+# Named zones must not depend on the host's /usr/share/zoneinfo.
+jiff = { workspace = true, features = ["tzdb-bundle-always"] }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "test-util", "net", "io-util", "time", "sync"] }
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+# A fake StatusNotifierWatcher on a private bus (the tray-host rule is tested against a real bus).
+zbus.workspace = true

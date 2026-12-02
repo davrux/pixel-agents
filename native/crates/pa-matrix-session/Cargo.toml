@@ -1,0 +1,39 @@
+[package]
+name = "pa-matrix-session"
+description = "matrix-sdk lifecycle, E2EE, persistence, store lock, notifications"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pa-net.workspace = true
+pa-shared.workspace = true
+rustls.workspace = true
+pa-kit.workspace = true
+pa-text.workspace = true
+pa-platform.workspace = true
+egui.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["sync", "rt", "time", "macros", "fs"] }
+matrix-sdk.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+url.workspace = true
+base64.workspace = true
+sha2.workspace = true
+futures-util.workspace = true
+tracing.workspace = true
+getrandom.workspace = true
+
+[dev-dependencies]
+matrix-sdk = { workspace = true, features = ["testing"] }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "test-util", "process"] }
+egui_kittest.workspace = true
+matrix-sdk-test.workspace = true
+matrix-sdk-ui.workspace = true

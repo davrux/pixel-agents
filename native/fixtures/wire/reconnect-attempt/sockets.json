@@ -1,0 +1,22 @@
+[
+ {
+  "id": 0,
+  "url": "ws://127.0.0.1:2700/SaPFQ1lwz/A-W1Vtc8R?sessionId=lzGJEemAV&_authToken=<REDACTED>",
+  "openedAtMs": 28,
+  "closed": {
+   "code": 4010,
+   "reason": "fixture drop",
+   "tMs": 9355
+  }
+ },
+ {
+  "id": 1,
+  "url": "ws://127.0.0.1:2700/SaPFQ1lwz/A-W1Vtc8R?sessionId=lzGJEemAV&_authToken=<REDACTED>&reconnectionToken=oo8aXgJuy&skipHandshake=true",
+  "openedAtMs": 9557,
+  "closed": {
+   "code": 4003,
+   "reason": "",
+   "tMs": 9560
+  }
+ }
+]

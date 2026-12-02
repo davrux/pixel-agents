@@ -1,0 +1,30 @@
+[package]
+name = "pa-kit"
+description = "The house look on egui 0.37: tokens, widgets, modal stack, dialogs, user_text, test harness"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pa-text.workspace = true
+egui.workspace = true
+# `testing::harness()` builds an egui_kittest Harness, and every UI crate's tests call it, so the
+# crate is an ordinary dependency (the workspace pins its wgpu + snapshot features).
+egui_kittest.workspace = true
+# `testing::picture()` cuts and writes the pictures of `native/scripts/ui-compare.sh`.
+image = { workspace = true, features = ["png"] }
+getrandom.workspace = true
+
+
+[dev-dependencies]
+png.workspace = true
+wgpu.workspace = true
+egui-wgpu.workspace = true
+pollster.workspace = true
+# egui-wgpu's `winit` feature compiles winit without a platform backend unless something asks for one.
+winit.workspace = true
