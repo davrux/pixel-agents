@@ -134,7 +134,24 @@ export function attachFeedServer(
     }
   });
 
+  // The server object itself may report an error too (a failed handshake write); same rule.
+  wss.on('error', (err) => console.warn(`[feed] server error: ${err.message}`));
+
   wss.on('connection', (ws: WebSocket, req) => {
+    // FIRST, before anything can return: a socket with no 'error' listener takes the whole
+    // process down with it. `ws` reports every protocol violation as an 'error' event on the
+    // socket — a frame over `maxPayload`, a bad opcode, invalid UTF-8, a reset connection —
+    // and an 'error' nobody listens for is thrown by Node as an uncaught exception. So the
+    // frame cap above, which exists to bound an untrusted client, was the way an untrusted
+    // client stopped every zone: one frame of 16 MiB + 1, and it did not even need a token,
+    // because the unauthorized branch below returned before any listener existed. Reproduced
+    // 2026-12-02 after a feeder sent a 44 MB transcript and the deployment answered 502.
+    // `ws` closes the connection itself (1009 for a size violation); all that is owed here is
+    // somebody listening. Logged in one line, because a stack per oversized frame is a way to
+    // fill a disk.
+    ws.on('error', (err) => {
+      console.warn(`[feed] connection error, closed: ${err.message}`);
+    });
     const creds = decodeProtocols(req.headers['sec-websocket-protocol']);
     // The per-user agent token identifies the owner: it resolves to a user,
     // whose user_id labels their agents (so they follow that user across zones).

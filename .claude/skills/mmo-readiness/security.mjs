@@ -630,6 +630,37 @@ const feed = read('server/src/ingest/feedServer.ts');
 if (!/getByAgentToken\(/.test(feed)) bad("the feed does not resolve its owner from the agent token — an agent's identity would be self-declared");
 else pass("the feed resolves an agent's owner from the per-user agent token");
 
+// A WebSocket this server accepts itself (not through Colyseus, whose transport listens on its
+// own) must have an 'error' listener BEFORE its connection handler can return. `ws` reports every
+// protocol violation as an 'error' event on the socket — a frame over `maxPayload`, a bad opcode,
+// a reset — and Node throws an 'error' nobody listens for, which ends the process. That is how one
+// oversized frame on /feed, from a caller with no token, stopped every zone (2026-12-02): the
+// frame cap that bounds an untrusted client was the way an untrusted client killed the server.
+const deafSockets = [];
+let rawSocketServers = 0;
+for (const file of serverFiles) {
+  const src = read(file);
+  if (!/new\s+WebSocketServer\s*\(/.test(src)) continue;
+  for (const c of calls(src, String.raw`\.on\s*\(`)) {
+    if (c.name !== 'connection') continue;
+    rawSocketServers++;
+    const listens = /\.on\s*\(\s*['"]error['"]/.exec(c.text);
+    const firstReturn = /\breturn\b/.exec(c.text);
+    if (!listens) deafSockets.push(`${file}:${lineOf(src, c.at)} — no 'error' listener on the accepted socket`);
+    else if (firstReturn && firstReturn.index < listens.index) {
+      deafSockets.push(`${file}:${lineOf(src, c.at)} — the handler can return before the 'error' listener is attached`);
+    }
+  }
+}
+if (deafSockets.length) {
+  bad("a raw WebSocket has no 'error' listener on every path — one bad frame ends the process:");
+  listing(deafSockets);
+} else if (rawSocketServers === 0) {
+  bad("no raw WebSocket connection handler found — the 'error' listener rule no longer sees the feed");
+} else {
+  pass(`every raw WebSocket (${rawSocketServers}) listens for 'error' before its handler can return`);
+}
+
 // ── What a human still decides ──────────────────────────────────────────────
 check('a NEW public route / message: is its allow-list entry above still the smallest thing that works?');
 check('rate limits and length caps on anything a compromised client can repeat (scrypt paths especially)');

@@ -145,6 +145,16 @@ const SECURITY_CASES = [
     'agent token',
   ],
   [
+    // The crash of 2026-12-02: a feed socket nobody listened to for errors, so `ws` refusing an
+    // oversized frame became an uncaught exception. Moving the listener below the unauthorized
+    // branch is the subtler half — a caller with no token then still reaches a deaf socket.
+    "a feed socket with no 'error' listener",
+    'server/src/ingest/feedServer.ts',
+    "    ws.on('error', (err) => {",
+    "    ws.on('pong', (err) => {",
+    "'error' listener",
+  ],
+  [
     'a message type nobody sends',
     'server/src/rooms/SimRoom.ts',
     "    this.onMessage('chat',",
