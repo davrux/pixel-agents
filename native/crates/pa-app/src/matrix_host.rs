@@ -870,6 +870,34 @@ mod real {
             });
         }
 
+        /// `Load older messages` of the media overview (MATRIX-85, MatrixUI.ts `mediaOlderBtn`):
+        /// one more page of the open room, the same request as the timeline's `Load earlier
+        /// messages`. The overview is drawn from the loaded rows, so the pictures and files of
+        /// the page appear as its rows arrive; `Loading…`, the reached start and an error are the
+        /// room's pagination state, which is posted when the page is done (the row stream posts
+        /// it only with a change of rows, and a page may bring none).
+        fn matrix_load_older_media(&mut self) {
+            let Some(vm) = self.matrix.vm.clone() else {
+                self.matrix
+                    .panel
+                    .older_media_loaded("Matrix is not connected.");
+                return;
+            };
+            let (g, out) = (self.matrix.generation, self.out.clone());
+            self.matrix.panel.older_media_loaded("");
+            let feed = self.matrix.panel.feed_mut();
+            feed.loading = true;
+            feed.error.clear();
+            self.rt.spawn(async move {
+                // The error is part of the pagination state read below.
+                let _ = vm.paginate_back().await;
+                let (l, s, e) = vm.pagination();
+                out.post(AppEvent::Answer(Answer::Matrix(MatrixAnswer::Pagination(
+                    g, l, s, e,
+                ))));
+            });
+        }
+
         fn matrix_open_room(&mut self, room_id: String, thread: Option<String>) {
             self.matrix.generation += 1;
             let g = self.matrix.generation;
@@ -1154,9 +1182,7 @@ mod real {
                     }
                     PanelIntent::ViewRoomPicture { mxc } => self.view_room_picture(mxc),
                     PanelIntent::LoadThreads { room_id } => self.matrix_load_threads(room_id),
-                    PanelIntent::LoadOlderMedia => {
-                        self.matrix.panel.toast("Not available in this build yet.");
-                    }
+                    PanelIntent::LoadOlderMedia => self.matrix_load_older_media(),
                 }
             }
         }

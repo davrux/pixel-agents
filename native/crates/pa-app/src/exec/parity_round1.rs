@@ -493,6 +493,50 @@ mod matrix {
         assert!(c.has_focus(&ctx), "the focus is back in the message box");
     }
 
+    /// `Load older messages` of the media overview is executed (it answered "Not available in
+    /// this build yet."). This rig has no room model, so what can be seen here is that the
+    /// request reaches the host and is answered in the view; with a room model it is the room's
+    /// `paginate_back`, whose state comes back as a `Pagination` answer.
+    #[test]
+    fn matrix_85_load_older_messages_of_the_media_overview_is_executed() {
+        let mut app = make_app("media-older");
+        app.matrix.open = true;
+        let _ = app.matrix.panel.set_signed_in(true);
+        let _ = app.matrix.panel.set_rooms(vec![row("!r:hs.test", "Team")]);
+        app.matrix
+            .panel
+            .restore_nav(&pa_matrix_ui::nav::snapshot_from_json(
+                r#"{"view":"media","roomId":"!r:hs.test"}"#,
+            ));
+        let mut h = dock_harness(app);
+        h.run();
+        h.get_by_label("Load older messages").click();
+        h.run();
+        h.run();
+        assert!(
+            h.query_by_label_contains("Not available in this build")
+                .is_none(),
+            "the button is no longer a stub"
+        );
+        assert!(
+            h.query_by_label_contains("Matrix is not connected")
+                .is_some(),
+            "without a room model the view says why nothing loads"
+        );
+
+        // What the page's end looks like from the host: the pagination state it posts reaches the
+        // view, here the reached start, which takes the button away.
+        let g = h.state().matrix.generation();
+        h.state_mut()
+            .on_matrix_answer(MatrixAnswer::Pagination(g, false, true, String::new()));
+        h.run();
+        assert!(h.query_by_label("Load older messages").is_none());
+        assert!(
+            h.query_by_label_contains("covers this whole conversation")
+                .is_some()
+        );
+    }
+
     #[test]
     fn matrix_82_the_threads_list_is_asked_for_and_what_arrives_is_shown() {
         let mut app = make_app("threads");
