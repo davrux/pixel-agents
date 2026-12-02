@@ -49,6 +49,9 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y mesa-vulkan-drivers libasound2-dev libopus-dev libdbus-1-dev libglib2.0-dev pkg-config cmake
       - run: (cd .. && pnpm install --frozen-lockfile) # the isolated test server runs from server/
       - run: scripts/fetch-webrtc.sh
+      # Everything below that says "offline" (check-tls.sh, the CARGO_NET_OFFLINE build) needs the
+      # crates in the local registry first.
+      - run: cargo fetch --locked
       # Calls are in the default build: the default check allows glib through libwebrtc only, and the
       # build without the engine must stay free of it.
       - run: scripts/check-tls.sh --selftest && scripts/check-tls.sh pa-app && scripts/check-tls.sh --no-calls pa-app

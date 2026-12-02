@@ -43,6 +43,7 @@ libc.workspace = true
 
 [target.'cfg(not(target_os = "linux"))'.dependencies]
 tray-icon.workspace = true
+send_wrapper.workspace = true
 
 [dev-dependencies]
 base64.workspace = true

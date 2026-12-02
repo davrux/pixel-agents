@@ -4,8 +4,14 @@
 //! The tray must be created on the thread that runs the event loop, which is the main thread, so
 //! [`crate::Platform::native`] has to be called there. Events are read from `tray-icon`'s global
 //! channels, which the winit loop keeps alive.
+//!
+//! `TrayIcon` is not `Send` on macOS (it holds an `Rc`), and [`Tray`] is. The icon therefore lives
+//! in a `SendWrapper`: the value may travel inside a `Platform`, but touching or dropping it on
+//! any thread other than the one that made it panics instead of racing. That is the rule above,
+//! enforced.
 
 use tray_icon::menu::{CheckMenuItem, Menu, MenuEvent, MenuId, MenuItem, PredefinedMenuItem};
+use send_wrapper::SendWrapper;
 use tray_icon::{Icon, MouseButton, MouseButtonState, TrayIcon, TrayIconBuilder, TrayIconEvent};
 
 use super::{TrayEvent, TrayItem, tooltip, tray_images};
@@ -13,7 +19,7 @@ use crate::{PlatformError, Result, Tray};
 
 /// The `tray-icon` tray.
 pub struct NativeTray {
-    icon: TrayIcon,
+    icon: SendWrapper<TrayIcon>,
     items: Vec<TrayItem>,
     unread: u32,
 }
@@ -54,7 +60,7 @@ impl NativeTray {
             .build()
             .map_err(|e| PlatformError::Unavailable(format!("tray: {e}")))?;
         Ok(NativeTray {
-            icon,
+            icon: SendWrapper::new(icon),
             items: Vec::new(),
             unread: 0,
         })

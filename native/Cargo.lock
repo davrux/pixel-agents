@@ -6666,6 +6666,7 @@ dependencies = [
  "pbkdf2",
  "png",
  "rfd",
+ "send_wrapper",
  "serde",
  "serde_json",
  "sha1 0.11.0",

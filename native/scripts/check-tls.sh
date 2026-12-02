@@ -60,7 +60,18 @@ else
   feat="--all-features"
 fi
 # shellcheck disable=SC2086
-names="$(cargo tree -p "$crate" -e normal $feat --prefix none --offline 2>/dev/null | awk '{print $1}' | sort -u)"
+# Offline on purpose (the check must not depend on the network), so the crates have to be in the
+# local registry: run `cargo fetch --locked` first on a clean machine. A failure says so instead of
+# ending the script without a word (the first CI run did exactly that).
+err="$(mktemp)"
+if ! tree="$(cargo tree -p "$crate" -e normal $feat --prefix none --offline 2>"$err")"; then
+  echo "FAIL: cargo tree did not run for $crate (offline; has \`cargo fetch --locked\` run?):" >&2
+  cat "$err" >&2
+  rm -f "$err"
+  exit 1
+fi
+rm -f "$err"
+names="$(printf '%s\n' "$tree" | awk '{print $1}' | sort -u)"
 [ -n "$names" ] || { echo "cargo tree produced nothing for $crate" >&2; exit 1; }
 bad="$(printf '%s\n' "$names" | offenders)"
 if [ "$calls" = 1 ]; then
