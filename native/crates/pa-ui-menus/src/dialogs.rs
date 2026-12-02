@@ -292,7 +292,7 @@ impl Modal for TotpForm {
     fn policy(&self) -> ModalPolicy {
         ModalPolicy::DIALOG
     }
-    fn submit(&mut self) -> bool {
+    fn submit(&mut self, _out: &mut Vec<KitIntent>) -> bool {
         self.set(DialogResult::Ok(vec![
             self.code.clone(),
             self.password.clone(),
@@ -445,7 +445,7 @@ impl Modal for TotpForm {
             let ok_label = self.ok_label.clone();
             let w = form::dialog_button_width(ui, &ok_label);
             if form::button(ui, &ok_label, ok, Some(w), true).clicked() {
-                done = self.submit();
+                done = self.submit(&mut Vec::new());
             }
             let w = form::dialog_button_width(ui, "Cancel");
             if form::button(ui, "Cancel", BtnSpec::DIALOG, Some(w), true).clicked() {

@@ -414,6 +414,85 @@ mod matrix {
         assert_eq!(h.state().matrix.pending_open, None);
     }
 
+    /// Paste a picture, press Enter: it is sent. `Send this picture?` used to start on Cancel, so
+    /// the same two keys threw the picture away. What is typed in the message box stays there:
+    /// the Enter belongs to the dialog, not to the box behind it.
+    #[test]
+    fn matrix_74_a_pasted_picture_is_sent_with_enter_and_the_typed_text_is_not() {
+        use pa_platform::ClipAttachment;
+        let mut app = make_app("paste-enter");
+        app.matrix.open = true;
+        let _ = app.matrix.panel.set_signed_in(true);
+        let _ = app.matrix.panel.set_rooms(vec![row("!r:hs.test", "Team")]);
+        app.matrix
+            .panel
+            .restore_nav(&pa_matrix_ui::nav::snapshot_from_json(
+                r#"{"view":"room","roomId":"!r:hs.test"}"#,
+            ));
+        let mut h = pa_kit::testing::harness_state((640.0, 600.0), app, |ui, app| {
+            let ctx = ui.ctx().clone();
+            let mut dock = app.dock;
+            let m = app.show_matrix_dock(&ctx, &mut dock);
+            app.dock = dock;
+            app.run_matrix_intents(m);
+            let mut kit = Vec::new();
+            app.modals.show(&ctx, &mut kit);
+            app.settle_matrix_dialogs();
+        });
+        h.run();
+        h.state_mut()
+            .matrix
+            .panel
+            .composer_mut()
+            .set_draft("typed, not sent");
+        h.run();
+        let ctx = h.ctx.clone();
+        assert!(
+            h.state_mut().matrix.panel.composer_mut().has_focus(&ctx),
+            "the message box has the focus, as it does when a picture is pasted"
+        );
+
+        let picture = || {
+            crate::matrix_host::pasted_files(ClipAttachment::Image {
+                width: 2,
+                height: 2,
+                rgba: vec![255; 16],
+            })
+        };
+        let g = h.state().matrix.generation();
+        h.state_mut()
+            .on_matrix_answer(MatrixAnswer::Pasted(g, picture()));
+        h.run();
+        assert!(h.state().modals.is_open());
+        // Two controls are called Send: the message box's own button and the dialog's.
+        assert!(
+            h.query_all_by_label("Send").any(|n| n.is_focused()),
+            "the dialog's Send is the default"
+        );
+        assert!(
+            !h.state_mut().matrix.panel.composer_mut().has_focus(&ctx),
+            "the message box gave the keyboard to the dialog"
+        );
+        h.key_press(egui::Key::Enter);
+        h.run();
+        h.run();
+        assert!(!h.state().modals.is_open(), "Enter answered the dialog");
+        let c = h.state_mut().matrix.panel.composer_mut();
+        // This rig has no room model to upload to, so the send that was started reports its
+        // failure. A cancelled dialog leaves no status line at all.
+        assert_eq!(
+            c.status().map(|(t, _)| t.to_owned()),
+            Some("Couldn't send that file.".to_owned()),
+            "the send was started: Enter was Send, not Cancel"
+        );
+        assert_eq!(
+            c.saved_draft("!r:hs.test"),
+            Some("typed, not sent"),
+            "the Enter did not send the message box as well"
+        );
+        assert!(c.has_focus(&ctx), "the focus is back in the message box");
+    }
+
     #[test]
     fn matrix_82_the_threads_list_is_asked_for_and_what_arrives_is_shown() {
         let mut app = make_app("threads");

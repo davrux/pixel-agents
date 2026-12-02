@@ -531,6 +531,7 @@ impl Composer {
         let Some(f) = self.pending.remove(&id) else {
             return Vec::new();
         };
+        self.focus_next = true;
         // Re-check: another upload may have started while the dialog was open.
         if self.uploading {
             self.status = Some((texts::STILL_SENDING.to_owned(), true));
@@ -548,7 +549,9 @@ impl Composer {
 
     /// The dialog was cancelled (or closed any other way).
     pub fn attachment_cancelled(&mut self, id: u64) {
-        self.pending.remove(&id);
+        if self.pending.remove(&id).is_some() {
+            self.focus_next = true;
+        }
     }
 
     /// Upload progress, `loaded` of `total` bytes (0 when unknown). Painted only while the same
@@ -707,7 +710,17 @@ impl Composer {
         self.text_id = Some(id);
         // egui drops the focus of a widget on Escape before this frame's code runs, so the focus of
         // the previous frame is what says the key was meant for the box.
-        let focused_before = self.had_focus || ctx.memory(|m| m.has_focus(id));
+        // While `Send this picture?` is open the keyboard belongs to the dialog: the box gives
+        // its focus up (the dialog's Send button takes it) and owns no key, so the Enter that
+        // answers the dialog cannot also send what is typed here. It gets the focus back when the
+        // dialog is answered.
+        let dialog_open = !self.pending.is_empty();
+        if dialog_open {
+            ctx.memory_mut(|m| m.surrender_focus(id));
+            self.had_focus = false;
+        }
+        let focused_before =
+            !dialog_open && (self.had_focus || ctx.memory(|m| m.has_focus(id)));
         let mut send_now = false;
         let mut escape_blur = false;
         // `.mx-composer`: the box grows to `lines + 1` rows (the original's `autoGrow` reads a

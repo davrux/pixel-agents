@@ -43,8 +43,8 @@ pub trait Modal: Send {
     /// Draws; returns `true` when the modal should close.
     fn show(&mut self, ui: &mut Ui, out: &mut Vec<KitIntent>) -> bool;
     /// Enter was pressed while this modal is on top and its policy asks for it. Returns `true` to
-    /// close. Default: do nothing.
-    fn submit(&mut self) -> bool {
+    /// close; intents it raises go to `out`. Default: do nothing.
+    fn submit(&mut self, _out: &mut Vec<KitIntent>) -> bool {
         false
     }
     /// The modal is being dismissed by Esc or a backdrop click (it then closes). Default: nothing.
@@ -157,7 +157,7 @@ impl ModalStack {
                 && ctx.input_mut(|inp| inp.consume_key(Modifiers::NONE, Key::Enter))
             {
                 self.swallow_release.push(Key::Enter);
-                if m.submit() {
+                if m.submit(out) {
                     closed.push(*id);
                 }
             }

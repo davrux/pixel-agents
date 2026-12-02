@@ -192,3 +192,73 @@ fn close_pa_dialog_acts_as_cancel_and_dropping_the_stack_still_fires_on_close_on
     drop(s);
     assert_eq!(entries(&l), ["close"]);
 }
+
+/// A dialog with a default button: it has the focus from the start and Enter presses it. Without
+/// one the focus starts on Cancel, so Enter cancelled (what `Send this picture?` did).
+#[test]
+fn a_default_button_has_the_focus_and_enter_presses_it() {
+    let l: Log = Default::default();
+    let mut h = app();
+    let mut d = dialog(&l, "a", true, false);
+    d.enter = Some(0);
+    open_pa_dialog(&mut h.state_mut().stack, d);
+    h.run();
+    assert!(h.get_by_label("Go a").is_focused(), "the default is focused");
+    h.key_press(Key::Enter);
+    h.run();
+    assert_eq!(entries(&l), ["click a", "close"]);
+    assert!(!pa_dialog_open(&h.state().stack));
+
+    // Enter in the very frame the dialog appears (the key was already on its way): still the
+    // default, although nothing has the focus yet.
+    let l: Log = Default::default();
+    let mut d = dialog(&l, "b", true, false);
+    d.enter = Some(0);
+    open_pa_dialog(&mut h.state_mut().stack, d);
+    h.key_press(Key::Enter);
+    h.run();
+    assert_eq!(entries(&l), ["click b", "close"]);
+
+    // A handler that keeps the dialog open keeps it open on Enter too.
+    let l: Log = Default::default();
+    let mut d = dialog(&l, "c", true, true);
+    d.enter = Some(0);
+    open_pa_dialog(&mut h.state_mut().stack, d);
+    h.run();
+    h.key_press(Key::Enter);
+    h.run();
+    assert_eq!(entries(&l), ["click c"]);
+    assert!(pa_dialog_open(&h.state().stack));
+    close_pa_dialog(&mut h.state_mut().stack);
+    h.run();
+}
+
+/// The focus moved to Cancel on purpose: Enter there cancels, it does not press the default.
+#[test]
+fn enter_on_cancel_cancels_even_with_a_default_button() {
+    let l: Log = Default::default();
+    let mut h = app();
+    let mut d = dialog(&l, "a", true, false);
+    d.enter = Some(0);
+    open_pa_dialog(&mut h.state_mut().stack, d);
+    h.run();
+    h.get_by_label("Cancel").focus();
+    h.run();
+    assert!(h.get_by_label("Cancel").is_focused());
+    h.key_press(Key::Enter);
+    h.run();
+    assert_eq!(entries(&l), ["cancel", "close"]);
+}
+
+/// Without a default nothing changed: the focus starts on Cancel and Enter is not a window key.
+#[test]
+fn without_a_default_enter_only_activates_the_focused_button() {
+    let l: Log = Default::default();
+    let mut h = app();
+    open_pa_dialog(&mut h.state_mut().stack, dialog(&l, "a", true, false));
+    h.run();
+    assert!(h.get_by_label("Cancel").is_focused());
+    h.key_press(Key::Enter);
+    h.run();
+    assert_eq!(entries(&l), ["cancel", "close"]);
+}

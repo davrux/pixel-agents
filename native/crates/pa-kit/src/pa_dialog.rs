@@ -11,7 +11,10 @@
 //!   handler here returns `true` to close, so `()`-like handlers read naturally as `|_| true`);
 //! * `on_close` runs exactly once on every path, including the stack being dropped (it is the
 //!   dialog's `Drop`);
-//! * initial focus: the first control the body gave focus to, otherwise the first footer button.
+//! * initial focus: the first control the body gave focus to, otherwise the first footer button;
+//! * a dialog may name a DEFAULT button ([`PaDialog::enter`], not in the TypeScript): it takes the
+//!   initial focus instead, and Enter presses it wherever the focus is, except on Cancel, where
+//!   Enter cancels. Without one a `<dialog>` has no window-level Enter.
 //!
 //! Opening another dialog from a button handler: the handler cannot reach the stack, so it pushes
 //! an intent for the app to open the next one and returns `false`; the app's `open_pa_dialog`
@@ -69,6 +72,10 @@ pub struct PaDialog {
     pub on_close: Option<Box<dyn FnOnce() + Send>>,
     /// `false`: no way out but the buttons.
     pub dismissable: bool,
+    /// The default button, an index into `buttons`: it takes the initial focus and Enter presses
+    /// it (while the focus is on Cancel, Enter cancels). `None`: Enter only activates the
+    /// focused button, and the first footer button has the focus.
+    pub enter: Option<usize>,
 }
 
 impl PaDialog {
@@ -84,6 +91,7 @@ impl PaDialog {
             on_cancel: None,
             on_close: None,
             dismissable: true,
+            enter: None,
         }
     }
 }
@@ -91,6 +99,8 @@ impl PaDialog {
 struct Live {
     d: PaDialog,
     pending: bool,
+    /// The automatic Cancel button had the focus when the dialog was last drawn.
+    cancel_focused: bool,
 }
 
 impl Drop for Live {
@@ -118,7 +128,18 @@ impl Modal for Live {
             esc_closes: self.d.dismissable,
             backdrop_closes: self.d.dismissable,
             // A <dialog> has no window-level Enter: Enter only activates the focused button.
-            enter_submits: false,
+            // A dialog with a default button asks for it.
+            enter_submits: self.d.enter.is_some_and(|i| i < self.d.buttons.len()),
+        }
+    }
+    fn submit(&mut self, out: &mut Vec<KitIntent>) -> bool {
+        if self.cancel_focused {
+            self.do_cancel();
+            return true;
+        }
+        match self.d.enter.and_then(|i| self.d.buttons.get_mut(i)) {
+            Some(b) => (b.on_click)(out),
+            None => false,
         }
     }
     fn cancel(&mut self) {
@@ -151,7 +172,7 @@ impl Modal for Live {
                 for (i, b) in self.d.buttons.iter().enumerate().rev() {
                     let kind = b.kind.unwrap_or(ButtonKind::Normal);
                     let r = button_named(ui, &b.label, &b.label, &BtnLook::of(kind, false), None);
-                    if i == 0 && !self.d.dismissable {
+                    if self.d.enter == Some(i) || (i == 0 && !self.d.dismissable) {
                         first_btn = Some(r.clone());
                     }
                     if r.clicked() {
@@ -166,7 +187,10 @@ impl Modal for Live {
                         &BtnLook::of(ButtonKind::Normal, false),
                         None,
                     );
-                    first_btn = Some(r.clone());
+                    if self.d.enter.is_none() {
+                        first_btn = Some(r.clone());
+                    }
+                    self.cancel_focused = r.has_focus();
                     cancel_clicked = r.clicked();
                 }
                 if cancel_clicked {
@@ -200,7 +224,11 @@ pub fn open_pa_dialog(stack: &mut ModalStack, d: PaDialog) -> ModalId {
     if let Some(cur) = stack.pa_dialog.take() {
         stack.close_silent(cur);
     }
-    let id = stack.push(Box::new(Live { d, pending: true }));
+    let id = stack.push(Box::new(Live {
+        d,
+        pending: true,
+        cancel_focused: false,
+    }));
     stack.pa_dialog = Some(id);
     id
 }

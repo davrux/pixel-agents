@@ -50,7 +50,7 @@ impl Modal for TrustModal {
         }
     }
 
-    fn submit(&mut self) -> bool {
+    fn submit(&mut self, _out: &mut Vec<KitIntent>) -> bool {
         self.set(false);
         true
     }

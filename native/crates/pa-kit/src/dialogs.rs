@@ -406,7 +406,7 @@ impl Modal for Dialog {
         ModalPolicy::DIALOG
     }
 
-    fn submit(&mut self) -> bool {
+    fn submit(&mut self, _out: &mut Vec<KitIntent>) -> bool {
         let r = match self.kind {
             DialogKind::Alert | DialogKind::Confirm => DialogResult::Ok(Vec::new()),
             _ => DialogResult::Ok(self.values()),
@@ -590,7 +590,7 @@ impl Modal for Dialog {
                 }
             }
             if ok.clicked() {
-                done = self.submit();
+                done = self.submit(&mut Vec::new());
             }
             if self.has_cancel() {
                 let cl = self.cancel_label().to_owned();

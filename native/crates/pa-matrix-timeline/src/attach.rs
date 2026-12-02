@@ -134,7 +134,7 @@ pub fn prompt(
 }
 
 /// The `Send this file?` dialog as a pa-kit panel dialog: header `✕` (Cancel), body, `Cancel` and
-/// `Send` (primary). `on_send` runs when Send is pressed, `on_cancel` for every other way out; both
+/// `Send` (primary, and the default: Enter sends). `on_send` runs when Send is pressed, `on_cancel` for every other way out; both
 /// should call the composer's `attachment_confirmed` / `attachment_cancelled`.
 pub fn confirm_dialog(
     p: AttachPrompt,
@@ -204,6 +204,9 @@ pub fn confirm_dialog(
             true
         },
     ));
+    // Send is the default: paste a picture, press Enter, and it is on its way. (The original's
+    // dialog starts on Cancel, so the same two keys threw the picture away.)
+    d.enter = Some(0);
     d.on_cancel = Some(Box::new(on_cancel));
     d
 }
