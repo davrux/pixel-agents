@@ -4,7 +4,7 @@
 # Installed from native/ci/macos.yml, which is the file to edit (copy it over this one afterwards).
 # It runs only when something under native/ changes (the `paths` filters below), from the repository
 # root: every `run` step executes in native/ (`defaults.run.working-directory`), and the only step
-# that needs the root, `npm ci` for the isolated test server, says so with `cd ..`. The two existing
+# that needs the root, `pnpm install` for the isolated test server, says so with `cd ..`. The two existing
 # workflows (deploy.yml, desktop.yml) are not touched by it.
 #
 # Until the macos jobs below have run GREEN and native/docs/MACOS-CHECKLIST.md has been walked through
@@ -41,10 +41,13 @@ jobs:
         with: { toolchain: "1.100", components: "clippy" }
       - uses: Swatinem/rust-cache@v2
         with: { workspaces: native }
+      # The repository installs with pnpm (the version in package.json's `packageManager`), exactly
+      # as desktop.yml does; there is no package-lock.json for `npm ci` to read.
+      - run: corepack enable
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
+        with: { node-version: 24 }
       - run: sudo apt-get update && sudo apt-get install -y mesa-vulkan-drivers libasound2-dev libopus-dev libdbus-1-dev libglib2.0-dev pkg-config cmake
-      - run: (cd .. && npm ci --ignore-scripts) # the isolated test server runs from server/
+      - run: (cd .. && pnpm install --frozen-lockfile) # the isolated test server runs from server/
       - run: scripts/fetch-webrtc.sh
       # Calls are in the default build: the default check allows glib through libwebrtc only, and the
       # build without the engine must stay free of it.
@@ -79,11 +82,14 @@ jobs:
         with: { toolchain: "1.100", components: "clippy" }
       - uses: Swatinem/rust-cache@v2
         with: { workspaces: native }
+      # The repository installs with pnpm (the version in package.json's `packageManager`), exactly
+      # as desktop.yml does; there is no package-lock.json for `npm ci` to read.
+      - run: corepack enable
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
+        with: { node-version: 24 }
       # opusic-sys builds its own libopus here (A6): cmake is on the runner image, installed if missing.
       - run: command -v cmake || brew install cmake
-      - run: (cd .. && npm ci --ignore-scripts)
+      - run: (cd .. && pnpm install --frozen-lockfile)
       - run: scripts/fetch-webrtc.sh # picks mac-arm64-release
       - run: cargo clippy -p pa-app --all-targets -- -D warnings
       - run: cargo test --release -p pa-render -p pa-drawlist -p pa-app # the render oracle on Metal
