@@ -645,8 +645,14 @@ fn shell_08_close_and_relaunch_run_the_whole_quit_sequence() {
     // Close without close-to-tray quits through the shell's sequence (request_close).
     let mut app = make_app("quit-close");
     app.request_close();
-    assert!(app.quit);
-    assert_eq!(app.shutdown_log, vec!["voice", "time_tracking"]);
+    if cfg!(target_os = "macos") {
+        // DEV-SHELL-1: on macOS a close hides the window and the application keeps running.
+        assert!(!app.quit);
+        assert!(app.shutdown_log.is_empty());
+    } else {
+        assert!(app.quit);
+        assert_eq!(app.shutdown_log, vec!["voice", "time_tracking"]);
+    }
 
     // The update relaunch goes through the same sequence.
     let mut app = make_app("quit-relaunch");
