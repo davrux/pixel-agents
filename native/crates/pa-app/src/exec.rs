@@ -1232,7 +1232,7 @@ impl App {
     /// A macOS Dock click (SHELL-09): reveal like any other activation. Not gated by the tray
     /// poll cadence, because the request itself woke the loop.
     pub(crate) fn poll_dock(&mut self) {
-        if crate::dock::take() {
+        if pa_platform::dock::take() {
             let i = self.shell.on_activate();
             self.run_shell_intents(i);
         }

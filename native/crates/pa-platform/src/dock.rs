@@ -39,12 +39,15 @@ pub fn install() {}
 #[cfg(target_os = "macos")]
 pub use mac::install;
 
+// The Objective-C runtime is a C API: adding a method to a class cannot be said without unsafe.
 #[cfg(target_os = "macos")]
+#[allow(unsafe_code)]
 mod mac {
     use objc2::ffi::class_addMethod;
     use objc2::runtime::{AnyClass, AnyObject, Bool, Imp, Sel};
     use objc2::{msg_send, sel};
 
+    /// `applicationShouldHandleReopen:hasVisibleWindows:` as AppKit calls it.
     unsafe extern "C-unwind" fn should_handle_reopen(
         _this: *mut AnyObject,
         _cmd: Sel,

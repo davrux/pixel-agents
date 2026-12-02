@@ -91,9 +91,6 @@ livekit = ["conference", "pa-conference/livekit", "pa-conference/transports", "p
 voice = ["dep:pa-mumble", "dep:pa-voice-ui"]
 webhost = ["dep:pa-arcade"]
 
-[target.'cfg(target_os = "macos")'.dependencies]
-objc2 = "0.6.5"
-
 [dev-dependencies]
 rcgen.workspace = true
 yawc.workspace = true

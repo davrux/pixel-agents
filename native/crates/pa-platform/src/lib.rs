@@ -18,6 +18,7 @@ pub mod accelerator;
 mod badge;
 mod clipboard;
 mod dialogs;
+pub mod dock;
 pub mod external;
 mod hotkeys;
 pub mod import;

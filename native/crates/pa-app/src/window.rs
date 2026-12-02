@@ -246,7 +246,7 @@ pub fn run(gl: bool, perf: bool) -> u8 {
     let waker: crate::events::Waker = Arc::new(move || {
         let _ = proxy.send_event(Wake);
     });
-    crate::dock::set_waker(Arc::clone(&waker));
+    pa_platform::dock::set_waker(Arc::clone(&waker));
     let (mailbox, out) = Mailbox::<AppEvent>::new(waker);
     let updater = crate::exec::make_updater(&out);
     match crate::resources::Resources::locate() {
@@ -760,7 +760,7 @@ pub fn key_code_name(k: PhysicalKey) -> Option<String> {
 
 impl ApplicationHandler<Wake> for App {
     fn resumed(&mut self, el: &ActiveEventLoop) {
-        crate::dock::install();
+        pa_platform::dock::install();
         if self.win.is_some() {
             return;
         }

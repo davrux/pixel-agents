@@ -36,7 +36,6 @@ pub mod call_host;
 #[cfg(feature = "conference")]
 pub mod call_store;
 pub mod cli;
-pub mod dock;
 pub mod driver;
 pub mod editor_host;
 pub mod egui_layer;
