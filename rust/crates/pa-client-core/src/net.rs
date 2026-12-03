@@ -93,4 +93,9 @@ pub enum Connection {
     /// The server put us out on purpose (an admin's kick, a second session); the string is the
     /// server's reason. No reconnect: the curtain offers a reload.
     Kicked(String),
+    /// Never connected: the server's connect token names another protocol than this build's
+    /// `pa_proto::PROTOCOL_ID` (the server's id, carried in the token). lightyear's client takes the
+    /// id from the token and checks nothing itself, so without this a mismatched build would join
+    /// and misdecode the world. The version gate offers the release page (desktop) or a reload.
+    Outdated(i64),
 }

@@ -21,6 +21,22 @@ use bevy::prelude::*;
 
 use crate::server_io::ServerAccess;
 
+/// Where a newer desktop build is downloaded: the rolling `rs-latest` prerelease that
+/// `.github/workflows/rust-desktop.yml` publishes on every master push. There is no self-updater
+/// (decided with the owner): a protocol mismatch says so and links here, through egui's
+/// `open_url` like every other link. `PIXEL_RS_RELEASE_URL` at build time points a fork elsewhere.
+pub const RELEASE_PAGE: &str = match option_env!("PIXEL_RS_RELEASE_URL") {
+    Some(u) => u,
+    None => "https://github.com/davrux/pixel-agents/releases/tag/rs-latest",
+};
+
+/// This build's version: what the package was stamped with (`PIXEL_RS_VERSION`, set by
+/// `scripts/rust-package.sh`), else the crate's.
+pub const BUILD_VERSION: &str = match option_env!("PIXEL_RS_VERSION") {
+    Some(v) => v,
+    None => env!("CARGO_PKG_VERSION"),
+};
+
 /// Where the app is: the desktop's sign-in screen, or the world. The browser starts in the world
 /// (its sign-in is the server's `/login` page).
 #[derive(Resource, Clone, Copy, Debug, PartialEq, Eq, Default)]
@@ -143,7 +159,7 @@ fn desktop_signout(a: &ServerAccess) {
 /// shows the sign-in screen instead of signing straight back in.
 #[cfg(not(target_arch = "wasm32"))]
 fn restart(signed_out: bool) -> ! {
-    match std::env::current_exe() {
+    match restart_target() {
         Ok(exe) => {
             let mut cmd = std::process::Command::new(exe);
             cmd.args(std::env::args_os().skip(1));
@@ -159,6 +175,19 @@ fn restart(signed_out: bool) -> ! {
         Err(e) => error!("restart: {e}"),
     }
     std::process::exit(0);
+}
+
+/// What to start again. Inside an AppImage `current_exe` is a file in the image's FUSE mount,
+/// which the AppImage runtime unmounts the moment this process exits — the new process would lose
+/// its own executable under it. `$APPIMAGE` (set by the runtime) is the image itself.
+#[cfg(not(target_arch = "wasm32"))]
+fn restart_target() -> std::io::Result<std::path::PathBuf> {
+    if let Some(img) = std::env::var_os("APPIMAGE").map(std::path::PathBuf::from)
+        && img.is_file()
+    {
+        return Ok(img);
+    }
+    std::env::current_exe()
 }
 
 /// `localStorage['pa-last-zone']` in the browser.

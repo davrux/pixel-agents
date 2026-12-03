@@ -136,18 +136,32 @@ struct Engines {
     emulatorjs: Option<PathBuf>,
 }
 
+/// Where a package puts `arcade-engine/`, relative to the executable's directory.
+fn packaged_engine_dirs(exe_dir: &Path) -> Vec<PathBuf> {
+    let mut v = vec![exe_dir.join("arcade-engine")];
+    if exe_dir.file_name().is_some_and(|n| n == "MacOS")
+        && let Some(contents) = exe_dir.parent()
+    {
+        v.push(contents.join("Resources").join("arcade-engine"));
+    }
+    v
+}
+
 impl Engines {
     fn find() -> Engines {
         let mut candidates: Vec<PathBuf> = Vec::new();
         if let Some(d) = std::env::var_os("PIXEL_RS_ARCADE_ENGINE_DIR") {
             candidates.push(PathBuf::from(d));
         }
-        // Next to the executable: where a package puts the engine, and where nothing else would.
+        // Next to the executable: where a package puts the engine (the AppImage's usr/bin, the
+        // Windows folder), and where nothing else would. A macOS bundle keeps data out of
+        // Contents/MacOS (codesign treats everything there as code), so there it is
+        // Contents/Resources/arcade-engine (scripts/rust-package.sh).
         if let Some(exe_dir) = std::env::current_exe()
             .ok()
             .and_then(|e| e.parent().map(Path::to_path_buf))
         {
-            candidates.push(exe_dir.join("arcade-engine"));
+            candidates.extend(packaged_engine_dirs(&exe_dir));
         }
         candidates.push(PathBuf::from("../client/public"));
         candidates.push(PathBuf::from("client/public"));
@@ -481,6 +495,21 @@ impl Viewer {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_package_keeps_the_engine_beside_the_binary_or_in_the_bundles_resources() {
+        assert_eq!(
+            packaged_engine_dirs(Path::new("/opt/pa/usr/bin")),
+            vec![PathBuf::from("/opt/pa/usr/bin/arcade-engine")]
+        );
+        assert_eq!(
+            packaged_engine_dirs(Path::new("/Applications/Pixel Agents.app/Contents/MacOS")),
+            vec![
+                PathBuf::from("/Applications/Pixel Agents.app/Contents/MacOS/arcade-engine"),
+                PathBuf::from("/Applications/Pixel Agents.app/Contents/Resources/arcade-engine"),
+            ]
+        );
+    }
 
     /// Each engine from the first directory that has it: a pinned EmulatorJS beside the binary
     /// and js-dos from the checkout's `client/public`.

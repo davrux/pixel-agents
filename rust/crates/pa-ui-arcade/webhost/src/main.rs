@@ -10,6 +10,10 @@
 //! The page itself never leaves the loopback origin it was opened on: navigation elsewhere and new
 //! windows are refused, and nothing outlives the process (incognito, no devtools).
 
+// A GUI program on Windows: a console-subsystem child of the (GUI) client would open a console
+// window beside the cabinet. The stdin/stdout pipes the client hands over work either way.
+#![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
+
 use std::io::{BufRead, Write};
 
 use tao::dpi::LogicalSize;

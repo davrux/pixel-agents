@@ -89,6 +89,7 @@ pub fn status_for(conn: &Connection, version: &str) -> String {
         Connection::Connected => format!("connected \u{b7} {version}"),
         Connection::Lost(why) => format!("connection failed: {why}"),
         Connection::Kicked(_) => "kicked".into(),
+        Connection::Outdated(_) => "update needed".into(),
     }
 }
 

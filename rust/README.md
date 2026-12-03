@@ -24,6 +24,17 @@ builds all three and stops. On Linux the helper needs the WebKitGTK 4.1 developm
 them the script names the package and starts the client anyway, and a cabinet opens in the system
 browser.
 
+**Packages.** `scripts/rust-package.sh` builds the desktop package for the OS it runs on — an
+AppImage on Linux, a zip on Windows, an ad-hoc signed `.app` in a dmg on macOS — with the call
+engine (`--features calls`; libwebrtc hash-pinned by `scripts/rust-fetch-webrtc.sh`, pins in
+`crates/pa-ui-comms/webrtc.lock`), `pixel-arcade-host` next to the binary and EmulatorJS in
+`arcade-engine/` (`Contents/Resources/arcade-engine` in the macOS bundle). On Linux the call engine
+needs clang++ 21 or newer (`--no-calls` without it). `.github/workflows/rust-desktop.yml` runs it
+on four runners and publishes `pixel-agents-rs-latest-<os>-<arch>.<ext>` on the rolling prerelease
+`rs-latest` (master) or `pixel-agents-rs-<v>-…` on the `v*` release Electron also uses. There is no
+self-updater: a client whose server speaks another protocol does not connect and offers the
+`rs-latest` page instead.
+
 Accounts are the Node server's: the same `users`, `sessions` and `user_totp` rows and the same
 cookie, so whoever can sign in there can sign in here, and a session from either server is valid on
 both.
@@ -145,7 +156,9 @@ simulation itself steps at 60 Hz on the server.
   `node_modules/.bin`, and skips the pass without one. The server sends the file uncompressed;
   serving it gzipped/brotli is the next third.
 - **No system keyring** for the desktop bearer: a 0600 file in the config directory.
-- **No self-update** for the native build (the version chip says so).
+- **No self-update** for the native build, by decision: the connect token carries the server's
+  protocol id, a mismatch keeps the client out of the world, and the card links the `rs-latest`
+  release page (`pa_client_core::app::RELEASE_PAGE`).
 - **Free rotation is not drawn** (quarter turns count for collision only); see the renderer.
 - **Wayland** runs through XWayland (`x11` feature only); the clipboard works on both (arboard's
   X11 plus smithay-clipboard with `dlopen`, no Wayland headers needed).
