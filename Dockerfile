@@ -70,4 +70,10 @@ USER node
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s \
   CMD node -e "const p=process.env.PIXEL_STREAM_PORT||6161;const g=(m)=>new Promise(r=>{const q=require('node:'+m).get(m+'://127.0.0.1:'+p+'/health',{rejectUnauthorized:false},x=>r(x.statusCode===200));q.on('error',()=>r(false));q.setTimeout(4000,()=>{q.destroy();r(false)})});(async()=>process.exit((await g('https'))||(await g('http'))?0:1))()"
 
-CMD ["pnpm", "start"]
+# The server directly, as `pnpm start` → `pnpm --filter @pixel/server run start` → `tsx src/index.ts`
+# would run it (cwd server/, tsx's loader and its tsconfig path-map) — but without the three
+# processes in between that only start the next one and wait: two pnpm and the tsx CLI cost
+# ~220 MB of a 1 GB box (measured 2026-12-03: 110 + 93 + 20 MB beside a 175 MB server). It also
+# makes the server PID 1, so `docker stop`'s SIGTERM reaches it instead of pnpm.
+WORKDIR /app/server
+CMD ["node", "--import", "tsx", "src/index.ts"]
