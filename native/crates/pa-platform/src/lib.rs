@@ -34,7 +34,7 @@ use std::path::PathBuf;
 
 pub use badge::{DesktopAttention, DesktopBadge};
 pub use clipboard::SystemClipboard;
-pub use dialogs::SystemFileDialog;
+pub use dialogs::{DialogParent, SystemFileDialog, set_dialog_parent};
 pub use external::{open_external, validate_external_url};
 pub use hotkeys::{GlobalHotkeyBackend, SystemHotkeys};
 pub use instance::{InstanceGuard, SingleInstance};

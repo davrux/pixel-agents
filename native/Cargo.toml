@@ -162,7 +162,10 @@ self_update = { version = "1.3.3", default-features = false, features = ["github
 interprocess = { version = "2.4.10", features = ["tokio"] }
 keyring = "4.2.0"
 notify-rust = "4.19.0"
-rfd = { version = "0.18.0", default-features = false, features = ["xdg-portal"] }
+# wayland: lets the portal's file chooser be a dialog OF our window (the surface is exported to
+# it as its parent) instead of a window of its own. Without it a Wayland parent is ignored.
+rfd = { version = "0.18.0", default-features = false, features = ["xdg-portal", "wayland"] }
+raw-window-handle = "0.6.2"
 arboard = "3.7.0"
 global-hotkey = "0.10.0"
 # Linux only (target-split in pa-platform's manifest, A8):

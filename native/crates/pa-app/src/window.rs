@@ -388,6 +388,8 @@ impl App {
             el.create_window(window_attributes())
                 .map_err(|e| e.to_string())?,
         );
+        // File choosers are dialogs of this window, not windows of their own.
+        pa_platform::set_dialog_parent(window.clone());
         let backend = if self.gl {
             pa_render::BackendChoice::Gl
         } else {
