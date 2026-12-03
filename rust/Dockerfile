@@ -75,7 +75,8 @@ FROM debian:trixie-slim AS runtime
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates curl \
  && rm -rf /var/lib/apt/lists/* \
- && useradd --system --uid 10001 --home /app pixel
+ && groupadd --gid 1000 pixel \
+ && useradd --uid 1000 --gid 1000 --home /app --no-create-home pixel
 WORKDIR /app
 COPY --from=build /app/rust/target/release/pa-server /usr/local/bin/pa-server
 COPY --from=build /app/rust/web/index.html rust/web/index.html
@@ -84,6 +85,9 @@ COPY --from=node /app/assets assets
 COPY --from=node /app/client/public/jsdos client/public/jsdos
 COPY --from=node /app/client/public/emulatorjs client/public/emulatorjs
 COPY --from=node /app/livekit-client.umd.js rust/web/pkg/livekit-client.umd.js
+# uid/gid 1000 on purpose: the Node image runs as `node` (1000:1000) and owns pixel.db in the volume
+# both containers mount. Under any other uid the database is read-only here, and every sign-in fails
+# at "create session: attempt to write a readonly database" (seen on the first deploy).
 RUN mkdir -p /data && chown -R pixel:pixel /data assets
 ENV PIXEL_REPO_DIR=/app \
     PIXEL_STREAM_DATA_DIR=/data \
