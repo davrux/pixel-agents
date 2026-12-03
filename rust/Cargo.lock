@@ -7327,10 +7327,14 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f0fb7676f2ea3384495fa6d1c56b77305874da9aaacca27e46be78c9410ac35a"
 dependencies = [
  "async-trait",
+ "base64 0.21.7",
+ "bytes",
  "flate2",
+ "futures-util",
  "http",
  "log",
  "reqwest 0.12.28",
+ "tokio",
  "tokio-tungstenite 0.29.0",
  "url",
 ]

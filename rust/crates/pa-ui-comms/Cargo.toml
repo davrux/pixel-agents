@@ -27,9 +27,11 @@ tokio = { version = "1.54.1", default-features = false, features = ["sync", "rt"
 futures-util = { version = "0.3.34", default-features = false, features = ["std"] }
 thiserror = "2.0.17"
 tracing = "0.1.44"
-# feature `calls`: livekit 0.12.1 with its own rustls transport (webpki roots) and the prebuilt
+# feature `calls`: livekit 0.12.1 with its built-in network transport (`native`: tokio-tungstenite
+# + reqwest over rustls with webpki roots — without it every call fails with "no network transport
+# registered") and the prebuilt
 # libwebrtc named by LK_CUSTOM_WEBRTC (see scripts in the crate doc).
-livekit = { version = "0.12.1", default-features = false, features = ["rustls-tls-webpki-roots"], optional = true }
+livekit = { version = "0.12.1", default-features = false, features = ["native", "rustls-tls-webpki-roots"], optional = true }
 libwebrtc = { version = "0.4.2", optional = true }
 # feature `camera`: the platform camera through nokhwa (V4L2 / AVFoundation / Media Foundation);
 # MJPEG decoded by `image` (nokhwa's own decoder collides with libwebrtc's libjpeg).

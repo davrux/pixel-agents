@@ -4,10 +4,10 @@
 # Usage: scripts/rust-client.sh [--release] [--calls] [--build] [--no-arcade-host] [cargo args…]
 #
 #   --release         a release build (target/release) instead of a debug one
-#   --calls           with the video-call engine (LiveKit; the packages always have it). Fetches
-#                     the pinned libwebrtc once and, on Linux, needs clang++ 21 or newer
-#                     (scripts/lib/rust-calls.sh); without it a meeting area says calls are not
-#                     available in this build
+#   --calls           with the video-call engine and the camera (LiveKit + nokhwa; the packages
+#                     always have both). Fetches the pinned libwebrtc once and, on Linux, needs
+#                     clang++ 21 or newer (scripts/lib/rust-calls.sh); without it a meeting area
+#                     says calls are not available in this build
 #   --build           build the client, the arcade helper and the EmulatorJS engine, and stop
 #   --no-arcade-host  neither build nor look for the arcade helper (a machine without WebKitGTK)
 #
@@ -90,7 +90,8 @@ if [ "$calls" = 1 ]; then
   # shellcheck source=lib/rust-calls.sh
   . ../scripts/lib/rust-calls.sh
   rust_calls_env "$os" || exit 1
-  args+=(--features calls)
+  # `camera` implies `calls`: a call without the camera is audio and screen only.
+  args+=(--features camera)
 fi
 
 if [ "$build_only" = 1 ]; then

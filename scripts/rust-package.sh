@@ -85,7 +85,8 @@ step "pa-client $version for $os-$arch (calls: $calls, arcade helper: $host)"
 
 features=()
 if [ "$calls" = 1 ]; then
-  features=(--features calls)
+  # `camera` implies `calls` (pa-client/Cargo.toml): a call without the camera is audio and screen only.
+  features=(--features camera)
   # shellcheck source=lib/rust-calls.sh
   . "$ROOT/scripts/lib/rust-calls.sh"
   rust_calls_env "$os" || { echo "or package without calls: --no-calls" >&2; exit 1; }
