@@ -856,9 +856,12 @@ fn draw_settings(
             {
                 section_gap(ui);
                 if kit::button_wide(ui, "Check for updates", Tone::Plain).clicked() {
-                    st.update_status = Some(
-                        "This build cannot self-update yet \u{2014} update it by hand once, from the release page.".into(),
-                    );
+                    // No self-updater (decided with the owner): the release page, in the browser.
+                    st.open_url = Some(pa_client_core::app::RELEASE_PAGE.to_owned());
+                    st.update_status = Some(format!(
+                        "This is version {}. Newer builds are on the release page; install one over this app.",
+                        pa_client_core::app::BUILD_VERSION
+                    ));
                 }
                 if let Some(s) = &st.update_status {
                     ui.label(RichText::new(s).size(13.0).color(tok::DIM));

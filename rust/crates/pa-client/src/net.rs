@@ -108,10 +108,21 @@ fn connect(
             return Ok(());
         }
         Err(e) => {
+            // The server is unreachable (or answered nonsense): say so through the reconnect
+            // curtain, which keeps probing and — on the desktop — offers another server. Logging
+            // it alone left the app on its loading screen with no way out.
             error!("connect token: {e}");
+            commands.insert_resource(Connection::Lost(format!("Cannot reach the server: {e}")));
             return Ok(());
         }
     };
+    if let Some(server) = token_protocol(&bytes)
+        && server != PROTOCOL_ID
+    {
+        warn!("the server speaks protocol {server:#x}, this build {PROTOCOL_ID:#x}: not connecting");
+        commands.insert_resource(Connection::Outdated(server as i64));
+        return Ok(());
+    }
     let token = ConnectToken::try_from_bytes(&bytes).map_err(|e| format!("connect token: {e:?}"))?;
     #[cfg(target_arch = "wasm32")]
     let config = ClientConfig;
@@ -135,6 +146,19 @@ fn connect(
     commands.trigger(Connect { entity: client });
     info!("connecting to {}", endpoints.ws);
     Ok(())
+}
+
+/// The protocol id a connect token was issued for. The token's public header is
+/// `NETCODE_VERSION` (13 bytes) followed by the protocol id as a big-endian u64 (lightyear_netcode
+/// `ConnectToken::write_to`); the field itself is crate-private, so it is read off the bytes.
+/// `None` for a token that does not start with the netcode version this build knows.
+pub fn token_protocol(bytes: &[u8]) -> Option<u64> {
+    let v = lightyear::netcode::NETCODE_VERSION;
+    if !bytes.starts_with(v) {
+        return None;
+    }
+    let id: [u8; 8] = bytes.get(v.len()..v.len() + 8)?.try_into().ok()?;
+    Some(u64::from_be_bytes(id))
 }
 
 fn receive(
@@ -241,7 +265,7 @@ fn track_connection(
     state: Res<Connecting>,
 ) {
     // A kick is final, and an end the app chose is no loss.
-    if matches!(*conn, Connection::Kicked(_)) || is_leaving() {
+    if matches!(*conn, Connection::Kicked(_) | Connection::Outdated(_)) || is_leaving() {
         return;
     }
     let next = if !connected.is_empty() {
@@ -266,5 +290,20 @@ mod tests {
         assert_eq!(token_path(Some("raceway")), "/rs/connect-token?zone=raceway");
         assert_eq!(token_path(Some("a&b=c")), "/rs/connect-token");
         assert_eq!(token_path(Some("")), "/rs/connect-token");
+    }
+
+    #[test]
+    fn the_token_names_its_protocol() {
+        let key = lightyear::netcode::generate_key();
+        for id in [PROTOCOL_ID, 0x0102_0304_0506_0708] {
+            let bytes = ConnectToken::build("127.0.0.1:1".parse::<std::net::SocketAddr>().unwrap(), id, 7, key)
+                .generate()
+                .unwrap()
+                .try_into_bytes()
+                .unwrap();
+            assert_eq!(token_protocol(&bytes), Some(id));
+        }
+        assert_eq!(token_protocol(b"short"), None);
+        assert_eq!(token_protocol(&[0u8; 64]), None, "not a netcode token");
     }
 }

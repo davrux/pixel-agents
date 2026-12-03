@@ -82,7 +82,7 @@ debug = false
 strip = "debuginfo"
 panic = "unwind"
 
-# The browser build (scripts/rust-web.sh --release): size first. One codegen unit and fat LTO let
+# The browser build (scripts/rust-web.sh --release): size first. LTO lets
 # the optimiser drop what the Matrix SDK and Bevy pull in but never call; "s" rather than "z"
 # because "z" also gives up inlining in the per-frame paths; no debug info. Panics abort:
 # wasm32-unknown-unknown cannot unwind, so nothing is lost. The script runs wasm-opt afterwards
@@ -90,8 +90,10 @@ panic = "unwind"
 [profile.wasm-release]
 inherits = "release"
 opt-level = "s"
-lto = "fat"
-codegen-units = 1
+# Thin, not fat: fat LTO with one codegen unit peaked at 13.7 GB of RAM for the link (measured
+# 2026-12-03), which a 16 GB CI runner running Docker cannot give it — the compiler was killed.
+lto = "thin"
+codegen-units = 16
 debug = false
 strip = "debuginfo"
 panic = "abort"

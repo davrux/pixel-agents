@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
 # Run the native Bevy client against a Rust server (scripts/rust-server.sh).
 #
-# Usage: scripts/rust-client.sh [--release] [--build] [--no-arcade-host] [cargo args…]
+# Usage: scripts/rust-client.sh [--release] [--calls] [--build] [--no-arcade-host] [cargo args…]
 #
 #   --release         a release build (target/release) instead of a debug one
+#   --calls           with the video-call engine and the camera (LiveKit + nokhwa; the packages
+#                     always have both). Fetches the pinned libwebrtc once and, on Linux, needs
+#                     clang++ 21 or newer (scripts/lib/rust-calls.sh); without it a meeting area
+#                     says calls are not available in this build
 #   --build           build the client, the arcade helper and the EmulatorJS engine, and stop
 #   --no-arcade-host  neither build nor look for the arcade helper (a machine without WebKitGTK)
 #
@@ -31,11 +35,12 @@ self="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")" # --help reads this file 
 cd "$(dirname "$0")/../rust"
 export PATH="$HOME/.cargo/bin:$PATH"
 
-profile=debug build_only=0 host=1 args=()
+profile=debug build_only=0 host=1 calls=0 args=()
 for a in "$@"; do
   case "$a" in
     --release) profile=release; args+=(--release) ;;
     --build) build_only=1 ;;
+    --calls) calls=1 ;;
     --no-arcade-host) host=0 ;;
     -h|--help) sed -n '2,/^set -e/p' "$self" | sed '$d' | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) args+=("$a") ;;
@@ -78,6 +83,15 @@ if ! ../scripts/rust-vendor-emulatorjs.sh --verify >/dev/null 2>&1; then
 fi
 if [ -z "${PIXEL_RS_ARCADE_ENGINE_DIR:-}" ] && [ -f target/tools/arcade-engine/emulatorjs/data/.patched ]; then
   export PIXEL_RS_ARCADE_ENGINE_DIR="$PWD/target/tools/arcade-engine"
+fi
+
+if [ "$calls" = 1 ]; then
+  case "$(uname -s)" in Linux) os=linux ;; Darwin) os=macos ;; *) os=windows ;; esac
+  # shellcheck source=lib/rust-calls.sh
+  . ../scripts/lib/rust-calls.sh
+  rust_calls_env "$os" || exit 1
+  # `camera` implies `calls`: a call without the camera is audio and screen only.
+  args+=(--features camera)
 fi
 
 if [ "$build_only" = 1 ]; then

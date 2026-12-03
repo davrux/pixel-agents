@@ -9,6 +9,10 @@
 //! the browser the page's own origin. Signing in: the session cookie in the browser (the server's
 //! `/login` page), a bearer on the desktop from its sign-in screen ([`boot`]).
 
+// A packaged Windows build is a GUI program: without this every start opens a console window
+// beside the game. Debug builds keep the console for their logs.
+#![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
+
 #[cfg(not(target_arch = "wasm32"))]
 mod boot;
 mod net;
@@ -63,6 +67,9 @@ fn main() {
             .set(WindowPlugin {
                 primary_window: Some(Window {
                     title: "Pixels".into(),
+                    // X11 WM_CLASS / Wayland app id: what the AppImage's .desktop entry names as
+                    // StartupWMClass, so the dock groups the window under the launcher's icon.
+                    name: Some("pixel-agents-rs".into()),
                     resolution: WindowResolution::new(1400, 820),
                     canvas: Some("#pixels".into()),
                     fit_canvas_to_parent: true,

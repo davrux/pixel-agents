@@ -1,0 +1,308 @@
+name: Rust desktop packages
+
+# Release packages of the Rust desktop client (rust/, `pa-client`), the counterpart of desktop.yml
+# for Electron and built the same way: a matrix of build jobs, then ONE release job.
+#
+#   ubuntu-24.04    -> pixel-agents-rs-<v>-linux-x86_64.AppImage
+#   windows-latest  -> pixel-agents-rs-<v>-windows-x64.zip
+#   macos-15        -> pixel-agents-rs-<v>-macos-arm64.dmg (Apple Silicon only; no Intel build)
+#
+# Every package is built by scripts/rust-package.sh on its own OS (the front door; read its header
+# for what a package holds): the client WITH the LiveKit call engine (`--features calls`, the
+# hash-pinned prebuilt libwebrtc from scripts/rust-fetch-webrtc.sh), the arcade web view
+# `pixel-arcade-host` next to it, and the pinned EmulatorJS in `arcade-engine/`.
+#
+#   push master (paths below) -> build all four, publish them on the rolling prerelease `rs-latest`
+#                                as pixel-agents-rs-latest-<os>-<arch>.<ext> (release and tag are
+#                                deleted and recreated on the new commit). Never touches Electron's
+#                                `latest`, which desktop.yml owns.
+#   push tag v*               -> build all four, ATTACH them to the release `v<x.y.z>` that
+#                                desktop.yml also attaches to (created if neither got there first).
+#                                Only files named pixel-agents-rs-* are uploaded; nothing is deleted.
+#   workflow_dispatch         -> build only; the packages stay workflow artifacts.
+#
+# No self-updater (decided with the owner): a client whose server speaks another protocol shows "a
+# new version is available" with a link to the `rs-latest` release page (pa-client-core
+# RELEASE_PAGE). Unsigned like the Electron packages; the macOS app is ad-hoc signed.
+#
+# Logs: this repository's CI logs cannot be read from outside, but a run's steps and its check-run
+# annotations can. So every build step writes its output to ci-logs/<step>.log too, and on failure
+# the last step turns the newest of those logs into `::error` annotations (scripts/ci-log-tail.sh:
+# the first error with context, then the end of the log).
+
+on:
+  push:
+    branches: [master]
+    # Path filters are not evaluated for tag pushes: a v* tag always builds.
+    tags: ["v*"]
+    paths:
+      - "rust/**"
+      - "scripts/rust-*"
+      - "scripts/ci-log-tail.sh"
+      - ".github/workflows/rust-desktop.yml"
+  workflow_dispatch: {}
+
+# One run per ref; on master only the newest commit matters, and two runs must not race while
+# recreating `rs-latest`.
+concurrency:
+  group: rust-desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: never # the logs become annotations; escape codes would be noise there
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  build:
+    strategy:
+      # A broken macOS build must not take the finished Windows package with it.
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            label: linux
+          - os: windows-latest
+            label: windows
+          - os: macos-15
+            label: macos-arm64
+    runs-on: ${{ matrix.os }}
+    name: build (${{ matrix.label }})
+    # A cold release build with libwebrtc is long (the native client's took 83 minutes on macOS).
+    timeout-minutes: 240
+    defaults:
+      run:
+        shell: bash # Git Bash on Windows; GitHub runs it with -e -o pipefail, which `| tee` needs
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Logs directory
+        run: mkdir -p ci-logs
+
+      # The release build of Bevy, the Matrix SDK and LiveKit, plus libwebrtc, does not fit beside
+      # what the Ubuntu image preinstalls.
+      - name: Free disk space (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          {
+            sudo apt-get update
+            # webkit2gtk/gtk: pixel-arcade-host. asound/opus: the audio engine. glib: the call engine's
+            # portal capturer (headers; linked by SONAME). cmake: bundled C libraries.
+            sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libasound2-dev libopus-dev \
+              libdbus-1-dev libglib2.0-dev pkg-config cmake
+            # webrtc-sys compiles against libwebrtc's own libc++, which needs clang 21 or later; the
+            # image has 18. From apt.llvm.org, as native-macos.yml does; rust-package.sh finds clang++-21.
+            wget -qO /tmp/llvm.sh https://apt.llvm.org/llvm.sh
+            sudo bash /tmp/llvm.sh 21
+            clang++-21 --version
+          } 2>&1 | tee ci-logs/deps.log
+
+      - name: macOS build dependencies
+        if: runner.os == 'macOS'
+        run: (command -v cmake || brew install cmake) 2>&1 | tee ci-logs/deps.log
+
+      # The toolchain rust/rust-toolchain.toml names (rustup is on every runner image).
+      - name: Rust toolchain
+        working-directory: rust
+        run: |
+          { rustup toolchain install || rustup show; rustc --version; cargo --version; } 2>&1 | tee ../ci-logs/toolchain.log
+
+      - name: Cargo cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust -> target
+          key: ${{ matrix.label }}
+          # Saved after a failed job too: a cold release build is most of the job.
+          cache-on-failure: true
+
+      # libwebrtc (0.1-0.3 GB per platform) and the other pinned downloads, keyed by their pins.
+      - name: Tools cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            rust/target/tools/webrtc
+            rust/target/tools/arcade-engine
+            rust/target/tools/appimagetool-*.AppImage
+          key: rs-tools-${{ matrix.label }}-${{ hashFiles('rust/crates/pa-ui-comms/webrtc.lock', 'rust/crates/pa-ui-arcade/emulatorjs.lock', 'scripts/rust-package.sh') }}
+
+      # Tag: the tag's version. master: the workspace version, then the run number and the commit
+      # (the same shape as desktop.yml's, without its patch+1 — there is no updater to order for).
+      - name: Version
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          TAG: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          if [ "$REF_TYPE" = tag ]; then
+            v="${TAG#v}"
+          else
+            base="$(awk -F'"' '/^version *=/{print $2; exit}' rust/Cargo.toml)"
+            v="${base}-master.${RUN_NUMBER}.g${SHA:0:7}"
+          fi
+          echo "RS_VERSION=$v" >> "$GITHUB_ENV"
+          echo "version -> $v"
+
+      - name: Package
+        env:
+          # aws-lc-sys on Windows: its prebuilt assembly instead of requiring NASM on the runner.
+          AWS_LC_SYS_PREBUILT_NASM: "1"
+        run: scripts/rust-package.sh --version "$RS_VERSION" 2>&1 | tee ci-logs/package.log
+
+      # The package holds what it claims: the client, the arcade helper next to it, the engine.
+      - name: Check the package
+        run: |
+          {
+            set -x
+            cd rust/target/package
+            case "${{ runner.os }}" in
+              Linux)
+                f="$(ls pixel-agents-rs-*-linux-x86_64.AppImage)"
+                chmod +x "$f"
+                ./"$f" --appimage-extract >/dev/null
+                test -x squashfs-root/usr/bin/pixel-agents-rs
+                test -x squashfs-root/usr/bin/pixel-arcade-host
+                test -f squashfs-root/usr/bin/arcade-engine/emulatorjs/data/loader.js
+                # What matters is that every library the client needs resolves — from usr/lib
+                # (libopus, when it is linked dynamically) or the host — not that a given one is there.
+                LD_LIBRARY_PATH=squashfs-root/usr/lib ldd squashfs-root/usr/bin/pixel-agents-rs > ldd.txt
+                cat ldd.txt
+                # Not `! grep -q`: a negated command never trips `set -e`, so it would check nothing.
+                if grep -q "not found" ldd.txt; then echo "unresolved libraries above" >&2; exit 1; fi
+                rm ldd.txt
+                rm -rf squashfs-root
+                ;;
+              Windows)
+                f="$(ls pixel-agents-rs-*-windows-x64.zip)"
+                # A listing in a file: `unzip | grep -q` dies of SIGPIPE under pipefail.
+                unzip -l "$f" > listing.txt
+                cat listing.txt
+                grep -q "pixel-agents-rs.exe" listing.txt
+                grep -q "pixel-arcade-host.exe" listing.txt
+                grep -q "arcade-engine/emulatorjs/data/loader.js" listing.txt
+                rm listing.txt
+                ;;
+              macOS)
+                f="$(ls pixel-agents-rs-*-macos-*.dmg)"
+                mnt="$(mktemp -d)"
+                hdiutil attach -nobrowse -readonly -mountpoint "$mnt" "$f"
+                app="$mnt/Pixel Agents RS.app"
+                test -x "$app/Contents/MacOS/pixel-agents-rs"
+                test -x "$app/Contents/MacOS/pixel-arcade-host"
+                test -f "$app/Contents/Resources/arcade-engine/emulatorjs/data/loader.js"
+                codesign --verify --deep --strict "$app"
+                file "$app/Contents/MacOS/pixel-agents-rs"
+                hdiutil detach "$mnt"
+                ;;
+            esac
+            ls -la
+          } 2>&1 | tee ci-logs/check.log
+
+      - name: Upload as workflow artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: pixel-agents-rs-${{ matrix.label }}
+          path: rust/target/package/pixel-agents-rs-*
+          if-no-files-found: error
+
+      # The newest log is the failing step's: its first error and its end become annotations.
+      - name: Annotate the failure
+        if: failure()
+        run: |
+          log="$(ls -t ci-logs/*.log 2>/dev/null | head -1 || true)"
+          if [ -n "$log" ]; then
+            scripts/ci-log-tail.sh "$log" "build (${{ matrix.label }}) $(basename "$log" .log)"
+          else
+            echo "::error title=build (${{ matrix.label }})::failed before any step wrote a log"
+          fi
+
+  release:
+    needs: build
+    # master and v* tags only; a workflow_dispatch ends at the artifacts. No `if: always()`: a
+    # release that silently lacks a platform is worse than one that does not move this time.
+    if: github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    # No checkout: `gh release` takes the repository from GH_REPO instead of a git remote.
+    env:
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Collect the packages
+        uses: actions/download-artifact@v7
+        with:
+          pattern: pixel-agents-rs-*
+          path: packages
+          merge-multiple: true
+
+      - name: What was built
+        run: ls -la packages
+
+      # The rolling prerelease of the Rust client: always the last master build that touched it.
+      # Assets carry `latest` in place of the version, so the download URLs are stable
+      # (…/releases/download/rs-latest/pixel-agents-rs-latest-linux-x86_64.AppImage) and the
+      # client's "new version" link (…/releases/tag/rs-latest) always lands on the newest.
+      - name: Publish to rs-latest
+        if: github.ref == 'refs/heads/master'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p upload
+          built=""
+          for src in packages/pixel-agents-rs-*; do
+            base="$(basename "$src")"
+            # pixel-agents-rs-0.1.0-master.7.gabc1234-macos-arm64.dmg -> pixel-agents-rs-latest-macos-arm64.dmg
+            ext="${base##*.}"
+            stem="${base%.*}"
+            arch="${stem##*-}"
+            rest="${stem%-*}"
+            os="${rest##*-}"
+            cp "$src" "upload/pixel-agents-rs-latest-$os-$arch.$ext"
+            built="$built
+          - \`pixel-agents-rs-latest-$os-$arch.$ext\` (built as \`$base\`)"
+          done
+
+          gh release delete rs-latest --yes --cleanup-tag || true
+          # A tag that survived its release would make `gh release create` ignore --target.
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/rs-latest" >/dev/null 2>&1 || true
+
+          gh release create rs-latest \
+            --target "$SHA" \
+            --prerelease \
+            --title "Latest master build (Rust client)" \
+            --notes "Automatic build of the Rust desktop client from master, commit \`${SHA:0:7}\`.
+          $built
+
+          Every package is **unsigned**, and each OS says so differently:
+
+          - **Linux** (\`.AppImage\`): make it executable (\`chmod +x\`). The arcade needs WebKitGTK 4.1 on the system (Debian/Ubuntu: \`libwebkit2gtk-4.1-0\`); without it a cabinet opens in the browser.
+          - **Windows** (\`.zip\`): unpack it and keep the folder together; start \`pixel-agents-rs.exe\`. SmartScreen warns about an unknown publisher: \"More info\" → \"Run anyway\".
+          - **macOS** (\`.dmg\`): ad-hoc signed, not notarized. Right-click → \"Open\" the first time, or after copying it to Applications run \`xattr -dr com.apple.quarantine \"/Applications/Pixel Agents RS.app\"\`. Apple Silicon only.
+
+          There is no self-updater: when the server speaks a newer protocol, the client says so and links this page.
+
+          This release is replaced on every master build that touches the Rust client; for a fixed state, take a \`v*\` release."
+          gh release upload rs-latest upload/* --clobber
+
+      # The same v* release desktop.yml attaches the Electron packages to. Either workflow may get
+      # there first, so a failed create is re-checked rather than fatal; the upload only adds or
+      # replaces pixel-agents-rs-* files and deletes nothing.
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "$TAG" --generate-notes || gh release view "$TAG" >/dev/null
+          fi
+          gh release upload "$TAG" packages/pixel-agents-rs-* --clobber

@@ -22,9 +22,8 @@ use crate::http::{self, Pending, Req};
 use crate::race_model::{HUMAN, character_label};
 use crate::state::{Account, ViewerSettings};
 
-/// The protocol this build speaks: the Rust server's `viewerIdentity.protocol` is
-/// `pa_proto::PROTOCOL_ID` (netcode refuses a different one before any of this runs, so the chip
-/// only ever shows against a server that sent another number on purpose).
+/// The protocol this build speaks. The server's comes twice: in the connect token (the client
+/// refuses to connect on a mismatch — [`Connection::Outdated`]) and as `viewerIdentity.protocol`.
 pub const OWN_PROTOCOL: i64 = pa_proto::PROTOCOL_ID as i64;
 /// `MAX_CONTEXT_TOKENS`.
 pub const MAX_CONTEXT_TOKENS: f64 = 200_000.0;
@@ -113,6 +112,11 @@ fn loading_progress(
         return;
     }
     let now = time.elapsed_secs_f64();
+    // No world is coming: the version card says why.
+    if matches!(*conn, Connection::Outdated(_)) {
+        l.finish(now);
+        return;
+    }
     let started = *l.started.get_or_insert(now);
     let steps = [
         (*conn == Connection::Connected, "waiting for the world"),
@@ -254,6 +258,7 @@ fn draw_curtain(
     mut contexts: bevy_egui::EguiContexts,
     mut c: ResMut<Curtain>,
     docks: Res<pa_client_core::Docks>,
+    mut control: MessageWriter<pa_client_core::app::AppControl>,
 ) -> Result {
     if !c.reconnecting && !c.kicked {
         return Ok(());
@@ -264,8 +269,10 @@ fn draw_curtain(
     let screen = docks.game_column(ctx.content_rect());
     let alpha = if c.kicked { 230 } else { 209 };
     let mut reload = false;
+    let mut change_server = false;
+    // Above the loading panel: an unreachable server shows the curtain before anything loaded.
     egui::Area::new(egui::Id::new("pa-curtain"))
-        .order(egui::Order::Middle)
+        .order(egui::Order::Foreground)
         .fixed_pos(screen.min)
         .show(&ctx, |ui| {
             ui.painter().rect_filled(
@@ -282,6 +289,19 @@ fn draw_curtain(
                     FontId::proportional(1.1 * tok::REM),
                     Color32::from_rgb(0xf4, 0xf2, 0xee),
                 );
+                // The desktop remembers its server; one that is gone for good must not leave the
+                // app waiting forever with no way to pick another.
+                if !BROWSER {
+                    let at = screen.center() + Vec2::new(0.0, 2.2 * tok::REM);
+                    let r = egui::Rect::from_center_size(at, Vec2::new(10.0 * tok::REM, 2.0 * tok::REM));
+                    ui.scope_builder(egui::UiBuilder::new().max_rect(r), |ui| {
+                        ui.vertical_centered(|ui| {
+                            if kit::button(ui, "Change server", Tone::Plain).clicked() {
+                                change_server = true;
+                            }
+                        });
+                    });
+                }
                 return;
             }
             let w = (24.0 * tok::REM).min(screen.width() * 0.94);
@@ -316,6 +336,9 @@ fn draw_curtain(
         c.reloading = true;
         http::reload_app();
     }
+    if change_server {
+        control.write(pa_client_core::app::AppControl::ChangeServer);
+    }
     Ok(())
 }
 
@@ -334,7 +357,9 @@ pub struct VersionGate {
     /// The reason, once raised (later calls are ignored while one is set).
     pub reason: Option<String>,
     pub standing: Option<Standing>,
-    pub failure: Option<String>,
+    /// The client refused to connect (the token named another protocol): there is no world under
+    /// the gate, so it is a card over the game column rather than only a chip.
+    pub blocking: bool,
 }
 
 impl VersionGate {
@@ -383,13 +408,10 @@ impl VersionGate {
                 ),
             ));
         }
-        if let Some(f) = &self.failure {
-            return Some(("Update".into(), format!("{f} \u{2014} click to try again.")));
-        }
         Some((
-            "Update".into(),
+            "New version".into(),
             format!(
-                "This app and the server speak different protocol versions ({detail}). Characters and furniture may be drawn wrongly \u{2014} click to update and restart."
+                "A new version of Pixel Agents is available: this app and the server speak different protocol versions ({detail}). Click to open the download page."
             ),
         ))
     }
@@ -397,7 +419,13 @@ impl VersionGate {
 
 const BROWSER: bool = cfg!(target_arch = "wasm32");
 
-fn version_messages(mut rx: MessageReader<ServerMsg>, mut gate: ResMut<VersionGate>) {
+fn version_messages(mut rx: MessageReader<ServerMsg>, conn: Res<Connection>, mut gate: ResMut<VersionGate>) {
+    if let Connection::Outdated(p) = *conn
+        && !gate.blocking
+    {
+        gate.blocking = true;
+        gate.check(Some(p), OWN_PROTOCOL, "", BROWSER);
+    }
     for m in rx.read() {
         if m.ty == "viewerIdentity" {
             // Exact: the Rust protocol id does not survive a trip through f64.
@@ -410,18 +438,99 @@ fn version_messages(mut rx: MessageReader<ServerMsg>, mut gate: ResMut<VersionGa
     }
 }
 
-fn draw_version_gate(mut contexts: bevy_egui::EguiContexts, mut gate: ResMut<VersionGate>) -> Result {
+/// What the card over the game column says when the client refused to connect: (title, text).
+pub fn version_card(gate: &VersionGate, browser: bool) -> Option<(&'static str, String)> {
+    if !gate.blocking {
+        return None;
+    }
+    let detail = gate.reason.as_deref()?;
+    Some(if browser {
+        (
+            "Reload needed",
+            format!("This tab is running a different build than the server ({detail}), usually a cached one."),
+        )
+    } else if gate.standing == Some(Standing::Ahead) {
+        (
+            "The server is older",
+            format!(
+                "This app speaks a newer protocol than the server ({detail}), so it cannot join. The server needs updating \u{2014} or connect to another one."
+            ),
+        )
+    } else {
+        (
+            "A new version is available",
+            format!(
+                "The server speaks a different protocol than this app ({detail}, app {}), so it cannot join. Download the new version from the release page and install it over this one.",
+                pa_client_core::app::BUILD_VERSION
+            ),
+        )
+    })
+}
+
+fn draw_version_gate(
+    mut contexts: bevy_egui::EguiContexts,
+    gate: Res<VersionGate>,
+    docks: Res<pa_client_core::Docks>,
+    mut control: MessageWriter<pa_client_core::app::AppControl>,
+) -> Result {
     let Some((label, tip)) = gate.chip(BROWSER) else {
         return Ok(());
     };
-    let ctx = contexts.ctx_mut()?;
+    let ctx = contexts.ctx_mut()?.clone();
+    let mut download = false;
+    let mut change_server = false;
+    if let Some((title, text)) = version_card(&gate, BROWSER) {
+        let screen = docks.game_column(ctx.content_rect());
+        egui::Area::new(egui::Id::new("pa-version-card"))
+            .order(egui::Order::Middle)
+            .fixed_pos(screen.min)
+            .show(&ctx, |ui| {
+                ui.painter().rect_filled(
+                    screen,
+                    CornerRadius::ZERO,
+                    Color32::from_rgba_unmultiplied(10, 12, 18, 230),
+                );
+                ui.allocate_rect(screen, egui::Sense::click());
+                let w = (26.0 * tok::REM).min(screen.width() * 0.94);
+                let rect = egui::Rect::from_center_size(screen.center(), Vec2::new(w, 9.0 * tok::REM));
+                ui.scope_builder(egui::UiBuilder::new().max_rect(rect), |ui| {
+                    kit::panel_frame().show(ui, |ui| {
+                        ui.set_width(w);
+                        Frame::new().inner_margin(Margin::symmetric(12, 8)).show(ui, |ui| {
+                            ui.label(RichText::new(title).size(16.0).color(tok::TEXT_BRIGHT));
+                        });
+                        Frame::new().inner_margin(Margin::same(12)).show(ui, |ui| {
+                            ui.label(RichText::new(text).size(0.95 * tok::REM).color(tok::MUTED));
+                            ui.add_space(12.0);
+                            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                                let primary = if BROWSER {
+                                    Some("Reload")
+                                } else if gate.standing == Some(Standing::Ahead) {
+                                    None
+                                } else {
+                                    Some("Open the release page")
+                                };
+                                if let Some(p) = primary
+                                    && kit::button(ui, p, Tone::Primary).clicked()
+                                {
+                                    download = true;
+                                }
+                                if !BROWSER && kit::button(ui, "Change server", Tone::Plain).clicked() {
+                                    change_server = true;
+                                }
+                            });
+                        });
+                    });
+                });
+            });
+    }
     let screen = ctx.content_rect();
     let mut clicked = false;
     egui::Area::new(egui::Id::new("pa-update"))
         .order(egui::Order::Foreground)
         .pivot(Align2::RIGHT_TOP)
         .fixed_pos(egui::pos2(screen.right() - 8.0, screen.top() + 8.0))
-        .show(ctx, |ui| {
+        .show(&ctx, |ui| {
             if kit::button(ui, format!("\u{2b06} {label}"), Tone::Primary)
                 .on_hover_text(tip)
                 .clicked()
@@ -429,13 +538,16 @@ fn draw_version_gate(mut contexts: bevy_egui::EguiContexts, mut gate: ResMut<Ver
                 clicked = true;
             }
         });
-    if clicked {
+    if clicked || download {
         if BROWSER {
             http::reload_app();
         } else if gate.standing != Some(Standing::Ahead) {
-            // There is no update feed for the native build yet (ui.md 3.4b native note).
-            gate.failure = Some("Not possible here: this app version cannot update itself yet".into());
+            // No self-updater for the native build (decided with the owner): the release page.
+            ctx.open_url(egui::OpenUrl::new_tab(pa_client_core::app::RELEASE_PAGE));
         }
+    }
+    if change_server {
+        control.write(pa_client_core::app::AppControl::ChangeServer);
     }
     Ok(())
 }
@@ -779,7 +891,24 @@ mod tests {
         assert_eq!(b.standing, Some(Standing::Behind), "a browser is always behind");
         let mut u = VersionGate::default();
         u.report_state_mismatch("kart");
-        assert_eq!(u.chip(false).unwrap().0, "Update");
+        assert_eq!(u.chip(false).unwrap().0, "New version");
+        assert!(
+            version_card(&u, false).is_none(),
+            "a mismatch inside the world is only a chip"
+        );
+        let mut n = VersionGate {
+            blocking: true,
+            ..default()
+        };
+        n.check(Some(40), 31, "", false);
+        assert_eq!(version_card(&n, false).unwrap().0, "A new version is available");
+        assert_eq!(version_card(&n, true).unwrap().0, "Reload needed");
+        let mut o = VersionGate {
+            blocking: true,
+            ..default()
+        };
+        o.check(Some(30), 31, "", false);
+        assert_eq!(version_card(&o, false).unwrap().0, "The server is older");
     }
 
     #[test]

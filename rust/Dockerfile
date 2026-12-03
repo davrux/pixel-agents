@@ -60,6 +60,10 @@ COPY rust/vendor vendor
 RUN cargo chef cook --release -p pa-server --recipe-path recipe.json \
  && cargo chef cook --profile wasm-release --target wasm32-unknown-unknown -p pa-client --recipe-path recipe.json
 COPY rust/ ./
+# The one thing outside rust/ a crate compiles in: pa-world-render's bubble sprites, read from the
+# TypeScript tree so both clients draw the same pixels.
+COPY shared/src/office/sprites/bubble-permission.json shared/src/office/sprites/bubble-waiting.json \
+     /app/shared/src/office/sprites/
 RUN cargo build --release --locked -p pa-server \
  && cargo build --locked -p pa-client --target wasm32-unknown-unknown --profile wasm-release \
  && wasm-bindgen --target web --no-typescript --out-dir web/pkg --out-name pa-client \
@@ -74,7 +78,8 @@ FROM debian:trixie-slim AS runtime
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates curl \
  && rm -rf /var/lib/apt/lists/* \
- && useradd --system --uid 10001 --home /app pixel
+ && groupadd --gid 1000 pixel \
+ && useradd --uid 1000 --gid 1000 --home /app --no-create-home pixel
 WORKDIR /app
 COPY --from=build /app/rust/target/release/pa-server /usr/local/bin/pa-server
 COPY --from=build /app/rust/web/index.html rust/web/index.html
@@ -83,6 +88,9 @@ COPY --from=node /app/assets assets
 COPY --from=node /app/client/public/jsdos client/public/jsdos
 COPY --from=node /app/client/public/emulatorjs client/public/emulatorjs
 COPY --from=node /app/livekit-client.umd.js rust/web/pkg/livekit-client.umd.js
+# uid/gid 1000 on purpose: the Node image runs as `node` (1000:1000) and owns pixel.db in the volume
+# both containers mount. Under any other uid the database is read-only here, and every sign-in fails
+# at "create session: attempt to write a readonly database" (seen on the first deploy).
 RUN mkdir -p /data && chown -R pixel:pixel /data assets
 ENV PIXEL_REPO_DIR=/app \
     PIXEL_STREAM_DATA_DIR=/data \
