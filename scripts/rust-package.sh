@@ -162,9 +162,16 @@ package_linux() {
 
   local opus
   # The copy the binary itself resolves (ldconfig is not on a user's PATH on Debian).
+  # Only when the client links it dynamically: a build with calls gets opus statically (libwebrtc
+  # and audiopus' bundled copy), and there is then nothing to bundle.
   opus="$(ldd "$client" | awk '$1=="libopus.so.0"{print $3}')"
-  [ -n "$opus" ] || { echo "no libopus.so.0 on this machine to bundle (Debian/Ubuntu: libopus0)" >&2; exit 1; }
-  cp -L "$opus" "$app/usr/lib/libopus.so.0"
+  if [ "$opus" = "not" ]; then
+    echo "the client needs libopus.so.0 and this machine has none to bundle (Debian/Ubuntu: libopus0)" >&2; exit 1
+  elif [ -n "$opus" ]; then
+    cp -L "$opus" "$app/usr/lib/libopus.so.0"
+  else
+    echo "note: libopus is linked statically — nothing to bundle"
+  fi
 
   # Everything else must resolve from usr/lib or the host; one that resolves nowhere here would be
   # a package that starts on no machine.
