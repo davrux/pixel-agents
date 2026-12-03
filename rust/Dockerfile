@@ -57,6 +57,10 @@ COPY --from=planner /app/rust/recipe.json recipe.json
 RUN cargo chef cook --release -p pa-server --recipe-path recipe.json \
  && cargo chef cook --profile wasm-release --target wasm32-unknown-unknown -p pa-client --recipe-path recipe.json
 COPY rust/ ./
+# The one thing outside rust/ a crate compiles in: pa-world-render's bubble sprites, read from the
+# TypeScript tree so both clients draw the same pixels.
+COPY shared/src/office/sprites/bubble-permission.json shared/src/office/sprites/bubble-waiting.json \
+     /app/shared/src/office/sprites/
 RUN cargo build --release --locked -p pa-server \
  && cargo build --locked -p pa-client --target wasm32-unknown-unknown --profile wasm-release \
  && wasm-bindgen --target web --no-typescript --out-dir web/pkg --out-name pa-client \
