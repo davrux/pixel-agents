@@ -86,23 +86,9 @@ step "pa-client $version for $os-$arch (calls: $calls, arcade helper: $host)"
 features=()
 if [ "$calls" = 1 ]; then
   features=(--features calls)
-  LK_CUSTOM_WEBRTC="$(native_path "$("$ROOT/scripts/rust-fetch-webrtc.sh")")"
-  export LK_CUSTOM_WEBRTC
-  echo "libwebrtc: $LK_CUSTOM_WEBRTC"
-  if [ "$os" = linux ] && [ -z "${CXX:-}" ]; then
-    clang_major() { "$1" -dM -E -x c++ /dev/null 2>/dev/null | awk '/__clang_major__/{print $3}'; }
-    for c in clang++-23 clang++-22 clang++-21 clang++; do
-      command -v "$c" >/dev/null || continue
-      m="$(clang_major "$c")"
-      if [ -n "$m" ] && [ "$m" -ge 21 ]; then export CXX="$c" CC="${c/++/}"; break; fi
-    done
-    if [ -z "${CXX:-}" ]; then
-      echo "the call engine needs clang++ 21 or newer on Linux (libwebrtc's libc++ refuses older ones)." >&2
-      echo "install one (https://apt.llvm.org: llvm.sh 21) or set CXX, or package without calls: --no-calls" >&2
-      exit 1
-    fi
-  fi
-  if [ -n "${CXX:-}" ]; then echo "C++ compiler for webrtc-sys: $CXX"; fi
+  # shellcheck source=lib/rust-calls.sh
+  . "$ROOT/scripts/lib/rust-calls.sh"
+  rust_calls_env "$os" || { echo "or package without calls: --no-calls" >&2; exit 1; }
 fi
 if [ "$os" = windows ]; then
   # Static CRT, for libwebrtc (built /MT) and so that the zip runs without the VC++ redistributable.
