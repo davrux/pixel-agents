@@ -258,6 +258,7 @@ fn draw_curtain(
     mut contexts: bevy_egui::EguiContexts,
     mut c: ResMut<Curtain>,
     docks: Res<pa_client_core::Docks>,
+    mut control: MessageWriter<pa_client_core::app::AppControl>,
 ) -> Result {
     if !c.reconnecting && !c.kicked {
         return Ok(());
@@ -268,8 +269,10 @@ fn draw_curtain(
     let screen = docks.game_column(ctx.content_rect());
     let alpha = if c.kicked { 230 } else { 209 };
     let mut reload = false;
+    let mut change_server = false;
+    // Above the loading panel: an unreachable server shows the curtain before anything loaded.
     egui::Area::new(egui::Id::new("pa-curtain"))
-        .order(egui::Order::Middle)
+        .order(egui::Order::Foreground)
         .fixed_pos(screen.min)
         .show(&ctx, |ui| {
             ui.painter().rect_filled(
@@ -286,6 +289,19 @@ fn draw_curtain(
                     FontId::proportional(1.1 * tok::REM),
                     Color32::from_rgb(0xf4, 0xf2, 0xee),
                 );
+                // The desktop remembers its server; one that is gone for good must not leave the
+                // app waiting forever with no way to pick another.
+                if !BROWSER {
+                    let at = screen.center() + Vec2::new(0.0, 2.2 * tok::REM);
+                    let r = egui::Rect::from_center_size(at, Vec2::new(10.0 * tok::REM, 2.0 * tok::REM));
+                    ui.scope_builder(egui::UiBuilder::new().max_rect(r), |ui| {
+                        ui.vertical_centered(|ui| {
+                            if kit::button(ui, "Change server", Tone::Plain).clicked() {
+                                change_server = true;
+                            }
+                        });
+                    });
+                }
                 return;
             }
             let w = (24.0 * tok::REM).min(screen.width() * 0.94);
@@ -319,6 +335,9 @@ fn draw_curtain(
     if reload {
         c.reloading = true;
         http::reload_app();
+    }
+    if change_server {
+        control.write(pa_client_core::app::AppControl::ChangeServer);
     }
     Ok(())
 }

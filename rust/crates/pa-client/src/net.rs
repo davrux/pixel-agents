@@ -108,7 +108,11 @@ fn connect(
             return Ok(());
         }
         Err(e) => {
+            // The server is unreachable (or answered nonsense): say so through the reconnect
+            // curtain, which keeps probing and — on the desktop — offers another server. Logging
+            // it alone left the app on its loading screen with no way out.
             error!("connect token: {e}");
+            commands.insert_resource(Connection::Lost(format!("Cannot reach the server: {e}")));
             return Ok(());
         }
     };
