@@ -1,0 +1,63 @@
+[package]
+name = "pa-audio"
+description = "The single audio engine: devices, capture chain, Opus, mixer, synth (native only)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# Copied from native/crates/pa-audio. Native only: a browser has no raw device access of this kind
+# (WebAudio is a different engine), so the Bevy client's WASM build leaves this crate out.
+
+# Real-time audio and the opus FFI need unsafe; every block carries a SAFETY comment.
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+[lints.clippy]
+dbg_macro = "warn"
+undocumented_unsafe_blocks = "warn"
+
+[dependencies]
+thiserror = "2.0.17"
+tracing = "0.1.44"
+cpal = "0.18.2"
+rtrb = "0.4.1"
+rubato = "5.1.0"
+sonora = "0.3.0"
+assert_no_alloc = "1.1.2"
+# DeepFilterNet3 (feature `dfn3`): the model runtime and the FFT of libDF's DSP.
+tract-onnx = { version = "0.23.10", optional = true }
+tract-pulse = { version = "0.23.10", optional = true }
+flate2 = { version = "1.1.11", default-features = false, features = ["rust_backend"], optional = true }
+tar = { version = "0.4.46", default-features = false, optional = true }
+realfft = { version = "3.5.1", optional = true }
+# libwebrtc's AudioProcessingModule (feature `apm-webrtc`: the archive comes from LK_CUSTOM_WEBRTC,
+# so a build that does not switch the feature on never looks for it).
+libwebrtc = { version = "0.4.2", optional = true }
+
+# Opus: system libopus on Linux (opusic-sys does not probe pkg-config; it emits `-lopus`), the
+# bundled cmake build where there is no system library.
+[target.'cfg(target_os = "linux")'.dependencies]
+opusic-sys = { version = "0.7.7", default-features = false }
+# The sound server's own device list (PulseAudio, and PipeWire through pipewire-pulse) instead of
+# ALSA's sound cards. Pure Rust (no libpulse); cpal falls back to ALSA where no such server runs.
+cpal = { version = "0.18.2", features = ["pulseaudio"] }
+[target.'cfg(any(target_os = "macos", target_os = "windows"))'.dependencies]
+opusic-sys = { version = "0.7.7", features = ["bundled"] }
+
+[features]
+default = ["dfn3"]
+# Counts allocations made inside the cpal callbacks (debug builds, `engine::callback_violations`)
+# instead of aborting at the first one. For the tests; off in a shipped build.
+rt-check = ["assert_no_alloc/warn_debug"]
+# libwebrtc's AudioProcessingModule as the APM backend (only when libwebrtc is linked anyway).
+apm-webrtc = ["dep:libwebrtc"]
+# DeepFilterNet3 noise filter via tract-onnx.
+dfn3 = ["dep:tract-onnx", "dep:tract-pulse", "dep:realfft", "dep:flate2", "dep:tar"]
+
+[dev-dependencies]
+serde_json = "1"
+# The tests run with the callback allocation counter on (see `rt-check`).
+assert_no_alloc = { version = "1.1.2", features = ["warn_debug"] }
+pa-audio = { path = ".", features = ["rt-check"] }

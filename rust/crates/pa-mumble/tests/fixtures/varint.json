@@ -1,0 +1,1063 @@
+{
+ "source": "desktop/src/mumble/varint.ts",
+ "encode": [
+  {
+   "value": 0,
+   "hex": "00"
+  },
+  {
+   "value": 1,
+   "hex": "01"
+  },
+  {
+   "value": 126,
+   "hex": "7e"
+  },
+  {
+   "value": 127,
+   "hex": "7f"
+  },
+  {
+   "value": 128,
+   "hex": "8080"
+  },
+  {
+   "value": 129,
+   "hex": "8081"
+  },
+  {
+   "value": 255,
+   "hex": "80ff"
+  },
+  {
+   "value": 256,
+   "hex": "8100"
+  },
+  {
+   "value": 16382,
+   "hex": "bffe"
+  },
+  {
+   "value": 16383,
+   "hex": "bfff"
+  },
+  {
+   "value": 16384,
+   "hex": "c04000"
+  },
+  {
+   "value": 16385,
+   "hex": "c04001"
+  },
+  {
+   "value": 2097150,
+   "hex": "dffffe"
+  },
+  {
+   "value": 2097151,
+   "hex": "dfffff"
+  },
+  {
+   "value": 2097152,
+   "hex": "e0200000"
+  },
+  {
+   "value": 2097153,
+   "hex": "e0200001"
+  },
+  {
+   "value": 268435454,
+   "hex": "effffffe"
+  },
+  {
+   "value": 268435455,
+   "hex": "efffffff"
+  },
+  {
+   "value": 268435456,
+   "hex": "f010000000"
+  },
+  {
+   "value": 268435457,
+   "hex": "f010000001"
+  },
+  {
+   "value": 4294967294,
+   "hex": "f0fffffffe"
+  },
+  {
+   "value": 4294967295,
+   "hex": "f0ffffffff"
+  },
+  {
+   "value": 123,
+   "hex": "7b"
+  },
+  {
+   "value": 2,
+   "hex": "02"
+  },
+  {
+   "value": 191986704,
+   "hex": "eb717c10"
+  },
+  {
+   "value": 714149,
+   "hex": "cae5a5"
+  },
+  {
+   "value": 13,
+   "hex": "0d"
+  },
+  {
+   "value": 403,
+   "hex": "8193"
+  },
+  {
+   "value": 1471,
+   "hex": "85bf"
+  },
+  {
+   "value": 1087043,
+   "hex": "d09643"
+  },
+  {
+   "value": 25718,
+   "hex": "c06476"
+  },
+  {
+   "value": 5475,
+   "hex": "9563"
+  },
+  {
+   "value": 2127549,
+   "hex": "e02076bd"
+  },
+  {
+   "value": 3,
+   "hex": "03"
+  },
+  {
+   "value": 9,
+   "hex": "09"
+  },
+  {
+   "value": 2,
+   "hex": "02"
+  },
+  {
+   "value": 388134382,
+   "hex": "f0172275ee"
+  },
+  {
+   "value": 13534826,
+   "hex": "e0ce866a"
+  },
+  {
+   "value": 3,
+   "hex": "03"
+  },
+  {
+   "value": 12157599,
+   "hex": "e0b9829f"
+  },
+  {
+   "value": 4,
+   "hex": "04"
+  },
+  {
+   "value": 55,
+   "hex": "37"
+  },
+  {
+   "value": 75898543,
+   "hex": "e4861eaf"
+  },
+  {
+   "value": 1612338892,
+   "hex": "f0601a56cc"
+  },
+  {
+   "value": 23,
+   "hex": "17"
+  },
+  {
+   "value": 242270,
+   "hex": "c3b25e"
+  },
+  {
+   "value": 9351,
+   "hex": "a487"
+  },
+  {
+   "value": 266172,
+   "hex": "c40fbc"
+  },
+  {
+   "value": 1,
+   "hex": "01"
+  },
+  {
+   "value": 24,
+   "hex": "18"
+  },
+  {
+   "value": 298394,
+   "hex": "c48d9a"
+  },
+  {
+   "value": 210025,
+   "hex": "c33469"
+  },
+  {
+   "value": 1201070426,
+   "hex": "f04796e15a"
+  },
+  {
+   "value": 9,
+   "hex": "09"
+  },
+  {
+   "value": 5282,
+   "hex": "94a2"
+  },
+  {
+   "value": 569,
+   "hex": "8239"
+  },
+  {
+   "value": 95980,
+   "hex": "c176ec"
+  },
+  {
+   "value": 53077,
+   "hex": "c0cf55"
+  },
+  {
+   "value": 204515,
+   "hex": "c31ee3"
+  },
+  {
+   "value": 12,
+   "hex": "0c"
+  },
+  {
+   "value": 571306,
+   "hex": "c8b7aa"
+  },
+  {
+   "value": 1,
+   "hex": "01"
+  },
+  {
+   "value": 1053,
+   "hex": "841d"
+  },
+  {
+   "value": 1632,
+   "hex": "8660"
+  },
+  {
+   "value": 1370306834,
+   "hex": "f051ad3912"
+  },
+  {
+   "value": 4624039,
+   "hex": "e0468ea7"
+  },
+  {
+   "value": 3,
+   "hex": "03"
+  },
+  {
+   "value": 5295,
+   "hex": "94af"
+  },
+  {
+   "value": 1337,
+   "hex": "8539"
+  },
+  {
+   "value": 58708,
+   "hex": "c0e554"
+  },
+  {
+   "value": 1005629,
+   "hex": "cf583d"
+  },
+  {
+   "value": 233,
+   "hex": "80e9"
+  },
+  {
+   "value": 19893,
+   "hex": "c04db5"
+  },
+  {
+   "value": 456181,
+   "hex": "c6f5f5"
+  },
+  {
+   "value": 84,
+   "hex": "54"
+  },
+  {
+   "value": 2192995,
+   "hex": "e0217663"
+  },
+  {
+   "value": 501841,
+   "hex": "c7a851"
+  },
+  {
+   "value": 1893892,
+   "hex": "dce604"
+  },
+  {
+   "value": 8,
+   "hex": "08"
+  },
+  {
+   "value": 6504036,
+   "hex": "e0633e64"
+  },
+  {
+   "value": 47,
+   "hex": "2f"
+  },
+  {
+   "value": 1775,
+   "hex": "86ef"
+  },
+  {
+   "value": 0,
+   "hex": "00"
+  },
+  {
+   "value": 0,
+   "hex": "00"
+  },
+  {
+   "value": 623319334,
+   "hex": "f025271926"
+  },
+  {
+   "value": 3532,
+   "hex": "8dcc"
+  },
+  {
+   "value": 15175,
+   "hex": "bb47"
+  },
+  {
+   "value": 30357435,
+   "hex": "e1cf37bb"
+  },
+  {
+   "value": 12,
+   "hex": "0c"
+  },
+  {
+   "value": 42680,
+   "hex": "c0a6b8"
+  },
+  {
+   "value": 11,
+   "hex": "0b"
+  },
+  {
+   "value": 42625,
+   "hex": "c0a681"
+  },
+  {
+   "value": 8216,
+   "hex": "a018"
+  },
+  {
+   "value": 662700,
+   "hex": "ca1cac"
+  },
+  {
+   "value": 17156,
+   "hex": "c04304"
+  },
+  {
+   "value": 1035816,
+   "hex": "cfce28"
+  },
+  {
+   "value": 5645690,
+   "hex": "e056257a"
+  },
+  {
+   "value": 25760214,
+   "hex": "e18911d6"
+  },
+  {
+   "value": 2,
+   "hex": "02"
+  },
+  {
+   "value": 751926,
+   "hex": "cb7936"
+  },
+  {
+   "value": 565,
+   "hex": "8235"
+  },
+  {
+   "value": 5,
+   "hex": "05"
+  },
+  {
+   "value": 27,
+   "hex": "1b"
+  },
+  {
+   "value": 1559298360,
+   "hex": "f05cf10138"
+  },
+  {
+   "value": 12,
+   "hex": "0c"
+  },
+  {
+   "value": 263322698,
+   "hex": "efb1fc4a"
+  },
+  {
+   "value": 1850,
+   "hex": "873a"
+  },
+  {
+   "value": 1206628376,
+   "hex": "f047ebb018"
+  },
+  {
+   "value": 17632,
+   "hex": "c044e0"
+  },
+  {
+   "value": 317111,
+   "hex": "c4d6b7"
+  },
+  {
+   "value": 935175,
+   "hex": "ce4507"
+  },
+  {
+   "value": 5786699,
+   "hex": "e0584c4b"
+  },
+  {
+   "value": 0,
+   "hex": "00"
+  },
+  {
+   "value": 260552,
+   "hex": "c3f9c8"
+  },
+  {
+   "value": 2305,
+   "hex": "8901"
+  },
+  {
+   "value": 0,
+   "hex": "00"
+  },
+  {
+   "value": 17,
+   "hex": "11"
+  },
+  {
+   "value": 104,
+   "hex": "68"
+  },
+  {
+   "value": 10,
+   "hex": "0a"
+  },
+  {
+   "value": 1412398,
+   "hex": "d58d2e"
+  },
+  {
+   "value": 30,
+   "hex": "1e"
+  },
+  {
+   "value": 2742937,
+   "hex": "e029da99"
+  },
+  {
+   "value": 16464753,
+   "hex": "e0fb3b71"
+  },
+  {
+   "value": 434231,
+   "hex": "c6a037"
+  },
+  {
+   "value": 106,
+   "hex": "6a"
+  },
+  {
+   "value": 0,
+   "hex": "00"
+  },
+  {
+   "value": 342599,
+   "hex": "c53a47"
+  },
+  {
+   "value": 538786,
+   "hex": "c838a2"
+  },
+  {
+   "value": 820247524,
+   "hex": "f030e3fbe4"
+  },
+  {
+   "value": 5163,
+   "hex": "942b"
+  },
+  {
+   "value": 22896005,
+   "hex": "e15d5d85"
+  },
+  {
+   "value": 11,
+   "hex": "0b"
+  },
+  {
+   "value": 1095016637,
+   "hex": "f04144a0bd"
+  },
+  {
+   "value": 16,
+   "hex": "10"
+  },
+  {
+   "value": 372166633,
+   "hex": "f0162ecfe9"
+  },
+  {
+   "value": 3573,
+   "hex": "8df5"
+  },
+  {
+   "value": 95540,
+   "hex": "c17534"
+  },
+  {
+   "value": 2140174578,
+   "hex": "f07f9078f2"
+  },
+  {
+   "value": 15415,
+   "hex": "bc37"
+  },
+  {
+   "value": 509,
+   "hex": "81fd"
+  },
+  {
+   "value": 2043535,
+   "hex": "df2e8f"
+  },
+  {
+   "value": 12558,
+   "hex": "b10e"
+  },
+  {
+   "value": 7722559,
+   "hex": "e075d63f"
+  },
+  {
+   "value": 289,
+   "hex": "8121"
+  },
+  {
+   "value": 1306276,
+   "hex": "d3eea4"
+  },
+  {
+   "value": 1173598004,
+   "hex": "f045f3af34"
+  },
+  {
+   "value": 7702,
+   "hex": "9e16"
+  },
+  {
+   "value": 208,
+   "hex": "80d0"
+  },
+  {
+   "value": 6,
+   "hex": "06"
+  },
+  {
+   "value": 7965562,
+   "hex": "e0798b7a"
+  },
+  {
+   "value": 3,
+   "hex": "03"
+  },
+  {
+   "value": 9070,
+   "hex": "a36e"
+  },
+  {
+   "value": 506,
+   "hex": "81fa"
+  },
+  {
+   "value": 98348,
+   "hex": "c1802c"
+  },
+  {
+   "value": 79685,
+   "hex": "c13745"
+  },
+  {
+   "value": 7,
+   "hex": "07"
+  },
+  {
+   "value": 2009533930,
+   "hex": "f077c70dea"
+  },
+  {
+   "value": 243,
+   "hex": "80f3"
+  },
+  {
+   "value": 487170,
+   "hex": "c76f02"
+  },
+  {
+   "value": 57827682,
+   "hex": "e3726162"
+  },
+  {
+   "value": 27979947,
+   "hex": "e1aaf0ab"
+  },
+  {
+   "value": 2,
+   "hex": "02"
+  },
+  {
+   "value": 72063121,
+   "hex": "e44b9891"
+  },
+  {
+   "value": 24718,
+   "hex": "c0608e"
+  },
+  {
+   "value": 35907365,
+   "hex": "e223e725"
+  },
+  {
+   "value": 128548863,
+   "hex": "e7a97fff"
+  },
+  {
+   "value": 6592,
+   "hex": "99c0"
+  },
+  {
+   "value": 2,
+   "hex": "02"
+  },
+  {
+   "value": 3816610722,
+   "hex": "f0e37cdba2"
+  },
+  {
+   "value": 60699,
+   "hex": "c0ed1b"
+  },
+  {
+   "value": 1445468,
+   "hex": "d60e5c"
+  },
+  {
+   "value": 1842,
+   "hex": "8732"
+  },
+  {
+   "value": 18,
+   "hex": "12"
+  },
+  {
+   "value": 0,
+   "hex": "00"
+  },
+  {
+   "value": 797160,
+   "hex": "cc29e8"
+  },
+  {
+   "value": 454028456,
+   "hex": "f01b0feca8"
+  },
+  {
+   "value": 14451,
+   "hex": "b873"
+  },
+  {
+   "value": 362,
+   "hex": "816a"
+  },
+  {
+   "value": 781,
+   "hex": "830d"
+  },
+  {
+   "value": 0,
+   "hex": "00"
+  },
+  {
+   "value": 386,
+   "hex": "8182"
+  },
+  {
+   "value": 6846810,
+   "hex": "e068795a"
+  },
+  {
+   "value": 186765474,
+   "hex": "eb21d0a2"
+  },
+  {
+   "value": 2822007184,
+   "hex": "f0a8346990"
+  },
+  {
+   "value": 189,
+   "hex": "80bd"
+  },
+  {
+   "value": 1604870,
+   "hex": "d87d06"
+  },
+  {
+   "value": 0,
+   "hex": "00"
+  },
+  {
+   "value": 461487,
+   "hex": "c70aaf"
+  },
+  {
+   "value": 381165866,
+   "hex": "f016b8212a"
+  },
+  {
+   "value": 3903,
+   "hex": "8f3f"
+  },
+  {
+   "value": 3506880,
+   "hex": "e03582c0"
+  },
+  {
+   "value": 1,
+   "hex": "01"
+  },
+  {
+   "value": 379712706,
+   "hex": "f016a1f4c2"
+  },
+  {
+   "value": 24643,
+   "hex": "c06043"
+  },
+  {
+   "value": 240,
+   "hex": "80f0"
+  },
+  {
+   "value": 38426,
+   "hex": "c0961a"
+  },
+  {
+   "value": 1286129,
+   "hex": "d39ff1"
+  },
+  {
+   "value": 3726,
+   "hex": "8e8e"
+  },
+  {
+   "value": 24315,
+   "hex": "c05efb"
+  },
+  {
+   "value": 365645254,
+   "hex": "f015cb4dc6"
+  },
+  {
+   "value": 2,
+   "hex": "02"
+  },
+  {
+   "value": 101,
+   "hex": "65"
+  },
+  {
+   "value": 245581,
+   "hex": "c3bf4d"
+  },
+  {
+   "value": 514208379,
+   "hex": "f01ea6327b"
+  },
+  {
+   "value": 725,
+   "hex": "82d5"
+  },
+  {
+   "value": 405913361,
+   "hex": "f01831bf11"
+  },
+  {
+   "value": 24504,
+   "hex": "c05fb8"
+  },
+  {
+   "value": 105386,
+   "hex": "c19baa"
+  },
+  {
+   "value": 1148587481,
+   "hex": "f044760dd9"
+  },
+  {
+   "value": 1168,
+   "hex": "8490"
+  },
+  {
+   "value": 10409121,
+   "hex": "e09ed4a1"
+  },
+  {
+   "value": 161508,
+   "hex": "c276e4"
+  },
+  {
+   "value": 27334115,
+   "hex": "e1a115e3"
+  },
+  {
+   "value": 38155263,
+   "hex": "e24633ff"
+  },
+  {
+   "value": 6319,
+   "hex": "98af"
+  },
+  {
+   "value": 0,
+   "hex": "00"
+  },
+  {
+   "value": 38188,
+   "hex": "c0952c"
+  },
+  {
+   "value": 1,
+   "hex": "01"
+  },
+  {
+   "value": 71409014,
+   "hex": "e4419d76"
+  },
+  {
+   "value": 122,
+   "hex": "7a"
+  },
+  {
+   "value": 1279246,
+   "hex": "d3850e"
+  },
+  {
+   "value": 1921355158,
+   "hex": "f072858d96"
+  }
+ ],
+ "decode": [
+  {
+   "hex": "00",
+   "value": 0,
+   "next": 1
+  },
+  {
+   "hex": "7f",
+   "value": 127,
+   "next": 1
+  },
+  {
+   "hex": "8080",
+   "value": 128,
+   "next": 2
+  },
+  {
+   "hex": "bfff",
+   "value": 16383,
+   "next": 2
+  },
+  {
+   "hex": "c04000",
+   "value": 16384,
+   "next": 3
+  },
+  {
+   "hex": "dfffff",
+   "value": 2097151,
+   "next": 3
+  },
+  {
+   "hex": "e0200000",
+   "value": 2097152,
+   "next": 4
+  },
+  {
+   "hex": "efffffff",
+   "value": 268435455,
+   "next": 4
+  },
+  {
+   "hex": "f010000000",
+   "value": 268435456,
+   "next": 5
+  },
+  {
+   "hex": "f0ffffffff",
+   "value": 4294967295,
+   "next": 5
+  },
+  {
+   "hex": "f400000000ffffffff",
+   "value": 4294967295,
+   "next": 9
+  },
+  {
+   "hex": "f40000000000000001",
+   "value": 1,
+   "next": 9
+  },
+  {
+   "hex": "f80f",
+   "value": -16,
+   "next": 2
+  },
+  {
+   "hex": "f8",
+   "throws": true
+  },
+  {
+   "hex": "f8f010000000",
+   "value": -268435457,
+   "next": 6
+  },
+  {
+   "hex": "fc",
+   "value": -1,
+   "next": 1
+  },
+  {
+   "hex": "fd",
+   "value": -2,
+   "next": 1
+  },
+  {
+   "hex": "fe",
+   "value": -3,
+   "next": 1
+  },
+  {
+   "hex": "ff",
+   "value": -4,
+   "next": 1
+  },
+  {
+   "hex": "fb",
+   "throws": true
+  },
+  {
+   "hex": "f4",
+   "throws": true
+  },
+  {
+   "hex": "f43",
+   "throws": true
+  },
+  {
+   "hex": "80",
+   "throws": true
+  },
+  {
+   "hex": "c0",
+   "throws": true
+  },
+  {
+   "hex": "c04",
+   "throws": true
+  },
+  {
+   "hex": "e0",
+   "throws": true
+  },
+  {
+   "hex": "e02000",
+   "throws": true
+  },
+  {
+   "hex": "f0",
+   "throws": true
+  },
+  {
+   "hex": "f0010203",
+   "throws": true
+  },
+  {
+   "hex": "",
+   "throws": true
+  },
+  {
+   "hex": "7f00ff",
+   "value": 127,
+   "next": 1
+  },
+  {
+   "hex": "8080ff",
+   "value": 128,
+   "next": 2
+  },
+  {
+   "hex": "f8fc",
+   "value": 0,
+   "next": 2
+  },
+  {
+   "hex": "f8f8f8ff",
+   "value": 3,
+   "next": 4
+  },
+  {
+   "hex": "f8f8f8f800",
+   "value": 0,
+   "next": 5
+  },
+  {
+   "hex": "f4ffffffffffffffff",
+   "value": 18446744073709552000,
+   "next": 9
+  }
+ ]
+}

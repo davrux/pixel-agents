@@ -9,6 +9,16 @@ do.**
 The golden rule: **build on the existing stack — Colyseus + Phaser — don't
 introduce a parallel engine.**
 
+**Exception, decided 2026-12-02: the whole stack is being ported to Rust** —
+Bevy for the client (native and WASM), headless Bevy + lightyear for the server
+— under [`rust/`](rust/README.md). That is the one parallel engine, and it is a
+replacement, not an addition: until it reaches parity the Node server and the
+Phaser client stay the live product and every rule below applies to them
+unchanged; the port reads the same `pixel.db` and tilesets, and carries the
+invariants over (server simulates, client renders, intent not truth). Nothing
+else may introduce a third engine, and `native/` (wgpu + egui) is the template
+for Mumble and Matrix only, not the base of the port.
+
 > 🤖 Essentially all of this code was written by AI agents working mostly
 > autonomously. The invariants below are therefore not style preferences: they are
 > the contract that keeps independent extensions composable. A change that breaks

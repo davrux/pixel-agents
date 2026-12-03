@@ -1,0 +1,37 @@
+[package]
+name = "pa-server"
+description = "The headless Bevy server: simulates the zone and replicates it over lightyear, serves art over HTTP."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+pa-world.workspace = true
+pa-api.workspace = true
+pa-sim.workspace = true
+pa-race.workspace = true
+pa-tiled.workspace = true
+pa-proto = { workspace = true, features = ["server"] }
+bevy = { workspace = true, features = ["std", "bevy_log", "bevy_state", "multi_threaded", "async_executor"] }
+lightyear = { workspace = true, features = ["server", "websocket", "netcode", "replication", "interpolation", "std"] }
+serde_json.workspace = true
+rusqlite.workspace = true
+axum.workspace = true
+tokio = { workspace = true, features = ["signal"] }
+tower-http.workspace = true
+rand.workspace = true
+serde.workspace = true
+tokio-tungstenite.workspace = true
+futures-util.workspace = true
+subtle.workspace = true
+base64.workspace = true
+indexmap = "2.14"
+
+[dev-dependencies]
+tempfile = "3"
+pa-proto = { workspace = true, features = ["client"] }
+lightyear = { workspace = true, features = ["client", "websocket", "netcode", "replication", "interpolation", "std"] }
+ureq.workspace = true
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs"] }

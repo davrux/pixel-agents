@@ -1,0 +1,75 @@
+[package]
+name = "pa-ui-comms"
+description = "Meeting areas and video calls (LiveKit), the Mumble voice UI and the audio panel."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+bevy = { workspace = true, features = ["default_app", "2d_bevy_render", "bevy_window", "bevy_text", "png"] }
+bevy_egui = { workspace = true }
+pa-client-core.workspace = true
+pa-proto = { workspace = true, features = ["client"] }
+pa-world.workspace = true
+pa-world-render.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "wasmbind"] }
+
+# The desktop: Mumble (raw TCP, which no browser can open), the shared audio engine, and — with the
+# `calls` feature — the LiveKit engine in `src/lk` (copied from native/crates/pa-conference).
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+pa-audio.workspace = true
+pa-mumble.workspace = true
+tokio = { version = "1.54.1", default-features = false, features = ["sync", "rt", "rt-multi-thread", "time", "macros"] }
+futures-util = { version = "0.3.34", default-features = false, features = ["std"] }
+thiserror = "2.0.17"
+tracing = "0.1.44"
+# feature `calls`: livekit 0.12.1 with its own rustls transport (webpki roots) and the prebuilt
+# libwebrtc named by LK_CUSTOM_WEBRTC (see scripts in the crate doc).
+livekit = { version = "0.12.1", default-features = false, features = ["rustls-tls-webpki-roots"], optional = true }
+libwebrtc = { version = "0.4.2", optional = true }
+# feature `camera`: the platform camera through nokhwa (V4L2 / AVFoundation / Media Foundation);
+# MJPEG decoded by `image` (nokhwa's own decoder collides with libwebrtc's libjpeg).
+image = { version = "0.25", default-features = false, features = ["jpeg"], optional = true }
+
+[target.'cfg(target_os = "linux")'.dependencies.nokhwa]
+version = "0.10.11"
+default-features = false
+optional = true
+features = ["input-v4l"]
+[target.'cfg(target_os = "macos")'.dependencies.nokhwa]
+version = "0.10.11"
+default-features = false
+optional = true
+features = ["input-avfoundation"]
+[target.'cfg(target_os = "windows")'.dependencies.nokhwa]
+version = "0.10.11"
+default-features = false
+optional = true
+features = ["input-msmf"]
+
+# The browser: livekit-client (JS, loaded by the page) driven through wasm-bindgen, and the DOM's
+# media devices for the audio panel.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = [
+  "Window", "Document", "Element", "HtmlElement", "HtmlVideoElement", "HtmlMediaElement",
+  "HtmlCanvasElement", "CanvasRenderingContext2d", "ImageData", "Navigator", "MediaDevices",
+  "MediaDeviceInfo", "MediaDeviceKind", "MediaStream", "MediaStreamConstraints", "MediaStreamTrack",
+  "AudioContext", "BaseAudioContext", "AnalyserNode", "AudioNode", "MediaStreamAudioSourceNode",
+  "Storage", "CssStyleDeclaration", "OscillatorNode", "OscillatorType", "GainNode", "AudioParam",
+  "AudioDestinationNode", "AudioScheduledSourceNode",
+] }
+
+[features]
+# Video calls on the desktop: the LiveKit engine. Needs the prebuilt libwebrtc
+# (`LK_CUSTOM_WEBRTC=<dir>`); without the feature a call shows "Video calls are not available in
+# this build." and everything else here still works.
+calls = ["dep:livekit", "dep:libwebrtc"]
+# The webcam in desktop calls (needs `calls`).
+camera = ["calls", "dep:nokhwa", "dep:image"]

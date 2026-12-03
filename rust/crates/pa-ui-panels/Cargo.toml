@@ -1,0 +1,36 @@
+[package]
+name = "pa-ui-panels"
+description = "Settings, dialogs, overlays, race HUD."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+bevy = { workspace = true, features = ["default_app", "2d_bevy_render", "bevy_window", "bevy_text", "png"] }
+bevy_egui = { workspace = true }
+pa-client-core.workspace = true
+pa-proto = { workspace = true, features = ["client"] }
+pa-world.workspace = true
+pa-race.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# The TOTP enrolment QR, drawn from the `otpauth://` URI the server answers with, so nothing the
+# server sends is ever parsed as markup (the TS rendered its SVG as an <img> for the same reason).
+qrcode = { version = "0.14", default-features = false }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+ureq.workspace = true
+blocking.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+web-sys = { version = "0.3", features = [
+  "Window", "Location", "Document", "Element", "HtmlElement", "Node", "CssStyleDeclaration",
+  "Request", "RequestInit", "RequestCredentials", "RequestCache", "Response", "Headers",
+  "AudioContext", "BaseAudioContext", "AudioNode", "AudioParam", "AudioDestinationNode",
+  "OscillatorNode", "OscillatorType", "GainNode", "AudioScheduledSourceNode",
+] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"

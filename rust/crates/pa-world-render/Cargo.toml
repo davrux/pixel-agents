@@ -1,0 +1,21 @@
+[package]
+name = "pa-world-render"
+description = "The world renderer: map, pawns, effects, camera, pointer input, frame pacing."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+bevy = { workspace = true, features = ["default_app", "2d_bevy_render", "bevy_window", "bevy_text", "bevy_winit", "png"] }
+pa-client-core.workspace = true
+pa-proto = { workspace = true, features = ["client"] }
+pa-world.workspace = true
+pa-sim.workspace = true
+serde_json.workspace = true
+
+# bevy_winit needs a windowing backend on Linux to compile at all; pa-client picks X11 too, so this
+# only matters when the crate is built on its own.
+[target.'cfg(all(unix, not(target_os = "macos"), not(target_arch = "wasm32")))'.dependencies]
+bevy = { workspace = true, features = ["x11"] }

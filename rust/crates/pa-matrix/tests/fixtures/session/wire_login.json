@@ -1,0 +1,287 @@
+{
+ "source": "client/src/matrix/session.ts (run unmodified against a loopback server)",
+ "scenarios": [
+  {
+   "name": "discover ok (404 well-known)",
+   "mode": "ok",
+   "result": {
+    "ok": true,
+    "baseUrl": "http://127.0.0.1:<PORT>",
+    "origin": "http://127.0.0.1:<PORT>"
+   },
+   "error": null,
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/.well-known/matrix/client",
+     "headers": {},
+     "body": ""
+    }
+   ]
+  },
+  {
+   "name": "discover other base_url",
+   "mode": "wk-other",
+   "result": {
+    "ok": true,
+    "baseUrl": "http://127.0.0.1:<PORT>/sub",
+    "origin": "http://127.0.0.1:<PORT>"
+   },
+   "error": null,
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/.well-known/matrix/client",
+     "headers": {},
+     "body": ""
+    }
+   ]
+  },
+  {
+   "name": "discover http remote base_url is an error",
+   "mode": "wk-http-remote",
+   "result": {
+    "ok": false,
+    "error": "HTTPS is required; this page is served over a secure connection."
+   },
+   "error": null,
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/.well-known/matrix/client",
+     "headers": {},
+     "body": ""
+    }
+   ]
+  },
+  {
+   "name": "discover non-string base_url",
+   "mode": "wk-bad",
+   "result": {
+    "ok": true,
+    "baseUrl": "http://127.0.0.1:<PORT>",
+    "origin": "http://127.0.0.1:<PORT>"
+   },
+   "error": null,
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/.well-known/matrix/client",
+     "headers": {},
+     "body": ""
+    }
+   ]
+  },
+  {
+   "name": "discover non json",
+   "mode": "wk-notjson",
+   "result": {
+    "ok": true,
+    "baseUrl": "http://127.0.0.1:<PORT>",
+    "origin": "http://127.0.0.1:<PORT>"
+   },
+   "error": null,
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/.well-known/matrix/client",
+     "headers": {},
+     "body": ""
+    }
+   ]
+  },
+  {
+   "name": "discover redirect",
+   "mode": "redirect",
+   "result": {
+    "ok": true,
+    "baseUrl": "http://127.0.0.1:<PORT>",
+    "origin": "http://127.0.0.1:<PORT>"
+   },
+   "error": null,
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/.well-known/matrix/client",
+     "headers": {},
+     "body": ""
+    }
+   ]
+  },
+  {
+   "name": "flows password",
+   "mode": "ok",
+   "result": {
+    "passwordSupported": true
+   },
+   "error": null,
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/_matrix/client/v3/login",
+     "headers": {},
+     "body": ""
+    }
+   ]
+  },
+  {
+   "name": "flows sso only",
+   "mode": "sso",
+   "result": {
+    "passwordSupported": false
+   },
+   "error": null,
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/_matrix/client/v3/login",
+     "headers": {},
+     "body": ""
+    }
+   ]
+  },
+  {
+   "name": "flows none",
+   "mode": "noflows",
+   "result": {
+    "passwordSupported": false
+   },
+   "error": null,
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/_matrix/client/v3/login",
+     "headers": {},
+     "body": ""
+    }
+   ]
+  },
+  {
+   "name": "login",
+   "mode": "ok",
+   "result": {
+    "hsBaseUrl": "http://127.0.0.1:<PORT>",
+    "hsOrigin": "http://127.0.0.1:<PORT>",
+    "userId": "@alice:example.org",
+    "deviceId": "DEV1",
+    "accessToken": "tok",
+    "savedAt": 1700000000000
+   },
+   "error": null,
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/_matrix/client/v3/login",
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"type\":\"m.login.password\",\"identifier\":{\"type\":\"m.id.user\",\"user\":\" Alice \"},\"password\":\" pw \",\"initial_device_display_name\":\"pixel-agents\"}"
+    }
+   ]
+  },
+  {
+   "name": "login with device",
+   "mode": "ok",
+   "result": {
+    "hsBaseUrl": "http://127.0.0.1:<PORT>",
+    "hsOrigin": "http://127.0.0.1:<PORT>",
+    "userId": "@alice:example.org",
+    "deviceId": "DEV1",
+    "accessToken": "tok",
+    "savedAt": 1700000000000
+   },
+   "error": null,
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/_matrix/client/v3/login",
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"type\":\"m.login.password\",\"identifier\":{\"type\":\"m.id.user\",\"user\":\"alice\"},\"password\":\"pw\",\"initial_device_display_name\":\"pixel-agents\",\"device_id\":\"OLDDEV\"}"
+    }
+   ]
+  },
+  {
+   "name": "login forbidden",
+   "mode": "forbidden",
+   "error": {
+    "name": "MatrixError",
+    "status": 403,
+    "errcode": "M_FORBIDDEN",
+    "message": "Invalid username or password",
+    "softLogout": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/_matrix/client/v3/login",
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"type\":\"m.login.password\",\"identifier\":{\"type\":\"m.id.user\",\"user\":\"alice\"},\"password\":\"bad\",\"initial_device_display_name\":\"pixel-agents\"}"
+    }
+   ]
+  },
+  {
+   "name": "login limited",
+   "mode": "limited",
+   "error": {
+    "name": "MatrixError",
+    "status": 429,
+    "errcode": "M_LIMIT_EXCEEDED",
+    "message": "Too many requests",
+    "softLogout": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/_matrix/client/v3/login",
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"type\":\"m.login.password\",\"identifier\":{\"type\":\"m.id.user\",\"user\":\"alice\"},\"password\":\"bad\",\"initial_device_display_name\":\"pixel-agents\"}"
+    }
+   ]
+  },
+  {
+   "name": "login non-json 200",
+   "mode": "notjson",
+   "error": {
+    "name": "SyntaxError",
+    "message": "Unexpected token 'o', \"nope\" is not valid JSON"
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/_matrix/client/v3/login",
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"type\":\"m.login.password\",\"identifier\":{\"type\":\"m.id.user\",\"user\":\"alice\"},\"password\":\"pw\",\"initial_device_display_name\":\"pixel-agents\"}"
+    }
+   ]
+  },
+  {
+   "name": "login html 500",
+   "mode": "html500",
+   "error": {
+    "name": "MatrixError",
+    "status": 500,
+    "errcode": "",
+    "message": "Internal Server Error",
+    "softLogout": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/_matrix/client/v3/login",
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"type\":\"m.login.password\",\"identifier\":{\"type\":\"m.id.user\",\"user\":\"alice\"},\"password\":\"pw\",\"initial_device_display_name\":\"pixel-agents\"}"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,701 @@
+{
+ "source": "client/src/matrix/storage.ts",
+ "rows": [
+  {
+   "pa": "",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": null,
+   "ns": "_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "0",
+   "ns": "_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "3",
+   "ns": "_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "prefix": "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "names": [
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto",
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "3x",
+   "ns": "_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "prefix": "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "names": [
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto",
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "-1",
+   "ns": "_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "abc",
+   "ns": "_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "12",
+   "ns": "_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12",
+   "prefix": "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12",
+   "names": [
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12::matrix-sdk-crypto",
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "",
+   "ns": "_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "alice",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": null,
+   "ns": "alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "alice",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "0",
+   "ns": "alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "alice",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "3",
+   "ns": "alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "prefix": "pa-mx-crypto:alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "names": [
+    "pa-mx-crypto:alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto",
+    "pa-mx-crypto:alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "alice",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "3x",
+   "ns": "alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "prefix": "pa-mx-crypto:alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "names": [
+    "pa-mx-crypto:alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto",
+    "pa-mx-crypto:alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "alice",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "-1",
+   "ns": "alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "alice",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "abc",
+   "ns": "alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "alice",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "12",
+   "ns": "alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12",
+   "prefix": "pa-mx-crypto:alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12",
+   "names": [
+    "pa-mx-crypto:alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12::matrix-sdk-crypto",
+    "pa-mx-crypto:alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "alice",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "",
+   "ns": "alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:alice|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "a|b",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": null,
+   "ns": "a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "a|b",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "0",
+   "ns": "a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "a|b",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "3",
+   "ns": "a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "prefix": "pa-mx-crypto:a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "names": [
+    "pa-mx-crypto:a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto",
+    "pa-mx-crypto:a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "a|b",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "3x",
+   "ns": "a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "prefix": "pa-mx-crypto:a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "names": [
+    "pa-mx-crypto:a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto",
+    "pa-mx-crypto:a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "a|b",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "-1",
+   "ns": "a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "a|b",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "abc",
+   "ns": "a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "a|b",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "12",
+   "ns": "a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12",
+   "prefix": "pa-mx-crypto:a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12",
+   "names": [
+    "pa-mx-crypto:a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12::matrix-sdk-crypto",
+    "pa-mx-crypto:a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "a|b",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "",
+   "ns": "a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:a%7Cb|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "Ünal",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": null,
+   "ns": "%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "Ünal",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "0",
+   "ns": "%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "Ünal",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "3",
+   "ns": "%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "prefix": "pa-mx-crypto:%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "names": [
+    "pa-mx-crypto:%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto",
+    "pa-mx-crypto:%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "Ünal",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "3x",
+   "ns": "%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "prefix": "pa-mx-crypto:%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "names": [
+    "pa-mx-crypto:%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto",
+    "pa-mx-crypto:%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "Ünal",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "-1",
+   "ns": "%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "Ünal",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "abc",
+   "ns": "%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "Ünal",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "12",
+   "ns": "%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12",
+   "prefix": "pa-mx-crypto:%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12",
+   "names": [
+    "pa-mx-crypto:%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12::matrix-sdk-crypto",
+    "pa-mx-crypto:%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "Ünal",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "",
+   "ns": "%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:%C3%9Cnal|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "100%",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": null,
+   "ns": "100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "100%",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "0",
+   "ns": "100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "100%",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "3",
+   "ns": "100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "prefix": "pa-mx-crypto:100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "names": [
+    "pa-mx-crypto:100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto",
+    "pa-mx-crypto:100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "100%",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "3x",
+   "ns": "100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "prefix": "pa-mx-crypto:100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "names": [
+    "pa-mx-crypto:100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto",
+    "pa-mx-crypto:100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "100%",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "-1",
+   "ns": "100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "100%",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "abc",
+   "ns": "100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "100%",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "12",
+   "ns": "100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12",
+   "prefix": "pa-mx-crypto:100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12",
+   "names": [
+    "pa-mx-crypto:100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12::matrix-sdk-crypto",
+    "pa-mx-crypto:100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "100%",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "",
+   "ns": "100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:100%25|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "_",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": null,
+   "ns": "_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "_",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "0",
+   "ns": "_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "_",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "3",
+   "ns": "_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "prefix": "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "names": [
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto",
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "_",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "3x",
+   "ns": "_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "prefix": "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "names": [
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto",
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "_",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "-1",
+   "ns": "_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "_",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "abc",
+   "ns": "_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "_",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "12",
+   "ns": "_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12",
+   "prefix": "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12",
+   "names": [
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12::matrix-sdk-crypto",
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "_",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "",
+   "ns": "_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:_|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "a b/c",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": null,
+   "ns": "a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "a b/c",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "0",
+   "ns": "a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "a b/c",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "3",
+   "ns": "a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "prefix": "pa-mx-crypto:a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "names": [
+    "pa-mx-crypto:a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto",
+    "pa-mx-crypto:a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "a b/c",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "3x",
+   "ns": "a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "prefix": "pa-mx-crypto:a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3",
+   "names": [
+    "pa-mx-crypto:a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto",
+    "pa-mx-crypto:a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|3::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "a b/c",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "-1",
+   "ns": "a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "a b/c",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "abc",
+   "ns": "a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "a b/c",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "12",
+   "ns": "a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12",
+   "prefix": "pa-mx-crypto:a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12",
+   "names": [
+    "pa-mx-crypto:a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12::matrix-sdk-crypto",
+    "pa-mx-crypto:a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|12::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "a b/c",
+   "origin": "https://example.org",
+   "mx": "@alice:example.org",
+   "nsgen": "",
+   "ns": "a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "prefix": "pa-mx-crypto:a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0",
+   "names": [
+    "pa-mx-crypto:a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto",
+    "pa-mx-crypto:a%20b%2Fc|https%3A%2F%2Fexample.org|%40alice%3Aexample.org|0::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "p",
+   "origin": "http://localhost:8008",
+   "mx": "@a|b:localhost:8008",
+   "nsgen": "1",
+   "ns": "p|http%3A%2F%2Flocalhost%3A8008|%40a%7Cb%3Alocalhost%3A8008|1",
+   "prefix": "pa-mx-crypto:p|http%3A%2F%2Flocalhost%3A8008|%40a%7Cb%3Alocalhost%3A8008|1",
+   "names": [
+    "pa-mx-crypto:p|http%3A%2F%2Flocalhost%3A8008|%40a%7Cb%3Alocalhost%3A8008|1::matrix-sdk-crypto",
+    "pa-mx-crypto:p|http%3A%2F%2Flocalhost%3A8008|%40a%7Cb%3Alocalhost%3A8008|1::matrix-sdk-crypto-meta"
+   ]
+  },
+  {
+   "pa": "p",
+   "origin": "https://bücher.example",
+   "mx": "@ü:bücher.example",
+   "nsgen": null,
+   "ns": "p|https%3A%2F%2Fb%C3%BCcher.example|%40%C3%BC%3Ab%C3%BCcher.example|0",
+   "prefix": "pa-mx-crypto:p|https%3A%2F%2Fb%C3%BCcher.example|%40%C3%BC%3Ab%C3%BCcher.example|0",
+   "names": [
+    "pa-mx-crypto:p|https%3A%2F%2Fb%C3%BCcher.example|%40%C3%BC%3Ab%C3%BCcher.example|0::matrix-sdk-crypto",
+    "pa-mx-crypto:p|https%3A%2F%2Fb%C3%BCcher.example|%40%C3%BC%3Ab%C3%BCcher.example|0::matrix-sdk-crypto-meta"
+   ]
+  }
+ ]
+}

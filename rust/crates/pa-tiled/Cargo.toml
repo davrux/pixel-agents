@@ -1,0 +1,21 @@
+[package]
+name = "pa-tiled"
+description = "The Tiled import pipeline: .tmj → Layout, the zone push and seed, the furniture atlas bake, layout sanitizing and migration."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+pa-world.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rand.workspace = true
+sha2 = "0.10"
+png = "0.18"
+zlib-rs = { version = "0.6.9", default-features = false, features = ["std"] }
+crc32fast = "1.5"
+
+[dev-dependencies]
+miniz_oxide.workspace = true

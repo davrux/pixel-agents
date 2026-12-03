@@ -1,0 +1,41 @@
+[package]
+name = "pa-ui-matrix"
+description = "The Matrix chat UI."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+bevy = { workspace = true, features = ["default_app", "2d_bevy_render", "bevy_window", "bevy_text", "png"] }
+bevy_egui = { workspace = true }
+pa-client-core.workspace = true
+pa-proto = { workspace = true, features = ["client"] }
+pa-world.workspace = true
+pa-matrix.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+web-time = "1.1"
+# GIF frames (MATRIX-75): pa-matrix decodes only the first frame.
+# PNG: a picture pasted from the clipboard is sent as one.
+image = { version = "0.25", default-features = false, features = ["gif", "png"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+blocking.workspace = true
+rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "async-std"] }
+keyring = "4.2.0"
+# A picture or copied files pasted into the composer (the version bevy_egui's clipboard already uses).
+arboard = "3.7.0"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlElement", "HtmlInputElement", "HtmlAnchorElement", "FileList", "File", "Blob", "BlobPropertyBag", "Url", "Navigator", "Clipboard", "Notification", "NotificationOptions", "NotificationPermission", "Storage"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+matrix-sdk = { version = "0.20.0", default-features = false, features = ["testing"] }
+matrix-sdk-test = "0.20.0"
+wiremock = "0.6.5"

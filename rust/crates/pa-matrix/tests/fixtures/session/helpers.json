@@ -1,0 +1,264 @@
+{
+ "hostFromInput": [
+  {
+   "input": "matrix.org",
+   "output": "matrix.org"
+  },
+  {
+   "input": " matrix.org ",
+   "output": "matrix.org"
+  },
+  {
+   "input": "https://matrix.org",
+   "output": "matrix.org"
+  },
+  {
+   "input": "HTTPS://Matrix.Org/x",
+   "output": "matrix.org"
+  },
+  {
+   "input": "http://localhost:8008",
+   "output": "localhost:8008"
+  },
+  {
+   "input": "localhost:8008",
+   "output": "localhost:8008"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "   ",
+   "output": ""
+  },
+  {
+   "input": "example.org:8448/path?x#y",
+   "output": "example.org:8448"
+  },
+  {
+   "input": "ftp://h",
+   "output": "h"
+  },
+  {
+   "input": "[::1]:8008",
+   "output": "[::1]:8008"
+  },
+  {
+   "input": "https://exa mple",
+   "output": "https://exa mple"
+  },
+  {
+   "input": "a b",
+   "output": "a b"
+  },
+  {
+   "input": "://",
+   "output": "://"
+  },
+  {
+   "input": "https://",
+   "output": "https://"
+  },
+  {
+   "input": "matrix.org:abc",
+   "output": "matrix.org:abc"
+  },
+  {
+   "input": "bücher.example",
+   "output": "xn--bcher-kva.example"
+  }
+ ],
+ "hostFromMxid": [
+  {
+   "input": "@alice:example.org",
+   "output": "example.org"
+  },
+  {
+   "input": "@a:b:c",
+   "output": "b:c"
+  },
+  {
+   "input": "alice",
+   "output": "alice"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "@alice",
+   "output": "@alice"
+  },
+  {
+   "input": ":x",
+   "output": "x"
+  },
+  {
+   "input": "@:",
+   "output": ""
+  }
+ ],
+ "formatKb": [
+  {
+   "input": 0,
+   "output": "0.0 kB"
+  },
+  {
+   "input": 1,
+   "output": "0.0 kB"
+  },
+  {
+   "input": 1023,
+   "output": "1.0 kB"
+  },
+  {
+   "input": 1024,
+   "output": "1.0 kB"
+  },
+  {
+   "input": 1025,
+   "output": "1.0 kB"
+  },
+  {
+   "input": 1536,
+   "output": "1.5 kB"
+  },
+  {
+   "input": 1048576,
+   "output": "1024.0 kB"
+  },
+  {
+   "input": 33554432,
+   "output": "32768.0 kB"
+  },
+  {
+   "input": 123456,
+   "output": "120.6 kB"
+  },
+  {
+   "input": 0.5,
+   "output": "0.0 kB"
+  },
+  {
+   "input": 100,
+   "output": "0.1 kB"
+  }
+ ],
+ "fmtFingerprint": [
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "abcd",
+   "output": "abcd"
+  },
+  {
+   "input": "abcde",
+   "output": "abcd e"
+  },
+  {
+   "input": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvw",
+   "output": "ABCD EFGH IJKL MNOP QRST UVWX YZ01 2345 6789 abcd efgh ijkl mnop qrst uvw"
+  },
+  {
+   "input": "abc",
+   "output": "abc"
+  }
+ ],
+ "buildExportFilename": [
+  {
+   "input": "@alice:example.org",
+   "output": "pixel-agents-matrix-keys-alice-2026-11-27.txt",
+   "date": "2026-11-27"
+  },
+  {
+   "input": "@Alice.B-C_d:x",
+   "output": "pixel-agents-matrix-keys-alice.b-c_d-2026-11-27.txt",
+   "date": "2026-11-27"
+  },
+  {
+   "input": "@a/b:x",
+   "output": "pixel-agents-matrix-keys-ab-2026-11-27.txt",
+   "date": "2026-11-27"
+  },
+  {
+   "input": "@ünal:x",
+   "output": "pixel-agents-matrix-keys-nal-2026-11-27.txt",
+   "date": "2026-11-27"
+  },
+  {
+   "input": "@:x",
+   "output": "pixel-agents-matrix-keys-user-2026-11-27.txt",
+   "date": "2026-11-27"
+  },
+  {
+   "input": "",
+   "output": "pixel-agents-matrix-keys-user-2026-11-27.txt",
+   "date": "2026-11-27"
+  },
+  {
+   "input": "bob",
+   "output": "pixel-agents-matrix-keys-bob-2026-11-27.txt",
+   "date": "2026-11-27"
+  },
+  {
+   "input": "@!!!:x",
+   "output": "pixel-agents-matrix-keys-user-2026-11-27.txt",
+   "date": "2026-11-27"
+  },
+  {
+   "input": "@A+B=C:x",
+   "output": "pixel-agents-matrix-keys-abc-2026-11-27.txt",
+   "date": "2026-11-27"
+  }
+ ],
+ "describeImportResult": [
+  {
+   "input": {
+    "imported": 0,
+    "total": 0,
+    "failures": 0,
+    "counted": false
+   },
+   "output": "Imported keys."
+  },
+  {
+   "input": {
+    "imported": 3,
+    "total": 3,
+    "failures": 0,
+    "counted": true
+   },
+   "output": "Imported 3 keys."
+  },
+  {
+   "input": {
+    "imported": 2,
+    "total": 5,
+    "failures": 3,
+    "counted": true
+   },
+   "output": "Imported 2 of 5 keys — 3 could not be read."
+  },
+  {
+   "input": {
+    "imported": 0,
+    "total": 0,
+    "failures": 0,
+    "counted": true
+   },
+   "output": "Imported 0 keys."
+  },
+  {
+   "input": {
+    "imported": 1,
+    "total": 2,
+    "failures": 1,
+    "counted": true
+   },
+   "output": "Imported 1 of 2 keys — 1 could not be read."
+  }
+ ]
+}

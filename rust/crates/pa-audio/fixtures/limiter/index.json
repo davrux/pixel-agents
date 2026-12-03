@@ -1,0 +1,32 @@
+{
+ "rate": 48000,
+ "browser": "156.0.8078.4",
+ "generator": "native/oracle/pa-audio/gen-limiter.mts",
+ "scenarios": [
+  {
+   "name": "steps",
+   "note": "sine 400 Hz bursts of 0.1, 0.4, 0.5, 0.7, 1, 2, 4, 0.3, 16800 samples each, 16800 of silence between",
+   "samples": 268800
+  },
+  {
+   "name": "release4",
+   "note": "0.3 s of a 0.3 tone, 0.35 s at 4, then 1.5 s of 0.3 again",
+   "samples": 103200
+  },
+  {
+   "name": "release1",
+   "note": "0.3 s of a 0.3 tone, 0.35 s at 1, then 1.5 s of 0.3 again",
+   "samples": 103200
+  },
+  {
+   "name": "release2",
+   "note": "0.3 s of a 0.3 tone, 0.35 s at 2, then 1.5 s of 0.3 again",
+   "samples": 103200
+  },
+  {
+   "name": "speech",
+   "note": "speech-like noise at about +10 dB over full scale before the limiter (a boosted microphone)",
+   "samples": 144000
+  }
+ ]
+}

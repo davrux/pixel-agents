@@ -1,0 +1,80 @@
+# The Rust port of pixel-agents: a Bevy client (native and WASM) and a headless Bevy server, joined
+# by lightyear over WebSocket. See README.md for what exists and what is still the Node stack's.
+[workspace]
+resolver = "3"
+members = ["crates/pa-world", "crates/pa-proto", "crates/pa-server", "crates/pa-client", "crates/pa-race", "crates/pa-sim", "crates/pa-tiled", "crates/pa-api", "crates/pa-audio", "crates/pa-mumble", "crates/pa-matrix", "crates/pa-client-core", "crates/pa-world-render", "crates/pa-ui-social", "crates/pa-ui-panels", "crates/pa-ui-admin", "crates/pa-ui-comms", "crates/pa-ui-arcade", "crates/pa-ui-matrix"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97.1"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+pa-world = { path = "crates/pa-world" }
+pa-proto = { path = "crates/pa-proto" }
+pa-race = { path = "crates/pa-race" }
+pa-sim = { path = "crates/pa-sim" }
+pa-tiled = { path = "crates/pa-tiled" }
+pa-api = { path = "crates/pa-api" }
+pa-audio = { path = "crates/pa-audio" }
+pa-mumble = { path = "crates/pa-mumble" }
+pa-matrix = { path = "crates/pa-matrix" }
+pa-client-core = { path = "crates/pa-client-core" }
+pa-world-render = { path = "crates/pa-world-render" }
+pa-ui-social = { path = "crates/pa-ui-social" }
+pa-ui-panels = { path = "crates/pa-ui-panels" }
+pa-ui-admin = { path = "crates/pa-ui-admin" }
+pa-ui-comms = { path = "crates/pa-ui-comms" }
+pa-ui-matrix = { path = "crates/pa-ui-matrix" }
+pa-ui-arcade = { path = "crates/pa-ui-arcade" }
+# `manage_clipboard`: copy and paste in every text field and "Copy link", on both builds. On Linux it
+# pulls smithay-clipboard with its default `dlopen` (libwayland-client is opened at runtime, so the
+# build needs no Wayland headers) next to arboard's X11 clipboard.
+bevy_egui = { version = "0.43.1", default-features = false, features = ["render", "default_fonts", "open_url", "manage_clipboard"] }
+bevy = { version = "0.20.1", default-features = false }
+lightyear = { version = "0.31.0", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+miniz_oxide = "0.8"
+rusqlite = { version = "0.41", features = ["bundled"] }
+axum = { version = "0.8", features = ["ws", "form", "json"] }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "macros"] }
+tower-http = { version = "0.6", features = ["fs"] }
+rand = "0.9"
+scrypt = { version = "0.11", default-features = false }
+hmac = "0.12"
+sha1 = "0.10"
+sha2 = "0.10"
+base64 = "0.22"
+subtle = "2"
+tokio-tungstenite = "0.28"
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+ureq = { version = "3", default-features = false, features = ["rustls", "json"] }
+blocking = "1"
+
+# Pixel art and an ECS want optimised dependencies even in a debug build; our own code stays fast to
+# compile.
+# Debug info only for our own crates, and only line tables: full debug info for every dependency
+# made each target directory 15-80 GB.
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+[profile.dev.package."*"]
+opt-level = 3
+debug = false
+
+# The browser build (scripts/rust-web.sh --release): size first. One codegen unit and fat LTO let
+# the optimiser drop what the Matrix SDK and Bevy pull in but never call; "s" rather than "z"
+# because "z" also gives up inlining in the per-frame paths; no debug info. Panics abort:
+# wasm32-unknown-unknown cannot unwind, so nothing is lost. The script runs wasm-opt afterwards
+# when one is installed.
+[profile.wasm-release]
+inherits = "release"
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+debug = false
+strip = "debuginfo"
+panic = "abort"

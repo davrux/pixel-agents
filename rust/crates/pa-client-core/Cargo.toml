@@ -1,0 +1,38 @@
+[package]
+name = "pa-client-core"
+description = "Shared client types: server connection types, credentialed HTTP, the house UI kit, panel state."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+bevy = { workspace = true, features = ["default_app", "2d_bevy_render", "bevy_window", "bevy_text", "png"] }
+bevy_egui = { workspace = true }
+pa-world.workspace = true
+pa-race.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+ureq.workspace = true
+blocking.workspace = true
+getrandom = "0.2"
+# The one audio engine (chimes, race sound, Mumble, calls) — desktop only.
+pa-audio.workspace = true
+# The primary window's handles, handed to `rfd` so file dialogs open over it (dialog_parent).
+raw-window-handle = "0.6.2"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = { version = "0.2", features = ["js"] }
+web-sys = { version = "0.3", features = [
+  "Window", "Location", "Storage", "Response", "RequestInit", "RequestCredentials", "Headers",
+  "AudioContext", "AudioContextState", "BaseAudioContext", "AudioNode", "AudioParam",
+  "AudioDestinationNode", "OscillatorNode", "OscillatorType", "GainNode", "AudioScheduledSourceNode",
+  "AudioBuffer", "AudioBufferSourceNode", "BiquadFilterNode", "BiquadFilterType",
+] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+

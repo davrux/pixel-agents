@@ -1,0 +1,1467 @@
+{
+ "pushRules": {
+  "global": {
+   "override": [
+    {
+     "rule_id": ".m.rule.master",
+     "default": true,
+     "enabled": false,
+     "conditions": [],
+     "actions": []
+    },
+    {
+     "rule_id": ".m.rule.suppress_notices",
+     "default": true,
+     "enabled": true,
+     "conditions": [
+      {
+       "kind": "event_match",
+       "key": "content.msgtype",
+       "pattern": "m.notice"
+      }
+     ],
+     "actions": []
+    },
+    {
+     "rule_id": ".m.rule.invite_for_me",
+     "default": true,
+     "enabled": true,
+     "conditions": [
+      {
+       "kind": "event_match",
+       "key": "type",
+       "pattern": "m.room.member"
+      },
+      {
+       "kind": "event_match",
+       "key": "content.membership",
+       "pattern": "invite"
+      },
+      {
+       "kind": "event_match",
+       "key": "state_key",
+       "pattern": "@me:hs.test"
+      }
+     ],
+     "actions": [
+      "notify",
+      {
+       "set_tweak": "sound",
+       "value": "default"
+      }
+     ]
+    },
+    {
+     "rule_id": ".m.rule.member_event",
+     "default": true,
+     "enabled": true,
+     "conditions": [
+      {
+       "kind": "event_match",
+       "key": "type",
+       "pattern": "m.room.member"
+      }
+     ],
+     "actions": []
+    },
+    {
+     "rule_id": ".m.rule.is_user_mention",
+     "default": true,
+     "enabled": true,
+     "conditions": [
+      {
+       "kind": "event_property_contains",
+       "key": "content.m\\.mentions.user_ids",
+       "value": "@me:hs.test"
+      }
+     ],
+     "actions": [
+      "notify",
+      {
+       "set_tweak": "sound",
+       "value": "default"
+      },
+      {
+       "set_tweak": "highlight"
+      }
+     ]
+    },
+    {
+     "rule_id": ".m.rule.contains_display_name",
+     "default": true,
+     "enabled": true,
+     "conditions": [
+      {
+       "kind": "contains_display_name"
+      }
+     ],
+     "actions": [
+      "notify",
+      {
+       "set_tweak": "sound",
+       "value": "default"
+      },
+      {
+       "set_tweak": "highlight"
+      }
+     ]
+    },
+    {
+     "rule_id": ".m.rule.is_room_mention",
+     "default": true,
+     "enabled": true,
+     "conditions": [
+      {
+       "kind": "event_property_is",
+       "key": "content.m\\.mentions.room",
+       "value": true
+      },
+      {
+       "kind": "sender_notification_permission",
+       "key": "room"
+      }
+     ],
+     "actions": [
+      "notify",
+      {
+       "set_tweak": "sound",
+       "value": "default"
+      },
+      {
+       "set_tweak": "highlight"
+      }
+     ]
+    },
+    {
+     "rule_id": ".m.rule.roomnotif",
+     "default": true,
+     "enabled": true,
+     "conditions": [
+      {
+       "kind": "event_match",
+       "key": "content.body",
+       "pattern": "@room"
+      },
+      {
+       "kind": "sender_notification_permission",
+       "key": "room"
+      }
+     ],
+     "actions": [
+      "notify",
+      {
+       "set_tweak": "sound",
+       "value": "default"
+      },
+      {
+       "set_tweak": "highlight"
+      }
+     ]
+    },
+    {
+     "rule_id": ".m.rule.tombstone",
+     "default": true,
+     "enabled": true,
+     "conditions": [
+      {
+       "kind": "event_match",
+       "key": "type",
+       "pattern": "m.room.tombstone"
+      },
+      {
+       "kind": "event_match",
+       "key": "state_key",
+       "pattern": ""
+      }
+     ],
+     "actions": [
+      "notify",
+      {
+       "set_tweak": "sound",
+       "value": "default"
+      },
+      {
+       "set_tweak": "highlight"
+      }
+     ]
+    },
+    {
+     "rule_id": ".m.rule.reaction",
+     "default": true,
+     "enabled": true,
+     "conditions": [
+      {
+       "kind": "event_match",
+       "key": "type",
+       "pattern": "m.reaction"
+      }
+     ],
+     "actions": []
+    },
+    {
+     "rule_id": ".m.rule.room.server_acl",
+     "default": true,
+     "enabled": true,
+     "conditions": [
+      {
+       "kind": "event_match",
+       "key": "type",
+       "pattern": "m.room.server_acl"
+      },
+      {
+       "kind": "event_match",
+       "key": "state_key",
+       "pattern": ""
+      }
+     ],
+     "actions": []
+    },
+    {
+     "rule_id": ".m.rule.suppress_edits",
+     "default": true,
+     "enabled": true,
+     "conditions": [
+      {
+       "kind": "event_property_is",
+       "key": "content.m\\.relates_to.rel_type",
+       "value": "m.replace"
+      }
+     ],
+     "actions": []
+    }
+   ],
+   "content": [
+    {
+     "rule_id": ".m.rule.contains_user_name",
+     "default": true,
+     "enabled": true,
+     "conditions": [],
+     "actions": [
+      "notify",
+      {
+       "set_tweak": "sound",
+       "value": "default"
+      },
+      {
+       "set_tweak": "highlight"
+      }
+     ],
+     "pattern": "me"
+    }
+   ],
+   "room": [],
+   "sender": [],
+   "underride": [
+    {
+     "rule_id": ".m.rule.call",
+     "default": true,
+     "enabled": true,
+     "conditions": [
+      {
+       "kind": "event_match",
+       "key": "type",
+       "pattern": "m.call.invite"
+      }
+     ],
+     "actions": [
+      "notify",
+      {
+       "set_tweak": "sound",
+       "value": "ring"
+      }
+     ]
+    },
+    {
+     "rule_id": ".m.rule.encrypted_room_one_to_one",
+     "default": true,
+     "enabled": true,
+     "conditions": [
+      {
+       "kind": "room_member_count",
+       "is": "2"
+      },
+      {
+       "kind": "event_match",
+       "key": "type",
+       "pattern": "m.room.encrypted"
+      }
+     ],
+     "actions": [
+      "notify",
+      {
+       "set_tweak": "sound",
+       "value": "default"
+      }
+     ]
+    },
+    {
+     "rule_id": ".m.rule.room_one_to_one",
+     "default": true,
+     "enabled": true,
+     "conditions": [
+      {
+       "kind": "room_member_count",
+       "is": "2"
+      },
+      {
+       "kind": "event_match",
+       "key": "type",
+       "pattern": "m.room.message"
+      }
+     ],
+     "actions": [
+      "notify",
+      {
+       "set_tweak": "sound",
+       "value": "default"
+      }
+     ]
+    },
+    {
+     "rule_id": ".m.rule.message",
+     "default": true,
+     "enabled": true,
+     "conditions": [
+      {
+       "kind": "event_match",
+       "key": "type",
+       "pattern": "m.room.message"
+      }
+     ],
+     "actions": [
+      "notify"
+     ]
+    },
+    {
+     "rule_id": ".m.rule.encrypted",
+     "default": true,
+     "enabled": true,
+     "conditions": [
+      {
+       "kind": "event_match",
+       "key": "type",
+       "pattern": "m.room.encrypted"
+      }
+     ],
+     "actions": [
+      "notify"
+     ]
+    }
+   ]
+  }
+ },
+ "source": "matrix-js-sdk 42.2.0 models/room-receipts.js, client.js (threadIdForReceipt, fixNotificationCountOnDecryption), store.ts readTarget",
+ "scenarios": [
+  {
+   "id": "no-receipts",
+   "own": "@me:hs.test",
+   "main": [
+    "$e0001",
+    "$e0002",
+    "$e0003"
+   ],
+   "threads": {},
+   "events": [
+    {
+     "id": "$e0001",
+     "sender": "@alice:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000001,
+     "threadRoot": null,
+     "isThreadRoot": false,
+     "relType": null,
+     "relEventId": null,
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "main",
+     "read": false
+    },
+    {
+     "id": "$e0002",
+     "sender": "@Bob:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000002,
+     "threadRoot": null,
+     "isThreadRoot": false,
+     "relType": null,
+     "relEventId": null,
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "main",
+     "read": false
+    },
+    {
+     "id": "$e0003",
+     "sender": "@alice:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000003,
+     "threadRoot": null,
+     "isThreadRoot": false,
+     "relType": null,
+     "relEventId": null,
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "main",
+     "read": false
+    }
+   ],
+   "receipts": [],
+   "fromSync": {
+    "room": {
+     "total": 3,
+     "highlight": 0
+    },
+    "threads": {}
+   },
+   "sums": {
+    "total": 3,
+    "highlight": 0,
+    "roomTotal": 3,
+    "roomHighlight": 0
+   },
+   "rowUnread": 3,
+   "rowHighlight": 0,
+   "recount": {
+    "room": {
+     "total": 3,
+     "highlight": 0
+    },
+    "threads": {}
+   },
+   "targets": {
+    "main": "$e0003",
+    "threads": {}
+   }
+  },
+  {
+   "id": "receipt-in-the-middle",
+   "own": "@me:hs.test",
+   "main": [
+    "$e0001",
+    "$e0002",
+    "$e0003",
+    "$e0004"
+   ],
+   "threads": {},
+   "events": [
+    {
+     "id": "$e0001",
+     "sender": "@alice:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000001,
+     "threadRoot": null,
+     "isThreadRoot": false,
+     "relType": null,
+     "relEventId": null,
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "main",
+     "read": true
+    },
+    {
+     "id": "$e0002",
+     "sender": "@Bob:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000002,
+     "threadRoot": null,
+     "isThreadRoot": false,
+     "relType": null,
+     "relEventId": null,
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "main",
+     "read": true
+    },
+    {
+     "id": "$e0003",
+     "sender": "@alice:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000003,
+     "threadRoot": null,
+     "isThreadRoot": false,
+     "relType": null,
+     "relEventId": null,
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "main",
+     "read": false
+    },
+    {
+     "id": "$e0004",
+     "sender": "@Bob:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000004,
+     "threadRoot": null,
+     "isThreadRoot": false,
+     "relType": null,
+     "relEventId": null,
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "main",
+     "read": false
+    }
+   ],
+   "receipts": [
+    {
+     "event": "$e0002",
+     "user": "@me:hs.test",
+     "thread": null,
+     "ts": 1700000000005
+    }
+   ],
+   "fromSync": {
+    "room": {
+     "total": 2,
+     "highlight": 0
+    },
+    "threads": {}
+   },
+   "sums": {
+    "total": 2,
+    "highlight": 0,
+    "roomTotal": 2,
+    "roomHighlight": 0
+   },
+   "rowUnread": 2,
+   "rowHighlight": 0,
+   "recount": {
+    "room": {
+     "total": 2,
+     "highlight": 0
+    },
+    "threads": {}
+   },
+   "targets": {
+    "main": "$e0004",
+    "threads": {}
+   }
+  },
+  {
+   "id": "receipt-at-newest",
+   "own": "@me:hs.test",
+   "main": [
+    "$e0001",
+    "$e0002"
+   ],
+   "threads": {},
+   "events": [
+    {
+     "id": "$e0001",
+     "sender": "@alice:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000001,
+     "threadRoot": null,
+     "isThreadRoot": false,
+     "relType": null,
+     "relEventId": null,
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "main",
+     "read": true
+    },
+    {
+     "id": "$e0002",
+     "sender": "@Bob:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000002,
+     "threadRoot": null,
+     "isThreadRoot": false,
+     "relType": null,
+     "relEventId": null,
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "main",
+     "read": true
+    }
+   ],
+   "receipts": [
+    {
+     "event": "$e0002",
+     "user": "@me:hs.test",
+     "thread": null,
+     "ts": 1700000000005
+    }
+   ],
+   "fromSync": {
+    "room": {
+     "total": 0,
+     "highlight": 0
+    },
+    "threads": {}
+   },
+   "sums": {
+    "total": 0,
+    "highlight": 0,
+    "roomTotal": 0,
+    "roomHighlight": 0
+   },
+   "rowUnread": 0,
+   "rowHighlight": 0,
+   "recount": {
+    "room": {
+     "total": 0,
+     "highlight": 0
+    },
+    "threads": {}
+   },
+   "targets": {
+    "main": "$e0002",
+    "threads": {}
+   }
+  },
+  {
+   "id": "i-sent-the-last-event",
+   "own": "@me:hs.test",
+   "main": [
+    "$e0001",
+    "$e0002"
+   ],
+   "threads": {},
+   "events": [
+    {
+     "id": "$e0001",
+     "sender": "@alice:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000001,
+     "threadRoot": null,
+     "isThreadRoot": false,
+     "relType": null,
+     "relEventId": null,
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "main",
+     "read": true
+    },
+    {
+     "id": "$e0002",
+     "sender": "@me:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000002,
+     "threadRoot": null,
+     "isThreadRoot": false,
+     "relType": null,
+     "relEventId": null,
+     "push": {
+      "notify": false,
+      "highlight": false
+     },
+     "receiptThread": "main",
+     "read": true
+    }
+   ],
+   "receipts": [],
+   "fromSync": {
+    "room": {
+     "total": 0,
+     "highlight": 0
+    },
+    "threads": {}
+   },
+   "sums": {
+    "total": 0,
+    "highlight": 0,
+    "roomTotal": 0,
+    "roomHighlight": 0
+   },
+   "rowUnread": 0,
+   "rowHighlight": 0,
+   "recount": {
+    "room": {
+     "total": 0,
+     "highlight": 0
+    },
+    "threads": {}
+   },
+   "targets": {
+    "main": "$e0002",
+    "threads": {}
+   }
+  },
+  {
+   "id": "mention-highlights",
+   "own": "@me:hs.test",
+   "main": [
+    "$e0001",
+    "$e0002",
+    "$e0003"
+   ],
+   "threads": {},
+   "events": [
+    {
+     "id": "$e0001",
+     "sender": "@alice:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000001,
+     "threadRoot": null,
+     "isThreadRoot": false,
+     "relType": null,
+     "relEventId": null,
+     "push": {
+      "notify": true,
+      "highlight": true
+     },
+     "receiptThread": "main",
+     "read": false
+    },
+    {
+     "id": "$e0002",
+     "sender": "@alice:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000002,
+     "threadRoot": null,
+     "isThreadRoot": false,
+     "relType": null,
+     "relEventId": null,
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "main",
+     "read": false
+    },
+    {
+     "id": "$e0003",
+     "sender": "@alice:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000003,
+     "threadRoot": null,
+     "isThreadRoot": false,
+     "relType": null,
+     "relEventId": null,
+     "push": {
+      "notify": false,
+      "highlight": false
+     },
+     "receiptThread": "main",
+     "read": false
+    }
+   ],
+   "receipts": [],
+   "fromSync": {
+    "room": {
+     "total": 0,
+     "highlight": 0
+    },
+    "threads": {}
+   },
+   "sums": {
+    "total": 0,
+    "highlight": 0,
+    "roomTotal": 0,
+    "roomHighlight": 0
+   },
+   "rowUnread": 0,
+   "rowHighlight": 0,
+   "recount": {
+    "room": {
+     "total": 2,
+     "highlight": 1
+    },
+    "threads": {}
+   },
+   "targets": {
+    "main": "$e0003",
+    "threads": {}
+   }
+  },
+  {
+   "id": "thread-with-receipts",
+   "own": "@me:hs.test",
+   "main": [
+    "$e0004",
+    "$e0001",
+    "$e0005"
+   ],
+   "threads": {
+    "$e0001": [
+     "$e0001",
+     "$e0002",
+     "$e0003"
+    ]
+   },
+   "events": [
+    {
+     "id": "$e0004",
+     "sender": "@alice:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000001,
+     "threadRoot": null,
+     "isThreadRoot": false,
+     "relType": null,
+     "relEventId": null,
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "main",
+     "read": false
+    },
+    {
+     "id": "$e0001",
+     "sender": "@alice:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000010,
+     "threadRoot": "$e0001",
+     "isThreadRoot": true,
+     "relType": null,
+     "relEventId": null,
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "main",
+     "read": false
+    },
+    {
+     "id": "$e0005",
+     "sender": "@Bob:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000020,
+     "threadRoot": null,
+     "isThreadRoot": false,
+     "relType": null,
+     "relEventId": null,
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "main",
+     "read": false
+    },
+    {
+     "id": "$e0002",
+     "sender": "@alice:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000011,
+     "threadRoot": "$e0001",
+     "isThreadRoot": false,
+     "relType": "m.thread",
+     "relEventId": "$e0001",
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "$e0001",
+     "read": true
+    },
+    {
+     "id": "$e0003",
+     "sender": "@Bob:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000012,
+     "threadRoot": "$e0001",
+     "isThreadRoot": false,
+     "relType": "m.thread",
+     "relEventId": "$e0001",
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "$e0001",
+     "read": false
+    }
+   ],
+   "receipts": [
+    {
+     "event": "$e0002",
+     "user": "@me:hs.test",
+     "thread": "$e0001",
+     "ts": 1700000000030
+    }
+   ],
+   "fromSync": {
+    "room": {
+     "total": 2,
+     "highlight": 0
+    },
+    "threads": {
+     "$e0001": {
+      "total": 1,
+      "highlight": 0
+     }
+    }
+   },
+   "sums": {
+    "total": 3,
+    "highlight": 0,
+    "roomTotal": 2,
+    "roomHighlight": 0
+   },
+   "rowUnread": 3,
+   "rowHighlight": 0,
+   "recount": {
+    "room": {
+     "total": 3,
+     "highlight": 0
+    },
+    "threads": {}
+   },
+   "targets": {
+    "main": "$e0005",
+    "threads": {
+     "$e0001": "$e0003"
+    }
+   }
+  },
+  {
+   "id": "thread-root-only-receipt-main",
+   "own": "@me:hs.test",
+   "main": [
+    "$e0001"
+   ],
+   "threads": {},
+   "events": [
+    {
+     "id": "$e0001",
+     "sender": "@alice:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000010,
+     "threadRoot": null,
+     "isThreadRoot": false,
+     "relType": null,
+     "relEventId": null,
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "main",
+     "read": true
+    }
+   ],
+   "receipts": [
+    {
+     "event": "$e0001",
+     "user": "@me:hs.test",
+     "thread": "main",
+     "ts": 1700000000030
+    }
+   ],
+   "fromSync": {
+    "room": {
+     "total": 0,
+     "highlight": 0
+    },
+    "threads": {}
+   },
+   "sums": {
+    "total": 0,
+    "highlight": 0,
+    "roomTotal": 0,
+    "roomHighlight": 0
+   },
+   "rowUnread": 0,
+   "rowHighlight": 0,
+   "recount": {
+    "room": {
+     "total": 0,
+     "highlight": 0
+    },
+    "threads": {}
+   },
+   "targets": {
+    "main": "$e0001",
+    "threads": {}
+   }
+  },
+  {
+   "id": "reaction-to-root-and-to-reply",
+   "own": "@me:hs.test",
+   "main": [
+    "$e0001",
+    "$e0003"
+   ],
+   "threads": {
+    "$e0001": [
+     "$e0001",
+     "$e0002",
+     "$e0004"
+    ]
+   },
+   "events": [
+    {
+     "id": "$e0001",
+     "sender": "@alice:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000010,
+     "threadRoot": "$e0001",
+     "isThreadRoot": true,
+     "relType": null,
+     "relEventId": null,
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "main",
+     "read": false
+    },
+    {
+     "id": "$e0003",
+     "sender": "@Bob:hs.test",
+     "type": "m.reaction",
+     "ts": 1700000000012,
+     "threadRoot": "$e0001",
+     "isThreadRoot": false,
+     "relType": "m.annotation",
+     "relEventId": "$e0001",
+     "push": {
+      "notify": false,
+      "highlight": false
+     },
+     "receiptThread": "main",
+     "read": false
+    },
+    {
+     "id": "$e0002",
+     "sender": "@alice:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000011,
+     "threadRoot": "$e0001",
+     "isThreadRoot": false,
+     "relType": "m.thread",
+     "relEventId": "$e0001",
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "$e0001",
+     "read": false
+    },
+    {
+     "id": "$e0004",
+     "sender": "@Bob:hs.test",
+     "type": "m.reaction",
+     "ts": 1700000000013,
+     "threadRoot": "$e0001",
+     "isThreadRoot": false,
+     "relType": "m.annotation",
+     "relEventId": "$e0002",
+     "push": {
+      "notify": false,
+      "highlight": false
+     },
+     "receiptThread": "$e0001",
+     "read": false
+    }
+   ],
+   "receipts": [],
+   "fromSync": {
+    "room": {
+     "total": 1,
+     "highlight": 0
+    },
+    "threads": {}
+   },
+   "sums": {
+    "total": 1,
+    "highlight": 0,
+    "roomTotal": 1,
+    "roomHighlight": 0
+   },
+   "rowUnread": 1,
+   "rowHighlight": 0,
+   "recount": {
+    "room": {
+     "total": 1,
+     "highlight": 0
+    },
+    "threads": {}
+   },
+   "targets": {
+    "main": "$e0003",
+    "threads": {
+     "$e0001": "$e0002"
+    }
+   }
+  },
+  {
+   "id": "thread-reply-to-reply",
+   "own": "@me:hs.test",
+   "main": [
+    "$e0001"
+   ],
+   "threads": {
+    "$e0001": [
+     "$e0001",
+     "$e0002",
+     "$e0003"
+    ]
+   },
+   "events": [
+    {
+     "id": "$e0001",
+     "sender": "@alice:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000010,
+     "threadRoot": "$e0001",
+     "isThreadRoot": true,
+     "relType": null,
+     "relEventId": null,
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "main",
+     "read": false
+    },
+    {
+     "id": "$e0002",
+     "sender": "@alice:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000011,
+     "threadRoot": "$e0001",
+     "isThreadRoot": false,
+     "relType": "m.thread",
+     "relEventId": "$e0001",
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "$e0001",
+     "read": true
+    },
+    {
+     "id": "$e0003",
+     "sender": "@Bob:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000012,
+     "threadRoot": "$e0001",
+     "isThreadRoot": false,
+     "relType": "m.thread",
+     "relEventId": "$e0001",
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "$e0001",
+     "read": false
+    }
+   ],
+   "receipts": [
+    {
+     "event": "$e0002",
+     "user": "@me:hs.test",
+     "thread": "$e0001",
+     "ts": 1700000000030
+    }
+   ],
+   "fromSync": {
+    "room": {
+     "total": 0,
+     "highlight": 0
+    },
+    "threads": {}
+   },
+   "sums": {
+    "total": 0,
+    "highlight": 0,
+    "roomTotal": 0,
+    "roomHighlight": 0
+   },
+   "rowUnread": 0,
+   "rowHighlight": 0,
+   "recount": {
+    "room": {
+     "total": 1,
+     "highlight": 0
+    },
+    "threads": {}
+   },
+   "targets": {
+    "main": "$e0001",
+    "threads": {
+     "$e0001": "$e0003"
+    }
+   }
+  },
+  {
+   "id": "dangling-receipt",
+   "own": "@me:hs.test",
+   "main": [
+    "$e0001"
+   ],
+   "threads": {},
+   "events": [
+    {
+     "id": "$e0001",
+     "sender": "@alice:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000001,
+     "threadRoot": null,
+     "isThreadRoot": false,
+     "relType": null,
+     "relEventId": null,
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "main",
+     "read": false
+    }
+   ],
+   "receipts": [
+    {
+     "event": "$nowhere",
+     "user": "@me:hs.test",
+     "thread": null,
+     "ts": 1700000000030
+    }
+   ],
+   "fromSync": {
+    "room": {
+     "total": 0,
+     "highlight": 0
+    },
+    "threads": {}
+   },
+   "sums": {
+    "total": 0,
+    "highlight": 0,
+    "roomTotal": 0,
+    "roomHighlight": 0
+   },
+   "rowUnread": 0,
+   "rowHighlight": 0,
+   "recount": {
+    "room": {
+     "total": 1,
+     "highlight": 0
+    },
+    "threads": {}
+   },
+   "targets": {
+    "main": "$e0001",
+    "threads": {}
+   }
+  },
+  {
+   "id": "unthreaded-receipt-covers-thread-reply",
+   "own": "@me:hs.test",
+   "main": [
+    "$e0001",
+    "$e0003"
+   ],
+   "threads": {
+    "$e0001": [
+     "$e0001",
+     "$e0002"
+    ]
+   },
+   "events": [
+    {
+     "id": "$e0001",
+     "sender": "@alice:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000010,
+     "threadRoot": "$e0001",
+     "isThreadRoot": true,
+     "relType": null,
+     "relEventId": null,
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "main",
+     "read": true
+    },
+    {
+     "id": "$e0003",
+     "sender": "@alice:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000020,
+     "threadRoot": null,
+     "isThreadRoot": false,
+     "relType": null,
+     "relEventId": null,
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "main",
+     "read": false
+    },
+    {
+     "id": "$e0002",
+     "sender": "@alice:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000011,
+     "threadRoot": "$e0001",
+     "isThreadRoot": false,
+     "relType": "m.thread",
+     "relEventId": "$e0001",
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "$e0001",
+     "read": true
+    }
+   ],
+   "receipts": [
+    {
+     "event": "$e0002",
+     "user": "@me:hs.test",
+     "thread": null,
+     "ts": 1700000000030
+    }
+   ],
+   "fromSync": {
+    "room": {
+     "total": 0,
+     "highlight": 0
+    },
+    "threads": {}
+   },
+   "sums": {
+    "total": 0,
+    "highlight": 0,
+    "roomTotal": 0,
+    "roomHighlight": 0
+   },
+   "rowUnread": 0,
+   "rowHighlight": 0,
+   "recount": {
+    "room": {
+     "total": 1,
+     "highlight": 0
+    },
+    "threads": {}
+   },
+   "targets": {
+    "main": "$e0003",
+    "threads": {
+     "$e0001": "$e0002"
+    }
+   }
+  },
+  {
+   "id": "thread-unread-after-an-old-threaded-receipt",
+   "own": "@me:hs.test",
+   "main": [
+    "$e0001"
+   ],
+   "threads": {
+    "$e0001": [
+     "$e0001",
+     "$e0002",
+     "$e0003"
+    ]
+   },
+   "events": [
+    {
+     "id": "$e0001",
+     "sender": "@alice:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000010,
+     "threadRoot": "$e0001",
+     "isThreadRoot": true,
+     "relType": null,
+     "relEventId": null,
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "main",
+     "read": false
+    },
+    {
+     "id": "$e0002",
+     "sender": "@alice:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000011,
+     "threadRoot": "$e0001",
+     "isThreadRoot": false,
+     "relType": "m.thread",
+     "relEventId": "$e0001",
+     "push": {
+      "notify": true,
+      "highlight": false
+     },
+     "receiptThread": "$e0001",
+     "read": true
+    },
+    {
+     "id": "$e0003",
+     "sender": "@Bob:hs.test",
+     "type": "m.room.message",
+     "ts": 1700000000012,
+     "threadRoot": "$e0001",
+     "isThreadRoot": false,
+     "relType": "m.thread",
+     "relEventId": "$e0001",
+     "push": {
+      "notify": true,
+      "highlight": true
+     },
+     "receiptThread": "$e0001",
+     "read": false
+    }
+   ],
+   "receipts": [
+    {
+     "event": "$e0002",
+     "user": "@me:hs.test",
+     "thread": "$e0001",
+     "ts": 1700000000005
+    }
+   ],
+   "fromSync": {
+    "room": {
+     "total": 0,
+     "highlight": 0
+    },
+    "threads": {
+     "$e0001": {
+      "total": 1,
+      "highlight": 1
+     }
+    }
+   },
+   "sums": {
+    "total": 1,
+    "highlight": 1,
+    "roomTotal": 0,
+    "roomHighlight": 0
+   },
+   "rowUnread": 1,
+   "rowHighlight": 1,
+   "recount": {
+    "room": {
+     "total": 1,
+     "highlight": 0
+    },
+    "threads": {
+     "$e0001": {
+      "total": 1,
+      "highlight": 1
+     }
+    }
+   },
+   "targets": {
+    "main": "$e0001",
+    "threads": {
+     "$e0001": "$e0003"
+    }
+   }
+  }
+ ]
+}

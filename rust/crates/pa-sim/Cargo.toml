@@ -1,0 +1,19 @@
+[package]
+name = "pa-sim"
+description = "The simulation engine: OfficeState, the agent and pet FSMs, the pet brain, occupancy, races — ported 1:1 from shared/src/office/engine."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+pa-world.workspace = true
+pa-race.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap = "2.14"
+
+[dev-dependencies]
+# Floats in the golden fixtures must parse to the exact double the TypeScript wrote.
+serde_json = { workspace = true, features = ["float_roundtrip"] }

@@ -1,0 +1,39 @@
+[package]
+name = "pa-ui-arcade"
+description = "Arcade and time tracking."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# The native arcade window (`webhost/`, the `pixel-arcade-host` binary) is its own workspace on
+# purpose: wry's GTK/WebKit tree never enters this workspace's lock, so the client builds without
+# the WebKitGTK development packages and runs without them (it falls back to the system browser).
+
+[dependencies]
+bevy = { workspace = true, features = ["default_app", "2d_bevy_render", "bevy_window", "bevy_text", "png"] }
+bevy_egui = { workspace = true }
+pa-client-core.workspace = true
+pa-proto = { workspace = true, features = ["client"] }
+pa-world.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# Save games travel as base64 on the Rust wire (`arcadeSaveData`/`arcadeSavePut`), and the host
+# page gets its filesystem seeds the same way.
+base64.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+ureq.workspace = true
+blocking.workspace = true
+# The arcade bridge's per-session token.
+getrandom = "0.2"
+# TimeTracking wants local dates with the offset, and the IANA zone name in its query strings.
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+iana-time-zone = "0.1"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlElement", "HtmlIFrameElement", "HtmlHeadElement", "Node", "CssStyleDeclaration", "DomTokenList", "MessageEvent", "Response", "RequestInit", "RequestCredentials", "RequestCache", "Headers", "Location"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"

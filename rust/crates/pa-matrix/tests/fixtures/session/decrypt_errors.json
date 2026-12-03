@@ -1,0 +1,133 @@
+{
+ "source": "client/src/matrix/crypto.ts decryptErrorFor",
+ "rows": [
+  {
+   "code": "MEGOLM_UNKNOWN_INBOUND_SESSION_ID",
+   "out": {
+    "code": "MEGOLM_UNKNOWN_INBOUND_SESSION_ID",
+    "text": "🔒 Waiting for this message's key…",
+    "action": "unlock"
+   }
+  },
+  {
+   "code": "OLM_UNKNOWN_MESSAGE_INDEX",
+   "out": {
+    "code": "OLM_UNKNOWN_MESSAGE_INDEX",
+    "text": "🔒 Sent to this room before this point — your key doesn't cover it.",
+    "action": "unlock"
+   }
+  },
+  {
+   "code": "HISTORICAL_MESSAGE_BACKUP_UNCONFIGURED",
+   "out": {
+    "code": "HISTORICAL_MESSAGE_BACKUP_UNCONFIGURED",
+    "text": "🔒 Sent before you signed in on this device, and you have no key backup.",
+    "action": "unlock"
+   }
+  },
+  {
+   "code": "HISTORICAL_MESSAGE_NO_KEY_BACKUP",
+   "out": {
+    "code": "HISTORICAL_MESSAGE_NO_KEY_BACKUP",
+    "text": "🔒 Sent before you signed in on this device — not in your key backup.",
+    "action": "unlock"
+   }
+  },
+  {
+   "code": "HISTORICAL_MESSAGE_WORKING_BACKUP",
+   "out": {
+    "code": "HISTORICAL_MESSAGE_WORKING_BACKUP",
+    "text": "🔒 Fetching this message's key from your backup…",
+    "action": null
+   }
+  },
+  {
+   "code": "HISTORICAL_MESSAGE_USER_NOT_JOINED",
+   "out": {
+    "code": "HISTORICAL_MESSAGE_USER_NOT_JOINED",
+    "text": "🔒 Sent before you joined this room.",
+    "action": null
+   }
+  },
+  {
+   "code": "MEGOLM_KEY_WITHHELD",
+   "out": {
+    "code": "MEGOLM_KEY_WITHHELD",
+    "text": "🔒 The sender chose not to share this message's key.",
+    "action": null
+   }
+  },
+  {
+   "code": "MEGOLM_KEY_WITHHELD_FOR_UNVERIFIED_DEVICE",
+   "out": {
+    "code": "MEGOLM_KEY_WITHHELD_FOR_UNVERIFIED_DEVICE",
+    "text": "🔒 The sender only shares keys with verified devices.",
+    "action": "verify"
+   }
+  },
+  {
+   "code": "SENDER_IDENTITY_PREVIOUSLY_VERIFIED",
+   "out": {
+    "code": "SENDER_IDENTITY_PREVIOUSLY_VERIFIED",
+    "text": "🔒 The sender's identity changed — this message can't be trusted.",
+    "action": null
+   }
+  },
+  {
+   "code": "UNSIGNED_SENDER_DEVICE",
+   "out": {
+    "code": "UNSIGNED_SENDER_DEVICE",
+    "text": "🔒 Can't confirm which device sent this.",
+    "action": null
+   }
+  },
+  {
+   "code": "UNKNOWN_SENDER_DEVICE",
+   "out": {
+    "code": "UNKNOWN_SENDER_DEVICE",
+    "text": "🔒 Can't confirm which device sent this.",
+    "action": null
+   }
+  },
+  {
+   "code": "UNKNOWN_ERROR",
+   "out": {
+    "code": "UNKNOWN_ERROR",
+    "text": "🔒 Couldn't decrypt this message.",
+    "action": null
+   }
+  },
+  {
+   "code": "MEGOLM_BAD_ROOM",
+   "out": {
+    "code": "MEGOLM_BAD_ROOM",
+    "text": "🔒 Couldn't decrypt this message.",
+    "action": null
+   }
+  },
+  {
+   "code": "SOMETHING_ELSE",
+   "out": {
+    "code": "SOMETHING_ELSE",
+    "text": "🔒 Couldn't decrypt this message.",
+    "action": null
+   }
+  },
+  {
+   "code": "",
+   "out": {
+    "code": "",
+    "text": "🔒 Couldn't decrypt this message.",
+    "action": null
+   }
+  },
+  {
+   "code": null,
+   "out": {
+    "code": "UNKNOWN_ERROR",
+    "text": "🔒 Couldn't decrypt this message.",
+    "action": null
+   }
+  }
+ ]
+}

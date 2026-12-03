@@ -1,0 +1,34 @@
+# pixel-arcade-host: the desktop arcade's web view, a separate binary and a separate WORKSPACE.
+#
+# It is its own workspace on purpose (the same rule native/crates/pa-webhost follows): a Cargo.lock
+# covers every target, and wry's GTK/WebKit tree must never enter the client's lock — the client
+# builds and runs without the WebKitGTK development packages, and simply falls back to the system
+# browser when this binary is not installed next to it.
+#
+# Build:  scripts/rust-client.sh builds it (and `--build` builds it with the client): into the
+#         client's own target directory, so target/<profile>/pixel-arcade-host lands next to the
+#         pa-client executable, where the client looks (or point PIXEL_RS_ARCADE_HOST at it).
+#         Linux needs libwebkit2gtk-4.1-dev and libgtk-3-dev; the script says so when they are missing.
+[workspace]
+
+[package]
+name = "pa-arcade-host"
+description = "pixel-arcade-host: shows the arcade cabinet's emulator page in a native web view"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "pixel-arcade-host"
+path = "src/main.rs"
+
+[dependencies]
+wry = "0.58.2"
+# Pinned: wry fails to resolve with tao 0.34-0.37 (gdk-sys would be linked twice).
+tao = "=0.38.0"
+
+# Linux: WebKitGTK ships WebRTC off in some builds, and the IPX transport is WebRTC data channels.
+[target.'cfg(target_os = "linux")'.dependencies]
+webkit2gtk = { version = "3", features = ["v2_38"] }

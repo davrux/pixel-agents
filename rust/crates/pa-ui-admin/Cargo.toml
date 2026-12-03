@@ -1,0 +1,39 @@
+[package]
+name = "pa-ui-admin"
+description = "Admin overlay and editors."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+bevy = { workspace = true, features = ["default_app", "2d_bevy_render", "bevy_window", "bevy_text", "png"] }
+bevy_egui = { workspace = true }
+pa-client-core.workspace = true
+pa-proto = { workspace = true, features = ["client"] }
+pa-world.workspace = true
+# The port of shared/: character specs, pose cadence, the species table, television numbers.
+pa-sim.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# PNG in and out (sheets, the TV grid), and the stills a browser opens besides PNG and GIF.
+png = "0.18"
+image = { version = "0.25", default-features = false, features = ["jpeg", "webp", "bmp", "ico", "png"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+ureq.workspace = true
+blocking.workspace = true
+getrandom = "0.2"
+rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "async-std"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = { version = "0.2", features = ["js"] }
+web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlElement", "HtmlInputElement", "HtmlAnchorElement", "FileList", "File", "Blob", "BlobPropertyBag", "Url", "Response", "RequestInit", "RequestCredentials", "Headers", "Navigator", "Clipboard", "Location"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+
+[dev-dependencies]
+sha2.workspace = true
+base64.workspace = true

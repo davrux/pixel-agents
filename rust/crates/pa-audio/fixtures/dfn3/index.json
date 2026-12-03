@@ -1,0 +1,27 @@
+{
+ "generator": "native/oracle/pa-audio/gen-dfn3.mts",
+ "rate": 48000,
+ "hop": 480,
+ "attenLimDb": 100,
+ "samples": 288000,
+ "model": "client/public/deepfilter/DeepFilterNet3_onnx.tar.gz",
+ "node": "v24.11.0",
+ "segments": {
+  "noisySpeech1": {
+   "in": 0.0017617997086289828,
+   "out": 0.00023838345374001312
+  },
+  "noiseOnly": {
+   "in": 0.00003585310278806334,
+   "out": 2.468408809768029e-9
+  },
+  "silence": {
+   "in": 0,
+   "out": 0
+  },
+  "noisySpeech2": {
+   "in": 0.006705914792639083,
+   "out": 0.0008793876046722978
+  }
+ }
+}

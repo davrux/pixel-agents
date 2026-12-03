@@ -1,0 +1,62 @@
+[package]
+name = "pa-matrix"
+description = "Matrix chat for the Bevy client: matrix-sdk session, E2EE, room list and timeline view models, message text"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[dependencies]
+thiserror = "2"
+tracing = "0.1"
+serde.workspace = true
+serde_json.workspace = true
+url = "2.5"
+base64.workspace = true
+sha2.workspace = true
+futures-util = { version = "0.3", default-features = false, features = ["std", "alloc"] }
+tokio = { version = "1.54", default-features = false, features = ["sync", "macros"] }
+web-time = "1.1"
+unicode-normalization = "0.1.26"
+# Attachment decryption (AES-256-CTR, 64-bit counter): the versions matrix-sdk-crypto already uses.
+aes = "0.9.4"
+ctr = "0.10.1"
+# Pictures (MATRIX-74): the first frame, upright.
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp", "ico"] }
+# Message text (from pa-matrix-timeline): sanitised HTML, markdown, mentions.
+html5ever = "0.40.1"
+markup5ever_rcdom = "0.40.1"
+fancy-regex = "0.20.2"
+jiff = "1.0.3"
+
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
+matrix-sdk-ui = { version = "0.20.0", default-features = false }
+# The persistent store is matrix-sdk's encrypted sqlite (bundled; the workspace's rusqlite must be the
+# version matrix-sdk-sqlite links, 0.41, because only one crate may link sqlite3).
+matrix-sdk = { version = "0.20.0", default-features = false, features = ["e2e-encryption", "sqlite", "bundled-sqlite", "rustls-aws-lc-rs", "automatic-room-key-forwarding"] }
+tokio = { version = "1.54", default-features = false, features = ["sync", "rt", "rt-multi-thread", "time", "macros", "fs"] }
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "http2", "charset", "json", "stream"] }
+getrandom = "0.3"
+rustls = { version = "0.23", default-features = false }
+
+[target.'cfg(target_family = "wasm")'.dependencies]
+matrix-sdk-ui = { version = "0.20.0", default-features = false, features = ["js"] }
+matrix-sdk = { version = "0.20.0", default-features = false, features = ["e2e-encryption", "indexeddb", "js", "automatic-room-key-forwarding"] }
+reqwest = { version = "0.13.5", default-features = false, features = ["json", "stream"] }
+getrandom = { version = "0.3", features = ["wasm_js"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+gloo-timers = { version = "0.3", features = ["futures"] }
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["Window", "Storage", "IdbFactory", "IdbOpenDbRequest", "IdbRequest", "EventTarget"] }
+
+[dev-dependencies]
+matrix-sdk = { version = "0.20.0", default-features = false, features = ["testing"] }
+matrix-sdk-test = "0.20.0"
+wiremock = "0.6.5"
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "test-util", "time", "sync", "process"] }

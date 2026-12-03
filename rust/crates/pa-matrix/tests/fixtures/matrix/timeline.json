@@ -1,0 +1,1353 @@
+{
+ "source": "MatrixStore.timeline / threadTimeline / threads over matrix-js-sdk 42.2.0",
+ "own": "@me:hs.test",
+ "room": "!tl:hs.test",
+ "root": "$e0022",
+ "sync": {
+  "next_batch": "s1",
+  "rooms": {
+   "join": {
+    "!tl:hs.test": {
+     "summary": {
+      "m.heroes": [
+       "@alice:hs.test",
+       "@Bob:hs.test"
+      ],
+      "m.joined_member_count": 3,
+      "m.invited_member_count": 0
+     },
+     "state": {
+      "events": [
+       {
+        "type": "m.room.create",
+        "state_key": "",
+        "sender": "@me:hs.test",
+        "event_id": "$s0028",
+        "origin_server_ts": 1700000000000,
+        "content": {
+         "room_version": "10",
+         "creator": "@me:hs.test"
+        }
+       },
+       {
+        "type": "m.room.member",
+        "state_key": "@me:hs.test",
+        "sender": "@me:hs.test",
+        "event_id": "$s0029",
+        "origin_server_ts": 1700000000000,
+        "content": {
+         "membership": "join",
+         "displayname": "Me"
+        }
+       },
+       {
+        "type": "m.room.member",
+        "state_key": "@alice:hs.test",
+        "sender": "@alice:hs.test",
+        "event_id": "$s0030",
+        "origin_server_ts": 1700000000000,
+        "content": {
+         "membership": "join",
+         "displayname": "Alice"
+        }
+       },
+       {
+        "type": "m.room.member",
+        "state_key": "@Bob:hs.test",
+        "sender": "@Bob:hs.test",
+        "event_id": "$s0031",
+        "origin_server_ts": 1700000000000,
+        "content": {
+         "membership": "join",
+         "displayname": "Bob"
+        }
+       },
+       {
+        "type": "m.room.power_levels",
+        "state_key": "",
+        "sender": "@me:hs.test",
+        "event_id": "$s0032",
+        "origin_server_ts": 1700000000000,
+        "content": {
+         "users": {
+          "@me:hs.test": 100
+         },
+         "users_default": 0,
+         "events_default": 0,
+         "redact": 50
+        }
+       }
+      ]
+     },
+     "timeline": {
+      "events": [
+       {
+        "type": "m.room.message",
+        "event_id": "$e0001",
+        "sender": "@alice:hs.test",
+        "origin_server_ts": 1700000000010,
+        "content": {
+         "msgtype": "m.text",
+         "body": "good morning"
+        }
+       },
+       {
+        "type": "m.room.message",
+        "event_id": "$e0002",
+        "sender": "@me:hs.test",
+        "origin_server_ts": 1700000000020,
+        "content": {
+         "msgtype": "m.text",
+         "body": "my own words"
+        }
+       },
+       {
+        "type": "m.room.message",
+        "event_id": "$e0003",
+        "sender": "@Bob:hs.test",
+        "origin_server_ts": 1700000000030,
+        "content": {
+         "msgtype": "m.text",
+         "body": "bob here",
+         "format": "org.matrix.custom.html",
+         "formatted_body": "<b>bob</b> here"
+        }
+       },
+       {
+        "type": "m.room.message",
+        "event_id": "$e0004",
+        "sender": "@me:hs.test",
+        "origin_server_ts": 1700000000021,
+        "content": {
+         "msgtype": "m.text",
+         "body": "* my edited words",
+         "m.new_content": {
+          "msgtype": "m.text",
+          "body": "my edited words"
+         },
+         "m.relates_to": {
+          "rel_type": "m.replace",
+          "event_id": "$e0002"
+         }
+        }
+       },
+       {
+        "type": "m.room.message",
+        "event_id": "$e0005",
+        "sender": "@Bob:hs.test",
+        "origin_server_ts": 1700000000022,
+        "content": {
+         "msgtype": "m.text",
+         "body": "* forged",
+         "m.new_content": {
+          "msgtype": "m.text",
+          "body": "forged"
+         },
+         "m.relates_to": {
+          "rel_type": "m.replace",
+          "event_id": "$e0002"
+         }
+        }
+       },
+       {
+        "type": "m.reaction",
+        "event_id": "$e0006",
+        "sender": "@alice:hs.test",
+        "origin_server_ts": 1700000000040,
+        "content": {
+         "m.relates_to": {
+          "rel_type": "m.annotation",
+          "event_id": "$e0001",
+          "key": "👍"
+         }
+        }
+       },
+       {
+        "type": "m.reaction",
+        "event_id": "$e0007",
+        "sender": "@Bob:hs.test",
+        "origin_server_ts": 1700000000041,
+        "content": {
+         "m.relates_to": {
+          "rel_type": "m.annotation",
+          "event_id": "$e0001",
+          "key": "👍"
+         }
+        }
+       },
+       {
+        "type": "m.reaction",
+        "event_id": "$e0008",
+        "sender": "@me:hs.test",
+        "origin_server_ts": 1700000000042,
+        "content": {
+         "m.relates_to": {
+          "rel_type": "m.annotation",
+          "event_id": "$e0001",
+          "key": "🎉"
+         }
+        }
+       },
+       {
+        "type": "m.reaction",
+        "event_id": "$e0009",
+        "sender": "@alice:hs.test",
+        "origin_server_ts": 1700000000043,
+        "content": {
+         "m.relates_to": {
+          "rel_type": "m.annotation",
+          "event_id": "$e0001",
+          "key": "🎉"
+         }
+        }
+       },
+       {
+        "type": "m.room.message",
+        "event_id": "$e0010",
+        "sender": "@Bob:hs.test",
+        "origin_server_ts": 1700000000050,
+        "content": {
+         "msgtype": "m.text",
+         "body": "> <@alice:hs.test> good morning\n\nhello alice",
+         "m.relates_to": {
+          "m.in_reply_to": {
+           "event_id": "$e0001"
+          }
+         }
+        }
+       },
+       {
+        "type": "m.room.message",
+        "event_id": "$e0011",
+        "sender": "@Bob:hs.test",
+        "origin_server_ts": 1700000000051,
+        "content": {
+         "msgtype": "m.text",
+         "body": "who said that",
+         "m.relates_to": {
+          "m.in_reply_to": {
+           "event_id": "$gone"
+          }
+         }
+        }
+       },
+       {
+        "type": "m.room.message",
+        "event_id": "$e0012",
+        "sender": "@alice:hs.test",
+        "origin_server_ts": 1700000000060,
+        "content": {},
+        "unsigned": {
+         "redacted_because": {
+          "type": "m.room.redaction",
+          "event_id": "$redact1",
+          "sender": "@alice:hs.test",
+          "origin_server_ts": 1700000000061,
+          "redacts": "$e0012",
+          "content": {}
+         }
+        }
+       },
+       {
+        "type": "m.room.message",
+        "event_id": "$e0013",
+        "sender": "@Bob:hs.test",
+        "origin_server_ts": 1700000000062,
+        "content": {
+         "msgtype": "m.text",
+         "body": "about the deleted one",
+         "m.relates_to": {
+          "m.in_reply_to": {
+           "event_id": "$e0012"
+          }
+         }
+        }
+       },
+       {
+        "type": "m.room.message",
+        "event_id": "$e0014",
+        "sender": "@alice:hs.test",
+        "origin_server_ts": 1700000000070,
+        "content": {
+         "msgtype": "m.image",
+         "body": "cat.png",
+         "url": "mxc://hs.test/cat",
+         "info": {
+          "mimetype": "image/png",
+          "size": 123,
+          "w": 40,
+          "h": 30
+         }
+        }
+       },
+       {
+        "type": "m.room.message",
+        "event_id": "$e0015",
+        "sender": "@alice:hs.test",
+        "origin_server_ts": 1700000000071,
+        "content": {
+         "msgtype": "m.file",
+         "body": "doc.pdf",
+         "url": "mxc://hs.test/doc",
+         "info": {
+          "mimetype": "application/pdf",
+          "size": 99999
+         }
+        }
+       },
+       {
+        "type": "m.room.message",
+        "event_id": "$e0016",
+        "sender": "@alice:hs.test",
+        "origin_server_ts": 1700000000072,
+        "content": {
+         "msgtype": "m.image",
+         "body": "orphan.png"
+        }
+       },
+       {
+        "type": "m.room.message",
+        "event_id": "$e0017",
+        "sender": "@alice:hs.test",
+        "origin_server_ts": 1700000000073,
+        "content": {
+         "msgtype": "m.notice",
+         "body": "a notice"
+        }
+       },
+       {
+        "type": "m.room.message",
+        "event_id": "$e0018",
+        "sender": "@alice:hs.test",
+        "origin_server_ts": 1700000000074,
+        "content": {
+         "msgtype": "m.emote",
+         "body": "waves"
+        }
+       },
+       {
+        "type": "m.room.message",
+        "event_id": "$e0019",
+        "sender": "@alice:hs.test",
+        "origin_server_ts": 1700000000075,
+        "content": {
+         "msgtype": "org.example.weird",
+         "body": "weird body"
+        }
+       },
+       {
+        "type": "m.room.message",
+        "event_id": "$e0020",
+        "sender": "@alice:hs.test",
+        "origin_server_ts": 1700000000076,
+        "content": {
+         "msgtype": "m.text",
+         "body": "a **formatted** one",
+         "format": "org.matrix.custom.html",
+         "formatted_body": "a <strong>formatted</strong> one"
+        }
+       },
+       {
+        "type": "m.room.topic",
+        "state_key": "",
+        "sender": "@alice:hs.test",
+        "event_id": "$s0021",
+        "origin_server_ts": 1700000000077,
+        "content": {
+         "topic": "not a row"
+        }
+       },
+       {
+        "type": "m.room.message",
+        "event_id": "$e0022",
+        "sender": "@Bob:hs.test",
+        "origin_server_ts": 1700000000100,
+        "content": {
+         "msgtype": "m.text",
+         "body": "thread root"
+        }
+       },
+       {
+        "type": "m.room.message",
+        "event_id": "$e0023",
+        "sender": "@alice:hs.test",
+        "origin_server_ts": 1700000000101,
+        "content": {
+         "msgtype": "m.text",
+         "body": "first reply",
+         "m.relates_to": {
+          "rel_type": "m.thread",
+          "event_id": "$e0022",
+          "is_falling_back": true,
+          "m.in_reply_to": {
+           "event_id": "$e0022"
+          }
+         }
+        }
+       },
+       {
+        "type": "m.room.message",
+        "event_id": "$e0024",
+        "sender": "@me:hs.test",
+        "origin_server_ts": 1700000000102,
+        "content": {
+         "msgtype": "m.text",
+         "body": "my reply",
+         "m.relates_to": {
+          "rel_type": "m.thread",
+          "event_id": "$e0022",
+          "is_falling_back": true,
+          "m.in_reply_to": {
+           "event_id": "$e0022"
+          }
+         }
+        }
+       },
+       {
+        "type": "m.reaction",
+        "event_id": "$e0025",
+        "sender": "@alice:hs.test",
+        "origin_server_ts": 1700000000103,
+        "content": {
+         "m.relates_to": {
+          "rel_type": "m.annotation",
+          "event_id": "$e0022",
+          "key": "👀"
+         }
+        }
+       },
+       {
+        "type": "m.room.message",
+        "event_id": "$e0026",
+        "sender": "@Bob:hs.test",
+        "origin_server_ts": 1700000000104,
+        "content": {
+         "msgtype": "m.text",
+         "body": "last reply\nwith  spaces",
+         "m.relates_to": {
+          "rel_type": "m.thread",
+          "event_id": "$e0022"
+         }
+        }
+       },
+       {
+        "type": "m.reaction",
+        "event_id": "$e0027",
+        "sender": "@me:hs.test",
+        "origin_server_ts": 1700000000105,
+        "content": {
+         "m.relates_to": {
+          "rel_type": "m.annotation",
+          "event_id": "$e0026",
+          "key": "🚀"
+         }
+        }
+       }
+      ],
+      "limited": false
+     },
+     "ephemeral": {
+      "events": []
+     },
+     "account_data": {
+      "events": []
+     },
+     "unread_notifications": {}
+    }
+   },
+   "invite": {},
+   "leave": {}
+  },
+  "account_data": {
+   "events": []
+  },
+  "to_device": {
+   "events": []
+  },
+  "device_lists": {
+   "changed": [],
+   "left": []
+  },
+  "device_one_time_keys_count": {}
+ },
+ "rows": [
+  {
+   "event_id": "$e0001",
+   "type": "m.room.message",
+   "sender": "@alice:hs.test",
+   "origin_server_ts": 1700000000010,
+   "content": {
+    "msgtype": "m.text",
+    "body": "good morning"
+   },
+   "unsigned": {
+    "transaction_id": {
+     "$undefined": true
+    },
+    "redacted_because": {
+     "$undefined": true
+    },
+    "age": {
+     "$undefined": true
+    }
+   },
+   "txnId": {
+    "$undefined": true
+   },
+   "echo": {
+    "$undefined": true
+   },
+   "decrypting": {
+    "$undefined": true
+   },
+   "decryptError": {
+    "$undefined": true
+   },
+   "redacted": {
+    "$undefined": true
+   },
+   "reactions": [
+    {
+     "key": "👍",
+     "count": 2,
+     "mine": false,
+     "myEventId": "",
+     "senderNames": [
+      "Alice",
+      "Bob"
+     ]
+    },
+    {
+     "key": "🎉",
+     "count": 2,
+     "mine": true,
+     "myEventId": "$e0008",
+     "senderNames": [
+      "Me",
+      "Alice"
+     ]
+    }
+   ],
+   "canRedact": true
+  },
+  {
+   "event_id": "$e0002",
+   "type": "m.room.message",
+   "sender": "@me:hs.test",
+   "origin_server_ts": 1700000000020,
+   "content": {
+    "msgtype": "m.text",
+    "body": "my edited words"
+   },
+   "unsigned": {
+    "transaction_id": {
+     "$undefined": true
+    },
+    "redacted_because": {
+     "$undefined": true
+    },
+    "age": {
+     "$undefined": true
+    }
+   },
+   "txnId": {
+    "$undefined": true
+   },
+   "echo": {
+    "$undefined": true
+   },
+   "decrypting": {
+    "$undefined": true
+   },
+   "decryptError": {
+    "$undefined": true
+   },
+   "redacted": {
+    "$undefined": true
+   },
+   "edited": true,
+   "canRedact": true,
+   "canEdit": true
+  },
+  {
+   "event_id": "$e0003",
+   "type": "m.room.message",
+   "sender": "@Bob:hs.test",
+   "origin_server_ts": 1700000000030,
+   "content": {
+    "msgtype": "m.text",
+    "body": "bob here",
+    "format": "org.matrix.custom.html",
+    "formatted_body": "<b>bob</b> here"
+   },
+   "unsigned": {
+    "transaction_id": {
+     "$undefined": true
+    },
+    "redacted_because": {
+     "$undefined": true
+    },
+    "age": {
+     "$undefined": true
+    }
+   },
+   "txnId": {
+    "$undefined": true
+   },
+   "echo": {
+    "$undefined": true
+   },
+   "decrypting": {
+    "$undefined": true
+   },
+   "decryptError": {
+    "$undefined": true
+   },
+   "redacted": {
+    "$undefined": true
+   },
+   "canRedact": true
+  },
+  {
+   "event_id": "$e0010",
+   "type": "m.room.message",
+   "sender": "@Bob:hs.test",
+   "origin_server_ts": 1700000000050,
+   "content": {
+    "msgtype": "m.text",
+    "body": "hello alice",
+    "m.relates_to": {
+     "m.in_reply_to": {
+      "event_id": "$e0001"
+     }
+    }
+   },
+   "unsigned": {
+    "transaction_id": {
+     "$undefined": true
+    },
+    "redacted_because": {
+     "$undefined": true
+    },
+    "age": {
+     "$undefined": true
+    }
+   },
+   "txnId": {
+    "$undefined": true
+   },
+   "echo": {
+    "$undefined": true
+   },
+   "decrypting": {
+    "$undefined": true
+   },
+   "decryptError": {
+    "$undefined": true
+   },
+   "redacted": {
+    "$undefined": true
+   },
+   "replyTo": {
+    "eventId": "$e0001",
+    "sender": "@alice:hs.test",
+    "senderName": "Alice",
+    "text": "good morning",
+    "missing": false
+   },
+   "canRedact": true
+  },
+  {
+   "event_id": "$e0011",
+   "type": "m.room.message",
+   "sender": "@Bob:hs.test",
+   "origin_server_ts": 1700000000051,
+   "content": {
+    "msgtype": "m.text",
+    "body": "who said that",
+    "m.relates_to": {
+     "m.in_reply_to": {
+      "event_id": "$gone"
+     }
+    }
+   },
+   "unsigned": {
+    "transaction_id": {
+     "$undefined": true
+    },
+    "redacted_because": {
+     "$undefined": true
+    },
+    "age": {
+     "$undefined": true
+    }
+   },
+   "txnId": {
+    "$undefined": true
+   },
+   "echo": {
+    "$undefined": true
+   },
+   "decrypting": {
+    "$undefined": true
+   },
+   "decryptError": {
+    "$undefined": true
+   },
+   "redacted": {
+    "$undefined": true
+   },
+   "replyTo": {
+    "eventId": "$gone",
+    "sender": "",
+    "senderName": "",
+    "text": "",
+    "missing": true
+   },
+   "canRedact": true
+  },
+  {
+   "event_id": "$e0012",
+   "type": "m.room.message",
+   "sender": "@alice:hs.test",
+   "origin_server_ts": 1700000000060,
+   "content": {},
+   "unsigned": {
+    "transaction_id": {
+     "$undefined": true
+    },
+    "redacted_because": {
+     "type": "m.room.redaction",
+     "event_id": "$redact1",
+     "sender": "@alice:hs.test",
+     "origin_server_ts": 1700000000061,
+     "redacts": "$e0012",
+     "content": {}
+    },
+    "age": {
+     "$undefined": true
+    }
+   },
+   "txnId": {
+    "$undefined": true
+   },
+   "echo": {
+    "$undefined": true
+   },
+   "decrypting": {
+    "$undefined": true
+   },
+   "decryptError": {
+    "$undefined": true
+   },
+   "redacted": true
+  },
+  {
+   "event_id": "$e0013",
+   "type": "m.room.message",
+   "sender": "@Bob:hs.test",
+   "origin_server_ts": 1700000000062,
+   "content": {
+    "msgtype": "m.text",
+    "body": "about the deleted one",
+    "m.relates_to": {
+     "m.in_reply_to": {
+      "event_id": "$e0012"
+     }
+    }
+   },
+   "unsigned": {
+    "transaction_id": {
+     "$undefined": true
+    },
+    "redacted_because": {
+     "$undefined": true
+    },
+    "age": {
+     "$undefined": true
+    }
+   },
+   "txnId": {
+    "$undefined": true
+   },
+   "echo": {
+    "$undefined": true
+   },
+   "decrypting": {
+    "$undefined": true
+   },
+   "decryptError": {
+    "$undefined": true
+   },
+   "redacted": {
+    "$undefined": true
+   },
+   "replyTo": {
+    "eventId": "$e0012",
+    "sender": "@alice:hs.test",
+    "senderName": "Alice",
+    "text": "(message deleted)",
+    "missing": false
+   },
+   "canRedact": true
+  },
+  {
+   "event_id": "$e0014",
+   "type": "m.room.message",
+   "sender": "@alice:hs.test",
+   "origin_server_ts": 1700000000070,
+   "content": {
+    "msgtype": "m.image",
+    "body": "cat.png",
+    "url": "mxc://hs.test/cat",
+    "info": {
+     "mimetype": "image/png",
+     "size": 123,
+     "w": 40,
+     "h": 30
+    }
+   },
+   "unsigned": {
+    "transaction_id": {
+     "$undefined": true
+    },
+    "redacted_because": {
+     "$undefined": true
+    },
+    "age": {
+     "$undefined": true
+    }
+   },
+   "txnId": {
+    "$undefined": true
+   },
+   "echo": {
+    "$undefined": true
+   },
+   "decrypting": {
+    "$undefined": true
+   },
+   "decryptError": {
+    "$undefined": true
+   },
+   "redacted": {
+    "$undefined": true
+   },
+   "canRedact": true
+  },
+  {
+   "event_id": "$e0015",
+   "type": "m.room.message",
+   "sender": "@alice:hs.test",
+   "origin_server_ts": 1700000000071,
+   "content": {
+    "msgtype": "m.file",
+    "body": "doc.pdf",
+    "url": "mxc://hs.test/doc",
+    "info": {
+     "mimetype": "application/pdf",
+     "size": 99999
+    }
+   },
+   "unsigned": {
+    "transaction_id": {
+     "$undefined": true
+    },
+    "redacted_because": {
+     "$undefined": true
+    },
+    "age": {
+     "$undefined": true
+    }
+   },
+   "txnId": {
+    "$undefined": true
+   },
+   "echo": {
+    "$undefined": true
+   },
+   "decrypting": {
+    "$undefined": true
+   },
+   "decryptError": {
+    "$undefined": true
+   },
+   "redacted": {
+    "$undefined": true
+   },
+   "canRedact": true
+  },
+  {
+   "event_id": "$e0016",
+   "type": "m.room.message",
+   "sender": "@alice:hs.test",
+   "origin_server_ts": 1700000000072,
+   "content": {
+    "msgtype": "m.image",
+    "body": "orphan.png"
+   },
+   "unsigned": {
+    "transaction_id": {
+     "$undefined": true
+    },
+    "redacted_because": {
+     "$undefined": true
+    },
+    "age": {
+     "$undefined": true
+    }
+   },
+   "txnId": {
+    "$undefined": true
+   },
+   "echo": {
+    "$undefined": true
+   },
+   "decrypting": {
+    "$undefined": true
+   },
+   "decryptError": {
+    "$undefined": true
+   },
+   "redacted": {
+    "$undefined": true
+   },
+   "canRedact": true
+  },
+  {
+   "event_id": "$e0017",
+   "type": "m.room.message",
+   "sender": "@alice:hs.test",
+   "origin_server_ts": 1700000000073,
+   "content": {
+    "msgtype": "m.notice",
+    "body": "a notice"
+   },
+   "unsigned": {
+    "transaction_id": {
+     "$undefined": true
+    },
+    "redacted_because": {
+     "$undefined": true
+    },
+    "age": {
+     "$undefined": true
+    }
+   },
+   "txnId": {
+    "$undefined": true
+   },
+   "echo": {
+    "$undefined": true
+   },
+   "decrypting": {
+    "$undefined": true
+   },
+   "decryptError": {
+    "$undefined": true
+   },
+   "redacted": {
+    "$undefined": true
+   },
+   "canRedact": true
+  },
+  {
+   "event_id": "$e0018",
+   "type": "m.room.message",
+   "sender": "@alice:hs.test",
+   "origin_server_ts": 1700000000074,
+   "content": {
+    "msgtype": "m.emote",
+    "body": "waves"
+   },
+   "unsigned": {
+    "transaction_id": {
+     "$undefined": true
+    },
+    "redacted_because": {
+     "$undefined": true
+    },
+    "age": {
+     "$undefined": true
+    }
+   },
+   "txnId": {
+    "$undefined": true
+   },
+   "echo": {
+    "$undefined": true
+   },
+   "decrypting": {
+    "$undefined": true
+   },
+   "decryptError": {
+    "$undefined": true
+   },
+   "redacted": {
+    "$undefined": true
+   },
+   "canRedact": true
+  },
+  {
+   "event_id": "$e0019",
+   "type": "m.room.message",
+   "sender": "@alice:hs.test",
+   "origin_server_ts": 1700000000075,
+   "content": {
+    "msgtype": "org.example.weird",
+    "body": "weird body"
+   },
+   "unsigned": {
+    "transaction_id": {
+     "$undefined": true
+    },
+    "redacted_because": {
+     "$undefined": true
+    },
+    "age": {
+     "$undefined": true
+    }
+   },
+   "txnId": {
+    "$undefined": true
+   },
+   "echo": {
+    "$undefined": true
+   },
+   "decrypting": {
+    "$undefined": true
+   },
+   "decryptError": {
+    "$undefined": true
+   },
+   "redacted": {
+    "$undefined": true
+   },
+   "canRedact": true
+  },
+  {
+   "event_id": "$e0020",
+   "type": "m.room.message",
+   "sender": "@alice:hs.test",
+   "origin_server_ts": 1700000000076,
+   "content": {
+    "msgtype": "m.text",
+    "body": "a **formatted** one",
+    "format": "org.matrix.custom.html",
+    "formatted_body": "a <strong>formatted</strong> one"
+   },
+   "unsigned": {
+    "transaction_id": {
+     "$undefined": true
+    },
+    "redacted_because": {
+     "$undefined": true
+    },
+    "age": {
+     "$undefined": true
+    }
+   },
+   "txnId": {
+    "$undefined": true
+   },
+   "echo": {
+    "$undefined": true
+   },
+   "decrypting": {
+    "$undefined": true
+   },
+   "decryptError": {
+    "$undefined": true
+   },
+   "redacted": {
+    "$undefined": true
+   },
+   "canRedact": true
+  },
+  {
+   "event_id": "$e0022",
+   "type": "m.room.message",
+   "sender": "@Bob:hs.test",
+   "origin_server_ts": 1700000000100,
+   "content": {
+    "msgtype": "m.text",
+    "body": "thread root"
+   },
+   "unsigned": {
+    "transaction_id": {
+     "$undefined": true
+    },
+    "redacted_because": {
+     "$undefined": true
+    },
+    "age": {
+     "$undefined": true
+    }
+   },
+   "txnId": {
+    "$undefined": true
+   },
+   "echo": {
+    "$undefined": true
+   },
+   "decrypting": {
+    "$undefined": true
+   },
+   "decryptError": {
+    "$undefined": true
+   },
+   "redacted": {
+    "$undefined": true
+   },
+   "reactions": [
+    {
+     "key": "👀",
+     "count": 1,
+     "mine": false,
+     "myEventId": "",
+     "senderNames": [
+      "Alice"
+     ]
+    }
+   ],
+   "thread": {
+    "rootId": "$e0022",
+    "count": 3,
+    "rootPreview": "thread root",
+    "rootSenderName": "Bob",
+    "lastTs": 1700000000104,
+    "lastSenderName": "Bob",
+    "lastPreview": "last reply with spaces",
+    "participated": false,
+    "unread": 0,
+    "highlight": 0
+   },
+   "canRedact": true
+  }
+ ],
+ "thread": [
+  {
+   "event_id": "$e0022",
+   "type": "m.room.message",
+   "sender": "@Bob:hs.test",
+   "origin_server_ts": 1700000000100,
+   "content": {
+    "msgtype": "m.text",
+    "body": "thread root"
+   },
+   "unsigned": {
+    "transaction_id": {
+     "$undefined": true
+    },
+    "redacted_because": {
+     "$undefined": true
+    },
+    "age": {
+     "$undefined": true
+    }
+   },
+   "txnId": {
+    "$undefined": true
+   },
+   "echo": {
+    "$undefined": true
+   },
+   "decrypting": {
+    "$undefined": true
+   },
+   "decryptError": {
+    "$undefined": true
+   },
+   "redacted": {
+    "$undefined": true
+   },
+   "inThread": true,
+   "reactions": [
+    {
+     "key": "👀",
+     "count": 1,
+     "mine": false,
+     "myEventId": "",
+     "senderNames": [
+      "Alice"
+     ]
+    }
+   ],
+   "canRedact": true
+  },
+  {
+   "event_id": "$e0023",
+   "type": "m.room.message",
+   "sender": "@alice:hs.test",
+   "origin_server_ts": 1700000000101,
+   "content": {
+    "msgtype": "m.text",
+    "body": "first reply",
+    "m.relates_to": {
+     "rel_type": "m.thread",
+     "event_id": "$e0022",
+     "is_falling_back": true,
+     "m.in_reply_to": {
+      "event_id": "$e0022"
+     }
+    }
+   },
+   "unsigned": {
+    "transaction_id": {
+     "$undefined": true
+    },
+    "redacted_because": {
+     "$undefined": true
+    },
+    "age": {
+     "$undefined": true
+    }
+   },
+   "txnId": {
+    "$undefined": true
+   },
+   "echo": {
+    "$undefined": true
+   },
+   "decrypting": {
+    "$undefined": true
+   },
+   "decryptError": {
+    "$undefined": true
+   },
+   "redacted": {
+    "$undefined": true
+   },
+   "inThread": true,
+   "replyTo": {
+    "eventId": "$e0022",
+    "sender": "@Bob:hs.test",
+    "senderName": "Bob",
+    "text": "thread root",
+    "missing": false
+   },
+   "canRedact": true
+  },
+  {
+   "event_id": "$e0024",
+   "type": "m.room.message",
+   "sender": "@me:hs.test",
+   "origin_server_ts": 1700000000102,
+   "content": {
+    "msgtype": "m.text",
+    "body": "my reply",
+    "m.relates_to": {
+     "rel_type": "m.thread",
+     "event_id": "$e0022",
+     "is_falling_back": true,
+     "m.in_reply_to": {
+      "event_id": "$e0022"
+     }
+    }
+   },
+   "unsigned": {
+    "transaction_id": {
+     "$undefined": true
+    },
+    "redacted_because": {
+     "$undefined": true
+    },
+    "age": {
+     "$undefined": true
+    }
+   },
+   "txnId": {
+    "$undefined": true
+   },
+   "echo": {
+    "$undefined": true
+   },
+   "decrypting": {
+    "$undefined": true
+   },
+   "decryptError": {
+    "$undefined": true
+   },
+   "redacted": {
+    "$undefined": true
+   },
+   "inThread": true,
+   "replyTo": {
+    "eventId": "$e0022",
+    "sender": "@Bob:hs.test",
+    "senderName": "Bob",
+    "text": "thread root",
+    "missing": false
+   },
+   "canRedact": true,
+   "canEdit": true
+  },
+  {
+   "event_id": "$e0026",
+   "type": "m.room.message",
+   "sender": "@Bob:hs.test",
+   "origin_server_ts": 1700000000104,
+   "content": {
+    "msgtype": "m.text",
+    "body": "last reply\nwith  spaces",
+    "m.relates_to": {
+     "rel_type": "m.thread",
+     "event_id": "$e0022"
+    }
+   },
+   "unsigned": {
+    "transaction_id": {
+     "$undefined": true
+    },
+    "redacted_because": {
+     "$undefined": true
+    },
+    "age": {
+     "$undefined": true
+    }
+   },
+   "txnId": {
+    "$undefined": true
+   },
+   "echo": {
+    "$undefined": true
+   },
+   "decrypting": {
+    "$undefined": true
+   },
+   "decryptError": {
+    "$undefined": true
+   },
+   "redacted": {
+    "$undefined": true
+   },
+   "inThread": true,
+   "reactions": [
+    {
+     "key": "🚀",
+     "count": 1,
+     "mine": true,
+     "myEventId": "$e0027",
+     "senderNames": [
+      "Me"
+     ]
+    }
+   ],
+   "canRedact": true
+  }
+ ],
+ "threads": [
+  {
+   "rootId": "$e0022",
+   "count": 3,
+   "rootPreview": "thread root",
+   "rootSenderName": "Bob",
+   "lastTs": 1700000000104,
+   "lastSenderName": "Bob",
+   "lastPreview": "last reply with spaces",
+   "participated": false,
+   "unread": 0,
+   "highlight": 0
+  }
+ ]
+}

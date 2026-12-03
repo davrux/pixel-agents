@@ -1,0 +1,41 @@
+[package]
+name = "pa-mumble"
+description = "Mumble client: TLS TOFU, framing, roster, voice packets, jitter ring, settings (native only)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# Copied from native/crates/pa-mumble. Native only: a browser cannot open raw TCP/UDP sockets.
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+unused_must_use = "deny"
+[lints.clippy]
+dbg_macro = "warn"
+print_stderr = "warn"
+
+[dependencies]
+pa-audio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror = "2.0.17"
+tracing = "0.1.44"
+tokio = { version = "1.54.1", default-features = false, features = ["sync", "rt", "rt-multi-thread", "net", "time", "macros", "io-util"] }
+# One TLS provider (aws-lc-rs). The Mumble socket accepts any chain and pins the leaf by
+# fingerprint, so it builds its own `ClientConfig`.
+rustls = { version = "0.23.46", default-features = false, features = ["aws-lc-rs", "std", "tls12"] }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["aws-lc-rs", "tls12"] }
+p12-keystore = "0.4.1"
+futures-util = { version = "0.3.34", default-features = false, features = ["std"] }
+# The trust store's `sha256/<base64>` fingerprints (from pa-net's tls module).
+sha2.workspace = true
+base64.workspace = true
+
+[dev-dependencies]
+tokio = { version = "1.54.1", default-features = false, features = ["rt-multi-thread", "macros", "test-util", "io-util", "net", "time", "sync"] }
+# aws-lc-rs backend only: the default `ring` feature would put a second TLS provider in the tree.
+rcgen = { version = "0.14.10", default-features = false, features = ["crypto", "pem", "aws_lc_rs"] }
+pa-audio = { workspace = true, features = ["rt-check"] }

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arcade</title>
+<!--
+  The arcade cabinet's emulator page: the port of client/src/arcade/{ArcadeUI,jsdos,emulatorjs}.ts's
+  emulator half. The Rust client owns the state machine (catalog, picker, lobby, save broker, the
+  status texts); this page only boots the emulator it is told to, reports its lifecycle, and on
+  "close" persists the changed files BEFORE stopping (persist needs the worker alive).
+
+  Two transports, one page:
+    iframe  (the browser build): loaded as an <iframe srcdoc> over the canvas, so it shares the
+            page's origin and its session cookie; config and commands come by postMessage from the
+            parent, events go back the same way.
+    bridge  (the desktop build): served by the client's loopback bridge at /s/<token>/ and shown in
+            the pixel-arcade-host webview or the system browser; config is GET config, commands are
+            polled from GET cmd, events are POSTed to event. The page draws its own slim bar then.
+-->
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#f1efec;
+    font-family:'FS Pixel Sans',ui-monospace,monospace;}
+  #app{position:fixed;inset:0;display:flex;flex-direction:column;}
+  #bar{display:none;align-items:center;gap:0.5rem;padding:0.45rem 0.7rem;background:#1c1a19;
+    border-bottom:2px solid #0a0908;box-shadow:inset 0 -1px 0 #2c2a28;}
+  #bar .title{font-size:1rem;color:#f5f3f0;}
+  #bar .status{margin-left:auto;font-size:0.85rem;color:#7fbf6a;}
+  #bar .status.err{color:#f2a1a1;}
+  #bar button{cursor:pointer;background:#242220;border:2px solid #0a0908;color:#f1efec;border-radius:0.45rem;
+    font:0.9rem 'FS Pixel Sans',monospace;padding:0.35rem 0.6rem;box-shadow:inset 0 2px 0 #4a4744,inset 0 -3px 0 #050505;}
+  #bar button.leave{background:#7c2634;color:#f1d0d6;box-shadow:inset 0 2px 0 #b34a5a,inset 0 -3px 0 #45111a;}
+  #stage{flex:1;min-height:0;position:relative;background:#000;}
+  #dos{position:absolute;inset:0;}
+  #msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#adb0b2;
+    font-size:1rem;text-align:center;padding:1rem;white-space:pre-line;}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="bar">
+    <span class="title"></span><span class="status"></span>
+    <button data-full title="Fullscreen">&#x26F6; Fullscreen</button>
+    <button data-leave class="leave">Leave</button>
+  </div>
+  <div id="stage"><div id="dos"></div><div id="msg">Loading emulator&#x2026;</div></div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var MODE = window.PA_MODE === 'iframe' ? 'iframe' : 'bridge';
+  var $ = function (s) { return document.querySelector(s); };
+  var dosEl = $('#dos'), msgEl = $('#msg');
+  var s = { dos: null, ci: null, cfg: null, alias: null, host: false, closing: false };
+
+  // ---- transport ------------------------------------------------------------------------------
+  function post(m) {
+    if (MODE === 'iframe') {
+      window.parent.postMessage({ pa: 'arcade', m: m }, '*');
+    } else {
+      fetch('event', { method: 'POST', body: JSON.stringify(m), headers: { 'Content-Type': 'application/json' } })
+        .catch(function () {});
+    }
+  }
+  function log() {
+    try { console.log.apply(console, arguments); } catch (e) {}
+  }
+
+  function showMessage(text) {
+    msgEl.textContent = text;
+    msgEl.style.display = text ? 'flex' : 'none';
+  }
+  function setStatus(text, err) {
+    var el = $('#bar .status');
+    el.textContent = text;
+    el.classList.toggle('err', !!err);
+  }
+
+  function b64ToBytes(b) {
+    var bin = atob(b), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function bytesToB64(u8) {
+    var parts = [];
+    for (var i = 0; i < u8.length; i += 0x8000) parts.push(String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)));
+    return btoa(parts.join(''));
+  }
+
+  // ---- engines --------------------------------------------------------------------------------
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var el = document.createElement('script');
+      el.src = src;
+      el.onload = resolve;
+      el.onerror = function () { reject(new Error('failed to load ' + src)); };
+      document.head.appendChild(el);
+    });
+  }
+  function loadCss(href) {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = href;
+    document.head.appendChild(l);
+  }
+  function abs(u) { return new URL(u, location.href).href; }
+
+  /** js-dos caches bundles in OPFS and replays them before any fetch; a non-zip entry (a login
+   *  page a stale gate served) would crash every boot, so drop those first (ARCADE-19). */
+  async function pruneCorruptBundleCache() {
+    try {
+      var root = await navigator.storage.getDirectory();
+      var bundles = await (await (await root.getDirectoryHandle('jsdos')).getDirectoryHandle('caches')).getDirectoryHandle('bundles');
+      var bad = [];
+      for await (var entry of bundles.entries()) {
+        var name = entry[0], h = entry[1];
+        if (h.kind !== 'file') continue;
+        var head = new Uint8Array(await (await h.getFile()).slice(0, 2).arrayBuffer());
+        if (head.length < 2 || head[0] !== 0x50 || head[1] !== 0x4b) bad.push(name);
+      }
+      for (var i = 0; i < bad.length; i++) await bundles.removeEntry(bad[i]);
+    } catch (e) { /* no OPFS or no cache yet */ }
+  }
+
+  /** Host: advertise the match alias once HumbleNet is up with a real peer id (ARCADE-40). */
+  function registerHostAlias(alias) {
+    var instance = s.dos, staleNet = window.net, tries = 0;
+    function tick() {
+      if (s.dos !== instance) return;
+      var net = window.net;
+      if (net && net !== staleNet && net.peerId && net.registerAlias) {
+        log('[arcade] host registering IPX alias', alias, 'peerId', net.peerId);
+        Promise.resolve(net.registerAlias(alias)).then(
+          function () { log('[arcade] IPX alias registered', alias); },
+          function (e) { log('[arcade] IPX alias register failed', alias, e); });
+        return;
+      }
+      if (tries++ < 600) setTimeout(tick, 100);
+      else log('[arcade] IPX net never came up — alias not registered', alias);
+    }
+    setTimeout(tick, 200);
+  }
+
+  /** ARCADE-41: unregister (host), shut the net down, drop the handle. */
+  function teardownNet() {
+    var net = window.net;
+    if (net) {
+      try {
+        if (s.host && s.alias && net.unregisterAlias) net.unregisterAlias(s.alias);
+        if (net.shutdown) net.shutdown();
+      } catch (e) { log('[arcade] IPX net teardown failed', e); }
+      window.net = undefined;
+    }
+    s.alias = null;
+    s.host = false;
+  }
+
+  async function boot(cfg) {
+    s.cfg = cfg;
+    var game = cfg.game;
+    $('#bar .title').textContent = '\u{1F579} ' + game.title;
+    setStatus('… loading', false);
+    try {
+      if (game.emulator === 'emulatorjs') {
+        dosEl.innerHTML = '<div id="ejs-mount" style="width:100%;height:100%"></div>';
+        window.EJS_player = '#ejs-mount';
+        window.EJS_pathtodata = abs(cfg.ejsBase);
+        window.EJS_core = game.core || 'nes';
+        window.EJS_gameUrl = abs(cfg.contentUrl);
+        window.EJS_gameName = game.title || 'game';
+        window.EJS_startOnLoaded = true;
+        window.EJS_language = 'en-US';
+        window.EJS_disableDatabases = true;
+        window.EJS_onGameStart = function () {
+          showMessage('');
+          setStatus('● running', false);
+          post({ t: 'running' });
+        };
+        s.dos = {
+          stop: async function () {
+            try { window.EJS_emulator && window.EJS_emulator.callEvent && window.EJS_emulator.callEvent('exit'); } catch (e) {}
+            dosEl.innerHTML = '';
+          },
+        };
+        await loadScript(abs(cfg.ejsBase) + 'loader.js');
+        return;
+      }
+      await pruneCorruptBundleCache();
+      if (s.closing) return;
+      if (!window.Dos) {
+        loadCss(abs(cfg.jsdosBase) + 'js-dos.css');
+        await loadScript(abs(cfg.jsdosBase) + 'js-dos.js');
+        if (!window.Dos) throw new Error('js-dos.js loaded but window.Dos is missing');
+      }
+      if (s.closing) return;
+      var initFs = (cfg.initFs || []).map(b64ToBytes);
+      s.host = !!cfg.startIpxServer;
+      s.alias = cfg.registerAlias || cfg.connectIpxAddress || null;
+      var ice = cfg.iceServers || [];
+      dosEl.innerHTML = '';
+      s.dos = window.Dos(dosEl, {
+        url: abs(cfg.contentUrl),
+        pathPrefix: abs(cfg.jsdosBase) + 'emulators/',
+        backend: 'dosbox',
+        initFs: initFs.length ? initFs : undefined,
+        autoStart: true,
+        kiosk: true,
+        mouseCapture: true,
+        startIpxServer: cfg.startIpxServer || undefined,
+        connectIpxAddress: cfg.connectIpxAddress || undefined,
+        net: ice.length ? { iceServers: function () { return ice; } } : undefined,
+        onEvent: function (event, ci) {
+          event = String(event);
+          if (event === 'ci-ready') {
+            if (ci) s.ci = ci;
+            showMessage('');
+            setStatus('● running', false);
+            post({ t: 'running' });
+          } else if (event === 'emu-ready') {
+            setStatus('… starting', false);
+            post({ t: 'starting' });
+          }
+        },
+      });
+      if (cfg.registerAlias) registerHostAlias(cfg.registerAlias);
+      focusStage();
+    } catch (err) {
+      var m = err instanceof Error ? err.message : String(err);
+      setStatus('failed to load', true);
+      showMessage('Could not start the game.\n' + m);
+      post({ t: 'error', message: m });
+    }
+  }
+
+  /** Persist the changed files, THEN stop the emulator (persist needs the worker alive).
+   *  Best-effort: a failed save never blocks the teardown. */
+  async function close() {
+    if (s.closing) return;
+    s.closing = true;
+    var data = null, tooLarge = false;
+    try {
+      if (s.ci && s.cfg && s.cfg.game.emulator === 'jsdos') {
+        var changes = await s.ci.persist(true);
+        if (changes && changes.length) {
+          if (changes.length > (s.cfg.maxSaveBytes || 4194304)) tooLarge = changes.length;
+          else data = bytesToB64(changes);
+        }
+      }
+    } catch (e) { log('[arcade] persist failed', e); }
+    post({ t: 'saved', data: data, tooLarge: tooLarge || undefined });
+    teardownNet();
+    try { if (s.dos) await s.dos.stop(); } catch (e) {}
+    s.dos = null;
+    s.ci = null;
+    dosEl.innerHTML = '';
+    showMessage(MODE === 'bridge' ? 'The game has ended. You can close this window.' : '');
+    setStatus('', false);
+    post({ t: 'stopped' });
+  }
+
+  function focusStage() {
+    try { window.focus(); dosEl.focus(); } catch (e) {}
+  }
+
+  function onCommand(c) {
+    if (!c || typeof c !== 'object') return;
+    if (c.t === 'boot' && !s.cfg) boot(c.config);
+    else if (c.t === 'close') close();
+    else if (c.t === 'focus') focusStage();
+  }
+
+  if (MODE === 'iframe') {
+    window.addEventListener('message', function (e) {
+      if (e.source !== window.parent || !e.data || e.data.pa !== 'arcade') return;
+      onCommand(e.data.m);
+    });
+    post({ t: 'ready' });
+  } else {
+    $('#bar').style.display = 'flex';
+    $('[data-leave]').onclick = function () { post({ t: 'leave' }); };
+    $('[data-full]').onclick = function () {
+      if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+      else document.documentElement.requestFullscreen().catch(function () {});
+    };
+    fetch('config', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(boot)
+      .catch(function (e) { showMessage('Could not start the game.\n' + e.message); });
+    (function poll() {
+      fetch('cmd', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (c) {
+          onCommand(c);
+          if (!(c && c.t === 'gone')) setTimeout(poll, 300);
+        })
+        .catch(function () { setTimeout(poll, 1000); });
+    })();
+  }
+})();
+</script>
+</body>
+</html>

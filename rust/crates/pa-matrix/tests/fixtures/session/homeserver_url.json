@@ -1,0 +1,485 @@
+{
+ "source": "client/src/matrix/session.ts normaliseHomeserverUrl",
+ "rows": [
+  {
+   "input": "",
+   "output": {
+    "ok": false,
+    "error": "That doesn't look like a server address."
+   }
+  },
+  {
+   "input": "   ",
+   "output": {
+    "ok": false,
+    "error": "That doesn't look like a server address."
+   }
+  },
+  {
+   "input": "matrix.org",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://matrix.org",
+    "origin": "https://matrix.org"
+   }
+  },
+  {
+   "input": "https://matrix.org",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://matrix.org",
+    "origin": "https://matrix.org"
+   }
+  },
+  {
+   "input": " https://matrix.org/ ",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://matrix.org",
+    "origin": "https://matrix.org"
+   }
+  },
+  {
+   "input": "HTTPS://Matrix.ORG:443/",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://matrix.org",
+    "origin": "https://matrix.org"
+   }
+  },
+  {
+   "input": "https://example.org:8448",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://example.org:8448",
+    "origin": "https://example.org:8448"
+   }
+  },
+  {
+   "input": "https://example.org:8448/",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://example.org:8448",
+    "origin": "https://example.org:8448"
+   }
+  },
+  {
+   "input": "https://example.org/sub/path/",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://example.org/sub/path",
+    "origin": "https://example.org"
+   }
+  },
+  {
+   "input": "https://example.org/sub//",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://example.org/sub/",
+    "origin": "https://example.org"
+   }
+  },
+  {
+   "input": "https://example.org/a/../b",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://example.org/b",
+    "origin": "https://example.org"
+   }
+  },
+  {
+   "input": "https://example.org/?q=1#f",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://example.org",
+    "origin": "https://example.org"
+   }
+  },
+  {
+   "input": "https://example.org?x",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://example.org",
+    "origin": "https://example.org"
+   }
+  },
+  {
+   "input": "https://example.org#x",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://example.org",
+    "origin": "https://example.org"
+   }
+  },
+  {
+   "input": "http://example.org",
+   "output": {
+    "ok": false,
+    "error": "HTTPS is required; this page is served over a secure connection."
+   }
+  },
+  {
+   "input": "http://localhost",
+   "output": {
+    "ok": true,
+    "baseUrl": "http://localhost",
+    "origin": "http://localhost"
+   }
+  },
+  {
+   "input": "http://localhost:8008",
+   "output": {
+    "ok": true,
+    "baseUrl": "http://localhost:8008",
+    "origin": "http://localhost:8008"
+   }
+  },
+  {
+   "input": "HTTP://LOCALHOST:8008/",
+   "output": {
+    "ok": true,
+    "baseUrl": "http://localhost:8008",
+    "origin": "http://localhost:8008"
+   }
+  },
+  {
+   "input": "http://127.0.0.1:8008",
+   "output": {
+    "ok": true,
+    "baseUrl": "http://127.0.0.1:8008",
+    "origin": "http://127.0.0.1:8008"
+   }
+  },
+  {
+   "input": "http://127.0.0.1",
+   "output": {
+    "ok": true,
+    "baseUrl": "http://127.0.0.1",
+    "origin": "http://127.0.0.1"
+   }
+  },
+  {
+   "input": "http://[::1]:8008",
+   "output": {
+    "ok": true,
+    "baseUrl": "http://[::1]:8008",
+    "origin": "http://[::1]:8008"
+   }
+  },
+  {
+   "input": "http://[::1]",
+   "output": {
+    "ok": true,
+    "baseUrl": "http://[::1]",
+    "origin": "http://[::1]"
+   }
+  },
+  {
+   "input": "http://[::2]",
+   "output": {
+    "ok": false,
+    "error": "HTTPS is required; this page is served over a secure connection."
+   }
+  },
+  {
+   "input": "http://127.0.0.2",
+   "output": {
+    "ok": false,
+    "error": "HTTPS is required; this page is served over a secure connection."
+   }
+  },
+  {
+   "input": "http://localhost.evil.example",
+   "output": {
+    "ok": false,
+    "error": "HTTPS is required; this page is served over a secure connection."
+   }
+  },
+  {
+   "input": "ftp://example.org",
+   "output": {
+    "ok": false,
+    "error": "HTTPS is required; this page is served over a secure connection."
+   }
+  },
+  {
+   "input": "ws://example.org",
+   "output": {
+    "ok": false,
+    "error": "HTTPS is required; this page is served over a secure connection."
+   }
+  },
+  {
+   "input": "javascript:alert(1)",
+   "output": {
+    "ok": false,
+    "error": "That doesn't look like a server address."
+   }
+  },
+  {
+   "input": "matrix.org:8448",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://matrix.org:8448",
+    "origin": "https://matrix.org:8448"
+   }
+  },
+  {
+   "input": "localhost:8008",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://localhost:8008",
+    "origin": "https://localhost:8008"
+   }
+  },
+  {
+   "input": "127.0.0.1:8008",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://127.0.0.1:8008",
+    "origin": "https://127.0.0.1:8008"
+   }
+  },
+  {
+   "input": "[::1]:8008",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://[::1]:8008",
+    "origin": "https://[::1]:8008"
+   }
+  },
+  {
+   "input": "https://",
+   "output": {
+    "ok": false,
+    "error": "That doesn't look like a server address."
+   }
+  },
+  {
+   "input": "://x",
+   "output": {
+    "ok": false,
+    "error": "That doesn't look like a server address."
+   }
+  },
+  {
+   "input": "https:///x",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://x",
+    "origin": "https://x"
+   }
+  },
+  {
+   "input": "https://exa mple.org",
+   "output": {
+    "ok": false,
+    "error": "That doesn't look like a server address."
+   }
+  },
+  {
+   "input": "https://bücher.example",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://xn--bcher-kva.example",
+    "origin": "https://xn--bcher-kva.example"
+   }
+  },
+  {
+   "input": "https://BÜCHER.example:8443/x",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://xn--bcher-kva.example:8443/x",
+    "origin": "https://xn--bcher-kva.example:8443"
+   }
+  },
+  {
+   "input": "https://user:pw@example.org",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://example.org",
+    "origin": "https://example.org"
+   }
+  },
+  {
+   "input": "https://example.org:80",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://example.org:80",
+    "origin": "https://example.org:80"
+   }
+  },
+  {
+   "input": "http://example.org:80",
+   "output": {
+    "ok": false,
+    "error": "HTTPS is required; this page is served over a secure connection."
+   }
+  },
+  {
+   "input": "http://localhost:80",
+   "output": {
+    "ok": true,
+    "baseUrl": "http://localhost",
+    "origin": "http://localhost"
+   }
+  },
+  {
+   "input": "https://example.org:443/x/",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://example.org/x",
+    "origin": "https://example.org"
+   }
+  },
+  {
+   "input": "https://1.2.3.4",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://1.2.3.4",
+    "origin": "https://1.2.3.4"
+   }
+  },
+  {
+   "input": "https://[2001:db8::1]:8448",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://[2001:db8::1]:8448",
+    "origin": "https://[2001:db8::1]:8448"
+   }
+  },
+  {
+   "input": "https://example.org/%7Euser/",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://example.org/%7Euser",
+    "origin": "https://example.org"
+   }
+  },
+  {
+   "input": "https://example.org/é/",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://example.org/%C3%A9",
+    "origin": "https://example.org"
+   }
+  },
+  {
+   "input": "https://example.org/a b",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://example.org/a%20b",
+    "origin": "https://example.org"
+   }
+  },
+  {
+   "input": "example.org/path",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://example.org/path",
+    "origin": "https://example.org"
+   }
+  },
+  {
+   "input": "Example.Org",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://example.org",
+    "origin": "https://example.org"
+   }
+  },
+  {
+   "input": "\thttps://example.org\n",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://example.org",
+    "origin": "https://example.org"
+   }
+  },
+  {
+   "input": "https://example.org\\x",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://example.org/x",
+    "origin": "https://example.org"
+   }
+  },
+  {
+   "input": "http://localhost\\x",
+   "output": {
+    "ok": true,
+    "baseUrl": "http://localhost/x",
+    "origin": "http://localhost"
+   }
+  },
+  {
+   "input": "https:example.org",
+   "output": {
+    "ok": false,
+    "error": "That doesn't look like a server address."
+   }
+  },
+  {
+   "input": "file:///etc/passwd",
+   "output": {
+    "ok": false,
+    "error": "HTTPS is required; this page is served over a secure connection."
+   }
+  },
+  {
+   "input": "data:text/plain,x",
+   "output": {
+    "ok": false,
+    "error": "That doesn't look like a server address."
+   }
+  },
+  {
+   "input": "https://a.b.c.d.e.f.example.org",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://a.b.c.d.e.f.example.org",
+    "origin": "https://a.b.c.d.e.f.example.org"
+   }
+  },
+  {
+   "input": "https://example.org.",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://example.org.",
+    "origin": "https://example.org."
+   }
+  },
+  {
+   "input": "https://EXAMPLE.org./",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://example.org.",
+    "origin": "https://example.org."
+   }
+  },
+  {
+   "input": "localhost",
+   "output": {
+    "ok": true,
+    "baseUrl": "https://localhost",
+    "origin": "https://localhost"
+   }
+  },
+  {
+   "input": "http://LocalHost:1",
+   "output": {
+    "ok": true,
+    "baseUrl": "http://localhost:1",
+    "origin": "http://localhost:1"
+   }
+  },
+  {
+   "input": "http://[::1]:1/x/",
+   "output": {
+    "ok": true,
+    "baseUrl": "http://[::1]:1/x",
+    "origin": "http://[::1]:1"
+   }
+  }
+ ]
+}
