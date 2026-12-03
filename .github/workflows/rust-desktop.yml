@@ -169,7 +169,12 @@ jobs:
                 test -x squashfs-root/usr/bin/pixel-agents-rs
                 test -x squashfs-root/usr/bin/pixel-arcade-host
                 test -f squashfs-root/usr/bin/arcade-engine/emulatorjs/data/loader.js
-                test -f squashfs-root/usr/lib/libopus.so.0
+                # What matters is that every library the client needs resolves — from usr/lib
+                # (libopus, when it is linked dynamically) or the host — not that a given one is there.
+                LD_LIBRARY_PATH=squashfs-root/usr/lib ldd squashfs-root/usr/bin/pixel-agents-rs > ldd.txt
+                cat ldd.txt
+                ! grep -q "not found" ldd.txt
+                rm ldd.txt
                 rm -rf squashfs-root
                 ;;
               Windows)
