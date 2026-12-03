@@ -122,5 +122,8 @@ jobs:
             test -f .env || { echo "no .env yet — run the Node deploy first"; exit 1; }
             docker compose -f docker-compose.prod.yml pull pixel-agents-rs
             docker compose -f docker-compose.prod.yml up -d --no-deps pixel-agents-rs
-            docker exec caddy caddy reload --config /etc/caddy/Caddyfile
+            # Through stdin, not the mounted path: the Caddyfile is bind-mounted as a FILE, scp
+            # replaces it with a new inode, and the container keeps seeing the old one until it is
+            # recreated — `caddy reload --config /etc/caddy/Caddyfile` reloaded the stale config.
+            docker exec -i caddy caddy reload --adapter caddyfile --config /dev/stdin < Caddyfile
             docker image prune -f
