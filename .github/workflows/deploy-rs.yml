@@ -63,17 +63,30 @@ jobs:
             type=raw,value=latest,enable={{is_default_branch}}
             type=sha,prefix=sha-
 
+      # buildx is called directly rather than through docker/build-push-action, so its output can
+      # be kept: this repository's CI logs cannot be read from outside, its annotations can, and
+      # scripts/ci-log-tail.sh turns the failing part of the log into annotations.
+      - name: Expose the Actions runtime to buildx (gha cache)
+        uses: crazy-max/ghaction-github-runtime@v3
+
       - name: Build & Push
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          file: rust/Dockerfile
-          push: true
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
+        shell: bash
+        env:
+          TAGS: ${{ steps.meta.outputs.tags }}
+          LABELS: ${{ steps.meta.outputs.labels }}
+        run: |
+          set -euo pipefail
+          args=()
+          while IFS= read -r t; do [ -n "$t" ] && args+=(-t "$t"); done <<< "$TAGS"
+          while IFS= read -r l; do [ -n "$l" ] && args+=(--label "$l"); done <<< "$LABELS"
           # Its own cache scope, so the Node image's cache and this one do not evict each other.
-          cache-from: type=gha,scope=rust
-          cache-to: type=gha,scope=rust,mode=max
+          docker buildx build --progress=plain -f rust/Dockerfile \
+            --cache-from type=gha,scope=rust --cache-to type=gha,scope=rust,mode=max \
+            "${args[@]}" --push . 2>&1 | tee build.log
+
+      - name: Build log as annotations
+        if: failure()
+        run: scripts/ci-log-tail.sh build.log "docker build (rust)" 120
 
   deploy:
     needs: build-push
