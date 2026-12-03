@@ -2626,8 +2626,6 @@ dependencies = [
 [[package]]
 name = "bevy_winit"
 version = "0.20.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "397c685e6ab6d4d87b89fb4ce11993c223d0e3c7b34c415cb4b9f69f213d85b6"
 dependencies = [
  "accesskit",
  "accesskit_winit",
@@ -9299,6 +9297,7 @@ dependencies = [
  "js-sys",
  "lightyear",
  "pa-client-core",
+ "pa-mem",
  "pa-proto",
  "pa-ui-admin",
  "pa-ui-arcade",
@@ -9312,6 +9311,7 @@ dependencies = [
  "rustls",
  "serde",
  "serde_json",
+ "tokio",
  "wasm-bindgen",
  "wasm-bindgen-futures",
  "web-sys",
@@ -9375,6 +9375,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "pa-mem"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "tracing",
+]
+
+[[package]]
 name = "pa-mumble"
 version = "0.1.0"
 dependencies = [
@@ -9424,6 +9432,7 @@ dependencies = [
  "indexmap",
  "lightyear",
  "pa-api",
+ "pa-mem",
  "pa-proto",
  "pa-race",
  "pa-sim",

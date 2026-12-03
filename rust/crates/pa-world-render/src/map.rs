@@ -73,7 +73,14 @@ fn rect(r: [u32; 4]) -> Option<Rect> {
 }
 
 fn image(assets: &AssetServer, path: &str) -> Handle<Image> {
-    assets.load(pa_client_core::asset(&format!("tiled/{path}")))
+    // GPU only: nothing reads these pixels back, and the decoded RGBA (a wall sheet is 7.8 MB) would
+    // otherwise stay in `Assets<Image>` for the life of the zone.
+    assets
+        .load_builder()
+        .with_settings(|s: &mut bevy::image::ImageLoaderSettings| {
+            s.asset_usage = bevy::asset::RenderAssetUsages::RENDER_WORLD;
+        })
+        .load(pa_client_core::asset(&format!("tiled/{path}")))
 }
 
 fn rebuild_map(

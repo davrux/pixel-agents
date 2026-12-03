@@ -335,7 +335,7 @@ fn finish_fetches(mut store: ResMut<ArtStore>, mut images: ResMut<Assets<Image>>
             CompressedImageFormats::NONE,
             true,
             sampler,
-            RenderAssetUsages::RENDER_WORLD | RenderAssetUsages::MAIN_WORLD,
+            RenderAssetUsages::RENDER_WORLD,
         ) {
             Ok(i) => i,
             Err(e) => {

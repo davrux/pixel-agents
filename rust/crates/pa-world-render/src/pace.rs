@@ -94,11 +94,11 @@ pub fn mode_for(motion: Motion, next_ms: Option<f64>) -> UpdateMode {
         Motion::Full => UpdateMode::Continuous,
         Motion::Pets => {
             let ms = next_ms.map_or(PET_WAIT_MS, |n| n.min(PET_WAIT_MS)).max(MIN_WAIT_MS);
-            UpdateMode::reactive(Duration::from_micros((ms * 1000.0) as u64))
+            UpdateMode::reactive_low_power(Duration::from_micros((ms * 1000.0) as u64))
         }
         Motion::None => {
             let ms = next_ms.unwrap_or(IDLE_WAIT_MS).clamp(MIN_WAIT_MS, IDLE_WAIT_MS);
-            UpdateMode::reactive(Duration::from_micros((ms * 1000.0) as u64))
+            UpdateMode::reactive_low_power(Duration::from_micros((ms * 1000.0) as u64))
         }
     }
 }
@@ -166,7 +166,7 @@ fn pace(
     }
     // Out of focus nobody is clicking; motion still draws, but at most at 30 fps.
     let unfocused = match mode {
-        UpdateMode::Continuous => UpdateMode::reactive(Duration::from_millis(33)),
+        UpdateMode::Continuous => UpdateMode::reactive_low_power(Duration::from_millis(33)),
         m => m,
     };
     if settings.unfocused_mode != unfocused {
@@ -180,7 +180,7 @@ mod tests {
 
     #[test]
     fn tiers() {
-        let ms = |m: u64| UpdateMode::reactive(Duration::from_millis(m));
+        let ms = |m: u64| UpdateMode::reactive_low_power(Duration::from_millis(m));
         assert_eq!(mode_for(Motion::Full, Some(5.0)), UpdateMode::Continuous);
         assert_eq!(mode_for(Motion::None, Some(300.0)), ms(100));
         assert_eq!(mode_for(Motion::None, Some(75.0)), ms(75));
@@ -189,11 +189,11 @@ mod tests {
         // Pets alone: 30 fps, or sooner when a boundary asks for it.
         assert_eq!(
             mode_for(Motion::Pets, None),
-            UpdateMode::reactive(Duration::from_micros(33_333))
+            UpdateMode::reactive_low_power(Duration::from_micros(33_333))
         );
         assert_eq!(
             mode_for(Motion::Pets, Some(500.0)),
-            UpdateMode::reactive(Duration::from_micros(33_333))
+            UpdateMode::reactive_low_power(Duration::from_micros(33_333))
         );
         assert_eq!(mode_for(Motion::Pets, Some(20.0)), ms(20));
     }

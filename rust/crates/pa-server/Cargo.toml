@@ -9,6 +9,7 @@ publish.workspace = true
 
 [dependencies]
 pa-world.workspace = true
+pa-mem.workspace = true
 pa-api.workspace = true
 pa-sim.workspace = true
 pa-race.workspace = true

@@ -22,6 +22,9 @@ use lightyear::prelude::client::ClientPlugins;
 use pa_client_core::Endpoints;
 
 fn main() {
+    // Very first, before any thread exists: glibc tunables and an environment variable.
+    #[cfg(not(target_arch = "wasm32"))]
+    pa_mem::early_process_setup();
     // Two TLS stacks are linked (the asset fetcher's and the socket's), each bringing a different
     // crypto backend, so rustls cannot pick one by itself.
     #[cfg(not(target_arch = "wasm32"))]
@@ -39,8 +42,24 @@ fn main() {
             bearer,
         },
     );
+    let default_plugins = DefaultPlugins;
+    // Native: pools sized to need. The default is one compute thread per core (8 here) plus 4 IO and
+    // 4 async; with single-threaded schedules only `par_iter` still fans out to the compute pool, and
+    // `ComputeTaskPool` with one thread makes bevy_ecs run those inline.
+    #[cfg(not(target_arch = "wasm32"))]
+    let default_plugins = default_plugins.set(bevy::app::TaskPoolPlugin {
+        task_pool_options: bevy::app::TaskPoolOptions {
+            min_total_threads: 1,
+            max_total_threads: 4,
+            io: pool_threads(2),
+            async_compute: pool_threads(1),
+            compute: pool_threads(1),
+        },
+    });
+    #[cfg(not(target_arch = "wasm32"))]
+    app.insert_resource(ws_runtime());
     app.add_plugins(
-        DefaultPlugins
+        default_plugins
             .set(WindowPlugin {
                 primary_window: Some(Window {
                     title: "Pixels".into(),
@@ -90,7 +109,36 @@ fn main() {
     app.add_plugins(perf::PerfPlugin);
     #[cfg(not(target_arch = "wasm32"))]
     app.add_plugins(SingleThreadedSchedules);
+    // Trims the heap and hands clean executable pages back, at 20 s, 45 s and every minute; the
+    // handle stops the thread when `run` returns.
+    #[cfg(not(target_arch = "wasm32"))]
+    let _upkeep = pa_mem::spawn_upkeep();
     app.run();
+}
+
+/// aeronet's websocket runtime defaults to one tokio worker per core (16 here); the one game socket
+/// needs one.
+#[cfg(not(target_arch = "wasm32"))]
+fn ws_runtime() -> lightyear::websocket::prelude::WebSocketRuntime {
+    lightyear::websocket::prelude::WebSocketRuntime::from(
+        tokio::runtime::Builder::new_multi_thread()
+            .worker_threads(1)
+            .thread_name("ws-io")
+            .enable_all()
+            .build()
+            .expect("ws runtime"),
+    )
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn pool_threads(n: usize) -> bevy::app::TaskPoolThreadAssignmentPolicy {
+    bevy::app::TaskPoolThreadAssignmentPolicy {
+        min_threads: n,
+        max_threads: n,
+        percent: 0.0,
+        on_thread_spawn: None,
+        on_thread_destroy: None,
+    }
 }
 
 /// Every schedule of the main and the render app on the single-threaded executor (the render app

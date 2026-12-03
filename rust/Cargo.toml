@@ -2,7 +2,7 @@
 # by lightyear over WebSocket. See README.md for what exists and what is still the Node stack's.
 [workspace]
 resolver = "3"
-members = ["crates/pa-world", "crates/pa-proto", "crates/pa-server", "crates/pa-client", "crates/pa-race", "crates/pa-sim", "crates/pa-tiled", "crates/pa-api", "crates/pa-audio", "crates/pa-mumble", "crates/pa-matrix", "crates/pa-client-core", "crates/pa-world-render", "crates/pa-ui-social", "crates/pa-ui-panels", "crates/pa-ui-admin", "crates/pa-ui-comms", "crates/pa-ui-arcade", "crates/pa-ui-matrix"]
+members = ["crates/pa-world", "crates/pa-proto", "crates/pa-server", "crates/pa-client", "crates/pa-race", "crates/pa-sim", "crates/pa-tiled", "crates/pa-api", "crates/pa-audio", "crates/pa-mumble", "crates/pa-matrix", "crates/pa-client-core", "crates/pa-world-render", "crates/pa-ui-social", "crates/pa-ui-panels", "crates/pa-ui-admin", "crates/pa-ui-comms", "crates/pa-ui-arcade", "crates/pa-ui-matrix", "crates/pa-mem"]
 
 [workspace.package]
 version = "0.1.0"
@@ -13,6 +13,7 @@ publish = false
 
 [workspace.dependencies]
 pa-world = { path = "crates/pa-world" }
+pa-mem = { path = "crates/pa-mem" }
 pa-proto = { path = "crates/pa-proto" }
 pa-race = { path = "crates/pa-race" }
 pa-sim = { path = "crates/pa-sim" }
@@ -54,6 +55,10 @@ futures-util = { version = "0.3", default-features = false, features = ["sink", 
 ureq = { version = "3", default-features = false, features = ["rustls", "json"] }
 blocking = "1"
 
+# bevy_winit 0.20.1 with one line changed (see the header of vendor/bevy_winit/src/lib.rs).
+[patch.crates-io]
+bevy_winit = { path = "vendor/bevy_winit" }
+
 # Pixel art and an ECS want optimised dependencies even in a debug build; our own code stays fast to
 # compile.
 # Debug info only for our own crates, and only line tables: full debug info for every dependency
@@ -64,6 +69,18 @@ debug = "line-tables-only"
 [profile.dev.package."*"]
 opt-level = 3
 debug = false
+
+# Native release: thin LTO across crates, no debug info (327 MB client binary before). The symbol
+# table stays (strip = "debuginfo", not "symbols"): it is not loaded into memory, and without it a
+# panic the server's tick guard catches logs a backtrace of bare addresses. Panics stay unwinding:
+# that guard (room.rs) relies on catch_unwind.
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 16
+debug = false
+strip = "debuginfo"
+panic = "unwind"
 
 # The browser build (scripts/rust-web.sh --release): size first. One codegen unit and fat LTO let
 # the optimiser drop what the Matrix SDK and Bevy pull in but never call; "s" rather than "z"

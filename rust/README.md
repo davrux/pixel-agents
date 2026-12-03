@@ -121,6 +121,84 @@ window at about one frame a second.)
 Chrome trace of every system. The browser build (headless Chromium, software GL) measured 2.3 %
 main-thread busy standing in uponu — not comparable, headless throttles its frames.
 
+**Client CPU and RAM, second pass** (release, `bench-rs.sh`, 30 s windows, 1280x800 window; cpu is
+% of one core, run-to-run noise +-0.3 standing still and several points when figures move, so shares
+and repeated runs count, not one number). Six changes kept, one dropped. Standing still, before ->
+after: **7.5 -> 3.6-4.5 % cpu, 220 -> 129 MB PSS, 202 -> 114 MB private (USS), 60 -> 35 threads,
+969 -> 270 wake-ups/s**; agents8 17.6 -> 8.8-9.6 %, agents30 18.3 -> 9.6-12.2 % (the first bench of
+this tree, same binary, read 14.4 and 13.3 %); PSS 225 -> 134. RSS only falls 284 -> 206 MB: what is
+left is library pages other processes map too, which PSS counts by share. (1) Task pools sized to need (`TaskPoolPlugin`,
+compute 1, io 2, async 1; native only): threads 60 -> 49, still 7.5 -> 5.4 %; `par_iter` runs inline
+with one compute thread. (2) Reactive pacing: `pace.rs` builds `reactive_low_power` (device events
+such as raw pointer motion no longer wake the loop; nothing here reads them), and `vendor/bevy_winit`
+is bevy_winit 0.20.1 with ONE line changed (header of its `lib.rs`): in reactive mode the
+`RedrawRequested` that follows our own `request_redraw` no longer counts as a received window event.
+It used to start a second full update and render 2-3 ms after every timer wake. Continuous mode still
+counts it (on Linux it is what drives it), and so does the redraw that answers a `RequestRedraw` the
+app sent itself: that is how bevy_egui delivers `request_repaint_after`, and without the exception a
+mic meter, a GIF or the editor preview would tick at the idle tier's 10 Hz. Still 5.4 -> 4.4 %,
+agents8 15.8 -> 9.1 % in that run. (3) One `ws-io` worker for aeronet's tokio runtime: 16 idle
+workers gone. A cap on the `blocking` pool (`BLOCKING_MAX_THREADS=4`, 22 threads in all) was tried
+and taken out again: every desktop HTTP request runs there and ureq has no timeouts by default, so
+four hung requests would have stalled all the others. Without the cap the client idles at about 35
+threads, 17 of them parked `blocking-` workers. (4) Art on the GPU only: the tiled sheets and every fetched character, pet,
+effect and vehicle sheet use `RenderAssetUsages::RENDER_WORLD`, so the decoded RGBA is not kept in
+`Assets<Image>`; the only CPU pixel readers (helmet down-sample, avatar picker) work on their own
+images. PSS 218 -> 201 MB. (5) `pa-mem`: `early_process_setup` first in `main`, `spawn_upkeep` before
+`app.run()` (glibc arena tunables, heap trim and page-out of clean executable pages at 20 s, 45 s,
+then every 60 s): PSS 201 -> 164 MB. The page-out is `MADV_PAGEOUT`, not `MADV_DONTNEED`: the ranges
+come from a `/proc/self/smaps` read a moment earlier, and PAGEOUT cannot lose data if a library was
+loaded into such a range in between. (7) `[profile.release]` with thin LTO, no debug info, unwinding
+panics (the server's tick guard needs them): still-scene PSS 164 -> 118 in every run against the
+pre-LTO binary (3 runs each; 129 with PAGEOUT in (5)), cpu inside noise (still 3.6-4.5 against
+3.7-4.1). Kept for the resident pages, not for speed. The symbol table stays (`strip = "debuginfo"`):
+it is a third of the file (client 329 MB, 219 without) but is never loaded, so it costs no memory
+(128.9 MB with it against 129.5 without), and without it a caught panic logs bare addresses. Not kept: (6) writing pawn sprites
+only on change (`characters.rs`, `pets.rs`, `karts.rs`): A/B against the same binary gave
+agents8 8.5 -> 9.2 %, agents30 11.2 -> 10.6 %, i.e. noise, so the edit was undone.
+**The still scene draws 12.5 frames/s now, not 20.** The 20 were an echo: each timer wake ran one
+update and then a second one 2-3 ms later, so about 8 of 20 frames were the same picture drawn twice
+(about 212 intervals under 10 ms in 20 s). The real cadence is the idle tier's 10 Hz plus the
+furniture-animation boundary frames, which is what the pace contract says; nothing that moves is
+drawn less often (agents8 stays at 30-40 frames/s) and input is not late: window events still wake
+the loop and a scripted `walk` moved the figure in the next shot. A panel that asks egui for timed
+repaints still runs at the display's rate, as it did before (measured with the character editor
+open: 12.4 frames/s and 3.8 % closed, 59.9 and 19.5 % open, 12.6 closed again); feeding egui's
+requested delay into `pace.rs` instead is the next saving and is not built. Unverified for wasm: the
+`pace.rs` change (shared code) and the vendored `bevy_winit` (the change is cfg'd out on wasm); the
+wasm target is not installed here.
+
+**Server CPU and RAM** (release, `bench-rs.sh`, 30 s windows, % of one core). Five changes, each
+kept only where its number moved past the +-0.3 noise. (1) Every Bevy task pool has one thread and
+every schedule runs on the single-threaded executor (`one_thread_pools`, `SingleThreadedSchedules`
+in `pa-server/src/main.rs`; nothing on the server uses a pool, the net systems are `.chain()`ed over
+one `ResMut<WorldRes>`): the 8 compute threads woke 2900-4400 times a second for nothing. Server
+alone, nobody connected: **3.53 → 0.93 %**, **4960 → 63 wake-ups/s**, 38 → 25 threads.
+`PIXEL_RS_EXEC_MULTI=1` brings the old executor back. (2) aeronet's websocket runtime has one worker
+(`ws-io`) instead of one per core: threads 25 → 13, no cpu change. (3) The loop sleeps 1/20 s instead
+of 1/60 s (`LoopRate`, `run_loop`: Bevy's sleep-the-remainder runner, wait read per frame), and 1/60 s
+only while a race zone is loaded; lightyear replicates only on its 20 Hz fixed tick, so the two extra
+frames did nothing. 0.93 → **0.40 %**, 63 → 23 wake/s. Sim steps and lightyear fixed ticks now line up
+in the same frame (`TickStats.mismatched`, logged at debug every 60 s): 8 mismatched frames in
+2400 at 20 Hz (all at start-up) against 4791 in 7175 at 60 Hz (`PIXEL_RS_LOOP_HZ=60` pins the old
+rate for comparing). (4) With no zone, no session and no link handshaking the loop idles at 10 Hz
+(never lower: the tick clamps dt to 0.25 s): 0.40 → **0.20 %**, 13 wake/s; thirty fed agents with
+nobody watching cost the same 0.20 %. (5) `pa-mem` (copied from `native/crates/pa-platform`):
+glibc arena/mmap/trim tunables at start, and a pass at 20 s, 45 s and every 60 s that trims the heap
+and drops clean file-backed pages of the executable (they return as minor faults). After the first
+pass the server holds **PSS 52-58 → 19-27 MB, RSS 60 → 21-28 MB**, with a client connected and 30
+agents fed 20.5 MB; a sample window that contains the 20 s pass averages the two. CPU did not rise
+(client rows 0.9-1.2 %). Not kept: skipping the per-frame net systems when idle (run conditions on
+`receive_commands`, `mirror`, `deliver`, `unlink_due`) measured 0.20-0.23 % empty against 0.17 %
+without — inside noise.
+
+Server rows with a client connected, before → after: still 4.76 → 0.90 %, agents8 4.63 → 1.20 %,
+agents30 5.63 → 1.20 %, 57.7 → 27 MB PSS once the pass has run (the first 20 s keep the full
+56 MB), threads 41 → 14, wake-ups 5600 → ~100/s. The world is unchanged: the same agents place and
+walk in the shots, and a race zone still steps and takes input at 60 Hz (`tests.rs`). The
+race-loop switch itself (`LoopRate` at 60 Hz while a race zone is loaded) is covered by the zone's
+`tick_hz` test but was not driven with a real kart.
+
 **Replication rate.** Every zone replicates at 20 Hz. lightyear 0.31 has ONE send interval per
 server (`ReplicationMetadata` is a resource; `ReplicationSender` is a marker with no settings), and
 replication only runs when the fixed tick ran, so a per-zone 60 Hz like Node's race rooms would

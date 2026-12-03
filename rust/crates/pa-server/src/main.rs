@@ -92,11 +92,98 @@ fn server_version() -> String {
         .unwrap_or_else(|| format!("rs-{}", env!("CARGO_PKG_VERSION")))
 }
 
+/// One thread per Bevy task pool. Nothing on the server uses a pool (blocking work goes through
+/// tokio on the http runtime), so the default 8 + 4 + 4 threads on a 16-core box only woke and
+/// parked for nothing.
+fn one_thread_pools() -> bevy::app::TaskPoolPlugin {
+    use bevy::app::{TaskPoolOptions, TaskPoolPlugin, TaskPoolThreadAssignmentPolicy};
+    let policy = TaskPoolThreadAssignmentPolicy {
+        min_threads: 1,
+        max_threads: 1,
+        percent: 0.0,
+        on_thread_spawn: None,
+        on_thread_destroy: None,
+    };
+    TaskPoolPlugin {
+        task_pool_options: TaskPoolOptions {
+            min_total_threads: 1,
+            max_total_threads: 3,
+            io: policy.clone(),
+            async_compute: policy.clone(),
+            compute: policy,
+        },
+    }
+}
+
+/// Every schedule on the single-threaded executor, as in the client: the net systems are
+/// `.chain()`ed over one `ResMut<WorldRes>`, so they never ran in parallel, and waking compute
+/// threads per system cost more than the systems. Set in `finish`, repeated in `cleanup` for what
+/// other plugins added late. `PIXEL_RS_EXEC_MULTI=1` keeps Bevy's default, for comparing.
+struct SingleThreadedSchedules;
+
+impl SingleThreadedSchedules {
+    fn apply(world: &mut World) {
+        use bevy::ecs::schedule::{Schedules, SingleThreadedExecutor};
+        if let Some(mut s) = world.get_resource_mut::<Schedules>() {
+            for (_, sch) in s.iter_mut() {
+                sch.set_executor(SingleThreadedExecutor::new());
+            }
+        }
+    }
+}
+
+impl Plugin for SingleThreadedSchedules {
+    fn build(&self, _: &mut App) {}
+    fn finish(&self, app: &mut App) {
+        if std::env::var_os("PIXEL_RS_EXEC_MULTI").is_none() {
+            Self::apply(app.world_mut());
+        }
+    }
+    fn cleanup(&self, app: &mut App) {
+        if std::env::var_os("PIXEL_RS_EXEC_MULTI").is_none() {
+            Self::apply(app.world_mut());
+        }
+    }
+}
+
+/// `ScheduleRunnerPlugin`'s loop (sleep the remainder AFTER the work, so every frame's dt is at
+/// least the wait and the 20 Hz accumulators step once per frame), with the wait read from
+/// `net::LoopRate` after each update instead of fixed at build time.
+fn run_loop(mut app: App) -> AppExit {
+    use bevy::app::PluginsState;
+    if app.plugins_state() != PluginsState::Cleaned {
+        while app.plugins_state() == PluginsState::Adding {
+            bevy::tasks::tick_global_task_pools_on_main_thread();
+        }
+        app.finish();
+        app.cleanup();
+    }
+    loop {
+        let start = std::time::Instant::now();
+        app.update();
+        if let Some(exit) = app.should_exit() {
+            return exit;
+        }
+        let wait = app.world().resource::<net::LoopRate>().wait;
+        let spent = start.elapsed();
+        if spent < wait {
+            std::thread::sleep(wait - spent);
+        }
+    }
+}
+
 fn main() {
+    // First, before Config::from_env and before any thread exists: it sets glibc tunables and an
+    // environment variable.
+    pa_mem::early_process_setup();
     let config = Config::from_env();
     let mut app = App::new();
-    app.add_plugins(MinimalPlugins.set(ScheduleRunnerPlugin::run_loop(Duration::from_secs_f64(1.0 / 60.0))))
-        .add_plugins(LogPlugin::default());
+    app.add_plugins(
+        MinimalPlugins
+            .set(ScheduleRunnerPlugin::run_loop(Duration::from_secs_f64(1.0 / 60.0)))
+            .set(one_thread_pools()),
+    )
+    .add_plugins(LogPlugin::default());
 
     // The database first: schema, world reset and housekeeping run before anything reads it.
     let api_config = pa_api::ApiConfig::from_env(config.repo.clone());
@@ -144,7 +231,16 @@ fn main() {
     let world = world::World::new(api.clone(), assets.clone(), config.repo.clone(), server_version());
     info!("pixel-agents {} (Rust)", world.version);
 
-    app.add_plugins(bevy::state::app::StatesPlugin)
+    // aeronet builds a multi-thread tokio runtime with one worker per core by default; one
+    // websocket listener and a few loopback connections need one.
+    let ws_runtime = tokio::runtime::Builder::new_multi_thread()
+        .worker_threads(1)
+        .thread_name("ws-io")
+        .enable_all()
+        .build()
+        .expect("ws runtime");
+    app.insert_resource(lightyear::websocket::prelude::WebSocketRuntime::from(ws_runtime))
+        .add_plugins(bevy::state::app::StatesPlugin)
         .add_plugins(ServerPlugins {
             tick_duration: Duration::from_secs_f64(1.0 / pa_proto::TICK_HZ),
         })
@@ -155,8 +251,11 @@ fn main() {
         .insert_resource(net::Inbound { bus, feed })
         .add_plugins(net::NetPlugin)
         .add_plugins(shutdown::ShutdownPlugin)
-        .add_systems(Startup, start_server);
+        .add_systems(Startup, start_server)
+        .add_plugins(SingleThreadedSchedules);
     http::spawn(Arc::new(http::HttpState { config, api, assets }));
+    app.set_runner(run_loop);
+    let _upkeep = pa_mem::spawn_upkeep();
     app.run();
 }
 

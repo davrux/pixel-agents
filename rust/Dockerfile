@@ -54,6 +54,9 @@ RUN cargo chef prepare --recipe-path recipe.json
 # ── Build: dependencies first (cached), then the server and the web client ──────────────────────
 FROM chef AS build
 COPY --from=planner /app/rust/recipe.json recipe.json
+# [patch.crates-io] points at vendor/: cargo needs the real source there while cooking, and chef never
+# rewrites a patch path (it only stubs workspace members).
+COPY rust/vendor vendor
 RUN cargo chef cook --release -p pa-server --recipe-path recipe.json \
  && cargo chef cook --profile wasm-release --target wasm32-unknown-unknown -p pa-client --recipe-path recipe.json
 COPY rust/ ./

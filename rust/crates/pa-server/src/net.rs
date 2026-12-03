@@ -75,6 +75,73 @@ pub struct PendingUnlinks(Vec<(Entity, Instant, String)>);
 pub struct TickStats {
     pub frames: u64,
     pub busy: Duration,
+    /// Frames where the zones' simulation steps differed from lightyear's fixed ticks run in the
+    /// same frame — the two accumulators drifting against each other (a speed wobble at worst).
+    pub mismatched: u64,
+    /// Simulation steps / fixed ticks seen so far, for the 60 s debug report.
+    pub steps: u64,
+    pub fixed: u64,
+    reported: Option<Instant>,
+}
+
+/// How often lightyear's fixed tick has run (a `FixedUpdate` system counts it).
+#[derive(Resource, Default)]
+pub struct FixedRuns {
+    total: u64,
+    seen: u64,
+}
+
+fn count_fixed(mut runs: ResMut<FixedRuns>) {
+    runs.total += 1;
+}
+
+/// How long the server loop sleeps after a frame's work. The simulation runs at 20 Hz
+/// (`pa_proto::TICK_HZ`) and replication follows its fixed tick, so a frame in between has
+/// nothing to do; a race zone steps at 60 Hz and takes kart input every frame, so while one is
+/// loaded the loop runs at 60 Hz. `PIXEL_RS_LOOP_HZ` pins it, for comparing.
+#[derive(Resource)]
+pub struct LoopRate {
+    pub wait: Duration,
+    pinned: bool,
+}
+
+impl Default for LoopRate {
+    fn default() -> Self {
+        let pinned = std::env::var("PIXEL_RS_LOOP_HZ").ok().and_then(|v| v.parse::<f64>().ok()).filter(|h| *h > 0.0);
+        LoopRate {
+            wait: Duration::from_secs_f64(1.0 / pinned.unwrap_or(pa_race::constants::RACE_TICK_HZ)),
+            pinned: pinned.is_some(),
+        }
+    }
+}
+
+/// With no zone loaded, no session and no link still handshaking (a connecting client has its
+/// `ClientOf` entity before it is `Connected`) the loop only drains the bus and the feed, so it
+/// idles at 10 Hz — not lower: the tick clamps dt to 0.25 s, and a join must not wait long.
+const IDLE_LOOP_HZ: f64 = 10.0;
+
+fn set_loop_rate(
+    mut world: ResMut<WorldRes>,
+    mut rate: ResMut<LoopRate>,
+    links: Res<Links>,
+    clients: Query<(), With<ClientOf>>,
+) {
+    if rate.pinned {
+        return;
+    }
+    let w = world.w();
+    let hz = if w.zones.is_empty() && links.by_sid.is_empty() && clients.is_empty() {
+        IDLE_LOOP_HZ
+    } else if w.max_tick_hz() > pa_proto::TICK_HZ {
+        pa_race::constants::RACE_TICK_HZ
+    } else {
+        pa_proto::TICK_HZ
+    };
+    let wait = Duration::from_secs_f64(1.0 / hz);
+    if wait != rate.wait {
+        info!("server loop at {hz} Hz");
+        rate.wait = wait;
+    }
 }
 
 pub struct NetPlugin;
@@ -86,6 +153,10 @@ impl Plugin for NetPlugin {
             .init_resource::<Mirrors>()
             .init_resource::<PendingUnlinks>()
             .init_resource::<TickStats>()
+            .init_resource::<FixedRuns>()
+            .init_resource::<LoopRate>()
+            .add_systems(FixedUpdate, count_fixed)
+            .add_systems(Last, set_loop_rate)
             .add_observer(on_link)
             .add_observer(on_connected)
             .add_observer(on_disconnected)
@@ -211,11 +282,34 @@ fn receive_commands(mut q: CommandQuery, mut world: ResMut<WorldRes>, links: Res
     }
 }
 
-fn tick(time: Res<Time<Real>>, mut world: ResMut<WorldRes>, mut stats: ResMut<TickStats>) {
+fn tick(
+    time: Res<Time<Real>>,
+    mut world: ResMut<WorldRes>,
+    mut stats: ResMut<TickStats>,
+    mut runs: ResMut<FixedRuns>,
+) {
     let started = Instant::now();
     world.w().tick(time.delta_secs_f64().min(0.25));
+    let steps = world.w().last_steps as u64;
+    let fixed = runs.total - runs.seen;
+    runs.seen = runs.total;
     stats.frames += 1;
+    stats.steps += steps;
+    stats.fixed += fixed;
+    if steps != fixed {
+        stats.mismatched += 1;
+    }
     stats.busy += started.elapsed();
+    let due = stats.reported.is_none_or(|t| t.elapsed() >= Duration::from_secs(60));
+    if due {
+        if stats.reported.is_some() {
+            debug!(
+                "loop: {} frames, {} sim steps, {} fixed ticks, {} mismatched frames",
+                stats.frames, stats.steps, stats.fixed, stats.mismatched
+            );
+        }
+        stats.reported = Some(Instant::now());
+    }
 }
 
 /// Write `v` into `c` only when it differs — the change that replication sees.

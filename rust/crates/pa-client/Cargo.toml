@@ -37,6 +37,8 @@ bevy_egui.workspace = true
 bevy = { workspace = true, features = ["std", "multi_threaded", "x11"] }
 rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs"] }
 blocking.workspace = true
+pa-mem.workspace = true
+tokio = { version = "1", default-features = false, features = ["rt-multi-thread"] }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 bevy = { workspace = true, features = ["webgl2"] }

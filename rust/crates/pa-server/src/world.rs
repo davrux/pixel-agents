@@ -48,6 +48,8 @@ pub struct World {
     pub voice_ns: String,
     /// The zone a connection lands in when it names none (`PIXEL_RS_ZONE`, else `uponu`).
     pub default_zone: String,
+    /// Simulation steps the last `tick` ran, summed over zones (for the loop's aliasing counter).
+    pub last_steps: u32,
 }
 
 pub fn now_ms() -> f64 {
@@ -74,6 +76,7 @@ impl World {
                 .ok()
                 .filter(|z| !z.trim().is_empty())
                 .unwrap_or_else(|| DEFAULT_ZONE.to_owned()),
+            last_steps: 0,
         }
     }
 
@@ -325,8 +328,14 @@ impl World {
         self.with_zone(&zone, |z, ctx| z.handle(ctx, sid, &ty, &msg));
     }
 
+    /// The fastest simulation rate among the loaded zones (0 with none loaded).
+    pub fn max_tick_hz(&self) -> f64 {
+        self.zones.values().map(|z| z.tick_hz).fold(0.0, f64::max)
+    }
+
     /// Advance every zone by real time, each at its own rate.
     pub fn tick(&mut self, real_dt: f64) {
+        self.last_steps = 0;
         let ids: Vec<String> = self.zones.keys().cloned().collect();
         for id in ids {
             let steps = {
@@ -343,6 +352,7 @@ impl World {
                 }
                 (n, step)
             };
+            self.last_steps += steps.0;
             for _ in 0..steps.0 {
                 self.with_zone(&id, |z, ctx| z.tick(ctx, steps.1));
             }
