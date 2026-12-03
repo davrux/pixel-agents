@@ -36,6 +36,8 @@ on:
       - "rust/**"
       - "scripts/rust-*.sh"
       - ".github/workflows/deploy-rs.yml"
+      - ".github/workflows/rust-desktop.yml"
+      - "scripts/ci-log-tail.sh"
     tags:
       - "v*"
   workflow_dispatch: {}

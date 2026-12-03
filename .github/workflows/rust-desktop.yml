@@ -5,15 +5,12 @@ name: Rust desktop packages
 #
 #   ubuntu-24.04    -> pixel-agents-rs-<v>-linux-x86_64.AppImage
 #   windows-latest  -> pixel-agents-rs-<v>-windows-x64.zip
-#   macos-15        -> pixel-agents-rs-<v>-macos-arm64.dmg
-#   macos-15-intel  -> pixel-agents-rs-<v>-macos-x64.dmg
+#   macos-15        -> pixel-agents-rs-<v>-macos-arm64.dmg (Apple Silicon only; no Intel build)
 #
 # Every package is built by scripts/rust-package.sh on its own OS (the front door; read its header
 # for what a package holds): the client WITH the LiveKit call engine (`--features calls`, the
 # hash-pinned prebuilt libwebrtc from scripts/rust-fetch-webrtc.sh), the arcade web view
-# `pixel-arcade-host` next to it, and the pinned EmulatorJS in `arcade-engine/`. The macOS x64 dmg
-# is built on an Intel runner rather than cross-compiled: libwebrtc, the bundled opus and wry then
-# build exactly as on a developer's Mac.
+# `pixel-arcade-host` next to it, and the pinned EmulatorJS in `arcade-engine/`.
 #
 #   push master (paths below) -> build all four, publish them on the rolling prerelease `rs-latest`
 #                                as pixel-agents-rs-latest-<os>-<arch>.<ext> (release and tag are
@@ -68,8 +65,6 @@ jobs:
             label: windows
           - os: macos-15
             label: macos-arm64
-          - os: macos-15-intel
-            label: macos-x64
     runs-on: ${{ matrix.os }}
     name: build (${{ matrix.label }})
     # A cold release build with libwebrtc is long (the native client's took 83 minutes on macOS).
@@ -284,7 +279,7 @@ jobs:
 
           - **Linux** (\`.AppImage\`): make it executable (\`chmod +x\`). The arcade needs WebKitGTK 4.1 on the system (Debian/Ubuntu: \`libwebkit2gtk-4.1-0\`); without it a cabinet opens in the browser.
           - **Windows** (\`.zip\`): unpack it and keep the folder together; start \`pixel-agents-rs.exe\`. SmartScreen warns about an unknown publisher: \"More info\" → \"Run anyway\".
-          - **macOS** (\`.dmg\`): ad-hoc signed, not notarized. Right-click → \"Open\" the first time, or after copying it to Applications run \`xattr -dr com.apple.quarantine \"/Applications/Pixel Agents RS.app\"\`. \`arm64\` is for Apple Silicon, \`x64\` for Intel.
+          - **macOS** (\`.dmg\`): ad-hoc signed, not notarized. Right-click → \"Open\" the first time, or after copying it to Applications run \`xattr -dr com.apple.quarantine \"/Applications/Pixel Agents RS.app\"\`. Apple Silicon only.
 
           There is no self-updater: when the server speaks a newer protocol, the client says so and links this page.
 
