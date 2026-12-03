@@ -173,7 +173,8 @@ jobs:
                 # (libopus, when it is linked dynamically) or the host — not that a given one is there.
                 LD_LIBRARY_PATH=squashfs-root/usr/lib ldd squashfs-root/usr/bin/pixel-agents-rs > ldd.txt
                 cat ldd.txt
-                ! grep -q "not found" ldd.txt
+                # Not `! grep -q`: a negated command never trips `set -e`, so it would check nothing.
+                if grep -q "not found" ldd.txt; then echo "unresolved libraries above" >&2; exit 1; fi
                 rm ldd.txt
                 rm -rf squashfs-root
                 ;;
