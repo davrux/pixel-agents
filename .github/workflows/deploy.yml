@@ -31,6 +31,11 @@ on:
   push:
     branches:
       - master
+    # The Rust server has its own workflow (deploy-rs.yml); a change only there needs no Node deploy.
+    paths-ignore:
+      - "rust/**"
+      - "scripts/rust-*.sh"
+      - ".github/workflows/deploy-rs.yml"
     tags:
       - "v*"
   workflow_dispatch: {}
@@ -133,6 +138,8 @@ jobs:
             PIXEL_RESET_WORLD=$PIXEL_RESET_WORLD
             EOF
             chmod 600 .env
-            docker compose -f docker-compose.prod.yml pull
-            docker compose -f docker-compose.prod.yml up -d --remove-orphans
+            # Only this stack's own services: pixel-agents-rs is deploy-rs.yml's, and pulling an
+            # image that workflow has not published yet must not fail a Node deploy.
+            docker compose -f docker-compose.prod.yml pull caddy pixel-agents coturn
+            docker compose -f docker-compose.prod.yml up -d --remove-orphans caddy pixel-agents coturn
             docker image prune -f

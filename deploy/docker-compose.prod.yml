@@ -83,6 +83,35 @@ services:
       # since it can include licensed WADs that must never enter the repo/image.
       - ./arcade-content:/games:ro
 
+  # The Rust port (rust/, see rust/Dockerfile) BESIDE the Node server: same volume, same pixel.db,
+  # as a GUEST — PIXEL_RS_SHARED_DB makes it leave schema, world reset, housekeeping and seeding to
+  # the Node server, refuse to start on a schema it does not know, and refuse changes to what Node
+  # keeps in memory (zones, rights, gallery, users). Reachable as rs.pixels.meik.info via Caddy.
+  # Deployed by .github/workflows/deploy-rs.yml. PIXEL_RESET_WORLD deliberately NOT passed.
+  pixel-agents-rs:
+    image: ${GHCR_RS_IMAGE:-ghcr.io/davrux/pixel-agents-rs:latest}
+    container_name: pixel-agents-rs
+    restart: unless-stopped
+    pull_policy: always
+    # A 1 GB box with no swap: a cap makes a runaway here an OOM-kill of THIS container (and a
+    # restart), never memory pressure on the Node server. Idle it measures ~30 MB; the Node container
+    # fits beside it since it starts its server without pnpm in between (Dockerfile, CMD).
+    mem_limit: 256m
+    environment:
+      PIXEL_RS_SHARED_DB: "1"
+      PIXEL_ADMIN_TOKEN: ${PIXEL_ADMIN_TOKEN}
+      LIVEKIT_URL: wss://livekit.meik.info
+      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY}
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET}
+      ARCADE_TURN_URLS: turn:${TURN_EXTERNAL_IP}:3478
+      ARCADE_TURN_SECRET: ${ARCADE_TURN_SECRET}
+      ARCADE_CONTENT_DIR: /games
+    ports:
+      - "127.0.0.1:2620:2620"
+    volumes:
+      - pixel-data:/data
+      - ./arcade-content:/games:ro
+
   coturn:
     image: coturn/coturn
     container_name: coturn

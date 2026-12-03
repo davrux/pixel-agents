@@ -1,0 +1,113 @@
+name: Build, Push & Deploy (Rust server)
+
+# The Rust port (rust/) runs BESIDE the Node server on the same host and the same pixel.db, as a
+# guest (PIXEL_RS_SHARED_DB=1, see rust/Dockerfile), behind Caddy on rs.pixels.meik.info. Its own
+# workflow, because a Rust release build takes far longer than the Node image and must not hold up
+# a Node deploy — and a change that touches only the Node side must not rebuild it.
+#
+# The deploy step touches ONLY the pixel-agents-rs service and Caddy's config: the .env and the
+# Node container are deploy.yml's (the Rust service reads the same .env variables).
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "rust/**"
+      - "assets/**"
+      - "client/public/jsdos/**"
+      - "deploy/**"
+      - ".github/workflows/deploy-rs.yml"
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Also deploy to the server (off: only build and push the image)"
+        type: boolean
+        default: true
+
+concurrency:
+  group: deploy-rs
+  cancel-in-progress: true
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}-rs # -> ghcr.io/davrux/pixel-agents-rs
+
+jobs:
+  build-push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Login to ghcr.io
+        uses: docker/login-action@v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Docker meta (Tags & Labels)
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha,prefix=sha-
+
+      - name: Build & Push
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: rust/Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          # Its own cache scope, so the Node image's cache and this one do not evict each other.
+          cache-from: type=gha,scope=rust
+          cache-to: type=gha,scope=rust,mode=max
+
+  deploy:
+    needs: build-push
+    if: github.event_name == 'push' || inputs.deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Compose-Datei + Caddyfile auf den Server kopieren
+        uses: appleboy/scp-action@v1
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          source: "deploy/docker-compose.prod.yml,deploy/Caddyfile"
+          target: "pixel-agents"
+          strip_components: 1
+
+      - name: Deploy via SSH (nur pixel-agents-rs + Caddy-Reload)
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            set -e
+            cd ~/pixel-agents
+            # The .env is written by deploy.yml; without it the service would start with no admin
+            # token and no LiveKit — better not to start at all.
+            test -f .env || { echo "no .env yet — run the Node deploy first"; exit 1; }
+            docker compose -f docker-compose.prod.yml pull pixel-agents-rs
+            docker compose -f docker-compose.prod.yml up -d --no-deps pixel-agents-rs
+            docker exec caddy caddy reload --config /etc/caddy/Caddyfile
+            docker image prune -f

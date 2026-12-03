@@ -28,3 +28,8 @@ moderninteriors
 
 .DS_Store
 Thumbs.db
+
+# Rust build output (tens of GB locally); the Rust image has its own rust/Dockerfile.dockerignore.
+rust/target
+rust/web/pkg
+native/target

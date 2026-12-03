@@ -5,3 +5,10 @@
 pixels.meik.info {
 	reverse_proxy 127.0.0.1:6161
 }
+
+# The Rust server (pixel-agents-rs), a guest on the same database — see docker-compose.prod.yml.
+# `encode` matters here: the WASM web client is ~47 MB raw and ~15 MB compressed.
+rs.pixels.meik.info {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:2620
+}

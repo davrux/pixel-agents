@@ -1,0 +1,23 @@
+# Build context for rust/Dockerfile (BuildKit reads <Dockerfile>.dockerignore). Same exclusions as
+# the root .dockerignore, plus the Rust build output, which is tens of GB on a developer machine.
+node_modules
+**/node_modules
+dist
+client/dist
+client/public/jsdos/bundles
+client/public/emulatorjs
+**/*.log
+data
+tmp
+.git
+.claude
+.agent-shell
+native/target
+rust/target
+rust/web/pkg
+rust/crates/pa-ui-arcade/webhost/target
+MetroCity
+Modern_Interiors_Free
+moderninteriors
+.DS_Store
+Thumbs.db
