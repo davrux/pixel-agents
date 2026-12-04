@@ -215,6 +215,9 @@ pub struct CallOptions {
     pub segmenter_model: Option<std::sync::Arc<[u8]>>,
     /// The camera backend; `None` = this build's platform default, if any.
     pub camera: Option<std::sync::Arc<dyn crate::lk::capture::CameraBackend>>,
+    /// The camera picked last, `(id, label)`: the first open of this call uses it when it is still
+    /// there (see `crate::devices::remembered_camera`); `None` = the system's first camera.
+    pub camera_pref: Option<(String, String)>,
     /// The screen backend; `None` = this build's platform default, if any.
     pub screen: Option<std::sync::Arc<dyn crate::lk::capture::ScreenBackend>>,
     /// The text of the audio engine's latest microphone error, if any (`EngineEvent::Error` of the
@@ -252,6 +255,7 @@ impl Default for CallOptions {
             saved_volumes: Vec::new(),
             segmenter_model: None,
             camera: None,
+            camera_pref: None,
             screen: None,
             mic_last_error: None,
             video: true,

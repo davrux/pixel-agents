@@ -87,10 +87,10 @@ pub(crate) fn connect(
     let audio = audio.clone();
     let sh = shared.clone();
     let rt2 = rt.clone();
-    rt.spawn(async move {
+    let task = rt.spawn(async move {
         run(token, audio, opts, cmd_rx, ev_tx, sh, rt2).await;
     });
-    Ok((CallHandle::new(tx, shared, owned), ev_rx))
+    Ok((CallHandle::new(tx, shared, owned.map(|rt| (rt, task))), ev_rx))
 }
 
 /// A published camera (or screen) with its capture.
@@ -164,6 +164,9 @@ struct Engine {
     filter_ctl: Arc<Mutex<FilterCtl>>,
     filter: BgFilter,
     camera_backend: Option<Arc<dyn CameraBackend>>,
+    /// The camera to open when no device is named (`CallOptions::camera_pref`; a pick made while
+    /// no camera ever ran replaces it).
+    camera_pref: Option<(String, String)>,
     screen_backend: Option<Arc<dyn ScreenBackend>>,
     /// Generation counters: one per capture started, so a result or an `ended` that belongs to a
     /// capture the call has since moved on from is recognised and dropped.
@@ -234,6 +237,7 @@ async fn run(
         master: crate::lk::volume::clamp_master(opts.audio.master),
         volumes: VolumeBook::with_saved(opts.saved_volumes.clone()),
         camera_backend: opts.camera.clone().or_else(default_camera),
+        camera_pref: opts.camera_pref.clone(),
         screen_backend: opts
             .screen
             .clone()
@@ -439,6 +443,10 @@ impl Engine {
     /// Starts opening the camera in the background (`id` `None` = the default one). The answer is
     /// `Internal::CameraOpened`, handled by [`on_camera_opened`](Self::on_camera_opened).
     fn begin_camera(&mut self, id: Option<String>, origin: CamOrigin) {
+        tracing::debug!(
+            "camera: opening {id:?} (remembered {:?})",
+            self.camera_pref.as_ref().map(|p| &p.1)
+        );
         self.cam_gen += 1;
         let seq = self.cam_gen;
         self.cam_start = Some(CamStart { seq, origin });
@@ -456,9 +464,22 @@ impl Engine {
             c.generation += 1;
         }
         let filter = self.filter_ctl.clone();
+        let pref = if id.is_none() { self.camera_pref.clone() } else { None };
         self.rt.spawn(async move {
             let (o, i, req) = (out.clone(), internal.clone(), id.clone());
             let opened = tokio::task::spawn_blocking(move || {
+                // No device named: the remembered one, if this machine still has it (the listing
+                // blocks, hence here and not on the engine's task).
+                let req = req.or_else(|| {
+                    let (pid, plabel) = pref?;
+                    let devs = backend.devices();
+                    crate::devices::remembered_camera(
+                        Some(&pid),
+                        Some(&plabel),
+                        devs.iter().map(|d| (d.id.as_str(), d.label.as_str())),
+                    )
+                    .map(str::to_owned)
+                });
                 pumps::open_camera(backend.as_ref(), req.as_deref(), o, filter, i, seq)
             })
             .await;
@@ -499,6 +520,10 @@ impl Engine {
             Ok(o) => self.finish_camera(seq, o).await,
             Err(e) => Err(e),
         };
+        match &res {
+            Ok(()) => tracing::debug!("camera: running"),
+            Err(e) => tracing::warn!("camera: {e:?}"),
+        }
         match origin {
             CamOrigin::Join(mic) => {
                 let out = decide::publish_outcome(true, &mic, Some(&res));
@@ -926,6 +951,15 @@ impl Engine {
             if let Some(cam) = self.cam.as_mut() {
                 cam.device = Some(id);
                 self.emit_devices();
+            } else {
+                // No camera has run in this call yet: the first start opens this one.
+                let label = self
+                    .cameras
+                    .iter()
+                    .find(|d| d.id == id)
+                    .map(|d| d.label.clone())
+                    .unwrap_or_default();
+                self.camera_pref = Some((id, label));
             }
             return;
         };
@@ -1517,9 +1551,19 @@ impl Engine {
     }
 
     async fn leave(&mut self) {
+        tracing::debug!(
+            "call: leaving (camera open: {})",
+            self.cam.as_ref().is_some_and(|c| c.capture.is_some())
+        );
         self.left = true;
-        let _ = self.room.close().await;
+        // The devices first, the room after: closing the room waits on the server, and the next
+        // call (walking straight into the next meeting area) wants this camera right now.
+        self.stop_mic_capture();
+        self.stop_camera().await;
+        tracing::debug!("call: devices released");
+        let _ = tokio::time::timeout(Duration::from_secs(3), self.room.close()).await;
         self.cleanup().await;
+        tracing::debug!("call: left");
     }
 
     /// `cleanup` (CONFERENCE-49, 4.7): the flags are reset first, then the notify.

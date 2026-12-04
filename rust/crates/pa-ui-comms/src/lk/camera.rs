@@ -92,6 +92,64 @@ impl Drop for Pump {
     }
 }
 
+/// The cameras a capture thread of this process holds, by device id. A V4L2 device opened a second
+/// time while its last owner is still letting go does not refuse: the open succeeds and then
+/// delivers no picture. So walking straight from one meeting area into the next (the old call
+/// releases in the background, about two seconds) left the new call with a dead camera. A capture
+/// therefore claims its device here, and the next one waits for the claim to go.
+static HELD: std::sync::Mutex<Vec<String>> = std::sync::Mutex::new(Vec::new());
+static RELEASED: std::sync::Condvar = std::sync::Condvar::new();
+/// How long a new capture waits for the last one to let go of the device.
+const CLAIM_WAIT: Duration = Duration::from_secs(6);
+
+/// A claim on a device, released on drop (after the stream is stopped).
+struct Claim(String);
+
+impl Claim {
+    /// Waits until no other capture of this process holds `id`, up to `wait` or until `stop`.
+    fn take(id: &str, wait: Duration, stop: &AtomicBool) -> Claim {
+        let deadline = std::time::Instant::now() + wait;
+        let mut held = HELD.lock().unwrap_or_else(|p| p.into_inner());
+        let mut logged = false;
+        while held.iter().any(|h| h == id) && !stop.load(Ordering::Relaxed) {
+            let now = std::time::Instant::now();
+            if now >= deadline {
+                tracing::warn!("camera: the last capture still holds {id}, opening anyway");
+                break;
+            }
+            if !logged {
+                tracing::info!("camera: waiting for the last capture to release {id}");
+                logged = true;
+            }
+            let step = (deadline - now).min(Duration::from_millis(100));
+            held = RELEASED.wait_timeout(held, step).unwrap_or_else(|p| p.into_inner()).0;
+        }
+        held.push(id.to_owned());
+        Claim(id.to_owned())
+    }
+}
+
+impl Drop for Claim {
+    fn drop(&mut self) {
+        let mut held = HELD.lock().unwrap_or_else(|p| p.into_inner());
+        if let Some(i) = held.iter().position(|h| *h == self.0) {
+            held.remove(i);
+        }
+        RELEASED.notify_all();
+    }
+}
+
+/// How often, and how far apart, a busy camera is asked again (3 s in all; see `open`).
+const BUSY_RETRIES: u32 = 15;
+const BUSY_PAUSE: Duration = Duration::from_millis(200);
+
+/// An open error that means another capture still holds the device (EBUSY on V4L2, the
+/// "in use" wording of AVFoundation and Media Foundation).
+fn is_busy(msg: &str) -> bool {
+    let l = msg.to_lowercase();
+    ["busy", "in use", "ebusy"].iter().any(|m| l.contains(m))
+}
+
 /// Consecutive frames that may fail before the camera counts as dead (about 1.2 s).
 const MAX_FAILURES: u32 = 60;
 
@@ -230,19 +288,35 @@ impl CameraBackend for NokhwaCamera {
             .name("pa-conf-camera".into())
             .spawn(move || {
                 // The camera is created on this thread and never leaves it.
+                let _claim = Claim::take(&id, CLAIM_WAIT, &flag);
                 let want = CameraFormat::new(Resolution::new(width, height), FrameFormat::MJPEG, fps);
-                let format = RequestedFormat::new::<RgbAFormat>(RequestedFormatType::Closest(want));
-                let mut cam = match Camera::new(index_of(&id), format) {
-                    Ok(c) => c,
-                    Err(e) => {
-                        let _ = ready_tx.send(Err(e.to_string()));
-                        return;
+                let attempt = || -> Result<Camera, String> {
+                    let format = RequestedFormat::new::<RgbAFormat>(RequestedFormatType::Closest(want));
+                    let mut cam = Camera::new(index_of(&id), format).map_err(|e| e.to_string())?;
+                    cam.open_stream().map_err(|e| e.to_string())?;
+                    Ok(cam)
+                };
+                // The claim covers this process; another application (or a capture the claim
+                // gave up waiting for) can still hold the device, and then the open answers
+                // "busy". Such a device is asked again for a while instead of failing the camera.
+                let mut tries = 0;
+                let mut cam = loop {
+                    match attempt() {
+                        Ok(c) => break c,
+                        Err(e) if is_busy(&e) && tries < BUSY_RETRIES && !flag.load(Ordering::Relaxed) => {
+                            if tries == 0 {
+                                tracing::debug!("camera: busy, waiting for it ({e})");
+                            }
+                            tries += 1;
+                            std::thread::sleep(BUSY_PAUSE);
+                        }
+                        Err(e) => {
+                            tracing::warn!("camera: open failed after {tries} retries: {e}");
+                            let _ = ready_tx.send(Err(e));
+                            return;
+                        }
                     }
                 };
-                if let Err(e) = cam.open_stream() {
-                    let _ = ready_tx.send(Err(e.to_string()));
-                    return;
-                }
                 let _ = ready_tx.send(Ok(()));
                 let end = pump(
                     || cam.frame().map_err(|e| e.to_string()),
@@ -251,12 +325,15 @@ impl CameraBackend for NokhwaCamera {
                     std::thread::sleep,
                 );
                 let _ = cam.stop_stream();
+                drop(cam);
+                tracing::debug!("camera: device released");
                 if matches!(end, PumpEnd::Died(_)) {
                     ended();
                 }
             })
             .map_err(|e| CaptureError::Failed(e.to_string()))?;
-        match ready_rx.recv_timeout(Duration::from_secs(8)) {
+        // The claim may wait for the last capture (CLAIM_WAIT) before the open itself.
+        match ready_rx.recv_timeout(CLAIM_WAIT + Duration::from_secs(8)) {
             Ok(Ok(())) => Ok(Box::new(Pump { stop, join: Some(join) })),
             Ok(Err(e)) => {
                 let _ = join.join();
@@ -277,6 +354,33 @@ mod tests {
 
     fn l(id: &str, name: &str) -> Listed {
         (id.to_owned(), name.to_owned())
+    }
+
+    #[test]
+    fn a_capture_waits_until_the_last_one_released_its_device() {
+        let stop = AtomicBool::new(false);
+        let first = Claim::take("test-cam-a", Duration::from_secs(1), &stop);
+        let t0 = std::time::Instant::now();
+        let release = std::thread::spawn(move || {
+            std::thread::sleep(Duration::from_millis(150));
+            drop(first);
+        });
+        let second = Claim::take("test-cam-a", Duration::from_secs(2), &stop);
+        assert!(t0.elapsed() >= Duration::from_millis(140));
+        release.join().unwrap();
+        // Another device does not wait.
+        let t1 = std::time::Instant::now();
+        let other = Claim::take("test-cam-b", Duration::from_secs(2), &stop);
+        assert!(t1.elapsed() < Duration::from_millis(100));
+        drop((second, other));
+    }
+
+    #[test]
+    fn a_camera_still_held_by_the_last_call_counts_as_busy() {
+        assert!(is_busy("Could not open device: Device or resource busy (os error 16)"));
+        assert!(is_busy("The device is in use by another application"));
+        assert!(!is_busy("No such device"));
+        assert!(!is_busy("Permission denied"));
     }
 
     #[test]

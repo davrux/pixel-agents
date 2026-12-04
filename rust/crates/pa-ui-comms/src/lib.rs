@@ -22,6 +22,7 @@
 pub mod audio_panel;
 pub mod audio_settings;
 pub mod conference;
+pub mod devices;
 pub mod hud;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod lk;

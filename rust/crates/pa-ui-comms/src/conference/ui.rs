@@ -65,6 +65,12 @@ pub struct UiState {
     pub chat_input: String,
     pub chat_unread: bool,
     focus_chat: bool,
+    /// Devices picked in the pickers this frame (0 camera, 1 mic, 2 speaker), for
+    /// `remember_devices` to store.
+    pub picked: Vec<(u8, Device)>,
+    /// Whether this call already moved to the remembered camera (done once per call, so a later
+    /// pick in the picker is not undone).
+    pub cam_restored: bool,
 }
 
 impl UiState {
@@ -76,6 +82,7 @@ impl UiState {
         self.seen_shares.clear();
         self.popup_devices = false;
         self.chat_unread = false;
+        self.cam_restored = false;
     }
 }
 
@@ -549,7 +556,8 @@ fn popup(
 
 /// The device pickers: only kinds with two or more devices (CONFERENCE-81, 85). `bare` is the
 /// popup's look (icons only).
-fn device_rows(ui: &mut Ui, conf: &Conference, call: &mut ActiveCall, bare: bool) {
+fn device_rows(ui: &mut Ui, conf: &mut Conference, call: &mut ActiveCall, bare: bool) {
+    let mut picked = Vec::new();
     let d = &conf.devices;
     type Row<'a> = (&'a str, &'a str, &'a Vec<Device>, &'a Option<String>, u8);
     let rows: [Row; 3] = [
@@ -593,6 +601,7 @@ fn device_rows(ui: &mut Ui, conf: &Conference, call: &mut ActiveCall, bare: bool
                             .clicked()
                             && let Some(c) = call.0.as_mut()
                         {
+                            picked.push((which, dev.clone()));
                             match which {
                                 0 => c.switch_camera(&dev.id),
                                 1 => c.switch_mic(&dev.id),
@@ -606,6 +615,7 @@ fn device_rows(ui: &mut Ui, conf: &Conference, call: &mut ActiveCall, bare: bool
     if !any {
         ui.label(RichText::new("No selectable devices.").size(12.0).color(tok::MUTED));
     }
+    conf.ui.picked.extend(picked);
 }
 
 // ---- the full window ----------------------------------------------------------------------------
