@@ -418,9 +418,15 @@ fn start_page(arcade: &mut Arcade, init_fs: Vec<Vec<u8>>, access: Option<&Server
     );
     let config = model::boot_config(&cab.game, &content, &jsdos, &ejs, &init_fs, cab.launch.as_ref());
     cab.boot = Boot::Started;
+    // The srcdoc frame is up long before the probe and the save are back, so its `ready` usually
+    // finds no config yet and is answered with nothing. Send the boot now as well; whichever of the
+    // two arrives second is ignored by the page (`!s.cfg`).
     #[cfg(target_arch = "wasm32")]
     {
-        cab.config = Some(config);
+        let id = cab.id;
+        cab.config = Some(config.clone());
+        arcade.command(id, &None, json!({ "t": "boot", "config": config }));
+        web_host::focus(id);
     }
     #[cfg(not(target_arch = "wasm32"))]
     {
