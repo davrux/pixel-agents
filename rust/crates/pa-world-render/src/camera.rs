@@ -21,6 +21,15 @@ use crate::shared::camera_math::{Cam, camera_bounds, min_zoom, wheel_zoom};
 use crate::shared::constants::{DEFAULT_ZOOM, MAX_ZOOM, TILE};
 use crate::shared::kart::{SPEED_ZOOM_EASE_PER_SEC, ease_towards, look_ahead, speed_zoom};
 
+/// How far the world is drawn above where the arithmetic puts it, in screen px. At the default zoom
+/// of 1.5 a sprite on whole pixels has every second source row end EXACTLY on a pixel centre, so
+/// which of the two rows that screen row shows is decided by float error, and the y-up world here
+/// decides it the other way than the original's y-down one: every third screen row of every sprite
+/// showed the row above where Phaser shows the row below (measured on uponu, 2026-12-04: desks,
+/// cars and chairs each off by one screen row in three). A 64th of a pixel moves no edge and makes
+/// the tie go the original's way on every GPU, not only where the error happens to agree.
+const TIE_BREAK_PX: f32 = 1.0 / 64.0;
+
 /// Our own pawn's engine id: `viewerIdentity.playerId`, replaced by `playerSpawned.playerId`.
 #[derive(Resource, Default, Debug, Clone, Copy, PartialEq)]
 pub struct OwnPawn(pub Option<i32>);
@@ -31,8 +40,13 @@ pub struct WorldCamera {
     /// The zoom the wheel sets; the drive zoom multiplies it.
     pub base_zoom: f32,
     pub drive_zoom: f32,
-    /// The viewport in logical px.
+    /// The viewport in logical px: the column of the window between the two docks.
     pub view: Vec2,
+    /// Where that column starts (the left dock's width) and the offset of its centre from the
+    /// window's, both logical px. The game's canvas is the column; the picture is drawn through a
+    /// full-window camera shifted by `shift`, so every Bevy projection call stays right.
+    pub left: f32,
+    pub shift: f32,
     /// The map in world px.
     pub office: Vec2,
     /// `settingsLoaded.cameraFollow !== false`.
@@ -51,6 +65,8 @@ impl Default for WorldCamera {
             base_zoom: DEFAULT_ZOOM,
             drive_zoom: 1.0,
             view: Vec2::new(1400.0, 820.0),
+            left: 0.0,
+            shift: 0.0,
             office: Vec2::ZERO,
             follow: true,
             detached: false,
@@ -64,11 +80,11 @@ impl Default for WorldCamera {
 impl WorldCamera {
     pub fn world_to_screen(&self, world: Vec2) -> Vec2 {
         let (x, y) = self.cam.world_to_screen(world.x, world.y, self.view.x, self.view.y);
-        Vec2::new(x, y)
+        Vec2::new(x + self.left, y)
     }
 
     pub fn screen_to_world(&self, screen: Vec2) -> Vec2 {
-        let (x, y) = self.cam.screen_to_world(screen.x, screen.y, self.view.x, self.view.y);
+        let (x, y) = self.cam.screen_to_world(screen.x - self.left, screen.y, self.view.x, self.view.y);
         Vec2::new(x, y)
     }
 
@@ -117,7 +133,7 @@ impl WorldCamera {
             && let Some(p) = p
         {
             let k = 1.0 / before - 1.0 / after;
-            self.cam.scroll_x += (p.x - self.view.x / 2.0) * k;
+            self.cam.scroll_x += (p.x - self.left - self.view.x / 2.0) * k;
             self.cam.scroll_y += (p.y - self.view.y / 2.0) * k;
         }
     }
@@ -185,6 +201,9 @@ fn update_camera(
     own: Res<OwnPawn>,
     focus: Res<UiFocus>,
     windows: Query<&Window>,
+    docks: Res<pa_client_core::Docks>,
+    probe_docks: Res<pa_client_core::ProbeDocks>,
+    mut overlay: ResMut<pa_client_core::OverlayShift>,
     mut wheel: MessageReader<MouseWheel>,
     chars: Query<(&Pawn, &PawnPos), With<Character>>,
     karts: Query<(&PawnPos, &Kart, Option<&KartView>)>,
@@ -192,8 +211,14 @@ fn update_camera(
     mut cam: Query<(&mut Transform, &mut Projection), With<Camera2d>>,
 ) {
     let Ok(window) = windows.single() else { return };
-    let view = Vec2::new(window.width(), window.height());
+    let docks = probe_docks.0.unwrap_or(*docks);
+    let (dl, dr) = (docks.left.max(0.0), docks.right.max(0.0));
+    let dl = dl.min(window.width() - 1.0);
+    let dr = dr.min(window.width() - dl - 1.0);
+    let view = Vec2::new(window.width() - dl - dr, window.height());
     let wc = &mut *wc;
+    wc.left = dl;
+    wc.shift = (dl - dr) / 2.0;
     if wc.view != view {
         wc.view = view;
         wc.apply_bounds();
@@ -254,11 +279,18 @@ fn update_camera(
             wc.cam.center_on(t.x, t.y, view.x, view.y);
         }
     }
+    // What the original's overlays anchor to: the follow target before the clamp (see `OverlayShift`).
+    let followed = wc.follow && !wc.detached && target.is_some();
+    let unclamped = target.filter(|_| followed);
     wc.cam.clamp(view.x, view.y);
     let (mx, my) = wc.cam.mid(view.x, view.y);
+    let shift = unclamped.map_or(Vec2::ZERO, |t| Vec2::new(mx - t.x, my - t.y) * wc.cam.zoom);
+    if overlay.0 != shift {
+        overlay.0 = shift;
+    }
     for (mut t, mut p) in &mut cam {
-        t.translation.x = mx;
-        t.translation.y = -my;
+        t.translation.x = mx - wc.shift / wc.cam.zoom;
+        t.translation.y = -my - TIE_BREAK_PX / wc.cam.zoom;
         if let Projection::Orthographic(o) = p.as_mut()
             && (o.scale - 1.0 / wc.cam.zoom).abs() > f32::EPSILON
         {

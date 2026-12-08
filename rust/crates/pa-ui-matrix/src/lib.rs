@@ -17,6 +17,7 @@ pub mod manage;
 pub mod matrix;
 pub mod media;
 pub mod platform;
+pub mod probe;
 pub mod state;
 pub mod view;
 

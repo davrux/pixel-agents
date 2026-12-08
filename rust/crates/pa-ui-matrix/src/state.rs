@@ -654,6 +654,10 @@ pub struct Chat {
     pub saves: Vec<SaveRequest>,
     /// Pin the timeline to the bottom on the next frame.
     pub pin_bottom: bool,
+    /// Probe only: open the timeline at this offset instead of its bottom (`probe::stage`).
+    pub probe_offset: Option<f32>,
+    /// Probe only: focus the room filter on the next frame (`probe::stage`).
+    pub probe_focus_filter: bool,
     /// Recent speakers (for mention ranking), newest first.
     pub recent_speakers: Vec<String>,
     /// Room management: invitations, members, new chat / group, join, profile picture.
@@ -1327,6 +1331,10 @@ pub fn utc_date() -> String {
 
 /// Milliseconds since the epoch.
 pub fn now_ms() -> i64 {
+    let pinned = crate::probe::pinned_now();
+    if pinned != 0 {
+        return pinned;
+    }
     web_time::SystemTime::now()
         .duration_since(web_time::UNIX_EPOCH)
         .map(|d| d.as_millis() as i64)

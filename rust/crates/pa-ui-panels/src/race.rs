@@ -15,7 +15,8 @@ use bevy::prelude::*;
 use pa_client_core::egui::{
     self, Align2, Color32, CornerRadius, FontId, Frame, Margin, RichText, Shadow, Stroke, Vec2,
 };
-use pa_client_core::kit::{self, Tone, tok};
+use pa_client_core::emoji;
+use pa_client_core::kit::{self, tok};
 use pa_client_core::net::{Outbox, ServerMsg, Viewer};
 use pa_client_core::sound::{Engine, EngineNote, PlaySound, Sound};
 use pa_client_core::{Panels, UiFocus};
@@ -176,7 +177,7 @@ fn shadow_text(p: &egui::Painter, pos: egui::Pos2, text: &str, size: f32, color:
 fn draw_hud(
     mut contexts: bevy_egui::EguiContexts,
     hud: Res<RaceHud>,
-    mut panels: ResMut<Panels>,
+    panels: Res<Panels>,
     mut outbox: ResMut<Outbox>,
     mut settings: ResMut<ViewerSettings>,
     mut keys_open: Local<bool>,
@@ -361,117 +362,154 @@ fn draw_hud(
             });
     }
 
-    // Setup panel: bottom centre, the one interactive block.
+    // Setup panel: bottom centre, the one interactive block. Laid out like the original's
+    // `.pa-race-setup` (client/src/ui/raceHud.ts): a flex-wrap row of fields, centred, `gap 12px 20px`,
+    // `align-items: flex-end`, with the keys summary as a row of its own. Every size below is read off
+    // the original's boxes (`race-setup-raceway.boxes.txt`), the wrap included, and the panel is
+    // painted in whole pixels at those sizes instead of being left to egui's own layout.
     let mut act: Option<Act> = None;
     if let Some(s) = rm::setup(m).filter(|_| panels.is_open(PANEL_SETUP)) {
-        let mut close = false;
+        let fields = setup_fields(&painter, &s);
+        let avail = (screen.width() * 0.5).min(screen.width() - 2.0 * rem);
+        let pad_x = 0.8 * rem + tok::BORDER_W;
+        let pad_y = 0.6 * rem + tok::BORDER_W;
+        let gap_x = 1.0 * rem;
+        let gap_y = 0.6 * rem;
+        let keys_w = if s.running {
+            0.0
+        } else {
+            kit_text_width(&painter, "keys", 0.8 * rem)
+        };
+        let max_content = fields.iter().map(|f| f.w).sum::<f32>()
+            + gap_x * (fields.len().saturating_sub(1)) as f32
+            + if s.running { 0.0 } else { gap_x + keys_w };
+        let panel_w = (max_content + 2.0 * pad_x).min(avail).round();
+        let content_w = panel_w - 2.0 * pad_x;
+        // Greedy wrap.
+        let mut lines: Vec<Vec<usize>> = Vec::new();
+        let mut cur: Vec<usize> = Vec::new();
+        let mut cur_w = 0.0;
+        for (i, f) in fields.iter().enumerate() {
+            let need = if cur.is_empty() { f.w } else { cur_w + gap_x + f.w };
+            if !cur.is_empty() && need > content_w + 0.01 {
+                lines.push(std::mem::take(&mut cur));
+                cur_w = f.w;
+            } else {
+                cur_w = need;
+            }
+            cur.push(i);
+        }
+        if !cur.is_empty() {
+            lines.push(cur);
+        }
+        let line_h: Vec<f32> = lines
+            .iter()
+            .map(|l| l.iter().map(|&i| fields[i].h).fold(0.0, f32::max))
+            .collect();
+        let keys_h = if s.running {
+            0.0
+        } else if *keys_open {
+            0.8 * rem + 0.4 * rem + (rm::KEYS.len() as f32 * 0.8 * rem + (rm::KEYS.len() - 1) as f32 * 0.15 * rem)
+        } else {
+            0.8 * rem
+        };
+        let mut body_h = line_h.iter().sum::<f32>() + gap_y * (lines.len().saturating_sub(1)) as f32;
+        if !s.running {
+            body_h += gap_y + keys_h;
+        }
+        let panel_h = (body_h + 2.0 * pad_y).round();
+        let origin = egui::pos2(
+            (screen.center().x - panel_w / 2.0).round(),
+            (screen.bottom() - 2.2 * rem - panel_h).round(),
+        );
+        let rect = egui::Rect::from_min_size(origin, Vec2::new(panel_w, panel_h));
         egui::Area::new(egui::Id::new("pa-race-setup"))
             .order(egui::Order::Middle)
-            .pivot(Align2::CENTER_BOTTOM)
-            .fixed_pos(egui::pos2(screen.center().x, screen.bottom() - 2.2 * rem))
+            .fixed_pos(origin)
             .show(&ctx, |ui| {
-                hud_frame(true).inner_margin(Margin::symmetric(13, 10)).show(ui, |ui| {
-                    ui.set_max_width(screen.width() - 2.0 * rem);
-                    ui.horizontal_wrapped(|ui| {
-                        ui.spacing_mut().item_spacing = Vec2::new(16.0, 8.0);
-                        if s.running {
-                            field(ui, "race under way", |ui| {
-                                if kit::button(ui, "Call it off", Tone::Danger).clicked() {
-                                    act = Some(Act::Stop);
-                                }
-                            });
-                        }
-                        for (label, cells) in &s.rows {
-                            field(ui, label, |ui| {
-                                for c in cells {
-                                    match c {
-                                        Cell::Val(v) => {
-                                            ui.add_sized(
-                                                [2.2 * rem, 20.0],
-                                                egui::Label::new(RichText::new(v).size(1.1 * rem)),
-                                            );
-                                        }
-                                        Cell::Btn(b) => {
-                                            let tone = if b.on { Tone::Primary } else { Tone::Plain };
-                                            let mut r = ui
-                                                .add_enabled_ui(b.enabled, |ui| kit::button(ui, b.label.as_str(), tone))
-                                                .inner;
-                                            if let Some(t) = &b.title {
-                                                r = r.on_hover_text(t);
-                                            }
-                                            if r.clicked() {
-                                                act = Some(b.act.clone());
-                                            }
-                                        }
-                                    }
-                                }
-                            });
-                        }
-                        if let Some((drivers, slots, ready)) = s.grid {
-                            ui.vertical(|ui| {
-                                ui.horizontal(|ui| {
-                                    ui.spacing_mut().item_spacing.x = 0.0;
-                                    ui.label(RichText::new("on the grid ").color(tok::MUTED));
-                                    ui.label(RichText::new(drivers.to_string()).color(WARN));
-                                    ui.label(RichText::new(format!("/{slots}")).color(tok::MUTED));
-                                });
-                                let start =
-                                    egui::Button::new(RichText::new("Start").size(1.1 * rem).color(tok::TEXT_BRIGHT))
-                                        .fill(tok::PRIMARY)
-                                        .stroke(Stroke::new(tok::BORDER_W, tok::BORDER))
-                                        .corner_radius(CornerRadius::same(tok::BUTTON_RADIUS))
-                                        .min_size(Vec2::new(5.0 * rem, 0.0));
-                                if ui.add_enabled(ready, start).clicked() {
-                                    act = Some(Act::Start);
-                                }
-                                if !ready {
-                                    ui.label(RichText::new("get in a kart (E)").size(0.8 * rem).color(tok::DIM));
-                                }
-                            });
-                        }
-                        field(ui, "sound", |ui| {
-                            let (glyph, title) = if s.sound {
-                                ("\u{1f50a}", "Sound effects on")
-                            } else {
-                                ("\u{1f507}", "Sound effects off")
-                            };
-                            if kit::button(ui, glyph, Tone::Plain).on_hover_text(title).clicked() {
-                                act = Some(Act::Sound);
-                            }
-                        });
-                        if kit::close_button(ui).clicked() {
-                            close = true;
-                        }
-                    });
-                    if !s.running {
-                        let label = if *keys_open { "\u{25be} keys" } else { "\u{25b8} keys" };
-                        if ui
-                            .add(
-                                egui::Label::new(RichText::new(label).size(0.8 * rem).color(tok::MUTED))
-                                    .sense(egui::Sense::click()),
-                            )
-                            .clicked()
-                        {
-                            *keys_open = !*keys_open;
-                        }
-                        if *keys_open {
-                            egui::Grid::new("pa-race-keys")
-                                .num_columns(2)
-                                .spacing([10.0, 2.0])
-                                .show(ui, |ui| {
-                                    for (k, what) in rm::KEYS {
-                                        ui.label(RichText::new(k).size(0.75 * rem).color(WARN));
-                                        ui.label(RichText::new(what).size(0.8 * rem).color(tok::MUTED));
-                                        ui.end_row();
-                                    }
-                                });
+                ui.allocate_exact_size(rect.size(), egui::Sense::hover());
+                let p = ui.painter().clone();
+                let radius = CornerRadius::same(tok::PANEL_RADIUS);
+                p.add(
+                    Shadow {
+                        offset: [0, 12],
+                        blur: 28,
+                        spread: 0,
+                        color: Color32::from_black_alpha(140),
+                    }
+                    .as_shape(rect, radius),
+                );
+                p.rect(
+                    rect,
+                    radius,
+                    tok::SURFACE,
+                    Stroke::new(tok::BORDER_W, tok::BORDER),
+                    egui::StrokeKind::Inside,
+                );
+                kit::paint_bevel(
+                    ui,
+                    rect,
+                    tok::PANEL_BEVEL_TOP,
+                    tok::PANEL_BEVEL_BOTTOM,
+                    tok::PANEL_RADIUS,
+                );
+                let mut y = rect.top() + pad_y;
+                for (li, line) in lines.iter().enumerate() {
+                    let total = line.iter().map(|&i| fields[i].w).sum::<f32>() + gap_x * (line.len() - 1) as f32;
+                    let mut x = rect.left() + pad_x + ((content_w - total) / 2.0).max(0.0);
+                    for &i in line {
+                        let f = &fields[i];
+                        let top = y + line_h[li] - f.h;
+                        draw_field(ui, f, egui::pos2(x.round(), top.round()), &mut act);
+                        x += f.w + gap_x;
+                    }
+                    y += line_h[li] + gap_y;
+                }
+                if !s.running {
+                    let x0 = rect.left() + pad_x;
+                    let sum_rect =
+                        egui::Rect::from_min_size(egui::pos2(x0, y.round()), Vec2::new(content_w, 0.8 * rem));
+                    let r = ui.interact(sum_rect, egui::Id::new("pa-race-keys-summary"), egui::Sense::click());
+                    let col = if r.hovered() { tok::TEXT } else { tok::MUTED };
+                    emoji::paint_text(
+                        &p,
+                        x0.round(),
+                        y.round() + 0.4 * rem,
+                        "keys",
+                        &FontId::proportional(0.8 * rem),
+                        col,
+                    );
+                    if r.clicked() {
+                        *keys_open = !*keys_open;
+                    }
+                    if *keys_open {
+                        let mut ky = y.round() + 0.8 * rem + 0.4 * rem;
+                        let dt_w = rm::KEYS
+                            .iter()
+                            .map(|(k, _)| kit_text_width(&p, k, 0.75 * rem))
+                            .fold(0.0, f32::max);
+                        for (k, what) in rm::KEYS {
+                            emoji::paint_text(
+                                &p,
+                                x0.round(),
+                                ky + 0.4 * rem,
+                                k,
+                                &FontId::proportional(0.75 * rem),
+                                WARN,
+                            );
+                            emoji::paint_text(
+                                &p,
+                                (x0 + dt_w + 0.6 * rem).round(),
+                                ky + 0.4 * rem,
+                                what,
+                                &FontId::proportional(0.8 * rem),
+                                tok::MUTED,
+                            );
+                            ky += 0.95 * rem;
                         }
                     }
-                });
+                }
             });
-        if close {
-            panels.close(PANEL_SETUP);
-        }
     }
     if let Some(a) = act {
         match rm::message(m, &a) {
@@ -491,6 +529,349 @@ fn draw_hud(
     Ok(())
 }
 
+// ----------------------------------------------------------------------------------------------
+// The setup panel's boxes (see `draw_hud`).
+
+fn kit_text_width(p: &egui::Painter, text: &str, size: f32) -> f32 {
+    emoji::text_width(p, text, &FontId::proportional(size), tok::TEXT)
+}
+
+enum CellKind {
+    Val(String),
+    Btn(rm::Btn),
+}
+
+struct CellBox {
+    w: f32,
+    h: f32,
+    kind: CellKind,
+}
+
+enum FieldKind {
+    Cells(Vec<CellBox>),
+    /// `on the grid n/slots`, Start and the hint.
+    Grid {
+        drivers: u32,
+        slots: u32,
+        ready: bool,
+    },
+    Sound(bool),
+    /// `race under way` and `Call it off`.
+    Running,
+}
+
+struct SField {
+    label: String,
+    w: f32,
+    h: f32,
+    kind: FieldKind,
+}
+
+const LABEL_H: f32 = 16.0;
+const LABEL_GAP: f32 = 5.0;
+const CELL_GAP: f32 = 6.0;
+
+/// A `.pa-race-setup button` at 0.95 rem: `padding .15rem .5rem`, a 2 px border. A line with a glyph
+/// the primary font lacks takes the taller line of the fallback font (measured in the original: the
+/// minus sign 36, a text-style symbol 42, the fast-forward emoji 33; plain text 29).
+fn setup_button_size(p: &egui::Painter, label: &str) -> Vec2 {
+    let rem = tok::REM;
+    let font = 0.95 * rem;
+    let (tw, h) = if label == "\u{2212}" {
+        (11.4, 36.0)
+    } else {
+        let h = if label.is_ascii() {
+            29.0
+        } else if label.contains('\u{23e9}') {
+            33.0
+        } else {
+            42.0
+        };
+        (kit_text_width(p, label, font), h)
+    };
+    Vec2::new(tw + 2.0 * (0.5 * rem + tok::BORDER_W), h)
+}
+
+fn setup_fields(p: &egui::Painter, s: &rm::SetupPanel) -> Vec<SField> {
+    let rem = tok::REM;
+    let label_w = |t: &str| kit_text_width(p, t, 0.8 * rem);
+    let go_w = |t: &str| kit_text_width(p, t, 1.1 * rem) + 2.0 * (1.1 * rem + tok::BORDER_W);
+    let mut out = Vec::new();
+    let sound = |out: &mut Vec<SField>| {
+        let adv = emoji::advance_em('\u{1f50a}') * 1.1 * rem;
+        out.push(SField {
+            label: "sound".into(),
+            w: label_w("sound").max(adv + 2.0 * (0.45 * rem + tok::BORDER_W)),
+            h: LABEL_H + LABEL_GAP + 1.1 * rem + 2.0 * (0.25 * rem + tok::BORDER_W),
+            kind: FieldKind::Sound(s.sound),
+        });
+    };
+    if s.running {
+        out.push(SField {
+            label: "race under way".into(),
+            w: label_w("race under way").max(go_w("Call it off")),
+            h: LABEL_H + LABEL_GAP + 40.0,
+            kind: FieldKind::Running,
+        });
+        sound(&mut out);
+        return out;
+    }
+    for (label, cells) in &s.rows {
+        let boxes: Vec<CellBox> = cells
+            .iter()
+            .map(|c| match c {
+                Cell::Val(v) => CellBox {
+                    w: kit_text_width(p, v, 1.1 * rem).max(2.2 * rem),
+                    h: 1.1 * rem,
+                    kind: CellKind::Val(v.clone()),
+                },
+                Cell::Btn(b) => {
+                    let sz = setup_button_size(p, &b.label);
+                    CellBox {
+                        w: sz.x,
+                        h: sz.y,
+                        kind: CellKind::Btn(b.clone()),
+                    }
+                }
+            })
+            .collect();
+        let row_w = boxes.iter().map(|b| b.w).sum::<f32>() + CELL_GAP * boxes.len().saturating_sub(1) as f32;
+        let row_h = boxes.iter().map(|b| b.h).fold(0.0, f32::max);
+        out.push(SField {
+            label: label.clone(),
+            w: label_w(label).max(row_w),
+            h: LABEL_H + LABEL_GAP + row_h,
+            kind: FieldKind::Cells(boxes),
+        });
+    }
+    if let Some((drivers, slots, ready)) = s.grid {
+        let total = label_w(&format!("on the grid {drivers}/{slots}"));
+        let hint = if ready {
+            0.0
+        } else {
+            kit_text_width(p, "get in a kart (E)", 0.8 * rem)
+        };
+        out.push(SField {
+            label: String::new(),
+            w: total.max(go_w("Start")).max(hint),
+            h: LABEL_H + LABEL_GAP + 40.0 + if ready { 0.0 } else { LABEL_GAP + LABEL_H },
+            kind: FieldKind::Grid { drivers, slots, ready },
+        });
+    }
+    sound(&mut out);
+    out
+}
+
+struct Look {
+    fill: Color32,
+    top: Color32,
+    bottom: Color32,
+    text: Color32,
+}
+
+/// One `.pa-race-setup button`, painted in `rect`: border, fill, bevel and centred text.
+#[allow(clippy::too_many_arguments)]
+fn css_button(
+    ui: &mut egui::Ui,
+    id: egui::Id,
+    rect: egui::Rect,
+    label: &str,
+    size: f32,
+    look: Look,
+    enabled: bool,
+) -> egui::Response {
+    let r = ui.interact(
+        rect,
+        id,
+        if enabled {
+            egui::Sense::click()
+        } else {
+            egui::Sense::hover()
+        },
+    );
+    let radius = tok::BUTTON_RADIUS;
+    ui.painter().rect(
+        rect,
+        CornerRadius::same(radius),
+        look.fill,
+        Stroke::new(tok::BORDER_W, tok::BORDER),
+        egui::StrokeKind::Inside,
+    );
+    kit::paint_bevel(ui, rect, look.top, look.bottom, radius);
+    let font = FontId::proportional(size);
+    let tw = if label == "\u{2212}" {
+        11.4
+    } else {
+        emoji::text_width(ui.painter(), label, &font, look.text)
+    };
+    // Measured against the original: the text-style gadget symbols sit 2 px higher, the
+    // fast-forward emoji 1 px lower, the minus sign 1 px higher.
+    let dy = if label == "\u{2212}" {
+        -1.0
+    } else if label.contains('\u{23e9}') {
+        1.0
+    } else if !label.is_ascii() && size < 1.0 * tok::REM {
+        -2.0
+    } else {
+        0.0
+    };
+    emoji::paint_text(
+        ui.painter(),
+        (rect.center().x - tw / 2.0).round(),
+        rect.center().y + dy,
+        label,
+        &font,
+        look.text,
+    );
+    r
+}
+
+const PLAIN: Look = Look {
+    fill: tok::RAISED,
+    top: tok::BEVEL_TOP,
+    bottom: tok::BEVEL_BOTTOM,
+    text: tok::TEXT,
+};
+const PRIMARY: Look = Look {
+    fill: tok::PRIMARY,
+    top: tok::PRIMARY_TOP,
+    bottom: tok::PRIMARY_BOTTOM,
+    text: tok::TEXT,
+};
+
+fn draw_field(ui: &mut egui::Ui, f: &SField, at: egui::Pos2, act: &mut Option<Act>) {
+    let rem = tok::REM;
+    let p = ui.painter().clone();
+    let base = egui::Id::new("pa-race-field").with(&f.label);
+    let label_font = FontId::proportional(0.8 * rem);
+    let body_top = at.y + LABEL_H + LABEL_GAP;
+    let body_h = f.h - LABEL_H - LABEL_GAP;
+    match &f.kind {
+        FieldKind::Cells(cells) => {
+            emoji::paint_text(&p, at.x, at.y + LABEL_H / 2.0, &f.label, &label_font, tok::DIM);
+            let mut x = at.x;
+            for (i, c) in cells.iter().enumerate() {
+                let rect = egui::Rect::from_min_size(
+                    egui::pos2(x, (body_top + (body_h - c.h) / 2.0).round()),
+                    Vec2::new(c.w, c.h),
+                );
+                match &c.kind {
+                    CellKind::Val(v) => {
+                        let font = FontId::proportional(1.1 * rem);
+                        let tw = emoji::text_width(&p, v, &font, tok::TEXT);
+                        emoji::paint_text(
+                            &p,
+                            (rect.center().x - tw / 2.0).round(),
+                            rect.center().y,
+                            v,
+                            &font,
+                            tok::TEXT,
+                        );
+                    }
+                    CellKind::Btn(b) => {
+                        let id = base.with(i);
+                        let hovered = ui.rect_contains_pointer(rect);
+                        let look = if b.on {
+                            PRIMARY
+                        } else if !b.enabled {
+                            Look {
+                                fill: tok::SURFACE,
+                                text: tok::DIM,
+                                ..PLAIN
+                            }
+                        } else if hovered {
+                            Look {
+                                fill: tok::SEGMENT_ON,
+                                ..PLAIN
+                            }
+                        } else {
+                            PLAIN
+                        };
+                        let mut r = css_button(ui, id, rect, &b.label, 0.95 * rem, look, b.enabled);
+                        if let Some(t) = &b.title {
+                            r = r.on_hover_text(t);
+                        }
+                        if r.clicked() {
+                            *act = Some(b.act.clone());
+                        }
+                    }
+                }
+                x += c.w + CELL_GAP;
+            }
+        }
+        FieldKind::Grid { drivers, slots, ready } => {
+            let cy = at.y + LABEL_H / 2.0;
+            let mut cx = at.x;
+            cx += emoji::paint_text(&p, cx, cy, "on the grid ", &label_font, tok::DIM);
+            cx += emoji::paint_text(&p, cx, cy, &drivers.to_string(), &label_font, WARN);
+            emoji::paint_text(&p, cx, cy, &format!("/{slots}"), &label_font, tok::DIM);
+            let rect = egui::Rect::from_min_size(egui::pos2(at.x, body_top.round()), Vec2::new(f.w, 40.0));
+            let look = Look {
+                text: if *ready { tok::TEXT } else { tok::DIM },
+                ..PRIMARY
+            };
+            if css_button(ui, base.with("start"), rect, "Start", 1.1 * rem, look, *ready).clicked() {
+                *act = Some(Act::Start);
+            }
+            if !ready {
+                let font = label_font.clone();
+                let t = "get in a kart (E)";
+                let tw = emoji::text_width(&p, t, &font, tok::DIM);
+                emoji::paint_text(
+                    &p,
+                    (at.x + (f.w - tw) / 2.0).round(),
+                    rect.bottom() + LABEL_GAP + LABEL_H / 2.0,
+                    t,
+                    &font,
+                    tok::DIM,
+                );
+            }
+        }
+        FieldKind::Sound(on) => {
+            emoji::paint_text(&p, at.x, at.y + LABEL_H / 2.0, &f.label, &label_font, tok::DIM);
+            let rect = egui::Rect::from_min_size(egui::pos2(at.x, body_top.round()), Vec2::new(f.w, body_h));
+            let (glyph, title) = if *on {
+                ("\u{1f50a}", "Sound effects on")
+            } else {
+                ("\u{1f507}", "Sound effects off")
+            };
+            let hovered = ui.rect_contains_pointer(rect);
+            let look = if *on {
+                Look {
+                    fill: tok::SEGMENT_ON,
+                    ..PRIMARY
+                }
+            } else if hovered {
+                Look {
+                    fill: tok::SEGMENT_ON,
+                    ..PLAIN
+                }
+            } else {
+                PLAIN
+            };
+            if css_button(ui, base.with("sound"), rect, glyph, 1.1 * rem, look, true)
+                .on_hover_text(title)
+                .clicked()
+            {
+                *act = Some(Act::Sound);
+            }
+        }
+        FieldKind::Running => {
+            emoji::paint_text(&p, at.x, at.y + LABEL_H / 2.0, &f.label, &label_font, tok::DIM);
+            let rect = egui::Rect::from_min_size(egui::pos2(at.x, body_top.round()), Vec2::new(f.w, 40.0));
+            let look = Look {
+                fill: tok::DANGER,
+                top: tok::DANGER_TOP,
+                bottom: tok::DANGER_BOTTOM,
+                text: tok::TEXT,
+            };
+            if css_button(ui, base.with("stop"), rect, "Call it off", 1.1 * rem, look, true).clicked() {
+                *act = Some(Act::Stop);
+            }
+        }
+    }
+}
+
 fn top_line(ui: &mut egui::Ui, pos: Option<&(String, String)>, lap: &str, clock: &str) {
     ui.horizontal(|ui| {
         if let Some((p, of)) = pos {
@@ -502,16 +883,6 @@ fn top_line(ui: &mut egui::Ui, pos: Option<&(String, String)>, lap: &str, clock:
         ui.label(RichText::new(lap).size(1.1 * tok::REM));
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
             ui.label(RichText::new(clock).size(1.1 * tok::REM));
-        });
-    });
-}
-
-fn field(ui: &mut egui::Ui, label: &str, add: impl FnOnce(&mut egui::Ui)) {
-    ui.vertical(|ui| {
-        ui.label(RichText::new(label).size(0.8 * tok::REM).color(tok::DIM));
-        ui.horizontal(|ui| {
-            ui.spacing_mut().item_spacing.x = 5.0;
-            add(ui);
         });
     });
 }
@@ -633,45 +1004,57 @@ fn draw_timing(mut contexts: bevy_egui::EguiContexts, board: Res<TimingBoard>, m
     let title = if board.has_data { board.title.as_str() } else { "Timing" };
     let pos = ctx.content_rect().center() - Vec2::new(11.0 * tok::REM, 12.0 * tok::REM);
     kit::panel(&ctx, "pa-race-timing", title, &mut open, pos, 22.0 * tok::REM, |ui| {
-        egui::ScrollArea::vertical().max_height(26.0 * tok::REM).show(ui, |ui| {
-            if !board.has_data {
-                ui.label(RichText::new("Walk up to the timing screen, or type /season in the chat.").color(tok::DIM));
-                return;
-            }
-            ui.label(RichText::new("Track records").color(WARN));
-            if board.records.is_empty() {
-                ui.label(RichText::new("Nobody has set a time here yet. Get in a car and run /race.").color(tok::DIM));
-            }
-            for r in &board.records {
-                ui.add_space(4.0);
-                ui.label(RichText::new(format!("{} laps", r.laps)).color(WARN));
-                for (label, ms, by) in [("Best lap", r.lap_ms, &r.lap_by), ("Best race", r.race_ms, &r.race_by)] {
-                    kit::list_row(ui, false, |ui| {
-                        ui.horizontal(|ui| {
-                            ui.label(RichText::new(label).color(tok::DIM));
-                            ui.label(rm::clock(ms));
-                            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                                ui.label(by.as_str())
+        kit::pa_scroll(
+            ui,
+            "pa-race-timing-body",
+            26.0 * tok::REM,
+            [true, true],
+            0.0,
+            false,
+            |ui| {
+                if !board.has_data {
+                    ui.label(
+                        RichText::new("Walk up to the timing screen, or type /season in the chat.").color(tok::DIM),
+                    );
+                    return;
+                }
+                ui.label(RichText::new("Track records").color(WARN));
+                if board.records.is_empty() {
+                    ui.label(
+                        RichText::new("Nobody has set a time here yet. Get in a car and run /race.").color(tok::DIM),
+                    );
+                }
+                for r in &board.records {
+                    ui.add_space(4.0);
+                    ui.label(RichText::new(format!("{} laps", r.laps)).color(WARN));
+                    for (label, ms, by) in [("Best lap", r.lap_ms, &r.lap_by), ("Best race", r.race_ms, &r.race_by)] {
+                        kit::list_row(ui, false, |ui| {
+                            ui.horizontal(|ui| {
+                                ui.label(RichText::new(label).color(tok::DIM));
+                                ui.label(rm::clock(ms));
+                                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                                    ui.label(by.as_str())
+                                });
                             });
                         });
-                    });
+                    }
                 }
-            }
-            season_block(
-                ui,
-                &board.season,
-                &format!("On this track \u{2014} {}", board.track_label),
-                "No points here yet. Finish a race to score.",
-                false,
-            );
-            season_block(
-                ui,
-                &board.championship,
-                "Championship \u{2014} every track",
-                "No points anywhere yet.",
-                true,
-            );
-        });
+                season_block(
+                    ui,
+                    &board.season,
+                    &format!("On this track \u{2014} {}", board.track_label),
+                    "No points here yet. Finish a race to score.",
+                    false,
+                );
+                season_block(
+                    ui,
+                    &board.championship,
+                    "Championship \u{2014} every track",
+                    "No points anywhere yet.",
+                    true,
+                );
+            },
+        );
     });
     panels.set(PANEL_RECORDS, open);
     Ok(())

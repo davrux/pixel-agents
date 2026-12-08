@@ -51,7 +51,11 @@ pub struct Mumble {
     /// A refused certificate or another fatal error, until the next enable.
     pub fatal: Option<String>,
     pub secrets_stored: (bool, bool),
+    /// Probe only: the window is held in a state the comparison tool staged, so what the service
+    /// reports (nothing: it has no host) does not overwrite it.
+    pub probe: bool,
     _rt: tokio::runtime::Runtime,
+    _own_engine: Option<pa_audio::EngineHandle>,
 }
 
 pub struct MumblePlugin;
@@ -60,10 +64,12 @@ impl Plugin for MumblePlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<super::panel::PanelState>()
             .add_systems(PostStartup, start)
+            .init_resource::<super::probe::ProbeVoice>()
+            .add_systems(Update, super::probe::apply)
             .add_systems(Update, (pump, suspend).run_if(resource_exists::<Mumble>))
             .add_systems(
                 bevy_egui::EguiPrimaryContextPass,
-                (hotkeys, super::panel::draw, super::panel::trust_dialog)
+                (hotkeys, super::view::draw, super::panel::trust_dialog)
                     .chain()
                     .run_if(resource_exists::<Mumble>),
             )
@@ -84,9 +90,22 @@ fn now_ms() -> u64 {
 /// Start the controller once the shared engine exists. No engine (`PIXEL_RS_NO_AUDIO`, no device
 /// backend) means no voice, as MUMBLE-01 has it.
 fn start(mut commands: Commands, engine: Option<Res<pa_client_core::audio::AudioEngineRes>>, audio: Res<SharedAudio>) {
-    let Some(engine) = engine else {
-        info!("mumble: off (no audio engine)");
-        return;
+    let probe = std::env::var_os("PIXEL_RS_PROBE").is_some();
+    let (engine_handle, own_engine) = match engine {
+        Some(e) => (e.handle.clone(), None),
+        // The comparison tool runs without sound; the window still has to be drawn, so the probe
+        // starts a private engine (no device is opened until something is to be heard).
+        None if probe => match pa_audio::AudioEngine::start(pa_audio::EngineConfig::default()) {
+            Ok((h, _events)) => (h.clone(), Some(h)),
+            Err(e) => {
+                info!("mumble: off (no audio engine: {e})");
+                return;
+            }
+        },
+        None => {
+            info!("mumble: off (no audio engine)");
+            return;
+        }
     };
     let rt = match pa_mumble::runtime() {
         Ok(rt) => rt,
@@ -95,7 +114,8 @@ fn start(mut commands: Commands, engine: Option<Res<pa_client_core::audio::Audio
             return;
         }
     };
-    let dir = pa_client_core::app::saved::dir();
+    // Under the probe nothing is read from or written to the files of a real configuration.
+    let dir = if probe { None } else { pa_client_core::app::saved::dir() };
     let trust_store = match &dir {
         Some(d) => pa_mumble::TrustHandle::open(&d.join("trusted-certs.json")),
         None => pa_mumble::TrustHandle::new(pa_mumble::TrustStore::default(), None),
@@ -129,7 +149,7 @@ fn start(mut commands: Commands, engine: Option<Res<pa_client_core::audio::Audio
         !settings.secrets.passphrase.is_empty(),
     );
     let volumes = pa_mumble::prefs::load_user_volumes(&audio.prefs);
-    let (handle, events) = pa_mumble::MumbleService::start(settings.clone(), &engine.handle, env);
+    let (handle, events) = pa_mumble::MumbleService::start(settings.clone(), &engine_handle, env);
     commands.insert_resource(Mumble {
         handle,
         events: Mutex::new(events),
@@ -140,7 +160,9 @@ fn start(mut commands: Commands, engine: Option<Res<pa_client_core::audio::Audio
         alert: None,
         fatal: None,
         secrets_stored: stored,
+        probe,
         _rt: rt,
+        _own_engine: own_engine,
     });
 }
 
@@ -158,6 +180,9 @@ fn pump(
         Ok(mut e) => std::iter::from_fn(|| e.try_recv().ok()).collect(),
         Err(_) => Vec::new(),
     };
+    if m.probe {
+        return;
+    }
     for ev in events {
         match &ev {
             MumbleEvent::MicLevel(l) => {

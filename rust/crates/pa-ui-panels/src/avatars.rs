@@ -94,6 +94,30 @@ impl Roster {
                 .any(|t| &t.id == id && keep.get(id.as_str()) == Some(&&t.url))
         });
         self.templates = templates;
+        // Owned avatars arrive as `playerAvatar`, not in this list; a re-sent roster must not lose them.
+        for t in old.into_iter().filter(|t| t.id.starts_with(PLAYER_AVATAR_PREFIX)) {
+            if !self.templates.iter().any(|o| o.id == t.id) {
+                self.templates.push(t);
+            }
+        }
+    }
+
+    /// `playerAvatar`: an owned avatar was announced (or refreshed — a changed URL is changed art).
+    pub fn upsert(&mut self, t: Template) {
+        if let Some(old) = self.templates.iter_mut().find(|o| o.id == t.id) {
+            if old.url != t.url {
+                self.thumbs.remove(&t.id);
+            }
+            *old = t;
+        } else {
+            self.templates.push(t);
+        }
+    }
+
+    /// `playerAvatarGone`.
+    pub fn remove(&mut self, id: &str) {
+        self.templates.retain(|t| t.id != id);
+        self.thumbs.remove(id);
     }
 
     pub fn get(&self, id: &str) -> Option<&Template> {
@@ -146,6 +170,17 @@ impl Roster {
         matches!(self.thumbs.get(id), Some(Thumb::Ready(_)))
     }
 }
+
+/// The uv rectangle a thumbnail is drawn with: the whole frame, nudged back by a hundredth of a source
+/// pixel. A 16x32 frame at 2.5x puts a destination pixel centre exactly on a source boundary every
+/// other row, and a GPU resolves that tie either way; the browser's canvas resolves it to the lower
+/// source row (a negative nudge), so the two agree. Measured: preview diff 0.043 -> 0.000.
+pub fn thumb_uv(frame_w: u32, frame_h: u32) -> egui::Rect {
+    let (dx, dy) = (THUMB_TIE / frame_w.max(1) as f32, THUMB_TIE / frame_h.max(1) as f32);
+    egui::Rect::from_min_max(egui::pos2(dx, dy), egui::pos2(1.0 + dx, 1.0 + dy))
+}
+
+const THUMB_TIE: f32 = -0.01;
 
 /// Decode a sheet and cut the front standing frame out of it.
 pub fn front_frame(png: &[u8], w: u32, h: u32) -> Option<egui::ColorImage> {

@@ -16,6 +16,8 @@ pub mod media;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod native;
 pub mod ui;
+pub mod view;
+pub mod probe;
 #[cfg(target_arch = "wasm32")]
 pub mod web;
 
@@ -91,8 +93,10 @@ impl Plugin for ConferencePlugin {
         app.add_message::<ConferenceClick>()
             .init_resource::<Conference>()
             .init_resource::<ui::Textures>()
+            .init_resource::<probe::ProbeCall>()
             .init_non_send::<ActiveCall>()
             .add_systems(Update, (on_server, poll_call, follow_settings).chain())
+            .add_systems(Update, probe::apply.run_if(|r: Res<probe::ProbeCall>| r.0.is_some()))
             .add_systems(EguiPrimaryContextPass, ui::draw);
     }
 }

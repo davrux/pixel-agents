@@ -379,6 +379,7 @@ fn draw_chat(
     viewer: Res<Viewer>,
     focus: Res<UiFocus>,
     docks: Res<pa_client_core::Docks>,
+    probe_docks: Res<pa_client_core::ProbeDocks>,
     time: Res<Time<Real>>,
 ) -> Result {
     let ctx = contexts.ctx_mut()?;
@@ -449,17 +450,19 @@ fn draw_chat(
     let want_focus = std::mem::take(&mut chat.want_focus);
     let area = egui::Area::new(Id::new("pa-social/chat"))
         .order(Order::Middle)
-        .anchor(Align2::LEFT_BOTTOM, Vec2::new(0.5 * tok::REM + docks.left, -HUD_BOTTOM))
+        .anchor(Align2::LEFT_BOTTOM, Vec2::new(0.5 * tok::REM + probe_docks.0.unwrap_or(*docks).left, -HUD_BOTTOM))
         .show(ctx, |ui| {
             ui.set_opacity(opacity.max(0.0));
             ui.set_width(width);
+            ui.spacing_mut().item_spacing.y = 0.35 * tok::REM;
+            // #pa-chatlog: 2 px border, 0.45 rem x 0.6 rem padding (content-box), 0.45 rem corners.
             let log = Frame::new()
                 .fill(Color32::from_rgba_unmultiplied(28, 26, 25, 184))
                 .stroke(Stroke::new(tok::BORDER_W, tok::BORDER))
-                .corner_radius(CornerRadius::same(7))
-                .inner_margin(Margin::symmetric(10, 7))
+                .corner_radius(CornerRadius::same(tok::BAR_RADIUS))
+                .inner_margin(Margin::symmetric((0.6 * tok::REM) as i8, (0.45 * tok::REM) as i8))
                 .show(ui, |ui| {
-                    ui.set_width(width - 24.0);
+                    ui.set_width(width - 2.0 * (0.6 * tok::REM + tok::BORDER_W));
                     ui.set_height(log_h);
                     egui::ScrollArea::vertical()
                         .id_salt("pa-social/chat-log")
@@ -467,6 +470,7 @@ fn draw_chat(
                         .stick_to_bottom(true)
                         .show(ui, |ui| {
                             ui.spacing_mut().item_spacing.y = 2.0;
+                            ui.add_space(3.0);
                             for l in &chat.lines {
                                 line(ui, l);
                             }
@@ -476,21 +480,49 @@ fn draw_chat(
                         });
                 });
             let log_rect = log.response.rect;
-            kit::paint_bevel(ui, log_rect, tok::PANEL_BEVEL_TOP, tok::PANEL_BEVEL_BOTTOM, 7);
+            kit::paint_bevel(ui, log_rect, tok::PANEL_BEVEL_TOP, tok::PANEL_BEVEL_BOTTOM, tok::BAR_RADIUS);
             ui.horizontal(|ui| {
-                let r = ui.add(
-                    egui::TextEdit::singleline(&mut chat.input)
-                        .id(input_id)
-                        .hint_text(RichText::new(PLACEHOLDER).color(tok::DIM))
-                        .desired_width(width - 40.0)
-                        .background_color(tok::INSET)
-                        .font(egui::FontId::proportional(16.5))
-                        .margin(Margin::symmetric(10, 7)),
-                );
+                ui.spacing_mut().item_spacing.x = 0.35 * tok::REM;
+                // The close chip is 1.7 rem wide and as tall as the input; the input takes the rest.
+                let chip_w = 1.7 * tok::REM;
+                let input_w = width - chip_w - 0.35 * tok::REM;
+                let font = egui::FontId::proportional(1.05 * tok::REM);
+                // #pa-chatinput: 2 px border, 0.5 rem x 0.7 rem padding, 0.35 rem corners, bevel.
+                let boxed = Frame::new()
+                    .fill(tok::INSET)
+                    .stroke(Stroke::new(tok::BORDER_W, tok::BORDER))
+                    .corner_radius(CornerRadius::same(tok::BUTTON_RADIUS))
+                    .inner_margin(Margin::symmetric((0.7 * tok::REM) as i8, (0.5 * tok::REM) as i8))
+                    .show(ui, |ui| {
+                        ui.set_width(input_w - 2.0 * (0.7 * tok::REM + tok::BORDER_W));
+                        ui.set_height(1.05 * tok::REM);
+                        ui.add(
+                            egui::TextEdit::singleline(&mut chat.input)
+                                .id(input_id)
+                                .hint_text(RichText::new(PLACEHOLDER).size(1.05 * tok::REM).color(tok::DIM))
+                                .desired_width(f32::INFINITY)
+                                .frame(egui::Frame::NONE)
+                                .font(font)
+                                .margin(Margin::ZERO),
+                        )
+                    });
+                kit::paint_bevel(ui, boxed.response.rect, tok::BEVEL_TOP, tok::BEVEL_BOTTOM, tok::BUTTON_RADIUS);
+                let r = boxed.inner;
+                if ctx.memory(|m| m.has_focus(input_id)) {
+                    // The browser's focus ring: 1 px of white just outside the border, following its
+                    // corners. Painted past the area's own clip, which ends at the field's edge.
+                    ui.painter().with_clip_rect(ctx.content_rect()).rect_stroke(
+                        boxed.response.rect,
+                        CornerRadius::same(tok::BUTTON_RADIUS),
+                        Stroke::new(1.0, Color32::WHITE),
+                        egui::StrokeKind::Outside,
+                    );
+                }
                 if want_focus {
                     r.request_focus();
                 }
-                if kit::close_button(ui).on_hover_text("Close chat").clicked() {
+                let h = boxed.response.rect.height();
+                if kit::close_button_sized(ui, Vec2::new(chip_w, h)).on_hover_text("Close chat").clicked() {
                     close = true;
                 }
             });
@@ -566,28 +598,45 @@ fn draw_chat(
     Ok(())
 }
 
+/// Pixels the stamp sits below a centred one, measured against the original's ink rows.
+const STAMP_DROP: f32 = -2.0;
+
 /// One log line: `HH:MM`, bold `from:`, the linkified text — or an italic system line.
 fn line(ui: &mut egui::Ui, l: &Line) {
+    // `#pa-chatlog`: 1 rem type, 1.35 line height; the stamp is .82 em; a system line is italic muted.
+    let size = tok::REM;
+    // The 1.35 line height is the galley's own row pitch: a long entry wraps INSIDE one label, where
+    // the row gap of the layout does not reach.
+    let lh = Some(1.35 * size);
     ui.horizontal_wrapped(|ui| {
-        ui.spacing_mut().item_spacing.x = 0.0;
-        ui.label(RichText::new(format!("{} ", l.ts)).size(13.0).color(tok::DIM));
+        ui.spacing_mut().item_spacing = Vec2::new(0.0, 0.0);
+        // The stamp is an inline span at .82 em: it shares the message's BASELINE, which sits lower in
+        // the line box than a smaller font centred on its own would put it.
+        {
+            let galley = ui.painter().layout_no_wrap(format!("{} ", l.ts), egui::FontId::proportional(0.82 * size), tok::DIM);
+            let line_h = 1.35 * size;
+            let (rect, _) = ui.allocate_exact_size(Vec2::new(galley.size().x, line_h), egui::Sense::hover());
+            let dy = (line_h - galley.size().y) / 2.0 + STAMP_DROP;
+            ui.painter().galley(egui::pos2(rect.left(), (rect.top() + dy).round()), galley, tok::DIM);
+        }
         if l.system {
-            ui.add(egui::Label::new(RichText::new(&l.text).italics().size(15.5).color(tok::MUTED)).wrap());
+            ui.add(egui::Label::new(RichText::new(&l.text).italics().size(size).color(tok::MUTED).line_height(lh)).wrap());
             return;
         }
         ui.label(
             RichText::new(format!("{}: ", l.from))
                 .strong()
-                .size(15.5)
-                .color(tok::LINK),
+                .size(size)
+                .color(tok::LINK)
+                .line_height(lh),
         );
         for seg in linkify(&l.text) {
             match seg.link {
                 Some(url) => {
-                    ui.hyperlink_to(RichText::new(seg.text).size(15.5).color(tok::LINK).underline(), url);
+                    ui.hyperlink_to(RichText::new(seg.text).size(size).color(tok::LINK).underline().line_height(lh), url);
                 }
                 None => {
-                    ui.add(egui::Label::new(RichText::new(seg.text).size(15.5).color(tok::TEXT)).wrap());
+                    ui.add(egui::Label::new(RichText::new(seg.text).size(size).color(tok::TEXT).line_height(lh)).wrap());
                 }
             }
         }

@@ -9,7 +9,7 @@
 //! returns every field untrimmed.
 
 use bevy::prelude::*;
-use pa_client_core::egui::{self, Color32, CornerRadius, Frame, Margin, RichText, Sense, Vec2};
+use pa_client_core::egui::{self, Color32, CornerRadius, Sense, Vec2};
 use pa_client_core::kit::{self, Tone, tok};
 
 /// What a dialog was opened for — the key its answer comes back under.
@@ -238,117 +238,127 @@ pub fn show(ctx: &egui::Context, modals: &mut Modals) -> bool {
     let Some(top) = modals.open.last_mut() else {
         return false;
     };
-    let screen = ctx.content_rect();
     let mut cancel = false;
-    egui::Area::new(egui::Id::new(("pa-modal-backdrop", top.id)))
-        .order(egui::Order::Foreground)
-        .fixed_pos(screen.min)
-        .show(ctx, |ui| {
-            ui.painter()
-                .rect_filled(screen, CornerRadius::ZERO, Color32::from_black_alpha(140));
-            if ui.allocate_rect(screen, Sense::click()).clicked() {
+    let mut confirm = false;
+    let top_id = top.id;
+    let first_focus = !top.focused;
+    top.focused = true;
+    let painter = ctx.layer_painter(egui::LayerId::new(
+        egui::Order::Foreground,
+        egui::Id::new("pa-modal-measure"),
+    ));
+    let (confirm_label, cancel_label, tone) = match &top.kind {
+        Kind::Alert { ok } => (ok.clone(), None, Tone::Primary),
+        Kind::Confirm {
+            confirm,
+            cancel,
+            danger,
+        } => (
+            confirm.clone(),
+            Some(cancel.clone()),
+            if *danger { Tone::Danger } else { Tone::Primary },
+        ),
+        Kind::Prompt { confirm, .. } => (confirm.clone(), Some("Cancel".to_owned()), Tone::Primary),
+        Kind::Form { confirm, danger, .. } => (
+            confirm.clone(),
+            Some("Cancel".to_owned()),
+            if *danger { Tone::Danger } else { Tone::Primary },
+        ),
+    };
+    let mut labels: Vec<&str> = Vec::new();
+    if let Some(c) = &cancel_label {
+        labels.push(c.as_str());
+    }
+    labels.push(confirm_label.as_str());
+    let mut texts: Vec<&str> = vec![top.message.as_str()];
+    if let Kind::Form { error: Some(e), .. } = &top.kind {
+        texts.push(e.as_str());
+    }
+    let mut min_w = kit::modal_foot_width(&painter, &labels);
+    if matches!(top.kind, Kind::Prompt { .. }) {
+        min_w = min_w.max(kit::MODAL_INPUT_W);
+    }
+    let mut content_w = kit::modal_content_width(&painter, &texts, min_w);
+    if let Kind::Form { qr: Some(_), .. } = &top.kind {
+        content_w = content_w.max(200.0);
+    }
+    let message = top.message.clone();
+    let backdrop = kit::modal_window(ctx, egui::Id::new(("pa-modal", top_id)), content_w, |ui| {
+        if !message.is_empty() {
+            kit::modal_msg(ui, &message, tok::TEXT);
+        }
+        if let Kind::Form { qr: Some(q), .. } = &top.kind {
+            draw_qr(ui, q);
+            ui.add_space(kit::MODAL_GAP);
+        }
+        match &mut top.kind {
+            Kind::Alert { .. } | Kind::Confirm { .. } => {}
+            Kind::Prompt { value, max_len, .. } => {
+                let (rect, _) =
+                    ui.allocate_exact_size(Vec2::new(ui.available_width(), kit::MODAL_CONTROL_H), Sense::hover());
+                let id = egui::Id::new(("pa-modal-input", top_id));
+                let r = kit::modal_input(ui, rect, id, value, false, "", usize::MAX);
+                if value.chars().count() > *max_len {
+                    *value = value.chars().take(*max_len).collect();
+                }
+                if first_focus {
+                    r.request_focus();
+                    if let Some(mut st) = egui::TextEdit::load_state(ui.ctx(), id) {
+                        st.cursor.set_char_range(Some(egui::text::CCursorRange::two(
+                            egui::text::CCursor::new(0),
+                            egui::text::CCursor::new(value.chars().count()),
+                        )));
+                        st.store(ui.ctx(), id);
+                    }
+                }
+                ui.add_space(kit::MODAL_GAP);
+            }
+            Kind::Form {
+                fields, values, error, ..
+            } => {
+                if let Some(e) = error {
+                    kit::modal_msg(ui, e, Color32::from_rgb(0xf6, 0xcd, 0xd4));
+                }
+                let label_font = egui::FontId::proportional(0.9 * tok::REM);
+                for (i, (f, v)) in fields.iter().zip(values.iter_mut()).enumerate() {
+                    let (row, _) =
+                        ui.allocate_exact_size(Vec2::new(ui.available_width(), kit::MODAL_CONTROL_H), Sense::hover());
+                    let lw = pa_client_core::emoji::paint_text(
+                        ui.painter(),
+                        row.left(),
+                        row.center().y,
+                        f.label,
+                        &label_font,
+                        tok::MUTED,
+                    );
+                    let rect =
+                        egui::Rect::from_min_max(egui::pos2(row.left() + lw + 8.0, row.top()), row.right_bottom());
+                    let id = egui::Id::new(("pa-modal-field", top_id, i));
+                    let r = kit::modal_input(ui, rect, id, v, f.password, f.placeholder, f.max_len);
+                    if v.chars().count() > f.max_len {
+                        *v = v.chars().take(f.max_len).collect();
+                    }
+                    if first_focus && i == 0 {
+                        r.request_focus();
+                    }
+                    ui.add_space(kit::MODAL_GAP);
+                }
+            }
+        }
+        let mut buttons: Vec<(&str, Tone)> = Vec::new();
+        if let Some(c) = &cancel_label {
+            buttons.push((c.as_str(), Tone::Plain));
+        }
+        buttons.push((confirm_label.as_str(), tone));
+        if let Some(i) = kit::modal_foot(ui, &buttons) {
+            if i + 1 == buttons.len() {
+                confirm = true;
+            } else {
                 cancel = true;
             }
-        });
-    let mut confirm = false;
-    egui::Window::new("dialog")
-        .id(egui::Id::new(("pa-modal", top.id)))
-        .order(egui::Order::Foreground)
-        .title_bar(false)
-        .resizable(false)
-        .collapsible(false)
-        .anchor(egui::Align2::CENTER_CENTER, Vec2::ZERO)
-        .frame(kit::panel_frame())
-        .show(ctx, |ui| {
-            ui.set_max_width(24.0 * tok::REM);
-            ui.set_min_width(18.0 * tok::REM);
-            Frame::new().inner_margin(Margin::symmetric(19, 18)).show(ui, |ui| {
-                if !top.message.is_empty() {
-                    ui.label(RichText::new(&top.message).size(16.5).color(tok::TEXT));
-                    ui.add_space(10.0);
-                }
-                let first_focus = !top.focused;
-                top.focused = true;
-                let (confirm_label, cancel_label, tone) = match &mut top.kind {
-                    Kind::Alert { ok } => (ok.clone(), None, Tone::Primary),
-                    Kind::Confirm {
-                        confirm,
-                        cancel,
-                        danger,
-                    } => (
-                        confirm.clone(),
-                        Some(cancel.clone()),
-                        if *danger { Tone::Danger } else { Tone::Primary },
-                    ),
-                    Kind::Prompt {
-                        value,
-                        max_len,
-                        confirm,
-                    } => {
-                        let r = kit::text_field(ui, value, "", ui.available_width());
-                        if value.chars().count() > *max_len {
-                            *value = value.chars().take(*max_len).collect();
-                        }
-                        if first_focus {
-                            r.request_focus();
-                        }
-                        ui.add_space(10.0);
-                        (confirm.clone(), Some("Cancel".to_owned()), Tone::Primary)
-                    }
-                    Kind::Form {
-                        fields,
-                        values,
-                        error,
-                        confirm,
-                        danger,
-                        qr,
-                    } => {
-                        if let Some(q) = qr {
-                            ui.vertical_centered(|ui| draw_qr(ui, q));
-                            ui.add_space(8.0);
-                        }
-                        if let Some(e) = error {
-                            ui.label(RichText::new(e.as_str()).color(Color32::from_rgb(0xf6, 0xcd, 0xd4)));
-                            ui.add_space(6.0);
-                        }
-                        for (i, (f, v)) in fields.iter().zip(values.iter_mut()).enumerate() {
-                            ui.label(RichText::new(f.label).size(14.5).color(tok::MUTED));
-                            let r = ui.add(
-                                egui::TextEdit::singleline(v)
-                                    .password(f.password)
-                                    .hint_text(RichText::new(f.placeholder).color(tok::DIM))
-                                    .desired_width(ui.available_width())
-                                    .background_color(tok::DEEP_INSET)
-                                    .margin(Margin::symmetric(8, 6)),
-                            );
-                            if v.chars().count() > f.max_len {
-                                *v = v.chars().take(f.max_len).collect();
-                            }
-                            if first_focus && i == 0 {
-                                r.request_focus();
-                            }
-                            ui.add_space(4.0);
-                        }
-                        ui.add_space(8.0);
-                        (
-                            confirm.clone(),
-                            Some("Cancel".to_owned()),
-                            if *danger { Tone::Danger } else { Tone::Primary },
-                        )
-                    }
-                };
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    if kit::button(ui, confirm_label, tone).clicked() {
-                        confirm = true;
-                    }
-                    if let Some(c) = cancel_label
-                        && kit::button(ui, c, Tone::Plain).clicked()
-                    {
-                        cancel = true;
-                    }
-                });
-            });
-        });
+        }
+    });
+    cancel |= backdrop;
     let (enter, esc) = ctx.input(|i| (i.key_pressed(egui::Key::Enter), i.key_pressed(egui::Key::Escape)));
     if confirm || enter {
         modals.resolve_top(true);
@@ -359,10 +369,15 @@ pub fn show(ctx: &egui::Context, modals: &mut Modals) -> bool {
     true
 }
 
-/// The QR, 200×200 on white, two modules of quiet zone, with the key under it.
+/// The QR, 200×200 on white, two modules of quiet zone, centred, with the key under it on a 16 px
+/// line 14 px below (a block 230 px high).
 fn draw_qr(ui: &mut egui::Ui, q: &Qr) {
     let size = 200.0;
-    let (rect, _) = ui.allocate_exact_size(Vec2::splat(size), Sense::hover());
+    let (block, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 230.0), Sense::hover());
+    let rect = egui::Rect::from_min_size(
+        egui::pos2(block.center().x - size / 2.0, block.top()),
+        Vec2::splat(size),
+    );
     let p = ui.painter();
     p.rect_filled(rect, CornerRadius::same(6), Color32::WHITE);
     let n = q.width as f32 + 4.0;
@@ -374,8 +389,16 @@ fn draw_qr(ui: &mut egui::Ui, q: &Qr) {
             p.rect_filled(r, CornerRadius::ZERO, Color32::BLACK);
         }
     }
-    ui.add_space(6.0);
-    ui.add(egui::Label::new(RichText::new(&q.key).size(13.0).color(tok::MUTED)).wrap());
+    let font = egui::FontId::proportional(0.8 * tok::REM);
+    let w = pa_client_core::emoji::text_width(p, &q.key, &font, tok::MUTED);
+    pa_client_core::emoji::paint_text(
+        p,
+        block.center().x - w / 2.0,
+        block.top() + 214.0 + 8.0,
+        &q.key,
+        &font,
+        tok::MUTED,
+    );
 }
 
 #[cfg(test)]

@@ -59,6 +59,8 @@ pub struct Loading {
     started: Option<f64>,
     finished_at: Option<f64>,
     seen: [bool; 3],
+    /// PROBE-ONLY: the panel is kept as `probe_state` set it (no progress, no deadline).
+    held: bool,
 }
 
 impl Default for Loading {
@@ -70,6 +72,7 @@ impl Default for Loading {
             started: None,
             finished_at: None,
             seen: [false; 3],
+            held: false,
         }
     }
 }
@@ -78,6 +81,23 @@ impl Loading {
     /// `min(100, round(done / max(1, total) * 100))`.
     pub fn percent(&self) -> u32 {
         ((self.done as f64 / self.total.max(1) as f64 * 100.0).round() as u32).min(100)
+    }
+    /// PROBE-ONLY (`scripts/rust-ui-compare.sh`, step `loading <done>/<total> <note>`): the panel held at
+    /// a state, as the original's is by an art fetch that never answers; `loading none` lets it go.
+    pub fn probe_state(&mut self, spec: &str) {
+        if spec.trim() == "none" {
+            self.held = false;
+            self.finished_at = Some(0.0);
+            return;
+        }
+        let (counts, note) = spec.split_once(' ').unwrap_or((spec, ""));
+        if let Some((d, t)) = counts.split_once('/') {
+            self.done = d.parse().unwrap_or(0);
+            self.total = t.parse().unwrap_or(1);
+        }
+        self.note = note.to_owned();
+        self.finished_at = None;
+        self.held = true;
     }
     pub fn advance(&mut self, label: &str) {
         self.done += 1;
@@ -108,7 +128,7 @@ fn loading_progress(
     mut l: ResMut<Loading>,
 ) {
     // The deadline starts with the world, not while the desktop's sign-in screen is up.
-    if l.finished_at.is_some() || *phase != pa_client_core::app::AppPhase::World {
+    if l.held || l.finished_at.is_some() || *phase != pa_client_core::app::AppPhase::World {
         return;
     }
     let now = time.elapsed_secs_f64();
@@ -156,35 +176,112 @@ fn draw_loading(
             ui.painter()
                 .rect_filled(screen, CornerRadius::ZERO, Color32::from_rgb(0x17, 0x15, 0x14));
             ui.allocate_rect(screen, egui::Sense::click());
-            let w = (28.0 * tok::REM)
-                .min(screen.width() * 0.8)
-                .max(18.0 * tok::REM.min(screen.width() * 0.8));
-            let rect = egui::Rect::from_center_size(screen.center(), Vec2::new(w, 6.0 * tok::REM));
-            ui.scope_builder(egui::UiBuilder::new().max_rect(rect), |ui| {
-                kit::panel_frame().inner_margin(Margin::same(16)).show(ui, |ui| {
-                    ui.set_width(w - 32.0);
-                    ui.label(
-                        RichText::new("Loading the world\u{2026}")
-                            .size(17.0)
-                            .color(tok::TEXT_BRIGHT),
+        });
+    // `.pa-loading-box` (ui/loadingOverlay.ts): padding 1.1 / 1.25 / 1.25 rem, a 2 px border, at least
+    // 18 rem of content and at most 28 rem; the title .95 rem with .04 em of letter spacing, the
+    // track .7 rem + its border 0.8 rem under it, the note .8 rem 0.6 rem under that.
+    let rem = tok::REM;
+    let title_font = FontId::proportional(0.95 * rem);
+    let note_font = FontId::proportional(0.8 * rem);
+    let title = "Loading the world\u{2026}";
+    let spacing = 0.04 * 0.95 * rem;
+    let painter = ctx.layer_painter(egui::LayerId::new(
+        egui::Order::Middle,
+        egui::Id::new("pa-loading-measure"),
+    ));
+    let title_w: f32 = title
+        .chars()
+        .map(|c| pa_client_core::emoji::text_width(&painter, &c.to_string(), &title_font, tok::TEXT) + spacing)
+        .sum();
+    let note_w = pa_client_core::emoji::text_width(&painter, &l.note, &note_font, tok::MUTED);
+    let max_content = (28.0 * rem - 2.5 * rem - 4.0).min(screen.width() * 0.8 - 2.5 * rem - 4.0);
+    // `min-width: 18rem` is the content box's.
+    let content_w = title_w.max(note_w).max(18.0 * rem).min(max_content.max(18.0 * rem));
+    let pad_x = 1.25 * rem + tok::BORDER_W;
+    let size = Vec2::new(
+        content_w + 2.0 * pad_x,
+        1.1 * rem + 19.0 + 0.8 * rem + 18.0 + 0.6 * rem + 17.6 + 1.25 * rem + 2.0 * tok::BORDER_W,
+    );
+    let card = egui::Rect::from_center_size(screen.center(), size);
+    egui::Area::new(egui::Id::new("pa-loading-box"))
+        .order(egui::Order::Middle)
+        .fixed_pos(card.min)
+        .show(ctx, |ui| {
+            ui.set_opacity(alpha);
+            let p = ui.painter().clone();
+            p.add(
+                kit::panel_frame()
+                    .shadow
+                    .as_shape(card, CornerRadius::same(tok::PANEL_RADIUS)),
+            );
+            p.rect(
+                card,
+                CornerRadius::same(tok::PANEL_RADIUS),
+                tok::SURFACE,
+                Stroke::new(tok::BORDER_W, tok::BORDER),
+                egui::StrokeKind::Inside,
+            );
+            kit::paint_bevel(
+                ui,
+                card,
+                tok::PANEL_BEVEL_TOP,
+                tok::PANEL_BEVEL_BOTTOM,
+                tok::PANEL_RADIUS,
+            );
+            ui.allocate_rect(card, egui::Sense::hover());
+            let x0 = card.left() + pad_x;
+            let y_title = card.top() + 1.1 * rem + tok::BORDER_W;
+            let mut cx = x0;
+            pa_client_core::emoji::record_text(&p, x0, y_title + 9.5, title, &title_font);
+            for c in title.chars() {
+                cx += pa_client_core::emoji::paint_text(&p, cx, y_title + 9.5, &c.to_string(), &title_font, tok::TEXT)
+                    + spacing;
+            }
+            let track =
+                egui::Rect::from_min_size(egui::pos2(x0, y_title + 19.0 + 0.8 * rem), Vec2::new(content_w, 18.0));
+            p.rect(
+                track,
+                CornerRadius::same(6),
+                tok::DEEP_INSET,
+                Stroke::new(tok::BORDER_W, tok::BORDER),
+                egui::StrokeKind::Inside,
+            );
+            // The fill, clipped by the track's rounded inside (overflow: hidden): a row at a time.
+            let inner = track.shrink(tok::BORDER_W);
+            let fill_w = (inner.width() * l.percent() as f32 / 100.0).round();
+            let rad = 4.0_f32;
+            for k in 0..inner.height() as i32 {
+                let y = inner.top() + k as f32;
+                let d = if (k as f32) < rad {
+                    rad - k as f32 - 0.5
+                } else if (k as f32) > inner.height() - rad {
+                    k as f32 + 0.5 - (inner.height() - rad)
+                } else {
+                    0.0
+                };
+                let off = if d > 0.0 {
+                    rad - (rad * rad - d * d).max(0.0).sqrt()
+                } else {
+                    0.0
+                };
+                let color = if k < 2 {
+                    tok::PRIMARY_TOP
+                } else if (k as f32) >= inner.height() - 2.0 {
+                    tok::PRIMARY_BOTTOM
+                } else {
+                    tok::PRIMARY
+                };
+                let x1 = inner.left() + fill_w;
+                if x1 - (inner.left() + off) > 0.0 {
+                    p.rect_filled(
+                        egui::Rect::from_min_max(egui::pos2(inner.left() + off, y), egui::pos2(x1, y + 1.0)),
+                        0,
+                        color,
                     );
-                    ui.add_space(8.0);
-                    let (bar, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 10.0), egui::Sense::hover());
-                    let p = ui.painter();
-                    p.rect_filled(bar, CornerRadius::same(4), tok::DEEP_INSET);
-                    let mut fill = bar;
-                    fill.set_width(bar.width() * l.percent() as f32 / 100.0);
-                    p.rect_filled(fill, CornerRadius::same(4), tok::PRIMARY);
-                    p.rect_stroke(
-                        bar,
-                        CornerRadius::same(4),
-                        Stroke::new(tok::BORDER_W, tok::BORDER),
-                        egui::StrokeKind::Outside,
-                    );
-                    ui.add_space(6.0);
-                    ui.label(RichText::new(&l.note).size(13.0).color(tok::DIM));
-                });
-            });
+                }
+            }
+            let y_note = track.bottom() + 0.6 * rem;
+            pa_client_core::emoji::paint_text(&p, x0, y_note + 8.8, &l.note, &note_font, tok::MUTED);
         });
     ctx.request_repaint();
     Ok(())
@@ -200,6 +297,29 @@ pub struct Curtain {
     next_probe: f64,
     probe: Option<Pending>,
     reloading: bool,
+    /// When the connection was first seen lost (the "Change server" way out appears 10 s later).
+    lost_since: Option<f64>,
+    /// PROBE-ONLY: the state was set by `probe_state` and nothing else touches it.
+    held: bool,
+}
+
+impl Curtain {
+    /// PROBE-ONLY (`scripts/rust-ui-compare.sh`, step `curtain lost|kicked|none`): a curtain without a
+    /// connection to lose, and no health probe that would reload the app behind it.
+    pub fn probe_state(&mut self, spec: &str) {
+        *self = Curtain::default();
+        match spec.trim() {
+            "lost" => {
+                self.reconnecting = true;
+                self.held = true;
+            }
+            "kicked" => {
+                self.kicked = true;
+                self.held = true;
+            }
+            _ => {}
+        }
+    }
 }
 
 /// A lost connection whose reason names a kick is the Kicked card (close code 4100 in the TS).
@@ -220,6 +340,9 @@ fn curtain_watch(
             c.kicked = true;
         }
     }
+    if c.held {
+        return;
+    }
     // An end the app chose (reload, sign-out) is not a loss: no curtain over it.
     if pa_client_core::app::is_leaving() {
         return;
@@ -232,6 +355,7 @@ fn curtain_watch(
             c.kicked = true;
         } else if !c.reconnecting && !c.kicked {
             c.reconnecting = true;
+            c.lost_since = Some(now);
             // First probe after 1.5 s, then every 2 s.
             c.next_probe = now + 1.5;
         }
@@ -256,6 +380,7 @@ fn curtain_watch(
 
 fn draw_curtain(
     mut contexts: bevy_egui::EguiContexts,
+    time: Res<Time<Real>>,
     mut c: ResMut<Curtain>,
     docks: Res<pa_client_core::Docks>,
     mut control: MessageWriter<pa_client_core::app::AppControl>,
@@ -264,15 +389,19 @@ fn draw_curtain(
         return Ok(());
     }
     let ctx = contexts.ctx_mut()?.clone();
+    let now = time.elapsed_secs_f64();
     // The game column, not the window: Matrix (docked left) does not depend on the game server and
-    // stays usable while it is away; the curtain used to take every click meant for it.
+    // stays usable while the curtain is up; it used to take every click meant for it.
     let screen = docks.game_column(ctx.content_rect());
     let alpha = if c.kicked { 230 } else { 209 };
     let mut reload = false;
     let mut change_server = false;
-    // Above the loading panel: an unreachable server shows the curtain before anything loaded.
+    let rem = tok::REM;
+    // Over the world and everything drawn before it, but under the top bar (`html.pa-curtain` raises the
+    // bar and its menus above the curtain: opening Matrix or Mumble is what one wants while the world
+    // is away) — the bar's layer is moved back on top below.
     egui::Area::new(egui::Id::new("pa-curtain"))
-        .order(egui::Order::Foreground)
+        .order(egui::Order::Middle)
         .fixed_pos(screen.min)
         .show(&ctx, |ui| {
             ui.painter().rect_filled(
@@ -286,14 +415,16 @@ fn draw_curtain(
                     screen.center(),
                     Align2::CENTER_CENTER,
                     "Connection lost \u{2014} reconnecting\u{2026}",
-                    FontId::proportional(1.1 * tok::REM),
+                    FontId::proportional(1.1 * rem),
                     Color32::from_rgb(0xf4, 0xf2, 0xee),
                 );
                 // The desktop remembers its server; one that is gone for good must not leave the
-                // app waiting forever with no way to pick another.
-                if !BROWSER {
-                    let at = screen.center() + Vec2::new(0.0, 2.2 * tok::REM);
-                    let r = egui::Rect::from_center_size(at, Vec2::new(10.0 * tok::REM, 2.0 * tok::REM));
+                // app waiting forever with no way to pick another — so after a while, and not at
+                // once, because the original shows the line alone and a restart is over in seconds.
+                let waited = c.lost_since.is_some_and(|t| now - t > 10.0);
+                if !BROWSER && waited {
+                    let at = screen.center() + Vec2::new(0.0, 2.2 * rem);
+                    let r = egui::Rect::from_center_size(at, Vec2::new(10.0 * rem, 2.0 * rem));
                     ui.scope_builder(egui::UiBuilder::new().max_rect(r), |ui| {
                         ui.vertical_centered(|ui| {
                             if kit::button(ui, "Change server", Tone::Plain).clicked() {
@@ -302,36 +433,131 @@ fn draw_curtain(
                         });
                     });
                 }
-                return;
             }
-            let w = (24.0 * tok::REM).min(screen.width() * 0.94);
-            let rect = egui::Rect::from_center_size(screen.center(), Vec2::new(w, 8.0 * tok::REM));
-            ui.scope_builder(egui::UiBuilder::new().max_rect(rect), |ui| {
-                kit::panel_frame().show(ui, |ui| {
-                    ui.set_width(w);
-                    Frame::new().inner_margin(Margin::symmetric(12, 8)).show(ui, |ui| {
-                        ui.label(RichText::new("Kicked").size(16.0).color(tok::TEXT_BRIGHT));
-                    });
-                    Frame::new().inner_margin(Margin::same(12)).show(ui, |ui| {
-                        ui.label(
-                            RichText::new("An admin kicked you out of the world. Reload to rejoin.")
-                                .size(0.95 * tok::REM)
-                                .color(tok::MUTED),
-                        );
-                        ui.add_space(12.0);
-                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                            let r = ui
-                                .add_enabled_ui(!c.reloading, |ui| kit::button(ui, "Reload", Tone::Primary))
-                                .inner;
-                            r.request_focus();
-                            if r.clicked() {
-                                reload = true;
-                            }
-                        });
-                    });
-                });
-            });
         });
+    if c.kicked {
+        // `.pa-panel` as a centred card (position: static, width: min(24rem, 94vw)): the head with
+        // its h4, the 2 px rule, then the body: the message on a 1.45 line, the Reload button 0.85
+        // rem under it, right-aligned.
+        let w = (24.0 * rem).min(screen.width() * 0.94) + 2.0 * tok::BORDER_W;
+        let inner_w = w - 2.0 * tok::BORDER_W;
+        let side = 0.9 * rem;
+        let msg_font = FontId::proportional(0.95 * rem);
+        let lines = kit::wrap_words(
+            &ctx.layer_painter(egui::LayerId::new(
+                egui::Order::Middle,
+                egui::Id::new("pa-kicked-measure"),
+            )),
+            "An admin kicked you out of the world. Reload to rejoin.",
+            &msg_font,
+            inner_w - 2.0 * side,
+        );
+        let msg_h = lines.len() as f32 * 0.95 * rem * 1.45;
+        let head_h = 0.75 * rem + 26.0 + 0.65 * rem;
+        let foot_h = 37.0;
+        let body_h = 0.85 * rem + msg_h + 0.85 * rem + foot_h + 1.0 * rem;
+        let h = tok::BORDER_W * 2.0 + head_h + tok::BORDER_W + body_h;
+        let card = egui::Rect::from_center_size(screen.center(), Vec2::new(w, h));
+        egui::Area::new(egui::Id::new("pa-kicked-card"))
+            .order(egui::Order::Middle)
+            .fixed_pos(card.min)
+            .show(&ctx, |ui| {
+                ui.allocate_rect(card, egui::Sense::hover());
+                let p = ui.painter().clone();
+                p.add(
+                    kit::panel_frame()
+                        .shadow
+                        .as_shape(card, CornerRadius::same(tok::PANEL_RADIUS)),
+                );
+                p.rect(
+                    card,
+                    CornerRadius::same(tok::PANEL_RADIUS),
+                    tok::SURFACE,
+                    Stroke::new(tok::BORDER_W, tok::BORDER),
+                    egui::StrokeKind::Inside,
+                );
+                kit::paint_bevel(
+                    ui,
+                    card,
+                    tok::PANEL_BEVEL_TOP,
+                    tok::PANEL_BEVEL_BOTTOM,
+                    tok::PANEL_RADIUS,
+                );
+                let x0 = card.left() + tok::BORDER_W;
+                let y0 = card.top() + tok::BORDER_W;
+                {
+            // Weight 600 of the one face the page has: Chromium thickens the stems by a pixel both ways.
+            let f = FontId::proportional(1.3 * rem);
+            for (dx, dy) in [(0.0, 0.0), (1.0, 0.0), (0.0, 1.0), (1.0, 1.0)] {
+                pa_client_core::emoji::paint_text(&p, x0 + 0.85 * rem - 1.0 + dx, y0 + 0.75 * rem + 13.0 - 1.0 + dy, "Kicked", &f, tok::TEXT_BRIGHT);
+            }
+        }
+                p.hline(
+                    x0..=x0 + inner_w,
+                    y0 + head_h - 0.5,
+                    Stroke::new(1.0, Color32::from_rgb(0x2c, 0x2a, 0x28)),
+                );
+                p.rect_filled(
+                    egui::Rect::from_min_size(egui::pos2(x0, y0 + head_h), Vec2::new(inner_w, tok::BORDER_W)),
+                    0,
+                    tok::BORDER,
+                );
+                let body_top = y0 + head_h + tok::BORDER_W;
+                for (i, l) in lines.iter().enumerate() {
+                    let lh = 0.95 * rem * 1.45;
+                    pa_client_core::emoji::paint_text(
+                        &p,
+                        x0 + side,
+                        body_top + 0.85 * rem + i as f32 * lh + lh / 2.0,
+                        l,
+                        &msg_font,
+                        tok::MUTED,
+                    );
+                }
+                // `.pa-b.primary` at 0.85 rem: padding .4 / .7 rem, a 2 px border; focused (`reload.focus()`).
+                let bsize = kit::pa_b_size(&p, "Reload");
+                let top = body_top + 0.85 * rem + msg_h + 0.85 * rem;
+                let rect = egui::Rect::from_min_size(egui::pos2(x0 + inner_w - side - bsize.x, top), bsize);
+                let r = ui.interact(
+                    rect,
+                    egui::Id::new("pa-kicked-reload"),
+                    if c.reloading {
+                        egui::Sense::hover()
+                    } else {
+                        egui::Sense::click()
+                    },
+                );
+                let look = kit::Look {
+                    size: 0.85 * rem,
+                    radius: 7,
+                    ..kit::Look::SMALL
+                };
+                // Chromium's focus ring: the border near-black, 1 px white just outside it.
+                kit::button_at_look(ui, rect, "Reload", look, Tone::Primary);
+                p.rect_stroke(
+                    rect,
+                    CornerRadius::same(7),
+                    Stroke::new(tok::BORDER_W, Color32::from_rgb(16, 16, 16)),
+                    egui::StrokeKind::Inside,
+                );
+                p.rect_stroke(
+                    rect.expand(1.0),
+                    CornerRadius::same(8),
+                    Stroke::new(1.0, Color32::WHITE),
+                    egui::StrokeKind::Inside,
+                );
+                if r.clicked()
+                    || (ui.input(|i| i.key_pressed(egui::Key::Enter) || i.key_pressed(egui::Key::Space))
+                        && !c.reloading)
+                {
+                    reload = true;
+                }
+            });
+    }
+    ctx.move_to_top(egui::LayerId::new(
+        egui::Order::Middle,
+        egui::Id::new("pa-social/menubar"),
+    ));
     if reload {
         c.reloading = true;
         http::reload_app();
@@ -573,7 +799,7 @@ pub fn activity_line(bubble: &str, activity: &str, active: bool, subagent: bool)
 /// `WORK_STATUS_ICON` / `WORK_STATUS_LABEL`.
 pub fn work_status(s: &str) -> Option<(&'static str, &'static str)> {
     Some(match s {
-        "working" => ("\u{1f4bc}", "Working"),
+        "working" => ("\u{1f7e2}", "Working"),
         "break" => ("\u{23f8}", "On a break"),
         "homeoffice" => ("\u{1f3e0}", "Home office"),
         "trip" => ("\u{2708}", "Business trip"),
@@ -627,6 +853,7 @@ fn world_labels(
     settings: Res<ViewerSettings>,
     focus: Res<UiFocus>,
     loading: Res<Loading>,
+    shift: Res<pa_client_core::OverlayShift>,
 ) -> Result {
     if loading.finished_at.is_none() {
         return Ok(());
@@ -639,7 +866,7 @@ fn world_labels(
         camera
             .world_to_viewport(cam_t, Vec3::new(x, -y, 0.0))
             .ok()
-            .map(|v| egui::pos2(v.x.round(), v.y.round()))
+            .map(|v| egui::pos2((v.x + shift.0.x).round(), (v.y + shift.0.y).round()))
     };
     let label_area = |id: egui::Id, at: egui::Pos2, add: &mut dyn FnMut(&mut egui::Ui)| {
         egui::Area::new(id)
@@ -715,16 +942,23 @@ fn world_labels(
             };
             let tokens = info.input_tokens as f64 + info.output_tokens as f64;
             label_area(egui::Id::new("pa-tooltip"), at, &mut |ui| {
-                Frame::new()
-                    .fill(tok::SURFACE)
-                    .stroke(Stroke::new(tok::BORDER_W, tok::BORDER))
-                    .corner_radius(CornerRadius::same(tok::BUTTON_RADIUS))
-                    .inner_margin(Margin::symmetric(8, 5))
+                let slot = ui.painter().add(egui::Shape::Noop);
+                let tip = Frame::new()
+                    .inner_margin(Margin {
+                        left: (0.7 * tok::REM) as i8 + 2,
+                        right: (0.7 * tok::REM) as i8 + 2,
+                        // the browser's text sits a pixel lower in this row than egui's
+                        top: (0.4 * tok::REM) as i8 + 3,
+                        bottom: (0.4 * tok::REM) as i8 + 1,
+                    })
                     .show(ui, |ui| {
+                        ui.spacing_mut().item_spacing = Vec2::new(0.45 * tok::REM, 0.0);
+                        // `.name`: 0.9 rem at line-height 1.15.
+                        ui.set_min_height(0.9 * tok::REM * 1.15);
                         ui.horizontal(|ui| {
                             if let Some(c) = dot {
-                                let (r, _) = ui.allocate_exact_size(Vec2::splat(10.0), egui::Sense::hover());
-                                ui.painter().circle_filled(r.center(), 4.0, c);
+                                let (r, _) = ui.allocate_exact_size(Vec2::splat(0.65 * tok::REM), egui::Sense::hover());
+                                ui.painter().circle_filled(r.center(), 0.325 * tok::REM, c);
                             }
                             ui.vertical(|ui| {
                                 if let Some(a) = &act {
@@ -757,6 +991,11 @@ fn world_labels(
                             });
                         });
                     });
+                // The box, as the browser rasterises it: see `fractional_tip`.
+                ui.painter().set(slot, fractional_tip(egui::Rect::from_min_size(
+                    at - Vec2::new(tip.response.rect.width() / 2.0, tip.response.rect.height()),
+                    tip.response.rect.size(),
+                )));
             });
         }
     }
@@ -780,14 +1019,36 @@ fn world_labels(
             && let Some(at) = to_screen(kp.x, kp.y - 16.0)
         {
             label_area(egui::Id::new("pa-kart-prompt"), at, &mut |ui| {
-                Frame::new()
-                    .fill(tok::SURFACE)
-                    .stroke(Stroke::new(tok::BORDER_W, tok::BORDER))
-                    .corner_radius(CornerRadius::same(tok::BUTTON_RADIUS))
-                    .inner_margin(Margin::symmetric(5, 2))
+                // `padding: .1rem .35rem` + a 2 px border, laid out here and painted by
+                // `fractional_box`: the page centres it with `translate(-50%,-100%)` at a rounded
+                // point, so its left and right edges fall between pixels (measured on the
+                // raceway: 768.74 and 831.79 for a centre of 800).
+                let slot = ui.painter().add(egui::Shape::Noop);
+                let prompt = Frame::new()
+                    .inner_margin(Margin {
+                        left: 8,
+                        right: 7,
+                        top: 4,
+                        bottom: 4,
+                    })
                     .show(ui, |ui| {
                         ui.label(RichText::new("E \u{2014} get in").size(0.8 * tok::REM).color(tok::TEXT))
                     });
+                let rect = prompt.response.rect;
+                // The browser's advance of this text plus its padding and border: 63.05 px.
+                let w = KART_PROMPT_W;
+                let left = at.x.round() + 0.27 - w / 2.0;
+                ui.painter().set(
+                    slot,
+                    fractional_box(
+                        left,
+                        rect.min.y.round(),
+                        left + w,
+                        rect.max.y.round(),
+                        0.35 * tok::REM,
+                        false,
+                    ),
+                );
             });
         }
     }
@@ -958,4 +1219,102 @@ mod tests {
         assert_eq!(chime_for(Some("permission"), ""), None);
         assert!(is_kick("Kicked by an admin"));
     }
+}
+
+/// The tooltip's box (`.pa-tip .row`: 2 px border, surface, bevel `inset 0 2px 0 / 0 -3px 0`, a hard
+/// `0 2px 0 rgba(0,0,0,.4)` drop), painted at the FRACTIONAL offset the original puts it at.
+/// The page positions it with `translate(-50%,-100%)`, so the box keeps its pixel-snapped size and
+/// is shifted by the fraction of its position; every edge row and column is then a blend. The kit's
+/// rects are crisp (and egui snaps an area to whole pixels, so `rect` is rebuilt from the anchor
+/// by the caller: `translate(-50%,-100%)`), so this one box is rasterised here, four samples per axis per pixel
+/// (a quarter or a sixteenth of a pixel is exact), and painted as one mesh of 1 px quads.
+/// Width of the kart prompt's box in the original (`E \u{2014} get in` at .8 rem, padding, border).
+const KART_PROMPT_W: f32 = 63.05;
+
+fn fractional_tip(rect: egui::Rect) -> egui::Shape {
+    // The compositor places the layer on a quarter of a pixel (measured: .3125 reads as .25).
+    let q = |v: f32| (v * 4.0).floor() / 4.0;
+    let (bx, by) = (q(rect.min.x), q(rect.min.y));
+    let x0 = bx.round();
+    let y0 = by.round();
+    let w = rect.max.x.round() - x0;
+    let h = rect.max.y.round() - y0;
+    fractional_box(bx, by, bx + w, by + h, tok::BUTTON_RADIUS as f32, true)
+}
+
+/// Rasterise a bordered box with edges at fractional pixel positions (`l..rr`, `t..b`). With
+/// `chrome` it also carries the bevel and the drop of `.pa-tip .row`; without, just border and fill.
+fn fractional_box(l: f32, t: f32, rr: f32, b: f32, r: f32, chrome: bool) -> egui::Shape {
+    const N: usize = 4;
+    let (x0, y0, w, h) = (l.floor(), t.floor(), (rr - l.floor()).ceil(), (b - t.floor()).ceil());
+    let bw = tok::BORDER_W;
+    // Is the point inside the rounded rectangle (left, top, right, bottom, radius)?
+    let inside = |l: f32, t: f32, rr: f32, b: f32, rad: f32, px: f32, py: f32| -> bool {
+        if px < l || px >= rr || py < t || py >= b {
+            return false;
+        }
+        let cx = px.clamp(l + rad, rr - rad);
+        let cy = py.clamp(t + rad, b - rad);
+        (px - cx).powi(2) + (py - cy).powi(2) <= rad * rad
+    };
+    let c = |c: Color32| [c.r() as f32, c.g() as f32, c.b() as f32];
+    let (surface, border, top, bottom) = (c(tok::SURFACE), c(tok::BORDER), c(tok::BEVEL_TOP), c(tok::BEVEL_BOTTOM));
+    let (il, it, ir, ib, ir_rad) = (l + bw, t + bw, rr - bw, b - bw, (r - bw).max(0.0));
+    let mut mesh = egui::epaint::Mesh::default();
+    for py in y0 as i32 - 1..(y0 + h) as i32 + 4 {
+        for px in x0 as i32 - 1..(x0 + w) as i32 + 2 {
+            // Skia clips the inset shadow to the padding box and anti-aliases the shadow shape
+            // too, so on an edge row the bevel's weight is the product of the two coverages.
+            let mut acc = [0.0f32; 4]; // premultiplied base (bevel samples count as surface)
+            let (mut n_pad, mut n_top, mut n_bottom) = (0.0f32, 0.0f32, 0.0f32);
+            for sy in 0..N {
+                for sx in 0..N {
+                    let x = px as f32 + (sx as f32 + 0.5) / N as f32;
+                    let y = py as f32 + (sy as f32 + 0.5) / N as f32;
+                    let (rgb, a) = if inside(l, t, rr, b, r, x, y) {
+                        if !inside(il, it, ir, ib, ir_rad, x, y) {
+                            (border, 1.0)
+                        } else {
+                            n_pad += 1.0;
+                            if !chrome {
+                            } else if !inside(il, it + 2.0, ir, ib + 2.0, ir_rad, x, y) {
+                                n_top += 1.0;
+                            } else if !inside(il, it - 3.0, ir, ib - 3.0, ir_rad, x, y) {
+                                n_bottom += 1.0;
+                            }
+                            (surface, 1.0)
+                        }
+                    } else if chrome && inside(l, t + 2.0, rr, b + 2.0, r, x, y) {
+                        ([0.0; 3], 0.4)
+                    } else {
+                        continue;
+                    };
+                    acc[0] += rgb[0] * a;
+                    acc[1] += rgb[1] * a;
+                    acc[2] += rgb[2] * a;
+                    acc[3] += a * 255.0;
+                }
+            }
+            if acc[3] > 0.0 {
+                let k = 1.0 / (N * N) as f32;
+                let (c_pad, c_top, c_bottom) = (n_pad * k, n_top * k, n_bottom * k);
+                let mut px_rgb = [acc[0] * k, acc[1] * k, acc[2] * k];
+                for (cov, bev) in [(c_top, top), (c_bottom, bottom)] {
+                    let wgt = c_pad * cov;
+                    for i in 0..3 {
+                        // premultiplied: the pixel is opaque wherever a bevel can be
+                        px_rgb[i] = px_rgb[i] * (1.0 - wgt) + bev[i] * wgt;
+                    }
+                }
+                let col = Color32::from_rgba_premultiplied(
+                    px_rgb[0].round() as u8,
+                    px_rgb[1].round() as u8,
+                    px_rgb[2].round() as u8,
+                    (acc[3] * k).round() as u8,
+                );
+                mesh.add_colored_rect(egui::Rect::from_min_size(egui::pos2(px as f32, py as f32), Vec2::splat(1.0)), col);
+            }
+        }
+    }
+    egui::Shape::mesh(mesh)
 }

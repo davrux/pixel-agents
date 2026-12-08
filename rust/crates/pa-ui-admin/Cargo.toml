@@ -16,6 +16,7 @@ pa-world.workspace = true
 # The port of shared/: character specs, pose cadence, the species table, television numbers.
 pa-sim.workspace = true
 serde.workspace = true
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "wasmbind"] }
 serde_json.workspace = true
 # PNG in and out (sheets, the TV grid), and the stills a browser opens besides PNG and GIF.
 png = "0.18"

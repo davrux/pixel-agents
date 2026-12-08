@@ -608,7 +608,7 @@ pub fn setup(m: &RaceModel) -> Option<SetupPanel> {
             .iter()
             .map(|i| {
                 let k = i.kind as u8;
-                let mut b = btn(drawable_glyph(i.glyph), Act::Gadget(k));
+                let mut b = btn(i.glyph, Act::Gadget(k));
                 b.on = m.gadgets & (1 << (k - 1)) != 0;
                 b.title = Some(i.label.into());
                 Cell::Btn(b)

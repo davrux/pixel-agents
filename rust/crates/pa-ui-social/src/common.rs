@@ -4,7 +4,7 @@
 
 use bevy::prelude::*;
 use pa_client_core::egui::{
-    self, Align2, Color32, CornerRadius, Frame, Id, Margin, Order, RichText, Sense, Stroke, Ui, Vec2,
+    self, Align2, Color32, CornerRadius, Frame, Id, Margin, Order, RichText, Sense, Ui, Vec2,
 };
 use pa_client_core::kit::{self, Tone, tok};
 use serde_json::Value;
@@ -164,76 +164,16 @@ pub enum Side {
     Right,
 }
 
-/// Top of a popover, below the menu bar (3.7 rem).
-pub const POPOVER_TOP: f32 = 3.7 * tok::REM;
-/// A popover's width (24 rem).
-pub const POPOVER_W: f32 = 24.0 * tok::REM;
-
-/// A `.pa-panel` popover hanging under the menu bar: head (title + ✕) and a scrolling body.
-/// Clears `open` when its ✕ is pressed.
+/// A `.pa-panel` popover hanging under the menu bar (`kit::popover`: the geometry, the sticky head
+/// and the scrollbar are one implementation for every surface that shares them).
 pub fn popover(ctx: &egui::Context, id: &str, title: &str, side: Side, open: &mut bool, body: impl FnOnce(&mut Ui)) {
-    if !*open {
-        return;
-    }
-    let screen = ctx.content_rect();
-    let width = POPOVER_W.min(screen.width() - 1.5 * tok::REM).max(16.0 * tok::REM);
-    let (anchor, off) = match side {
-        Side::Left => (Align2::LEFT_TOP, Vec2::new(0.75 * tok::REM, POPOVER_TOP)),
-        Side::Right => (Align2::RIGHT_TOP, Vec2::new(-0.75 * tok::REM, POPOVER_TOP)),
-    };
-    let max_h = (screen.height() - POPOVER_TOP - 1.0 * tok::REM).max(120.0);
-    let mut close = false;
-    egui::Area::new(Id::new(("pa-social-popover", id)))
-        .order(Order::Middle)
-        .anchor(anchor, off)
-        .show(ctx, |ui| {
-            let r = kit::panel_frame().show(ui, |ui| {
-                ui.set_width(width);
-                head(ui, title, &mut close, None);
-                egui::ScrollArea::vertical()
-                    .id_salt(("pa-social-popover-body", id))
-                    .max_height(max_h - 3.0 * tok::REM)
-                    .show(ui, |ui| {
-                        Frame::new().inner_margin(Margin::same(12)).show(ui, |ui| {
-                            ui.set_width(width - 24.0);
-                            body(ui);
-                        });
-                    });
-            });
-            kit::paint_bevel(
-                ui,
-                r.response.rect,
-                tok::PANEL_BEVEL_TOP,
-                tok::PANEL_BEVEL_BOTTOM,
-                tok::PANEL_RADIUS,
-            );
-        });
-    if close {
-        *open = false;
-    }
+    kit::popover(ctx, id, title, side == Side::Right, open, body);
 }
 
 /// `.pa-head`: title, ✕ (with an optional tooltip), and the rule under it.
 pub fn head(ui: &mut Ui, title: &str, close: &mut bool, close_tip: Option<&str>) {
-    let r = Frame::new().inner_margin(Margin::symmetric(12, 8)).show(ui, |ui| {
-        ui.horizontal(|ui| {
-            ui.label(RichText::new(title).size(16.0).color(tok::TEXT_BRIGHT));
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                let mut b = kit::close_button(ui);
-                if let Some(t) = close_tip {
-                    b = b.on_hover_text(t);
-                }
-                if b.clicked() {
-                    *close = true;
-                }
-            });
-        });
-    });
-    let rr = r.response.rect;
-    ui.painter().line_segment(
-        [rr.left_bottom(), rr.right_bottom()],
-        Stroke::new(tok::BORDER_W, tok::BORDER),
-    );
+    let w = ui.available_width();
+    kit::pa_head(ui, title, close, close_tip, w);
 }
 
 /// A dimmed, click-swallowing backdrop over the whole screen; returns whether it was clicked.
@@ -244,7 +184,7 @@ pub fn backdrop(ctx: &egui::Context, id: &str, order: Order) -> bool {
         .fixed_pos(screen.min)
         .show(ctx, |ui| {
             ui.painter()
-                .rect_filled(screen, CornerRadius::ZERO, Color32::from_black_alpha(140));
+                .rect_filled(screen, CornerRadius::ZERO, pa_client_core::kit::BACKDROP);
             ui.allocate_rect(screen, Sense::click()).clicked()
         })
         .inner
@@ -283,39 +223,52 @@ pub fn pa_dialog(
         .frame(kit::panel_frame())
         .show(ctx, |ui| {
             ui.set_width(width);
+            ui.spacing_mut().item_spacing.y = 0.0;
             head(ui, title, &mut close, None);
             let max_h = ctx.content_rect().height() * 0.7;
-            egui::ScrollArea::vertical()
-                .id_salt((id, "body"))
-                .max_height(max_h)
-                .show(ui, |ui| {
-                    Frame::new().inner_margin(Margin::same(14)).show(ui, |ui| {
-                        ui.set_width(width - 28.0);
+            // `.pa-body`: 17 px above, 18 at the sides; the foot sits inside it, 20 px above its floor.
+            kit::pa_scroll(ui, (id, "body"), max_h, [true, true], 0.0, false, |ui| {
+                Frame::new()
+                    .inner_margin(Margin {
+                        left: 18,
+                        right: 18,
+                        top: 17,
+                        bottom: 0,
+                    })
+                    .show(ui, |ui| {
+                        ui.set_width(width - 36.0);
+                        ui.spacing_mut().item_spacing.y = 0.0;
                         body(ui);
                     });
-                });
+            });
             Frame::new()
                 .inner_margin(Margin {
-                    left: 14,
-                    right: 14,
+                    left: 18,
+                    right: 18,
                     top: 0,
-                    bottom: 12,
+                    bottom: 20,
                 })
                 .show(ui, |ui| {
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        if kit::button(ui, "Cancel", Tone::Plain).clicked() {
-                            close = true;
-                        }
-                        footer(ui);
-                    });
+                    let (foot, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 37.0), Sense::hover());
+                    let mut row = ui.new_child(
+                        egui::UiBuilder::new()
+                            .max_rect(foot)
+                            .layout(egui::Layout::right_to_left(egui::Align::Center)),
+                    );
+                    row.spacing_mut().item_spacing.x = 10.0;
+                    if kit::dialog_button(&mut row, "Cancel", Tone::Plain).clicked() {
+                        close = true;
+                    }
+                    footer(&mut row);
                 });
             kit::paint_bevel(
                 ui,
-                ui.min_rect(),
+                ui.min_rect().expand(tok::BORDER_W),
                 tok::PANEL_BEVEL_TOP,
                 tok::PANEL_BEVEL_BOTTOM,
                 tok::PANEL_RADIUS,
             );
+            kit::head_over_bevel(ui, ui.min_rect().expand(tok::BORDER_W), None);
         });
     if close || ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
         out.cancelled = true;
@@ -331,7 +284,7 @@ pub fn group_label(ui: &mut Ui, text: &str) {
 
 /// A field label in a form (`.fld label`).
 pub fn field_label(ui: &mut Ui, text: &str) {
-    ui.label(RichText::new(text).size(13.0).color(tok::MUTED));
+    kit::field_label(ui, text);
 }
 
 /// A wrapped small line in a colour.
@@ -453,58 +406,50 @@ pub fn draw_primitives(mut contexts: bevy_egui::EguiContexts, mut prims: ResMut<
     let Some(n) = prims.open.len().checked_sub(1) else {
         return Ok(());
     };
-    let dismissed = backdrop(ctx, "pa-social-primitive", Order::Foreground);
     let mut result: Option<bool> = None;
     let p = &mut prims.open[n];
-    egui::Window::new("pa-social-primitive")
-        .id(Id::new(("pa-social-primitive", n)))
-        .order(Order::Foreground)
-        .title_bar(false)
-        .resizable(false)
-        .collapsible(false)
-        .anchor(Align2::CENTER_CENTER, Vec2::ZERO)
-        .frame(kit::panel_frame())
-        .show(ctx, |ui| {
-            ui.set_width(22.0 * tok::REM);
-            Frame::new().inner_margin(Margin::symmetric(18, 16)).show(ui, |ui| {
-                ui.add(egui::Label::new(RichText::new(&p.message).size(15.5).color(tok::TEXT)).wrap());
-                if let Some((value, max)) = &mut p.input {
-                    ui.add_space(8.0);
-                    let r = ui.add(
-                        egui::TextEdit::singleline(value)
-                            .password(p.masked)
-                            .desired_width(ui.available_width())
-                            .background_color(tok::DEEP_INSET)
-                            .margin(Margin::symmetric(8, 6)),
-                    );
-                    let cut = truncate_utf16(value, *max).len();
-                    value.truncate(cut);
-                    if p.focus_once {
-                        r.request_focus();
-                        p.focus_once = false;
-                    }
+    let mut labels: Vec<&str> = Vec::new();
+    if let Some(c) = &p.cancel {
+        labels.push(c.as_str());
+    }
+    labels.push(p.confirm.as_str());
+    let painter = ctx.layer_painter(egui::LayerId::new(Order::Foreground, Id::new("pa-social-primitive-measure")));
+    let mut min_w = kit::modal_foot_width(&painter, &labels);
+    if p.input.is_some() {
+        min_w = min_w.max(kit::MODAL_INPUT_W);
+    }
+    let content_w = kit::modal_content_width(&painter, &[&p.message], min_w);
+    let dismissed = kit::modal_window(ctx, Id::new(("pa-social-primitive", n)), content_w, |ui| {
+        kit::modal_msg(ui, &p.message, tok::TEXT);
+        if let Some((value, max)) = &mut p.input {
+            let (rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), kit::MODAL_CONTROL_H), Sense::hover());
+            let id = Id::new(("pa-social-primitive-input", n));
+            let r = kit::modal_input(ui, rect, id, value, p.masked, "", *max);
+            let cut = truncate_utf16(value, *max).len();
+            value.truncate(cut);
+            if p.focus_once {
+                r.request_focus();
+                if let Some(mut st) = egui::TextEdit::load_state(ui.ctx(), id) {
+                    st.cursor.set_char_range(Some(egui::text::CCursorRange::two(
+                        egui::text::CCursor::new(0),
+                        egui::text::CCursor::new(value.chars().count()),
+                    )));
+                    st.store(ui.ctx(), id);
                 }
-                ui.add_space(12.0);
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    let tone = if p.danger { Tone::Danger } else { Tone::Primary };
-                    if kit::button(ui, p.confirm.as_str(), tone).clicked() {
-                        result = Some(true);
-                    }
-                    if let Some(c) = &p.cancel
-                        && kit::button(ui, c.as_str(), Tone::Plain).clicked()
-                    {
-                        result = Some(false);
-                    }
-                });
-            });
-            kit::paint_bevel(
-                ui,
-                ui.min_rect(),
-                tok::PANEL_BEVEL_TOP,
-                tok::PANEL_BEVEL_BOTTOM,
-                tok::PANEL_RADIUS,
-            );
-        });
+                p.focus_once = false;
+            }
+            ui.add_space(kit::MODAL_GAP);
+        }
+        let tone = if p.danger { Tone::Danger } else { Tone::Primary };
+        let mut buttons: Vec<(&str, Tone)> = Vec::new();
+        if let Some(c) = &p.cancel {
+            buttons.push((c.as_str(), Tone::Plain));
+        }
+        buttons.push((p.confirm.as_str(), tone));
+        if let Some(i) = kit::modal_foot(ui, &buttons) {
+            result = Some(i + 1 == buttons.len());
+        }
+    });
     if result.is_none() {
         let (enter, esc) = ctx.input(|i| (i.key_pressed(egui::Key::Enter), i.key_pressed(egui::Key::Escape)));
         if enter {

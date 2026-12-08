@@ -91,6 +91,9 @@ pub struct MatrixUi {
     /// A dragged width not written yet: a drag moves the width on every frame it moves and on
     /// none after it, so the write waits for the pointer to be let go (native/ 8ec604a8).
     width_unsaved: bool,
+    /// Probe only (`PIXEL_RS_PROBE`): a staged state is on screen, so no service starts and none
+    /// of its events are folded in.
+    probe: bool,
 }
 
 impl Default for MatrixUi {
@@ -104,6 +107,7 @@ impl Default for MatrixUi {
         MatrixUi {
             width,
             width_unsaved: false,
+            probe: false,
             paste_restore: None,
             chat: Chat::default(),
             media: MediaStore::default(),
@@ -119,6 +123,19 @@ impl Default for MatrixUi {
 }
 
 impl MatrixUi {
+    /// Probe only: stages the window in a state the comparison tool names (`probe::stage`). From
+    /// then on no service starts and no event reaches the chat. Never called without the probe.
+    pub fn probe_stage(&mut self, arg: &str) {
+        self.probe = true;
+        // Every shot starts from the same pictures, whatever an earlier shot of the session loaded.
+        self.media = crate::media::MediaStore::default();
+        crate::probe::stage(&mut self.chat, arg);
+        if arg.split_whitespace().any(|w| w == "lightbox") {
+            crate::probe::picture(&mut self.chat, &mut self.media);
+        }
+        self.width = arg.split_whitespace().any(|w| w == "compact").then_some(400.0);
+    }
+
     /// The chat state (read-only, for tests and other systems).
     pub fn chat(&self) -> &Chat {
         &self.chat
@@ -152,6 +169,9 @@ fn start_service(
     mut ui: ResMut<MatrixUi>,
     mut stored: Local<StoredLogin>,
 ) {
+    if ui.probe {
+        return;
+    }
     match &mut *stored {
         StoredLogin::Unasked => {
             // The keyring answers over D-Bus: off the frame on the desktop.
@@ -227,6 +247,14 @@ fn begin(link: &mut MatrixLink, ui: &mut MatrixUi, id: String) {
 }
 
 fn pump(mut link: ResMut<MatrixLink>, mut ui: ResMut<MatrixUi>, mut unread: Local<u32>, mut commands: Commands) {
+    if ui.probe {
+        // A staged window starts no service, but the bar's unread badge follows the staged rooms.
+        if *unread != ui.chat.unread_total {
+            *unread = ui.chat.unread_total;
+            commands.insert_resource(MatrixUnread(*unread));
+        }
+        return;
+    }
     let Some(events) = link.events.as_mut() else { return };
     let batch = events.drain();
     if batch.is_empty() {

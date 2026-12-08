@@ -19,7 +19,8 @@ use std::collections::BTreeSet;
 
 use bevy::prelude::*;
 use bevy_egui::{EguiContexts, EguiPrimaryContextPass};
-use pa_client_core::egui::{self, Align2, Color32, Frame, Id, Margin, Order, RichText, Ui, Vec2};
+use pa_client_core::egui::{self, Align2, Color32, FontId, Frame, Id, Margin, Order, RichText, Sense, Ui, Vec2};
+use pa_client_core::emoji;
 use pa_client_core::kit::{self, Tone, tok};
 use pa_client_core::net::{Outbox, ServerMsg, Viewer, ZoneData};
 use pa_client_core::server_io::ServerAccess;
@@ -411,30 +412,15 @@ fn draw_zone_list(
     let ctx = contexts.ctx_mut()?;
     let mut travel = None;
     common::popover(ctx, ids::ZONE, "Travel", Side::Left, &mut open, |ui| {
+        ui.spacing_mut().item_spacing = Vec2::ZERO;
         if zones.list.is_empty() {
             ui.label(RichText::new("No zones yet.").color(tok::DIM));
         }
         for z in &zones.list {
             let here = z.id == zones.current;
             let label = format!("\u{1F6AA} {}", z.label);
-            if here {
-                let (rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 30.0), egui::Sense::hover());
-                let p = ui.painter();
-                p.text(
-                    rect.left_center() + Vec2::new(10.0, 0.0),
-                    Align2::LEFT_CENTER,
-                    &label,
-                    egui::FontId::proportional(15.0),
-                    tok::HIGHLIGHT,
-                );
-                p.text(
-                    rect.right_center() - Vec2::new(10.0, 0.0),
-                    Align2::RIGHT_CENTER,
-                    "\u{25cf} here",
-                    egui::FontId::proportional(13.0),
-                    tok::HIGHLIGHT,
-                );
-            } else if kit::menu_row(ui, &label, Some("Go")).clicked() {
+            let r = kit::pa_menurow(ui, &label, Some(if here { "\u{25cf} here" } else { "Go" }), here, false);
+            if !here && r.clicked() {
                 travel = Some(z.id.clone());
             }
         }
@@ -489,80 +475,117 @@ fn draw_space(
                 name.clone()
             }
         };
-        ui.label(RichText::new(format!("You: {you}")).color(tok::MUTED));
-        common::group_label(ui, "Zones");
+        ui.spacing_mut().item_spacing = Vec2::ZERO;
+        // `.who-am-i.muted`: 0.82 rem, a 1 px rule .5 rem below it and .6 rem under that.
+        let wf = egui::FontId::proportional(0.82 * tok::REM);
+        let (wr, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 19.0), egui::Sense::hover());
+        pa_client_core::emoji::paint_text(ui.painter(), wr.left(), wr.center().y, &format!("You: {you}"), &wf, tok::DIM);
+        ui.add_space(0.5 * tok::REM);
+        let (rr, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 1.0), egui::Sense::hover());
+        ui.painter().rect_filled(rr, 0, common::SEPARATOR);
+        ui.add_space(0.6 * tok::REM);
         for z in &zones.list {
             let c = row_controls(z, &zones.current, &who);
             let here = z.id == zones.current;
-            kit::list_row(ui, here, |ui| {
-                ui.horizontal(|ui| {
-                    ui.vertical(|ui| {
-                        let lock = if z.private { " \u{1F510}" } else { "" };
-                        ui.label(RichText::new(format!("{}{lock}", z.label)).color(tok::TEXT_BRIGHT));
-                        ui.label(
-                            RichText::new(format!("{} \u{b7} \u{1F43E}{}", z.id, pet_count(z)))
-                                .size(12.0)
-                                .color(tok::DIM),
-                        );
-                    });
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        ui.spacing_mut().item_spacing.x = 3.0;
-                        // Right-to-left: drawn in reverse of the reading order.
-                        if c.take && small(ui, "\u{1F451}", "Take ownership").clicked() {
-                            out.send("zoneSetOwner", json!({ "id": z.id, "ownerId": who.user_id }));
-                        }
-                        if c.settings && small(ui, "\u{2699}", "Privacy & access").clicked() {
-                            out.send("zoneMembers", json!({ "id": z.id }));
-                            out.send("requestUserList", Value::Null);
-                        }
-                        if c.admins && small(ui, "\u{1F464}", "Zone admins").clicked() {
-                            ui_state.admins = Some(AdminsDlg {
-                                id: z.id.clone(),
-                                label: z.label.clone(),
-                                ..default()
-                            });
-                            slot.0 = Some("zone-admins");
-                            out.send("requestUserList", Value::Null);
-                        }
-                        if c.delete && small(ui, "\u{2715}", "Delete zone").clicked() {
-                            prims.confirm(
-                                DialogTag::DeleteZone(z.id.clone()),
-                                format!("Delete zone \"{}\" and its layouts?", z.label),
-                                "Delete",
-                                true,
-                            );
-                        }
-                        if c.edit && small(ui, "\u{270e}", "Rename").clicked() {
-                            prims.prompt(
-                                DialogTag::RenameZone(z.id.clone()),
-                                format!("Rename zone \"{}\":", z.label),
-                                &z.label,
-                                32,
-                            );
-                        }
-                        if c.edit && small(ui, "\u{1F43E}", "Pets").clicked() {
-                            let enabled: BTreeSet<String> = match &z.pets {
-                                None => ui_state.roster.iter().map(|(k, _)| k.clone()).collect(),
-                                Some(p) => p.iter().cloned().collect(),
-                            };
-                            ui_state.pets = Some(PetsCard {
-                                id: z.id.clone(),
-                                label: z.label.clone(),
-                                enabled,
-                            });
-                        }
-                        if here {
-                            ui.label(RichText::new("\u{25cf} here").size(13.0).color(tok::HIGHLIGHT));
-                        } else if kit::button(ui, "Go", Tone::Plain).clicked() {
-                            go.write(GoToZone { zone: z.id.clone() });
-                        }
-                    });
+            // `#pa-zones .item`: padding .4 / .1 rem, gap .5 rem, a 1 px rule under it.
+            let (item, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 57.0), egui::Sense::hover());
+            ui.painter().rect_filled(
+                egui::Rect::from_min_size(egui::pos2(item.left(), item.bottom() - 1.0), Vec2::new(item.width(), 1.0)),
+                0,
+                common::SEPARATOR,
+            );
+            let name_color = if here { tok::HIGHLIGHT } else { tok::TEXT };
+            let lock = if z.private { " \u{1F510}" } else { "" };
+            let nx = item.left() + 0.1 * tok::REM;
+            pa_client_core::emoji::paint_text(
+                ui.painter(),
+                nx,
+                item.top() + 8.0 + 10.0,
+                &format!("{}{lock}", z.label),
+                &egui::FontId::proportional(tok::REM),
+                name_color,
+            );
+            pa_client_core::emoji::paint_text(
+                ui.painter(),
+                nx,
+                item.top() + 8.0 + 31.0,
+                &format!("{} \u{b7} \u{1F43E}{}", z.id, pet_count(z)),
+                &egui::FontId::proportional(0.78 * tok::REM),
+                tok::DIM,
+            );
+            // The controls, from the right edge inwards, in reverse reading order.
+            let mut right = item.right() - 0.1 * tok::REM;
+            let mut button = |ui: &mut Ui, label: &str, tip: &str| -> bool {
+                let size = kit::small_button_size(ui.painter(), label);
+                let rect = egui::Rect::from_min_size(
+                    egui::pos2(right - size.x, item.center().y - 0.5 - size.y / 2.0 + 0.5),
+                    size,
+                );
+                right -= size.x + 0.5 * tok::REM;
+                kit::small_button_at(ui, rect, label, Tone::Plain).on_hover_text(tip).clicked()
+            };
+            if c.take && button(ui, "\u{1F451}", "Take ownership") {
+                out.send("zoneSetOwner", json!({ "id": z.id, "ownerId": who.user_id }));
+            }
+            if c.settings && button(ui, "\u{2699}", "Privacy & access") {
+                out.send("zoneMembers", json!({ "id": z.id }));
+                out.send("requestUserList", Value::Null);
+            }
+            if c.admins && button(ui, "\u{1F464}", "Zone admins") {
+                ui_state.admins = Some(AdminsDlg {
+                    id: z.id.clone(),
+                    label: z.label.clone(),
+                    ..default()
                 });
-            });
+                slot.0 = Some("zone-admins");
+                out.send("requestUserList", Value::Null);
+            }
+            if c.delete && button(ui, "\u{2715}", "Delete zone") {
+                prims.confirm(
+                    DialogTag::DeleteZone(z.id.clone()),
+                    format!("Delete zone \"{}\" and its layouts?", z.label),
+                    "Delete",
+                    true,
+                );
+            }
+            if c.edit && button(ui, "\u{270e}", "Rename") {
+                prims.prompt(
+                    DialogTag::RenameZone(z.id.clone()),
+                    format!("Rename zone \"{}\":", z.label),
+                    &z.label,
+                    32,
+                );
+            }
+            if c.edit && button(ui, "\u{1F43E}", "Pets") {
+                let enabled: BTreeSet<String> = match &z.pets {
+                    None => ui_state.roster.iter().map(|(k, _)| k.clone()).collect(),
+                    Some(p) => p.iter().cloned().collect(),
+                };
+                ui_state.pets = Some(PetsCard {
+                    id: z.id.clone(),
+                    label: z.label.clone(),
+                    enabled,
+                });
+            }
+            if here {
+                let hf = egui::FontId::proportional(tok::REM);
+                let t = "\u{25cf} here";
+                let tw = pa_client_core::emoji::text_width(ui.painter(), t, &hf, tok::HIGHLIGHT);
+                pa_client_core::emoji::paint_text(ui.painter(), right - tw, item.center().y + 1.5, t, &hf, tok::HIGHLIGHT);
+            } else if button(ui, "Go", "") {
+                go.write(GoToZone { zone: z.id.clone() });
+            }
         }
         if who.zone_edit_admin() {
-            ui.add_space(6.0);
-            if kit::button_wide(ui, "\u{1F4CD} Set arrival point (this zone)", Tone::Plain).clicked() {
+            // `#pa-zones .foot`: .8 rem above, a 1 px rule, .7 rem of padding.
+            ui.add_space(0.8 * tok::REM);
+            let (fr, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 1.0), egui::Sense::hover());
+            ui.painter().rect_filled(fr, 0, common::SEPARATOR);
+            ui.add_space(0.7 * tok::REM);
+            let label = "\u{1F4CD} Set arrival point (this zone)";
+            let size = Vec2::new(ui.available_width(), kit::small_button_size(ui.painter(), label).y);
+            let (rect, _) = ui.allocate_exact_size(size, egui::Sense::hover());
+            if kit::small_button_at(ui, rect, label, Tone::Plain).clicked() {
                 close_menus = true;
                 ui_state.arrival_armed = true;
                 status.0 = ARRIVE_STATUS.into();
@@ -578,13 +601,19 @@ fn draw_space(
     Ok(())
 }
 
-fn small(ui: &mut Ui, icon: &str, tip: &str) -> egui::Response {
-    kit::button(ui, icon, Tone::Plain).on_hover_text(tip)
-}
-
 /// A login-id field with the user-list suggestions under it while it has focus (core's widget).
 fn login_field(ui: &mut Ui, id: Id, value: &mut String, users: Option<&[AcUser]>, width: f32) {
-    widgets::login_field_id(ui, Some(id), value, users.unwrap_or(&[]), "login id", width);
+    widgets::login_field_pa(ui, id, value, users.unwrap_or(&[]), "login id", width);
+}
+
+/// The 22 px line the original keeps under a field for its answer (empty until there is one), 7 px
+/// below the row above.
+fn status_line(ui: &mut Ui, text: Option<(&str, Color32)>) {
+    ui.add_space(7.0);
+    let (r, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 22.0), Sense::hover());
+    if let Some((t, c)) = text {
+        emoji::paint_text(ui.painter(), r.left(), r.center().y, t, &FontId::proportional(17.0), c);
+    }
 }
 
 // --- zone settings dialog ------------------------------------------------------------------------
@@ -624,26 +653,32 @@ fn draw_settings(
         ctx,
         "zone-settings",
         &title,
-        24.0 * tok::REM,
+        22.0 * tok::REM,
         |ui| {
+            let font17 = FontId::proportional(17.0);
             common::field_label(ui, "Privacy");
-            ui.horizontal_wrapped(|ui| {
-                if kit::button(
-                    ui,
-                    privacy_label(d.private),
-                    if d.private { Tone::Primary } else { Tone::Plain },
-                )
-                .clicked()
-                {
-                    d.private = !d.private;
-                    out.send("zoneSetPrivate", json!({ "id": d.id, "private": d.private }));
-                }
-                common::note(ui, privacy_hint(d.private), tok::DIM);
-            });
-            ui.add_space(10.0);
+            let hint_font = FontId::proportional(16.4);
+            let label = privacy_label(d.private);
+            let bsz = kit::dialog_b_size(ui.painter(), label);
+            let hint_w = ui.available_width() - bsz.x - 12.0;
+            let hint_lines = kit::wrap_words(ui.painter(), privacy_hint(d.private), &hint_font, hint_w);
+            let row_h = 40.0f32.max(20.0 * hint_lines.len() as f32);
+            let (row, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), row_h), Sense::hover());
+            let btn = egui::Rect::from_min_size(row.min, bsz);
+            let tone = if d.private { Tone::Primary } else { Tone::Plain };
+            if kit::button_at_look(ui, btn, label, kit::Look::PA_B_17, tone).clicked() {
+                d.private = !d.private;
+                out.send("zoneSetPrivate", json!({ "id": d.id, "private": d.private }));
+            }
+            let top = row.center().y - 10.0 * hint_lines.len() as f32;
+            for (i, l) in hint_lines.iter().enumerate() {
+                emoji::paint_text(ui.painter(), btn.right() + 12.0, top + 10.0 + 20.0 * i as f32, l, &hint_font, tok::DIM);
+            }
+            ui.add_space(17.0);
             common::field_label(ui, "Who has access");
             if d.owner.is_none() && d.admins.is_empty() && d.acl.is_empty() {
-                common::note(ui, "No one has special access yet.", tok::DIM);
+                let (r, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 20.0), Sense::hover());
+                emoji::paint_text(ui.painter(), r.left(), r.center().y, "No one has special access yet.", &font17, tok::DIM);
             }
             let rows = d
                 .owner
@@ -656,67 +691,80 @@ fn draw_settings(
                 )
                 .chain(d.acl.iter().map(|m| (m, "\u{2713} access list", true)));
             let mut remove = None;
-            egui::ScrollArea::vertical()
-                .id_salt("zone-members")
-                .max_height(11.0 * tok::REM)
-                .show(ui, |ui| {
+            kit::pa_scroll(ui, "zone-members", 11.0 * tok::REM, [true, true], 0.0, false, |ui| {
                     for (m, sub, removable) in rows {
-                        ui.horizontal(|ui| {
-                            let star = if m.is_admin { "\u{2605} " } else { "" };
-                            ui.label(RichText::new(format!("{star}{}", m.name)).color(tok::TEXT));
-                            ui.label(RichText::new(sub).size(12.0).color(tok::DIM));
-                            if removable {
-                                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                                    if kit::button(ui, "Remove", Tone::Plain).clicked() {
-                                        remove = Some(m.user_id.clone());
-                                    }
-                                });
+                        let h = if removable { 28.0 } else { 20.0 };
+                        let (r, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), h), Sense::hover());
+                        // One inline run on one baseline: the star is a fallback glyph that the picture
+                        // sits a pixel above the text's, the muted span follows two pixels after.
+                        let mut nw = 0.0;
+                        if m.is_admin {
+                            nw += emoji::paint_text(ui.painter(), r.left(), r.center().y + 1.0, "\u{2605} ", &font17, tok::TEXT);
+                        }
+                        nw += emoji::paint_text(ui.painter(), r.left() + nw, r.center().y, &m.name, &font17, tok::TEXT);
+                        emoji::paint_text(
+                            ui.painter(),
+                            r.left() + nw + 2.0,
+                            r.center().y + 1.5,
+                            sub,
+                            &FontId::proportional(15.2),
+                            tok::DIM,
+                        );
+                        if removable {
+                            let size = kit::small_button_size(ui.painter(), "Remove");
+                            let b = egui::Rect::from_min_size(
+                                egui::pos2(r.right() - size.x, r.center().y - size.y / 2.0),
+                                size,
+                            );
+                            if kit::small_button_at(ui, b, "Remove", Tone::Plain).clicked() {
+                                remove = Some(m.user_id.clone());
                             }
-                        });
+                        }
                     }
                 });
             if let Some(uid) = remove {
                 out.send("zoneAclRemove", json!({ "id": d.id, "userId": uid }));
             }
-            ui.horizontal(|ui| {
-                let w = ui.available_width() - 9.5 * tok::REM;
-                login_field(ui, Id::new(("zone-acl-add", &d.id)), &mut d.add, users, w);
-                if kit::button(ui, "Add to access list", Tone::Plain).clicked() {
-                    let uid = clean_name(&d.add, 32);
-                    if !uid.is_empty() {
-                        out.send("zoneAclAdd", json!({ "id": d.id, "userId": uid }));
-                        d.add.clear();
-                    }
-                }
-            });
             ui.add_space(10.0);
-            common::field_label(ui, "Invite someone now");
-            ui.horizontal(|ui| {
-                let w = ui.available_width() - 5.0 * tok::REM;
-                login_field(ui, Id::new(("zone-invite", &d.id)), &mut d.invite, users, w);
-                if kit::button(ui, "Invite", Tone::Primary).clicked() {
-                    let uid = clean_name(&d.invite, 32);
-                    if !uid.is_empty() {
-                        out.send("zoneInvite", json!({ "id": d.id, "userId": uid }));
-                        d.invite_msg = Some((format!("Inviting {uid}\u{2026}"), tok::TEXT));
-                    }
+            let add_w = kit::dialog_b_size(ui.painter(), "Add to access list").x;
+            let (row, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 39.0), Sense::hover());
+            let field_w = row.width() - add_w - 7.0;
+            let mut fld = ui.new_child(egui::UiBuilder::new().max_rect(row));
+            login_field(&mut fld, Id::new(("zone-acl-add", &d.id)), &mut d.add, users, field_w);
+            let b = egui::Rect::from_min_size(egui::pos2(row.right() - add_w, row.top()), Vec2::new(add_w, 39.0));
+            if kit::button_at_look(ui, b, "Add to access list", kit::Look::PA_B_17, Tone::Plain).clicked() {
+                let uid = clean_name(&d.add, 32);
+                if !uid.is_empty() {
+                    out.send("zoneAclAdd", json!({ "id": d.id, "userId": uid }));
+                    d.add.clear();
                 }
-            });
-            if let Some((text, color)) = &d.invite_msg {
-                common::note(ui, text, *color);
             }
-            ui.add_space(10.0);
+            ui.add_space(17.0);
+            common::field_label(ui, "Invite someone now");
+            let inv_w = kit::dialog_b_size(ui.painter(), "Invite").x;
+            let (row, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 39.0), Sense::hover());
+            let mut fld = ui.new_child(egui::UiBuilder::new().max_rect(row));
+            login_field(&mut fld, Id::new(("zone-invite", &d.id)), &mut d.invite, users, row.width() - inv_w - 7.0);
+            let b = egui::Rect::from_min_size(egui::pos2(row.right() - inv_w, row.top()), Vec2::new(inv_w, 39.0));
+            if kit::button_at_look(ui, b, "Invite", kit::Look::PA_B_17, Tone::Primary).clicked() {
+                let uid = clean_name(&d.invite, 32);
+                if !uid.is_empty() {
+                    out.send("zoneInvite", json!({ "id": d.id, "userId": uid }));
+                    d.invite_msg = Some((format!("Inviting {uid}\u{2026}"), tok::TEXT));
+                }
+            }
+            status_line(ui, d.invite_msg.as_ref().map(|(t, c)| (t.as_str(), *c)));
+            ui.add_space(17.0);
             common::field_label(ui, "Entry password");
             if let Some(a) = access.as_deref() {
-                match d.pw.show(ui, a, &d.id) {
+                match d.pw.show_pa(ui, a, &d.id) {
                     Some(WidgetEvent::Locked(_)) => d.pw_error = None,
                     Some(WidgetEvent::Failed(action, e)) => d.pw_error = Some(failure_line(action, e)),
                     None => {}
                 }
             }
-            if let Some(e) = &d.pw_error {
-                common::note(ui, e, ERR);
-            }
+            status_line(ui, d.pw_error.as_deref().map(|e| (e, ERR)));
+            ui.add_space(17.0);
         },
         |_| {},
     );
@@ -759,14 +807,13 @@ fn draw_admins(
         22.0 * tok::REM,
         |ui| {
             common::field_label(ui, "Zone admins may edit this zone's layout");
-            match d.widget.show(ui, &access, &d.id, users) {
+            match d.widget.show_pa(ui, &access, &d.id, users) {
                 Some(WidgetEvent::Failed(action, e)) => d.error = Some(failure_line(action, e)),
                 Some(WidgetEvent::Locked(_)) => {}
                 None => {}
             }
-            if let Some(e) = &d.error {
-                common::note(ui, e, ERR);
-            }
+            status_line(ui, d.error.as_deref().map(|e| (e, ERR)));
+            ui.add_space(17.0);
         },
         |_| {},
     );
@@ -794,23 +841,30 @@ fn draw_pets(mut contexts: EguiContexts, mut st: ResMut<ZoneUi>, mut out: ResMut
         .anchor(Align2::CENTER_CENTER, Vec2::ZERO)
         .frame(kit::panel_frame())
         .show(ctx, |ui| {
-            ui.set_min_width(14.0 * tok::REM);
-            Frame::new().inner_margin(Margin::same(14)).show(ui, |ui| {
-                ui.label(
-                    RichText::new(format!("\u{1F43E} pets \u{2014} {}", card.label))
-                        .size(16.0)
-                        .color(tok::TEXT_BRIGHT),
-                );
-                ui.add_space(6.0);
-                egui::ScrollArea::vertical()
-                    .max_height(ctx.content_rect().height() * 0.55)
-                    .show(ui, |ui| {
+            Frame::new().inner_margin(Margin::same(20)).show(ui, |ui| {
+                ui.set_width(280.0);
+                ui.spacing_mut().item_spacing.y = 0.0;
+                // The title is a 1.15 rem line, 27 px high, 12 px above the first row.
+                let (t, _) = ui.allocate_exact_size(Vec2::new(280.0, 27.0), Sense::hover());
+                let title = format!("\u{1F43E} pets \u{2014} {}", card.label);
+                emoji::paint_text(ui.painter(), t.left(), t.center().y, &title, &FontId::proportional(23.0), tok::TEXT_BRIGHT);
+                ui.add_space(12.0);
+                kit::pa_scroll(ui, "zone-pets", ctx.content_rect().height() * 0.55, [true, true], 0.0, false, |ui| {
                         if st.roster.is_empty() {
-                            ui.label(RichText::new("No pet variants loaded.").color(tok::DIM));
+                            let (r, _) = ui.allocate_exact_size(Vec2::new(280.0, 30.0), Sense::hover());
+                            emoji::paint_text(ui.painter(), r.left(), r.center().y, "No pet variants loaded.", &FontId::proportional(20.0), tok::DIM);
                         }
                         for (key, label) in &st.roster {
                             let mut on = card.enabled.contains(key);
-                            if ui.checkbox(&mut on, label.as_str()).changed() {
+                            let (row, rr) = ui.allocate_exact_size(Vec2::new(280.0, 30.0), Sense::click());
+                            let boxr = egui::Rect::from_min_size(egui::pos2(row.left() + 4.0, row.top() + 8.5), Vec2::splat(13.0));
+                            let mut changed = kit::chrome_checkbox(ui, boxr, &mut on).clicked();
+                            if rr.clicked() && !changed {
+                                on = !on;
+                                changed = true;
+                            }
+                            emoji::paint_text(ui.painter(), row.left() + 30.0, row.center().y, label, &FontId::proportional(20.0), tok::TEXT);
+                            if changed {
                                 if on {
                                     card.enabled.insert(key.clone());
                                 } else {
@@ -820,24 +874,30 @@ fn draw_pets(mut contexts: EguiContexts, mut st: ResMut<ZoneUi>, mut out: ResMut
                             }
                         }
                     });
-                ui.add_space(8.0);
-                ui.horizontal(|ui| {
-                    if kit::button(ui, "All", Tone::Plain).clicked() {
-                        card.enabled = st.roster.iter().map(|(k, _)| k.clone()).collect();
-                        send = true;
+                ui.add_space(14.0);
+                let (row, _) = ui.allocate_exact_size(Vec2::new(280.0, 39.0), Sense::hover());
+                let w = (280.0 - 20.0) / 3.0;
+                let look = kit::Look { size: 19.0, ..kit::Look::PA_B_17 };
+                for (i, name) in ["All", "None", "Close"].into_iter().enumerate() {
+                    let r = egui::Rect::from_min_size(egui::pos2(row.left() + i as f32 * (w + 10.0), row.top()), Vec2::new(w, 39.0));
+                    if kit::button_at_look(ui, r, name, look, Tone::Plain).clicked() {
+                        match i {
+                            0 => {
+                                card.enabled = st.roster.iter().map(|(k, _)| k.clone()).collect();
+                                send = true;
+                            }
+                            1 => {
+                                card.enabled.clear();
+                                send = true;
+                            }
+                            _ => close = true,
+                        }
                     }
-                    if kit::button(ui, "None", Tone::Plain).clicked() {
-                        card.enabled.clear();
-                        send = true;
-                    }
-                    if kit::button(ui, "Close", Tone::Plain).clicked() {
-                        close = true;
-                    }
-                });
+                }
             });
             kit::paint_bevel(
                 ui,
-                ui.min_rect(),
+                ui.min_rect().expand(tok::BORDER_W),
                 tok::PANEL_BEVEL_TOP,
                 tok::PANEL_BEVEL_BOTTOM,
                 tok::PANEL_RADIUS,

@@ -15,10 +15,14 @@
 
 #[cfg(not(target_arch = "wasm32"))]
 mod boot;
+#[cfg(not(target_arch = "wasm32"))]
+mod gamma;
 mod net;
 mod perf;
 #[cfg(not(target_arch = "wasm32"))]
 mod probe;
+#[cfg(not(target_arch = "wasm32"))]
+mod probe_dump;
 
 use bevy::prelude::*;
 use bevy::window::WindowResolution;
@@ -94,7 +98,7 @@ fn main() {
     // All chrome is egui; its primary context is created on the world camera.
     .add_plugins(bevy_egui::EguiPlugin::default())
     .add_plugins(pa_proto::ProtocolPlugin)
-    .insert_resource(ClearColor(Color::srgb_u8(0x14, 0x16, 0x1c)))
+    .insert_resource(ClearColor(Color::srgb_u8(0x17, 0x15, 0x14)))
     .insert_resource(endpoints)
     .add_plugins((
         net::NetPlugin,
@@ -114,6 +118,9 @@ fn main() {
     app.insert_resource(boot)
         .add_plugins((boot::BootPlugin, probe::ProbePlugin));
     app.add_plugins(perf::PerfPlugin);
+    // After EguiPlugin (above): it rewrites the shader that plugin registered.
+    #[cfg(not(target_arch = "wasm32"))]
+    app.add_plugins(gamma::GammaCompositingPlugin);
     #[cfg(not(target_arch = "wasm32"))]
     app.add_plugins(SingleThreadedSchedules);
     // Trims the heap and hands clean executable pages back, at 20 s, 45 s and every minute; the

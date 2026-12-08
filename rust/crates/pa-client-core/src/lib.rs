@@ -11,6 +11,8 @@
 //! into it. Every area talks to the server only through [`net::ServerMsg`] (in) and
 //! [`net::Outbox`] (out), with the TypeScript JSON shapes (see `pa_proto`).
 
+pub mod emoji;
+mod emoji_table;
 pub mod app;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod audio;
@@ -81,6 +83,8 @@ impl Plugin for CorePlugin {
         app.init_resource::<UiFocus>()
             .init_resource::<Panels>()
             .init_resource::<Docks>()
+            .init_resource::<ProbeDocks>()
+            .init_resource::<OverlayShift>()
             .init_resource::<settings::ViewerSettings>()
             .init_resource::<WorldClickClaim>()
             .init_resource::<MatrixUnread>()
@@ -171,6 +175,12 @@ impl Panels {
     pub fn close(&mut self, id: &str) {
         self.open.remove(id);
     }
+    /// Every open panel's id, sorted (the probe's `closeall` and its dump).
+    pub fn open_ids(&self) -> Vec<String> {
+        let mut v: Vec<String> = self.open.iter().cloned().collect();
+        v.sort();
+        v
+    }
     pub fn toggle(&mut self, id: &str) {
         if !self.open.remove(id) {
             self.open.insert(id.to_owned());
@@ -191,6 +201,21 @@ pub struct Docks {
     pub left: f32,
     pub right: f32,
 }
+
+/// A dock width the screenshot probe forces (`PIXEL_RS_PROBE`, step `docks`), so the bar can be
+/// photographed squeezed without opening a docked window. Always `None` outside the probe.
+#[derive(Resource, Default, Debug, Clone, Copy, PartialEq)]
+pub struct ProbeDocks(pub Option<Docks>);
+
+/// How far the original places every DOM overlay (tooltip, name labels, kart prompt, chat bubbles)
+/// from where the picture puts the same point, in screen px. The original anchors them with
+/// `camera.midPoint`, which `centerOn` (the follow) sets to the UNCLAMPED target each frame and the
+/// render pass only later clamps to the map. So while the camera is pinned (a map narrower than the
+/// view, or the avatar near an edge) an overlay sits where an unpinned camera would have drawn it:
+/// on uponu the avatar's tooltip hangs at the window's centre, 107.8 px left of the avatar. Written
+/// by the camera (`pa-world-render`), read by whoever places a DOM-style overlay.
+#[derive(Resource, Default, Clone, Copy, Debug)]
+pub struct OverlayShift(pub bevy::math::Vec2);
 
 impl Docks {
     /// The part of `screen` the game has between the two docks (never empty). What covers the

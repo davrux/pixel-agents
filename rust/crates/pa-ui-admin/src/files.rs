@@ -60,6 +60,19 @@ fn dialog() -> rfd::AsyncFileDialog {
 /// Open the chooser; resolves to the picked files (empty when cancelled).
 #[cfg(not(target_arch = "wasm32"))]
 pub fn pick(accept: Accept, multiple: bool) -> Task<Vec<PickedFile>> {
+    // Under the comparison tool's probe the chooser is answered with the file it names (a system
+    // dialog cannot be driven from a script).
+    if std::env::var_os("PIXEL_RS_PROBE").is_some()
+        && let Some(path) = std::env::var_os("PIXEL_RS_PROBE_PICK")
+    {
+        return crate::http::spawn_future(async move {
+            let path = std::path::PathBuf::from(path);
+            let name = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+            std::fs::read(&path)
+                .map(|bytes| vec![PickedFile { name, mime: String::new(), bytes }])
+                .unwrap_or_default()
+        });
+    }
     crate::http::spawn_future(async move {
         let dialog = dialog().add_filter("Files", accept.extensions());
         let handles = if multiple {

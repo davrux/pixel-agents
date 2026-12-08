@@ -109,6 +109,20 @@ pub fn paint_frame(ui: &Ui, tex: &Textures, f: &Frame, rect: Rect, tint: Color32
         .image(id, rect, Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0)), tint);
 }
 
+/// [`paint_frame`] for a picture drawn at a size that is not a whole multiple of its own: the
+/// uv is nudged a hundredth of a source pixel up and left, so the destination pixel centres that
+/// fall exactly on a source boundary resolve the way the browser's nearest-neighbour canvas does.
+pub fn paint_frame_nudged(ui: &Ui, tex: &Textures, f: &Frame, rect: Rect) {
+    let id = tex.frame(ui.ctx(), f);
+    let (dx, dy) = (0.01 / f.w.max(1) as f32, 0.01 / f.h.max(1) as f32);
+    ui.painter().image(
+        id,
+        rect,
+        Rect::from_min_max(Pos2::new(-dx, -dy), Pos2::new(1.0 - dx, 1.0 - dy)),
+        Color32::WHITE,
+    );
+}
+
 /// A boxed frame thumbnail on the deep-inset ground with the 2 px border (`.pa-c-cards canvas`,
 /// the strip). Returns the response of the whole box.
 pub fn thumb_box(ui: &mut Ui, tex: &Textures, f: &Frame, size: Vec2, selected: Option<Color32>) -> egui::Response {

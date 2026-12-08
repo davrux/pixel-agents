@@ -31,7 +31,7 @@ impl WorkStatus {
     pub fn icon(self) -> &'static str {
         match self {
             WorkStatus::None => "",
-            WorkStatus::Working => "\u{1f4bc}",
+            WorkStatus::Working => "\u{1f7e2}",
             WorkStatus::Break => "\u{23f8}",
             WorkStatus::HomeOffice => "\u{1f3e0}",
             WorkStatus::Trip => "\u{2708}",

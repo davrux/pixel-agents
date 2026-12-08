@@ -13,6 +13,7 @@ pub mod assets;
 pub mod gallery;
 pub mod generator;
 pub mod generator_ui;
+mod chrome;
 mod gfx;
 pub mod import;
 pub mod model;

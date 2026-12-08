@@ -7,26 +7,22 @@ use std::collections::{HashMap, HashSet};
 use bevy::prelude::*;
 use bevy_egui::EguiContexts;
 use pa_client_core::egui::{
-    self, Align, Align2, Color32, CornerRadius, FontId, Id, Layout, Margin, Order, Pos2, Rect, RichText, Sense, Stroke,
-    StrokeKind, TextureHandle, TextureOptions, Ui, UiBuilder, vec2,
+    self, Align, Align2, Color32, CornerRadius, FontId, Id, Layout, Margin, Pos2, Rect, RichText, Sense, Stroke,
+    StrokeKind, TextureHandle, TextureOptions, Ui, vec2,
 };
 use pa_client_core::kit::{self, Tone, tok};
 
 use super::machine::{self, CallKind};
-use super::media::{CallState, Device, Participant, REACTIONS, TileInfo, initials};
-use super::{ActiveCall, Conference, remember_volume};
+use super::media::{Device, Participant, TileInfo, initials};
+use super::{ActiveCall, Conference};
 use crate::audio_settings::SharedAudio;
 
 /// The popup's stored position.
 const POS_KEY: &str = "pa-meet-pos";
 /// The popup's width (14 rem).
 const POPUP_W: f32 = 14.0 * tok::REM;
-/// The side panel's width (17 rem).
-const SIDE_W: f32 = 17.0 * tok::REM;
 /// Error text on a dark surface (`#f2a1a1`).
 const ERR: Color32 = Color32::from_rgb(0xf2, 0xa1, 0xa1);
-/// The stage's background (`#141312`).
-const STAGE: Color32 = tok::DEEP_INSET;
 /// Off-state of a popup control (`#3a1f22`).
 const OFF_BG: Color32 = Color32::from_rgb(0x3a, 0x1f, 0x22);
 
@@ -43,10 +39,10 @@ pub enum Side {
 pub enum Popover {
     Devices,
     React,
+    Filter,
 }
 
 /// What the windows remember between frames.
-#[derive(Default)]
 pub struct UiState {
     pub popup_min: bool,
     pub popup_devices: bool,
@@ -64,7 +60,43 @@ pub struct UiState {
     pub seen_shares: HashSet<String>,
     pub chat_input: String,
     pub chat_unread: bool,
-    focus_chat: bool,
+    pub(super) focus_chat: bool,
+    /// Theatre: the focused picture alone (`#pa-conf.theater`).
+    pub theater: bool,
+    /// The window is fullscreen (read from the OS window each frame; the bar's Full is lit by it).
+    pub fullscreen: bool,
+    /// The camera filter in force (`VIDEO_FILTERS` id), as the media layer reports it.
+    pub filter: &'static str,
+    /// Probe only: draw the chat input's focus ring without real focus.
+    pub chat_ring: bool,
+    /// The pictures of the filter cards (built when the picker is first opened; bounded by `FILTERS`).
+    pub previews: HashMap<&'static str, (TextureHandle, Rect)>,
+}
+
+impl Default for UiState {
+    fn default() -> Self {
+        UiState {
+            popup_min: false,
+            popup_devices: false,
+            popup_pos: None,
+            pos_loaded: false,
+            pos_stored: None,
+            side_open: false,
+            side: Side::Chat,
+            popover: None,
+            focus: None,
+            strip_hidden: false,
+            seen_shares: HashSet::new(),
+            chat_input: String::new(),
+            chat_unread: false,
+            focus_chat: false,
+            theater: false,
+            fullscreen: false,
+            filter: "none",
+            chat_ring: false,
+            previews: HashMap::new(),
+        }
+    }
 }
 
 impl UiState {
@@ -76,6 +108,8 @@ impl UiState {
         self.seen_shares.clear();
         self.popup_devices = false;
         self.chat_unread = false;
+        self.theater = false;
+        self.previews.clear();
     }
 }
 
@@ -85,11 +119,30 @@ pub struct Textures {
     map: HashMap<String, (TextureHandle, u64, [u32; 2])>,
 }
 
+impl Textures {
+    /// The picture of a tile and its size.
+    pub fn get(&self, key: &str) -> Option<(egui::TextureId, [u32; 2])> {
+        self.map.get(key).map(|(h, _, s)| (h.id(), *s))
+    }
+}
+
+/// The camera filter cards (`VIDEO_FILTERS`): id, label, icon.
+pub const FILTERS: [(&str, &str, &str); 7] = [
+    ("none", "No filter", "\u{1F6AB}"),
+    ("blur", "Blur", "\u{ff32b}"),
+    ("blur-strong", "Strong blur", "\u{1F4A8}"),
+    ("bg-blue", "Blue", "\u{1F7E6}"),
+    ("bg-office", "Office", "\u{1F3E2}"),
+    ("bg-space", "Space", "\u{1F30C}"),
+    ("bg-custom", "Your image", "\u{ff5bc}"),
+];
+
 /// UI actions that change who is in which call; applied here, effects through the plugin.
-enum Act {
+pub(super) enum Act {
     Leave,
     Expand,
     Minimize,
+    Fullscreen,
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -102,8 +155,10 @@ pub fn draw(
     mut suspend: MessageWriter<crate::VoiceSuspend>,
     audio: Res<SharedAudio>,
     time: Res<Time<Real>>,
+    mut windows: Query<&mut Window, With<bevy::window::PrimaryWindow>>,
 ) -> Result {
     let ctx = contexts.ctx_mut()?.clone();
+    conf.ui.fullscreen = windows.single().is_ok_and(|w| !matches!(w.mode, bevy::window::WindowMode::Windowed));
     let now = time.elapsed_secs_f64();
     let conf = &mut *conf;
 
@@ -168,7 +223,7 @@ pub fn draw(
         upload(&ctx, c.as_mut(), &conf.tiles, &showing, &mut tex);
     }
     if full {
-        full_window(&ctx, conf, &mut call, &tex, &audio, kind, now, &mut acts);
+        super::view::full_window(&ctx, conf, &mut call, &tex, &audio, kind, now, &mut acts);
     } else {
         popup(&ctx, conf, &mut call, &tex, &audio, &mut acts);
     }
@@ -184,6 +239,17 @@ pub fn draw(
             }
             Act::Minimize => {
                 conf.calls.minimize();
+                Vec::new()
+            }
+            Act::Fullscreen => {
+                // The bar's ⛶ Full: the window itself goes fullscreen and comes back.
+                if let Ok(mut w) = windows.single_mut() {
+                    w.mode = if matches!(w.mode, bevy::window::WindowMode::Windowed) {
+                        bevy::window::WindowMode::BorderlessFullscreen(bevy::window::MonitorSelection::Current)
+                    } else {
+                        bevy::window::WindowMode::Windowed
+                    };
+                }
                 Vec::new()
             }
         };
@@ -260,7 +326,7 @@ fn upload(
     }
 }
 
-fn participant<'a>(conf: &'a Conference, t: &TileInfo) -> Option<&'a Participant> {
+pub(super) fn participant<'a>(conf: &'a Conference, t: &TileInfo) -> Option<&'a Participant> {
     conf.participants
         .iter()
         .find(|p| p.identity == t.identity || (t.local && p.is_local))
@@ -373,7 +439,7 @@ fn draw_tile(
 }
 
 /// The reaction badge on a sender's tile (2.6 s).
-fn badge_for<'a>(conf: &'a Conference, t: &TileInfo, now: f64) -> Option<&'a str> {
+pub(super) fn badge_for<'a>(conf: &'a Conference, t: &TileInfo, now: f64) -> Option<&'a str> {
     if t.screen {
         return None;
     }
@@ -630,544 +696,9 @@ pub fn grid(n: usize, w: f32, h: f32) -> (usize, f32) {
     (best.0, best.1.max(120.0))
 }
 
-fn bar_btn(ui: &mut Ui, icon: &str, label: &str, on: bool, off: bool, danger: bool) -> egui::Response {
-    let fill = if danger {
-        tok::DANGER
-    } else if on {
-        tok::PRIMARY
-    } else {
-        tok::RAISED
-    };
-    let (rect, resp) = ui.allocate_exact_size(vec2(62.0, 52.0), Sense::click());
-    let p = ui.painter();
-    p.rect(
-        rect,
-        CornerRadius::same(tok::BUTTON_RADIUS),
-        if resp.hovered() && !on && !danger {
-            tok::SEGMENT_ON
-        } else {
-            fill
-        },
-        Stroke::new(tok::BORDER_W, tok::BORDER),
-        StrokeKind::Inside,
-    );
-    let (top, bottom) = if danger {
-        (tok::DANGER_TOP, tok::DANGER_BOTTOM)
-    } else if on {
-        (tok::PRIMARY_TOP, tok::PRIMARY_BOTTOM)
-    } else {
-        (tok::BEVEL_TOP, tok::BEVEL_BOTTOM)
-    };
-    kit::paint_bevel(ui, rect, top, bottom, tok::BUTTON_RADIUS);
-    let c = if off { tok::DIM } else { tok::TEXT_BRIGHT };
-    p.text(
-        rect.center() - vec2(0.0, 8.0),
-        Align2::CENTER_CENTER,
-        icon,
-        FontId::proportional(18.0),
-        c,
-    );
-    p.text(
-        rect.center() + vec2(0.0, 13.0),
-        Align2::CENTER_CENTER,
-        label,
-        FontId::proportional(11.0),
-        c,
-    );
-    resp
-}
-
-#[allow(clippy::too_many_arguments)]
-fn full_window(
-    ctx: &egui::Context,
-    conf: &mut Conference,
-    call: &mut ActiveCall,
-    tex: &Textures,
-    audio: &SharedAudio,
-    kind: CallKind,
-    now: f64,
-    acts: &mut Vec<Act>,
-) {
-    let screen = ctx.content_rect();
-    // Esc pops exactly one level: a popover, then the focus (CONFERENCE-101).
-    if !ctx.egui_wants_keyboard_input() && ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
-        if conf.ui.popover.is_some() {
-            conf.ui.popover = None;
-        } else if conf.ui.focus.is_some() {
-            conf.ui.focus = None;
-        }
-    }
-    egui::Area::new(Id::new("pa-conf"))
-        .order(Order::Foreground)
-        .fixed_pos(screen.min)
-        .show(ctx, |ui| {
-            ui.set_min_size(screen.size());
-            ui.painter().rect_filled(screen, CornerRadius::ZERO, tok::SURFACE);
-            // Swallow clicks on the window's background so they never reach the world.
-            ui.interact(screen, Id::new("pa-conf-bg"), Sense::click_and_drag());
-            let head = Rect::from_min_size(screen.min, vec2(screen.width(), 44.0));
-            let bar = Rect::from_min_max(Pos2::new(screen.left(), screen.bottom() - 68.0), screen.max);
-            let side = conf.ui.side_open.then(|| {
-                Rect::from_min_max(
-                    Pos2::new(screen.right() - SIDE_W, head.bottom()),
-                    Pos2::new(screen.right(), bar.top()),
-                )
-            });
-            let stage = Rect::from_min_max(
-                Pos2::new(screen.left(), head.bottom()),
-                Pos2::new(side.map_or(screen.right(), |s| s.left()), bar.top()),
-            );
-            header(ui, head, conf, kind, acts);
-            ui.painter().rect_filled(stage, CornerRadius::ZERO, STAGE);
-            stage_view(ui, stage, conf, tex, now);
-            if let Some(s) = side {
-                side_panel(ui, s, conf, call, audio);
-            }
-            control_bar(ui, bar, conf, call, kind, acts);
-            if let Some((t, _)) = &conf.toast {
-                let r = Rect::from_center_size(
-                    Pos2::new(stage.center().x, stage.top() + 28.0),
-                    vec2(stage.width().min(520.0), 34.0),
-                );
-                let p = ui.painter();
-                p.rect(
-                    r,
-                    CornerRadius::same(tok::BUTTON_RADIUS),
-                    tok::RAISED,
-                    Stroke::new(tok::BORDER_W, tok::BORDER),
-                    StrokeKind::Inside,
-                );
-                p.text(
-                    r.center(),
-                    Align2::CENTER_CENTER,
-                    t,
-                    FontId::proportional(13.0),
-                    tok::TEXT,
-                );
-            }
-            reactions_fx(ui, stage, conf, now);
-        });
-}
-
-fn header(ui: &mut Ui, r: Rect, conf: &mut Conference, kind: CallKind, acts: &mut Vec<Act>) {
-    let p = ui.painter();
-    p.line_segment(
-        [r.left_bottom(), r.right_bottom()],
-        Stroke::new(tok::BORDER_W, tok::BORDER),
-    );
-    let title = if conf.title.is_empty() {
-        match kind {
-            CallKind::Monitor => "📹 Monitor".to_owned(),
-            CallKind::Area => "📹 Meeting area".to_owned(),
-        }
-    } else {
-        format!("📹 {}", conf.title)
-    };
-    let mut child = ui.new_child(
-        UiBuilder::new()
-            .max_rect(r.shrink2(vec2(14.0, 8.0)))
-            .layout(Layout::left_to_right(Align::Center)),
-    );
-    child.label(RichText::new(title).size(18.0).color(tok::TEXT_BRIGHT));
-    let n = conf.people;
-    child.label(
-        RichText::new(format!("· {n} {}", if n == 1 { "person" } else { "people" }))
-            .size(13.0)
-            .color(tok::DIM),
-    );
-    child.with_layout(Layout::right_to_left(Align::Center), |ui| {
-        if kind == CallKind::Area && kit::button(ui, "🗕", Tone::Plain).on_hover_text("Minimize").clicked() {
-            acts.push(Act::Minimize);
-        }
-        let color = if conf.state.error.is_some() { ERR } else { tok::LIVE };
-        ui.label(RichText::new(conf.state.status()).size(13.0).color(color));
-    });
-}
-
-fn stage_view(ui: &mut Ui, stage: Rect, conf: &mut Conference, tex: &Textures, now: f64) {
-    let tiles = conf.tiles.clone();
-    if tiles.is_empty() {
-        let msg = if conf.state.connected {
-            "Nobody is here yet."
-        } else {
-            ""
-        };
-        ui.painter().text(
-            stage.center(),
-            Align2::CENTER_CENTER,
-            msg,
-            FontId::proportional(14.0),
-            tok::DIM,
-        );
-        return;
-    }
-    let focused = conf
-        .ui
-        .focus
-        .clone()
-        .and_then(|f| tiles.iter().find(|t| t.key == f).cloned());
-    let mut clicked: Option<String> = None;
-    let mut double = false;
-    if let Some(f) = focused {
-        let others: Vec<&TileInfo> = tiles.iter().filter(|t| t.key != f.key).collect();
-        let strip_h = if others.is_empty() || conf.ui.strip_hidden {
-            0.0
-        } else {
-            112.0
-        };
-        let main = Rect::from_min_max(
-            stage.min + vec2(8.0, 8.0),
-            Pos2::new(stage.right() - 8.0, stage.bottom() - 8.0 - strip_h),
-        );
-        let r = draw_tile(ui, main, conf, tex, &f, badge_for(conf, &f, now));
-        if r.double_clicked() {
-            double = true;
-        }
-        // The focused tile's overlay buttons: ▦ back to the grid, 👥 the filmstrip.
-        let mut c = ui.new_child(
-            UiBuilder::new()
-                .max_rect(Rect::from_min_size(
-                    main.right_top() + vec2(-90.0, 6.0),
-                    vec2(84.0, 30.0),
-                ))
-                .layout(Layout::right_to_left(Align::Center)),
-        );
-        if small_btn(&mut c, "▦", "Back to the grid (Esc)", false, false).clicked() {
-            conf.ui.focus = None;
-        }
-        if !others.is_empty() && small_btn(&mut c, "👥", "Show or hide the filmstrip", false, false).clicked() {
-            conf.ui.strip_hidden = !conf.ui.strip_hidden;
-        }
-        if strip_h > 0.0 {
-            let th = strip_h - 16.0;
-            let tw = th * 16.0 / 9.0;
-            let total = others.len() as f32 * (tw + 8.0) - 8.0;
-            let mut x = stage.center().x - total / 2.0;
-            for t in others {
-                let rect = Rect::from_min_size(Pos2::new(x, stage.bottom() - strip_h), vec2(tw, th));
-                if draw_tile(ui, rect, conf, tex, t, badge_for(conf, t, now)).clicked() {
-                    clicked = Some(t.key.clone());
-                }
-                x += tw + 8.0;
-            }
-        }
-    } else {
-        let (cols, tw) = grid(tiles.len(), stage.width(), stage.height());
-        let th = (tw * 9.0 / 16.0).floor();
-        let rows = tiles.len().div_ceil(cols);
-        let total_h = rows as f32 * (th + 8.0) - 8.0;
-        let mut y = stage.center().y - total_h / 2.0;
-        for row in tiles.chunks(cols) {
-            let row_w = row.len() as f32 * (tw + 8.0) - 8.0;
-            let mut x = stage.center().x - row_w / 2.0;
-            for t in row {
-                let rect = Rect::from_min_size(Pos2::new(x, y), vec2(tw, th));
-                if draw_tile(ui, rect, conf, tex, t, badge_for(conf, t, now)).clicked() {
-                    clicked = Some(t.key.clone());
-                }
-                x += tw + 8.0;
-            }
-            y += th + 8.0;
-        }
-    }
-    if double {
-        conf.ui.focus = None;
-    } else if let Some(k) = clicked {
-        conf.ui.focus = Some(k);
-    }
-}
-
-fn side_panel(ui: &mut Ui, r: Rect, conf: &mut Conference, call: &mut ActiveCall, audio: &SharedAudio) {
-    ui.painter().rect_filled(r, CornerRadius::ZERO, tok::SURFACE);
-    ui.painter()
-        .line_segment([r.left_top(), r.left_bottom()], Stroke::new(tok::BORDER_W, tok::BORDER));
-    let mut child = ui.new_child(
-        UiBuilder::new()
-            .max_rect(r.shrink(10.0))
-            .layout(Layout::top_down(Align::Min)),
-    );
-    let ui = &mut child;
-    let mut tab = conf.ui.side;
-    if kit::segmented(ui, &mut tab, &[(Side::Chat, "Chat"), (Side::People, "People")]) {
-        conf.ui.side = tab;
-        if tab == Side::Chat {
-            conf.ui.focus_chat = true;
-        }
-    }
-    ui.add_space(6.0);
-    match conf.ui.side {
-        Side::Chat => chat_panel(ui, conf, call),
-        Side::People => people_panel(ui, conf, call, audio),
-    }
-}
-
-fn chat_panel(ui: &mut Ui, conf: &mut Conference, call: &mut ActiveCall) {
-    conf.ui.chat_unread = false;
-    let input_h = 40.0;
-    let log_h = (ui.available_height() - input_h).max(60.0);
-    let offset = chrono::Local::now().offset().local_minus_utc() as f64 * 1000.0;
-    kit::inset_frame().show(ui, |ui| {
-        ui.set_min_size(vec2(ui.available_width(), log_h - 16.0));
-        egui::ScrollArea::vertical()
-            .max_height(log_h - 16.0)
-            .stick_to_bottom(true)
-            .auto_shrink([false, false])
-            .show(ui, |ui| {
-                if conf.chat.is_empty() {
-                    ui.label(RichText::new("No messages yet.").size(12.0).color(tok::DIM));
-                }
-                for l in &conf.chat {
-                    let mins = (((l.at + offset) / 60_000.0).floor() as i64).rem_euclid(24 * 60);
-                    ui.horizontal_wrapped(|ui| {
-                        ui.spacing_mut().item_spacing.x = 4.0;
-                        ui.label(
-                            RichText::new(format!("{:02}:{:02}", mins / 60, mins % 60))
-                                .size(11.0)
-                                .color(tok::DIM),
-                        );
-                        ui.label(RichText::new(&l.from).strong().size(13.0).color(tok::TEXT_BRIGHT));
-                        ui.label(RichText::new(&l.text).size(13.0));
-                    });
-                }
-            });
-    });
-    ui.add_space(4.0);
-    let r = ui.add(
-        egui::TextEdit::singleline(&mut conf.ui.chat_input)
-            .char_limit(500)
-            .hint_text(RichText::new("Message everyone…").color(tok::DIM))
-            .desired_width(ui.available_width())
-            .background_color(tok::DEEP_INSET)
-            .margin(Margin::symmetric(8, 6)),
-    );
-    if std::mem::take(&mut conf.ui.focus_chat) {
-        r.request_focus();
-    }
-    if r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
-        let text = conf.ui.chat_input.trim().to_owned();
-        conf.ui.chat_input.clear();
-        if !text.is_empty()
-            && let Some(c) = call.0.as_mut()
-        {
-            c.send_chat(&text);
-        }
-        r.request_focus();
-    }
-}
-
-fn people_panel(ui: &mut Ui, conf: &mut Conference, call: &mut ActiveCall, audio: &SharedAudio) {
-    let list = conf.participants.clone();
-    egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-        for p in &list {
-            kit::list_row(ui, false, |ui| {
-                ui.horizontal(|ui| {
-                    ui.label(RichText::new(&p.name).color(tok::TEXT_BRIGHT));
-                    ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                        ui.label(format!(
-                            "{} {}",
-                            if p.mic_muted { "🔇" } else { "🎤" },
-                            if p.camera { "📷" } else { "🚫" }
-                        ));
-                    });
-                });
-                if p.is_local {
-                    return;
-                }
-                ui.horizontal(|ui| {
-                    let r = ui.add_enabled(
-                        !p.mic_muted,
-                        egui::Button::new(RichText::new("Mute for all").size(12.0)),
-                    );
-                    if r.on_hover_text("Turn their microphone off for everyone (they can unmute themselves)")
-                        .clicked()
-                        && let Some(c) = call.0.as_mut()
-                    {
-                        c.request_mute(&p.identity);
-                    }
-                });
-                ui.horizontal(|ui| {
-                    let (g, tip) = if p.muted_locally {
-                        ("🔇", "Unmute for me")
-                    } else {
-                        ("🔊", "Mute for me")
-                    };
-                    let fill = if p.muted_locally { tok::PRIMARY } else { tok::RAISED };
-                    if ui.add(egui::Button::new(g).fill(fill)).on_hover_text(tip).clicked()
-                        && let Some(c) = call.0.as_mut()
-                    {
-                        c.set_muted(&p.identity, !p.muted_locally);
-                    }
-                    let mut v = (p.volume * 100.0).round();
-                    let r = ui.add(egui::Slider::new(&mut v, 0.0..=100.0).show_value(false));
-                    ui.label(RichText::new(format!("{}%", v as i32)).size(12.0).color(tok::MUTED));
-                    if r.changed()
-                        && let Some(c) = call.0.as_mut()
-                    {
-                        c.set_volume(&p.identity, v / 100.0);
-                        remember_volume(audio, &p.name, &p.identity, v / 100.0);
-                        if let Some(q) = conf.participants.iter_mut().find(|q| q.identity == p.identity) {
-                            q.volume = v / 100.0;
-                        }
-                    }
-                });
-            });
-            ui.add_space(4.0);
-        }
-    });
-}
-
-fn control_bar(
-    ui: &mut Ui,
-    r: Rect,
-    conf: &mut Conference,
-    call: &mut ActiveCall,
-    kind: CallKind,
-    acts: &mut Vec<Act>,
-) {
-    ui.painter()
-        .line_segment([r.left_top(), r.right_top()], Stroke::new(tok::BORDER_W, tok::BORDER));
-    let n = 9 + usize::from(kind == CallKind::Area);
-    let w = n as f32 * 68.0;
-    let inner = Rect::from_center_size(r.center(), vec2(w, 56.0));
-    let mut c = ui.new_child(
-        UiBuilder::new()
-            .max_rect(inner)
-            .layout(Layout::left_to_right(Align::Center)),
-    );
-    let ui = &mut c;
-    let s: CallState = conf.state.clone();
-    if bar_btn(ui, if s.mic_on { "🎤" } else { "🔇" }, "Mic", false, !s.mic_on, false).clicked()
-        && let Some(x) = call.0.as_mut()
-    {
-        x.set_mic(!s.mic_on);
-    }
-    if bar_btn(ui, if s.cam_on { "📷" } else { "🚫" }, "Cam", false, !s.cam_on, false).clicked()
-        && let Some(x) = call.0.as_mut()
-    {
-        x.set_camera(!s.cam_on);
-    }
-    if bar_btn(
-        ui,
-        "🖥",
-        if s.screen_on { "Stop" } else { "Share" },
-        s.screen_on,
-        false,
-        false,
-    )
-    .clicked()
-        && let Some(x) = call.0.as_mut()
-    {
-        x.set_screen(!s.screen_on);
-    }
-    let react = bar_btn(ui, "😀", "React", conf.ui.popover == Some(Popover::React), false, false);
-    if react.clicked() {
-        conf.ui.popover = if conf.ui.popover == Some(Popover::React) {
-            None
-        } else {
-            Some(Popover::React)
-        };
-    }
-    let unread = conf.ui.chat_unread && !(conf.ui.side_open && conf.ui.side == Side::Chat);
-    if bar_btn(
-        ui,
-        "💬",
-        if unread { "Chat •" } else { "Chat" },
-        conf.ui.side_open && conf.ui.side == Side::Chat,
-        false,
-        false,
-    )
-    .clicked()
-    {
-        toggle_side(conf, Side::Chat);
-    }
-    if bar_btn(
-        ui,
-        "👥",
-        "People",
-        conf.ui.side_open && conf.ui.side == Side::People,
-        false,
-        false,
-    )
-    .clicked()
-    {
-        toggle_side(conf, Side::People);
-    }
-    let dev = bar_btn(
-        ui,
-        "⚙",
-        "Devices",
-        conf.ui.popover == Some(Popover::Devices),
-        false,
-        false,
-    );
-    if dev.clicked() {
-        conf.ui.popover = if conf.ui.popover == Some(Popover::Devices) {
-            None
-        } else {
-            Some(Popover::Devices)
-        };
-    }
-    if kind == CallKind::Area && bar_btn(ui, "🗕", "Minimize", false, false, false).clicked() {
-        acts.push(Act::Minimize);
-    }
-    if bar_btn(ui, "🚪", "Leave", false, false, true).clicked() {
-        acts.push(Act::Leave);
-    }
-    let anchor = match conf.ui.popover {
-        Some(Popover::React) => Some(react.rect),
-        Some(Popover::Devices) => Some(dev.rect),
-        None => None,
-    };
-    if let Some(a) = anchor {
-        let which = conf.ui.popover;
-        egui::Area::new(Id::new("pa-conf-pop"))
-            .order(Order::Tooltip)
-            .pivot(Align2::CENTER_BOTTOM)
-            .fixed_pos(a.center_top() - vec2(0.0, 8.0))
-            .show(ui.ctx(), |ui| {
-                kit::panel_frame()
-                    .inner_margin(Margin::same(10))
-                    .show(ui, |ui| match which {
-                        Some(Popover::React) => {
-                            ui.horizontal(|ui| {
-                                for (id, emoji, label) in REACTIONS {
-                                    if ui
-                                        .add(egui::Button::new(RichText::new(emoji).size(24.0)).frame(false))
-                                        .on_hover_text(label)
-                                        .clicked()
-                                    {
-                                        if let Some(x) = call.0.as_mut() {
-                                            x.send_reaction(id);
-                                        }
-                                        conf.ui.popover = None;
-                                    }
-                                }
-                            });
-                        }
-                        _ => {
-                            ui.set_width(280.0);
-                            device_rows(ui, conf, call, false);
-                        }
-                    });
-            });
-    }
-}
-
-fn toggle_side(conf: &mut Conference, tab: Side) {
-    if conf.ui.side_open && conf.ui.side == tab {
-        conf.ui.side_open = false;
-    } else {
-        conf.ui.side_open = true;
-        conf.ui.side = tab;
-        if tab == Side::Chat {
-            conf.ui.focus_chat = true;
-        }
-    }
-}
-
 /// The reaction effect over the stage (CONFERENCE-63): rising particles and one hero emoji with
 /// the sender's name (the newest replaces the previous one).
-fn reactions_fx(ui: &mut Ui, stage: Rect, conf: &Conference, now: f64) {
+pub(super) fn reactions_fx(ui: &mut Ui, stage: Rect, conf: &Conference, now: f64) {
     let p = ui.painter_at(stage);
     for r in &conf.reactions {
         let t = (now - r.started) as f32;

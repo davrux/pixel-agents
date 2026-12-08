@@ -13,7 +13,17 @@
 //!     controls every frame), `cpu <seconds>` (prints the process CPU share
 //!     over that window, from `/proc/self/stat`), `hover <x>,<y>|center` (holds the window's cursor
 //!     position there, in logical px, without moving the real pointer — for the hover tooltip),
-//!     `reload`, `signout`, `quit`.
+//!     `totpform <off|off-error>` (the two-factor form, without an account that has 2FA on),
+//!     `accountstub` (Settings' account block with 2FA on and a provider offered),
+//!     `boot <screen> [provider] [busy]` / `booterr <message>` (the boot screens put into a state
+//!     without a service), `loading <done>/<total> <note>`, `curtain lost|kicked|none` (the world's
+//!     overlays held), `reload`, `signout`, `quit`; and, for `scripts/rust-ui-compare.sh` (`probe_dump.rs`, in the
+//!     frame's own egui pass): `dump <file.json>` (every text, rectangle, image and area egui drew),
+//!     `click <label>` / `click @<x>,<y>` / `hoverui <label>` (a pointer on a visible label, `label#2`
+//!     for the second from the top), `key <Escape|Enter|…>`, `scroll <points>`, `text <typed>`,
+//!     `matrix <variant> [compact]` (the Matrix window staged without a homeserver),
+//!     `closeall` (every `Panels` flag), `mark <name>` (prints `PROBE_MARK`; a failed step prints
+//!     `PROBE_FAIL`).
 //! - `PIXEL_RS_NO_VSYNC=1` (read in `main.rs`) presents without vsync: with it, `cpu` divided by
 //!   the frame rate is the CPU one frame costs, whatever the compositor would have allowed.
 
@@ -24,6 +34,7 @@ use pa_client_core::app::{AppControl, AppPhase};
 
 use crate::boot::{Boot, Screen};
 use crate::net::{Connection, Outbox};
+use crate::probe_dump::Request;
 
 pub struct ProbePlugin;
 
@@ -34,6 +45,7 @@ impl Plugin for ProbePlugin {
         }
         if let Ok(script) = std::env::var("PIXEL_RS_PROBE") {
             app.insert_resource(Script::parse(&script))
+                .add_plugins(crate::probe_dump::ProbeDumpPlugin)
                 .add_systems(Update, run_script);
         }
     }
@@ -134,7 +146,16 @@ fn cpu_seconds() -> Option<f64> {
     Some(ticks / 100.0)
 }
 
-#[allow(clippy::too_many_arguments)]
+/// The time clock, when the build has one (`time` step).
+#[derive(bevy::ecs::system::SystemParam)]
+struct TimeProbe<'w> {
+    #[cfg(feature = "arcade")]
+    clock: Option<ResMut<'w, pa_ui_arcade::timetracking::TimeClock>>,
+    #[cfg(not(feature = "arcade"))]
+    _marker: std::marker::PhantomData<&'w ()>,
+}
+
+#[allow(clippy::too_many_arguments, clippy::type_complexity)]
 fn run_script(
     time: Res<Time<Real>>,
     mut script: ResMut<Script>,
@@ -143,11 +164,23 @@ fn run_script(
     mut boot: ResMut<Boot>,
     mut outbox: ResMut<Outbox>,
     mut panels: ResMut<Panels>,
+    mut modals: ResMut<pa_ui_panels::Modals>,
+    mut settings_ui: ResMut<pa_ui_panels::settings::SettingsUi>,
+    mut requests: ResMut<crate::probe_dump::Requests>,
     mut control: MessageWriter<AppControl>,
-    mut commands: Commands,
     mut exit: MessageWriter<AppExit>,
     frames: Res<bevy::diagnostic::FrameCount>,
     mut windows: Query<&mut Window, With<bevy::window::PrimaryWindow>>,
+    (mut loading, mut curtain): (ResMut<pa_ui_panels::overlays::Loading>, ResMut<pa_ui_panels::overlays::Curtain>),
+    (mut key_out, mut probe_docks, window_ids, mut probe_voice, mut probe_matrix, mut probe_time, mut probe_call): (
+        MessageWriter<bevy::input::keyboard::KeyboardInput>,
+        ResMut<pa_client_core::ProbeDocks>,
+        Query<Entity, With<bevy::window::PrimaryWindow>>,
+        Option<ResMut<pa_ui_comms::ProbeVoice>>,
+        ResMut<pa_ui_matrix::matrix::MatrixUi>,
+        TimeProbe,
+        ResMut<pa_ui_comms::ProbeCall>,
+    ),
 ) {
     let now = time.elapsed_secs();
     if let Some(at) = script.hover
@@ -208,10 +241,76 @@ fn run_script(
                 boot.password = p.to_owned();
                 boot.submit();
             }
-            "shot" => {
-                commands
-                    .spawn(Screenshot::primary_window())
-                    .observe(save_to_disk(std::path::PathBuf::from(arg)));
+            // These go through the queue in `probe_dump.rs`, which works it in the frame's own
+            // egui pass: a click is three frames, a dump and a shot of one step are one frame.
+            "shot" => requests.push(Request::Shot(arg.into())),
+            "dump" => requests.push(Request::Dump(arg.into())),
+            "click" => requests.push(Request::Click(arg.to_owned())),
+            "hoverui" => requests.push(Request::HoverText(arg.to_owned())),
+            "key" => requests.push(Request::Key(arg.to_owned())),
+            "scroll" => requests.push(Request::Wheel(arg.parse().unwrap_or(0.0))),
+            "text" => requests.push(Request::Text(arg.to_owned())),
+            "mark" => requests.push(Request::Mark(arg.to_owned())),
+            // A key to BEVY's keyboard input (`key` reaches egui only): F8 is the perf overlay.
+            "bevykey" => {
+                use bevy::input::{ButtonState, keyboard::{Key, KeyboardInput}};
+                if let Ok(window) = window_ids.single() {
+                    let (key_code, logical_key) = match arg {
+                        "F8" => (KeyCode::F8, Key::F8),
+                        _ => (KeyCode::F9, Key::F9),
+                    };
+                    for state in [ButtonState::Pressed, ButtonState::Released] {
+                        key_out.write(KeyboardInput { key_code, logical_key: logical_key.clone(), state, text: None, repeat: false, window });
+                    }
+                }
+            }
+            // `docks <left>,<right>`: the dock widths the bar is laid out inside, forced (`none` clears).
+            "docks" => {
+                probe_docks.0 = arg.split_once(',').and_then(|(l, r)| {
+                    Some(pa_client_core::Docks { left: l.trim().parse().ok()?, right: r.trim().parse().ok()? })
+                });
+            }
+            // The boot screens without a service (`Boot::probe_state`): `boot connect|signin|register|
+            // totp|pairing [provider] [busy]`, and `booterr <message>` for a refusal.
+            "boot" => boot.probe_state(arg),
+            "booterr" => boot.probe_error(arg),
+            // The world overlays held in a state (`Loading::probe_state`, `Curtain::probe_state`):
+            // `loading <done>/<total> <note>` | `loading none`, `curtain lost|kicked|none`.
+            "loading" => loading.probe_state(arg),
+            "curtain" => curtain.probe_state(arg),
+            // The Mumble window staged without a service: `mumble off|connected|error [ears perm
+            // activity talk note compact blank nokeychain]` (`pa_ui_comms::voice::probe`).
+            "mumble" => {
+                if let Some(v) = probe_voice.as_mut() {
+                    v.0 = Some(arg.to_owned());
+                }
+            }
+            // The Matrix window staged without a homeserver: `matrix login|rooms|groups|empty|
+            // nomatch|room [info|members|threads|media]|newchat|newgroup|join|notifications
+            // [compact]` (`pa_ui_matrix::probe`).
+            "matrix" => {
+                probe_matrix.probe_stage(arg);
+                panels.open(pa_ui_matrix::matrix::PANEL);
+            }
+            // The time clock staged without a TimeTracking service (`pa_ui_arcade::timetracking::
+            // TimeClock::probe_stage`): `time working|break|off|error|loading|unknown|unconfigured|
+            // nokeychain|settings-new|settings-connected|settings-error|settings-suggest`.
+            "time" => {
+                #[cfg(feature = "arcade")]
+                if let Some(t) = probe_time.clock.as_mut() {
+                    t.probe_stage(arg);
+                    panels.open(pa_ui_arcade::timetracking::PANEL);
+                }
+                #[cfg(not(feature = "arcade"))]
+                let _ = &mut probe_time;
+            }
+            // The call window staged without LiveKit: `call grid|grid3|chat|people|react|filter|
+            // devices|focus|camera` | `call none` (`pa_ui_comms::conference::probe`).
+            "call" => probe_call.0 = Some(arg.to_owned()),
+            "closeall" => {
+                for id in panels.open_ids() {
+                    panels.close(&id);
+                }
             }
             "walk" => {
                 if let Some((c, r)) = arg.split_once(',')
@@ -221,6 +320,22 @@ fn run_script(
                 }
             }
             "open" => panels.open(arg),
+            "accountstub" => {
+                // The account block as the original's `ACCOUNT_STUBS` shows it: 2FA on, a sign-in provider offered.
+                settings_ui.totp = Some(pa_ui_panels::settings::TotpStatus {
+                    enabled: true,
+                    recovery_codes_left: 8,
+                    has_password: true,
+                });
+                settings_ui.sso = Some(pa_ui_panels::settings::SsoStatus {
+                    enabled: true,
+                    label: "Zitadel".into(),
+                    linked: false,
+                    can_disconnect: true,
+                    reason: None,
+                });
+            }
+            "totpform" => pa_ui_panels::settings::probe_totp_form(&mut modals, arg.trim_end_matches("-error"), arg.ends_with("-error")),
             "close" => panels.close(arg),
             "chat" => outbox.send("chat", serde_json::json!({ "text": arg })),
             "send" => {

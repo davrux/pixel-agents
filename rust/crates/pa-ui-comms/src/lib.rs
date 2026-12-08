@@ -22,7 +22,13 @@
 pub mod audio_panel;
 pub mod audio_settings;
 pub mod conference;
+pub use conference::probe::ProbeCall;
 pub mod hud;
+pub mod look;
+
+/// The request a probe step `mumble ...` leaves for the Mumble window's fixture (native only reads it).
+#[derive(bevy::prelude::Resource, Default)]
+pub struct ProbeVoice(pub Option<String>);
 #[cfg(not(target_arch = "wasm32"))]
 pub mod lk;
 pub mod store;

@@ -13,6 +13,10 @@ pub mod hotkey;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod panel;
 #[cfg(not(target_arch = "wasm32"))]
+pub mod view;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod probe;
+#[cfg(not(target_arch = "wasm32"))]
 pub mod service;
 
 use bevy::prelude::*;

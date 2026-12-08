@@ -140,8 +140,10 @@ const HUD_BTN: f32 = 2.2 * tok::REM;
 /// A HUD strip button: 2.2 rem square, inset surface, segment-on while its panel is open.
 fn hud_button(ui: &mut egui::Ui, icon: &str, on: bool, tip: &str, dot: bool) -> egui::Response {
     let (rect, resp) = ui.allocate_exact_size(Vec2::splat(HUD_BTN), Sense::click());
-    let fill = if on || resp.hovered() {
+    let fill = if on {
         tok::SEGMENT_ON
+    } else if resp.hovered() {
+        tok::HOVER
     } else {
         tok::INSET
     };
@@ -154,12 +156,15 @@ fn hud_button(ui: &mut egui::Ui, icon: &str, on: bool, tip: &str, dot: bool) -> 
         egui::StrokeKind::Inside,
     );
     kit::paint_bevel(ui, rect, tok::BEVEL_TOP, tok::BEVEL_BOTTOM, tok::BUTTON_RADIUS);
-    ui.painter().text(
-        rect.center(),
-        Align2::CENTER_CENTER,
+    let font = egui::FontId::proportional(1.1 * tok::REM);
+    let w = pa_client_core::emoji::text_width(ui.painter(), icon, &font, tok::TEXT);
+    pa_client_core::emoji::paint_text(
+        ui.painter(),
+        rect.center().x - w / 2.0,
+        rect.center().y + 1.25,
         icon,
-        egui::FontId::proportional(17.0),
-        if on { tok::TEXT_BRIGHT } else { tok::TEXT },
+        &font,
+        if on { egui::Color32::WHITE } else { tok::TEXT },
     );
     if dot {
         // The unread dot: 10 px yellow with a 2 px ring, top-right at -4 px.
@@ -175,13 +180,14 @@ fn draw_strip(
     mut panels: ResMut<Panels>,
     chat: Res<ChatState>,
     docks: Res<pa_client_core::Docks>,
+    probe_docks: Res<pa_client_core::ProbeDocks>,
 ) -> Result {
     let ctx = contexts.ctx_mut()?;
     egui::Area::new(Id::new("pa-social/hud-strip"))
         .order(Order::Middle)
         .anchor(
             Align2::LEFT_BOTTOM,
-            Vec2::new(0.5 * tok::REM + docks.left, -0.5 * tok::REM),
+            Vec2::new(0.5 * tok::REM + probe_docks.0.unwrap_or(*docks).left, -0.5 * tok::REM),
         )
         .show(ctx, |ui| {
             ui.horizontal(|ui| {
@@ -206,6 +212,7 @@ fn draw_online(
     zones: Res<Zones>,
     viewer: Res<Viewer>,
     docks: Res<pa_client_core::Docks>,
+    probe_docks: Res<pa_client_core::ProbeDocks>,
 ) -> Result {
     if !panels.is_open(ids::ONLINE) {
         return Ok(());
@@ -217,26 +224,81 @@ fn draw_online(
     let mut close = false;
     egui::Area::new(Id::new("pa-social/online"))
         .order(Order::Middle)
-        .anchor(Align2::LEFT_BOTTOM, Vec2::new(0.5 * tok::REM + docks.left, -HUD_BOTTOM))
+        .anchor(Align2::LEFT_BOTTOM, Vec2::new(0.5 * tok::REM + probe_docks.0.unwrap_or(*docks).left, -HUD_BOTTOM))
         .show(ctx, |ui| {
-            let r = kit::panel_frame().show(ui, |ui| {
-                ui.set_width(width);
-                crate::common::head(ui, &title, &mut close, Some("Close online list"));
-                Frame::new().inner_margin(Margin::symmetric(12, 8)).show(ui, |ui| {
-                    egui::ScrollArea::vertical()
-                        .id_salt("pa-social/online-list")
-                        .max_height(16.0 * tok::REM)
-                        .auto_shrink([false, true])
-                        .show(ui, |ui| online_list(ui, &rows));
+            // #pa-online: 18 rem, rgba(28,26,25,.92), 2 px border, 0.45 rem corners, the panel shadow.
+            let r = kit::panel_frame()
+                .fill(egui::Color32::from_rgba_unmultiplied(28, 26, 25, 235))
+                .corner_radius(CornerRadius::same(tok::BAR_RADIUS))
+                // The shadow is painted below, outside the box only: the fill is translucent and a
+                // CSS box-shadow never paints beneath its own box.
+                .shadow(egui::Shadow::NONE)
+                .show(ui, |ui| {
+                    ui.set_width(width);
+                    ui.spacing_mut().item_spacing = Vec2::ZERO;
+                    // .pa-online-head: padding 0.45 rem (0.6 on the left), a 2 px rule, title 1 rem.
+                    let head = Frame::new()
+                        .inner_margin(Margin {
+                            left: (0.6 * tok::REM) as i8,
+                            right: (0.45 * tok::REM) as i8,
+                            top: (0.45 * tok::REM) as i8,
+                            bottom: (0.45 * tok::REM) as i8,
+                        })
+                        .show(ui, |ui| {
+                            ui.set_width(width - 1.05 * tok::REM);
+                            ui.allocate_ui_with_layout(
+                                Vec2::new(width - 1.05 * tok::REM, 1.7 * tok::REM),
+                                egui::Layout::left_to_right(egui::Align::Center),
+                                |ui| {
+                                    ui.label(RichText::new(&title).size(tok::REM).color(tok::TEXT_BRIGHT));
+                                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                                        if kit::close_button(ui).on_hover_text("Close online list").clicked() {
+                                            close = true;
+                                        }
+                                    });
+                                },
+                            );
+                        });
+                    let hr = head.response.rect;
+                    ui.painter().rect_filled(
+                        egui::Rect::from_min_size(hr.left_bottom(), Vec2::new(hr.width(), tok::BORDER_W)),
+                        0,
+                        tok::BORDER,
+                    );
+                    ui.add_space(tok::BORDER_W);
+                    // .pa-online-list: max 16 rem, padding 0.25 / 0.6 / 0.45 rem.
+                    Frame::new()
+                        .inner_margin(Margin {
+                            left: (0.6 * tok::REM) as i8,
+                            right: (0.6 * tok::REM) as i8,
+                            top: (0.25 * tok::REM) as i8,
+                            bottom: (0.45 * tok::REM) as i8,
+                        })
+                        .show(ui, |ui| {
+                            kit::pa_scroll(ui, "pa-social/online-list", 16.0 * tok::REM, [false, true], 0.0, false, |ui| online_list(ui, &rows));
+                        });
                 });
-            });
             kit::paint_bevel(
                 ui,
                 r.response.rect,
                 tok::PANEL_BEVEL_TOP,
                 tok::PANEL_BEVEL_BOTTOM,
-                tok::PANEL_RADIUS,
+                tok::BAR_RADIUS,
             );
+            {
+                let rect = r.response.rect;
+                let shape = kit::gaussian_shadow(rect, Vec2::new(0.0, 12.0), 28.0, 140);
+                let painter = ui.ctx().layer_painter(ui.layer_id());
+                let big = 10_000.0;
+                for outside in [
+                    egui::Rect::from_min_max(egui::pos2(-big, -big), egui::pos2(big, rect.top())),
+                    egui::Rect::from_min_max(egui::pos2(-big, rect.bottom()), egui::pos2(big, big)),
+                    egui::Rect::from_min_max(egui::pos2(-big, rect.top()), egui::pos2(rect.left(), rect.bottom())),
+                    egui::Rect::from_min_max(egui::pos2(rect.right(), rect.top()), egui::pos2(big, rect.bottom())),
+                ] {
+                    painter.with_clip_rect(outside).add(shape.clone());
+                }
+            }
         });
     if close {
         panels.close(ids::ONLINE);
@@ -244,47 +306,111 @@ fn draw_online(
     Ok(())
 }
 
+/// The rows of `#pa-online .pa-online-list`: padding 0.35 rem, a 0.5 rem gap, the dot 0.5 rem, the
+/// name at .95 rem over the voice line at .8 rem, the zone label (`small`, .8 rem) on the right.
 fn online_list(ui: &mut egui::Ui, rows: &[OnlineRow]) {
+    let list_w = ui.available_width();
     if rows.is_empty() {
-        ui.label(RichText::new("Nobody online.").italics().color(tok::MUTED));
+        ui.add_space(0.4 * tok::REM);
+        ui.label(RichText::new("Nobody online.").italics().size(0.9 * tok::REM).color(tok::MUTED));
+        ui.add_space(0.4 * tok::REM);
         return;
     }
     let n = rows.len();
+    let pad = 0.35 * tok::REM;
+    let name_font = egui::FontId::proportional(0.95 * tok::REM);
+    let small = egui::FontId::proportional(0.8 * tok::REM);
     for (i, r) in rows.iter().enumerate() {
-        ui.horizontal(|ui| {
-            let (dot, resp) = ui.allocate_exact_size(Vec2::splat(10.0), Sense::hover());
-            ui.painter()
-                .circle_filled(dot.center(), 5.0, if r.here { tok::LIVE } else { tok::DIM });
-            resp.on_hover_text(if r.here { "In this zone" } else { "In another zone" });
-            ui.vertical(|ui| {
-                ui.set_max_width(ui.available_width() - 7.0 * tok::REM);
-                ui.add(egui::Label::new(RichText::new(&r.name).color(tok::TEXT)).truncate())
-                    .on_hover_text(&r.user_id);
-                if let Some(v) = &r.voice {
-                    ui.add(
-                        egui::Label::new(RichText::new(format!("\u{1F3A7} {v}")).size(12.5).color(tok::DIM)).truncate(),
-                    )
-                    .on_hover_text(format!("In Mumble \u{2014} {v}"));
-                }
-            });
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                ui.set_max_width(7.0 * tok::REM);
-                ui.add(egui::Label::new(RichText::new(&r.zone_label).size(12.5).color(tok::DIM)).truncate());
-            });
-        });
+        let name_h = (name_font.size * 1.158).round();
+        let voice_h = if r.voice.is_some() { ui.painter().layout_no_wrap("x".into(), small.clone(), tok::DIM).size().y.round() + 0.1 * tok::REM } else { 0.0 };
+        let h = 2.0 * pad + name_h + voice_h + if i + 1 < n { 1.0 } else { 0.0 };
+        let (rect, resp) = ui.allocate_exact_size(Vec2::new(list_w, h), Sense::hover());
+        let cy = rect.top() + (h - if i + 1 < n { 1.0 } else { 0.0 }) / 2.0;
+        let dot = egui::pos2(rect.left() + 0.25 * tok::REM, cy);
+        ui.painter().circle_filled(dot, 0.25 * tok::REM, if r.here { tok::LIVE } else { tok::DIM });
+        let zone_w = ui.painter().layout_no_wrap(r.zone_label.clone(), small.clone(), tok::DIM).size().x.min(7.0 * tok::REM);
+        let x0 = rect.left() + 0.5 * tok::REM + 0.5 * tok::REM;
+        let clip = egui::Rect::from_min_max(egui::pos2(x0, rect.top()), egui::pos2(rect.right() - zone_w - 0.5 * tok::REM, rect.bottom()));
+        let p = ui.painter().with_clip_rect(clip);
+        pa_client_core::emoji::paint_text(&p, x0, rect.top() + pad + name_h / 2.0 + 1.0, &r.name, &name_font, tok::TEXT);
+        if let Some(v) = &r.voice {
+            pa_client_core::emoji::paint_text(
+                &p,
+                x0,
+                rect.top() + pad + name_h + 0.1 * tok::REM + voice_h / 2.0 - 1.0,
+                &format!("\u{1F3A7} {v}"),
+                &small,
+                tok::DIM,
+            );
+        }
+        ui.painter().with_clip_rect(rect).text(
+            egui::pos2(rect.right(), cy),
+            Align2::RIGHT_CENTER,
+            &r.zone_label,
+            small.clone(),
+            tok::DIM,
+        );
+        resp.on_hover_text(&r.user_id);
         if i + 1 < n {
-            let y = ui.cursor().top();
-            ui.painter()
-                .hline(ui.max_rect().x_range(), y, Stroke::new(1.0, SEPARATOR));
-            ui.add_space(3.0);
+            ui.painter().hline(rect.x_range(), rect.bottom() - 0.5, Stroke::new(1.0, SEPARATOR));
         }
     }
 }
 
-/// The status line as a label (drawn by the menu bar).
+/// The status line (drawn by the menu bar): `#status` restyled by `buildMenuBar` as a chip — the
+/// `.pa-btn` surface, 0.85 rem type in muted grey, 0.4 rem x 0.7 rem padding, 16 rem at most.
 pub fn status_label(ui: &mut egui::Ui, text: &str) {
-    ui.add(egui::Label::new(RichText::new(text).size(12.5).color(tok::MUTED)).truncate())
-        .on_hover_text(text);
+    let font = egui::FontId::proportional(0.85 * tok::REM);
+    let galley = ui.painter().layout_no_wrap(text.to_owned(), font.clone(), tok::MUTED);
+    let max_text = 16.0 * tok::REM - 2.0 * (0.7 * tok::REM + tok::BORDER_W);
+    let text_w = galley.size().x.min(max_text);
+    let pad = 2.0 * (0.7 * tok::REM + tok::BORDER_W);
+    // `flex: 0 1 auto` with an ellipsis-less clip: the chip gives way to the buttons beside it, down
+    // to its own padding (`bar-tight`, `bar-squeezed`).
+    let w = (text_w + pad).min(ui.available_width().max(pad));
+    // The bar's divider is a flex item too and gives way first (2 px down to nothing), so it reads
+    // whether the chip had to shrink on the last frame.
+    ui.ctx().data_mut(|d| d.insert_temp(Id::new("pa-social/bar-squeezed"), w < text_w + pad - 0.5));
+    let h = 2.0 * (0.4 * tok::REM + tok::BORDER_W) + (1.4 * 0.85 * tok::REM).round();
+    let (rect, resp) = ui.allocate_exact_size(Vec2::new(w, h), Sense::hover());
+    ui.painter().rect(
+        rect,
+        CornerRadius::same(tok::BAR_RADIUS),
+        tok::RAISED,
+        Stroke::new(tok::BORDER_W, tok::BORDER),
+        egui::StrokeKind::Inside,
+    );
+    kit::paint_bevel(ui, rect, tok::BEVEL_TOP, tok::BEVEL_BOTTOM, tok::BAR_RADIUS);
+    let inner = rect.shrink2(Vec2::new(0.7 * tok::REM + tok::BORDER_W, 0.0));
+    // `text-overflow: ellipsis`: a chip squeezed below its text ends in `…` while that fits.
+    let shown = if galley.size().x > inner.width() + 0.5 {
+        let ell = ui.painter().layout_no_wrap("\u{2026}".to_owned(), font.clone(), tok::MUTED).size().x;
+        let mut cut = String::new();
+        let mut best = None;
+        if ell <= inner.width() {
+            for ch in text.chars() {
+                cut.push(ch);
+                let w = ui.painter().layout_no_wrap(format!("{cut}\u{2026}"), font.clone(), tok::MUTED).size().x;
+                if w > inner.width() {
+                    break;
+                }
+                best = Some(format!("{cut}\u{2026}"));
+            }
+            best.or(Some("\u{2026}".to_owned()))
+        } else {
+            None
+        }
+    } else {
+        None
+    };
+    ui.painter().with_clip_rect(rect.shrink(tok::BORDER_W)).text(
+        egui::pos2(inner.left(), rect.center().y - 1.0),
+        Align2::LEFT_CENTER,
+        shown.as_deref().unwrap_or(text),
+        font,
+        tok::MUTED,
+    );
+    resp.on_hover_text(text);
 }
 
 #[cfg(test)]

@@ -3,7 +3,7 @@
 //!
 //! Rows, in the Phaser client's order: user info, display name, account (password, two-factor,
 //! agent token, sign-in provider), your avatar, start from a template, agents' avatar, the
-//! toggles and volume, how you arrive and leave, your helmet, your kart, and on the desktop
+//! toggles and volume, how you arrive and leave, your helmet, and on the desktop
 //! "Check for updates" / "Change server".
 //!
 //! Every change is a request (`setUsername`, `setSoundEnabled`, …); the server stores it and the
@@ -12,12 +12,12 @@
 //! provider status (UI-88): both can change server-side between two opens.
 
 use bevy::prelude::*;
+use pa_client_core::Panels;
 use pa_client_core::app::AppControl;
-use pa_client_core::egui::{self, Color32, CornerRadius, RichText, Sense, Stroke, Vec2};
+use pa_client_core::egui::{self, Color32, CornerRadius, Sense, Stroke, Vec2};
 use pa_client_core::kit::{self, Tone, tok};
 use pa_client_core::net::{Outbox, ServerMsg, Viewer};
 use pa_client_core::server_io::ServerAccess;
-use pa_client_core::{Panels, egui::Pos2};
 use serde_json::{Value, json};
 
 use crate::avatars::{Roster, parse_templates, skin_label};
@@ -232,6 +232,13 @@ fn settings_messages(
                 account.generation += 1;
             }
             "characterSpritesLoaded" => roster.set(parse_templates(&m.body)),
+            "playerAvatar" => {
+                let wrapped = json!({ "characters": [{ "id": m.str("id"), "data": m.body }] });
+                if let Some(t) = parse_templates(&wrapped).into_iter().next() {
+                    roster.upsert(t);
+                }
+            }
+            "playerAvatarGone" => roster.remove(m.str("id")),
             _ => {}
         }
     }
@@ -265,6 +272,16 @@ const SETUP_MSG: &str = "Scan this with your authenticator app (or type the key 
 const OFF_MSG: &str = "Turn off two-factor sign-in? Your password alone will sign you in again.";
 const CODES_MSG: &str = "Replace your recovery codes? The old ones stop working.";
 const TRY_AGAIN: &str = "That did not work \u{2014} try again.";
+
+/// For the probe (`totpform`): the two-factor forms, put up without the server state that normally
+/// leads to them (an account with 2FA on). `which` is `off` or `setup`; `error` adds the server's line.
+pub fn probe_totp_form(modals: &mut Modals, which: &str, error: bool) {
+    let err = error.then(|| "That code did not match. Check your authenticator app and try again.".to_owned());
+    match which {
+        "off" => totp_form(modals, Tag::TotpOff, err, None),
+        _ => totp_form(modals, Tag::TotpSetup, err, None),
+    }
+}
 
 fn totp_form(modals: &mut Modals, tag: Tag, error: Option<String>, qr: Option<Qr>) {
     match tag {
@@ -582,302 +599,462 @@ fn draw_settings(
     let Some(access) = access else { return Ok(()) };
     let mut asks = Asks::default();
     let mut close_and_open: Option<&'static str> = None;
-    let screen = ctx.content_rect();
-    let default_pos = Pos2::new(screen.right() - 24.0 * tok::REM - 16.0, 48.0);
-    kit::panel(
-        &ctx,
-        "pa-settings",
-        "Settings",
-        &mut open,
-        default_pos,
-        22.0 * tok::REM,
-        |ui| {
-            egui::ScrollArea::vertical().max_height((screen.height() - 140.0).max(200.0)).show(ui, |ui| {
-            let logged_in = !viewer.user_id.is_empty();
+    kit::popover_pad(&ctx, "pa-settings", "Settings", true, &mut open, 10.0, |ui| {
+        ui.spacing_mut().item_spacing = Vec2::ZERO;
+        let logged_in = !viewer.user_id.is_empty();
+        let w = ui.available_width();
+        let row = |ui: &mut egui::Ui, h: f32| {
+            ui.allocate_exact_size(Vec2::new(ui.available_width(), h), Sense::hover())
+                .0
+        };
+        let text_font = egui::FontId::proportional(tok::REM);
+        // A `.row` of a label and a field: the label takes what the 223 px field leaves.
+        let field_row = |ui: &mut egui::Ui,
+                         label: &str,
+                         text: &mut String,
+                         hint: &str,
+                         password: bool,
+                         editable: bool|
+         -> egui::Response {
+            let r = row(ui, 35.0);
+            pa_client_core::emoji::paint_text(ui.painter(), r.left(), r.center().y, label, &text_font, tok::TEXT);
+            let input = egui::Rect::from_min_size(egui::pos2(r.right() - 223.0, r.top()), Vec2::new(223.0, 35.0));
+            kit::pa_input_inset(ui, input, None, text, hint, password, editable, usize::MAX, 2.0)
+        };
+        let label_row = |ui: &mut egui::Ui, label: &str| {
+            let r = row(ui, 20.0);
+            pa_client_core::emoji::paint_text(ui.painter(), r.left(), r.center().y, label, &text_font, tok::TEXT);
+        };
 
-            // 1. User info
-            if logged_in {
-                ui.horizontal(|ui| {
-                    kit::caption(ui, "User ID");
-                    ui.label(RichText::new(&viewer.user_id).monospace().color(tok::TEXT_BRIGHT));
-                    if viewer.is_admin {
-                        ui.label(RichText::new("\u{2605} Admin").color(tok::PRIMARY_TOP));
-                    }
-                });
-                section_gap(ui);
+        // 1. User info
+        if logged_in {
+            let r = row(ui, 29.0);
+            pa_client_core::emoji::paint_text(
+                ui.painter(),
+                r.left(),
+                r.center().y,
+                "User ID",
+                &egui::FontId::proportional(0.85 * tok::REM),
+                tok::MUTED,
+            );
+            let code_font = egui::FontId::new(0.85 * tok::REM, egui::FontFamily::Name("code".into()));
+            let cw = ui
+                .painter()
+                .layout_no_wrap(viewer.user_id.clone(), code_font.clone(), tok::TEXT)
+                .size()
+                .x
+                + 12.0;
+            let code = egui::Rect::from_min_size(
+                egui::pos2(r.left() + 46.8, r.top()),
+                Vec2::new(cw + 2.0 * tok::BORDER_W - 0.0, 29.0),
+            );
+            ui.painter().rect(
+                code,
+                CornerRadius::same(5),
+                tok::DEEP_INSET,
+                Stroke::new(tok::BORDER_W, tok::BORDER),
+                egui::StrokeKind::Inside,
+            );
+            ui.painter().text(
+                egui::pos2(code.left() + tok::BORDER_W + 6.0, code.center().y),
+                egui::Align2::LEFT_CENTER,
+                &viewer.user_id,
+                code_font,
+                Color32::from_rgb(0xd7, 0xd9, 0xda),
+            );
+            if viewer.is_admin {
+                let mut child = ui.new_child(egui::UiBuilder::new().max_rect(egui::Rect::from_min_size(
+                    egui::pos2(code.right() + 8.0, r.top() + 1.5),
+                    Vec2::new(120.0, 26.0),
+                )));
+                kit::admin_chip(&mut child, 0.85 * tok::REM);
             }
+            ui.add_space(0.7 * tok::REM);
+        }
 
-            // 2. Display name
-            kit::caption(ui, "Display name");
-            let r = kit::text_field(ui, &mut st.name, "(your login id)", ui.available_width());
-            if st.name.chars().count() > 32 {
-                st.name = st.name.chars().take(32).collect();
-            }
-            st.name_focused = r.has_focus();
-            if r.lost_focus() {
-                let name = clean_name(&st.name);
-                st.name = name.clone();
-                if name != viewer.username {
-                    if logged_in {
-                        outbox.send("setUsername", json!({ "username": name }));
-                    } else {
-                        outbox.send("setPlayerName", json!({ "name": name }));
-                    }
-                    account.generation += 1;
+        // 2. Display name
+        let r = field_row(ui, "Display name", &mut st.name, "(your login id)", false, true);
+        if st.name.chars().count() > 32 {
+            st.name = st.name.chars().take(32).collect();
+        }
+        st.name_focused = r.has_focus();
+        if r.lost_focus() {
+            let name = clean_name(&st.name);
+            st.name = name.clone();
+            if name != viewer.username {
+                if logged_in {
+                    outbox.send("setUsername", json!({ "username": name }));
+                } else {
+                    outbox.send("setPlayerName", json!({ "name": name }));
                 }
-            }
-            hint(ui, "Shown on your avatar. Empty = your login id.");
-
-            // 3. Account
-            if logged_in {
-                section_gap(ui);
-                heading(ui, "Account");
-                kit::caption(ui, "New password");
-                ui.horizontal(|ui| {
-                    ui.add(
-                        egui::TextEdit::singleline(&mut st.password)
-                            .password(true)
-                            .hint_text(RichText::new("min 6 chars").color(tok::DIM))
-                            .desired_width(ui.available_width() - 9.0 * tok::REM)
-                            .background_color(tok::DEEP_INSET)
-                            .margin(egui::Margin::symmetric(8, 6)),
-                    );
-                    if st.password.chars().count() > 64 {
-                        st.password = st.password.chars().take(64).collect();
-                    }
-                    if kit::button(ui, "Change password", Tone::Plain).clicked() {
-                        if st.password.chars().count() < 6 {
-                            modals.alert("Password must be at least 6 characters.");
-                        } else {
-                            outbox.send("setPassword", json!({ "password": std::mem::take(&mut st.password) }));
-                            modals.alert("Password changed.");
-                        }
-                    }
-                });
-
-                // Two-factor (§3.3b): hidden unless the status arrived.
-                if let Some(t) = st.totp.clone() {
-                    ui.add_space(6.0);
-                    ui.label(RichText::new(t.label()).color(tok::TEXT));
-                    ui.horizontal(|ui| {
-                        let busy = st.totp_op.is_some();
-                        if !t.enabled {
-                            if ui
-                                .add_enabled_ui(t.has_password && !busy, |ui| kit::button(ui, "Set up", Tone::Plain))
-                                .inner
-                                .clicked()
-                            {
-                                asks.totp = Some(TotpOp::Start);
-                            }
-                        } else {
-                            if kit::button(ui, "New recovery codes", Tone::Plain).clicked() && !busy {
-                                totp_form(&mut modals, Tag::TotpCodes, None, None);
-                            }
-                            if kit::button(ui, "Turn off", Tone::Plain).clicked() && !busy {
-                                totp_form(&mut modals, Tag::TotpOff, None, None);
-                            }
-                        }
-                    });
-                    hint(ui, &t.hint());
-                }
-
-                // Agent token
-                ui.add_space(6.0);
-                kit::caption(ui, "Agent token");
-                ui.horizontal(|ui| {
-                    let mut token = account.agent_token.clone();
-                    ui.add(
-                        egui::TextEdit::singleline(&mut token)
-                            .interactive(false)
-                            .desired_width(ui.available_width() - 11.0 * tok::REM)
-                            .background_color(tok::DEEP_INSET)
-                            .margin(egui::Margin::symmetric(8, 6)),
-                    );
-                    if kit::button(ui, "Copy", Tone::Plain).clicked() {
-                        ctx.copy_text(account.agent_token.clone());
-                    }
-                    if kit::button(ui, "Regenerate", Tone::Plain).clicked() {
-                        modals.confirm(
-                            Tag::RegenerateToken,
-                            "Regenerate your agent token? The old one stops working.",
-                            "Regenerate",
-                            true,
-                        );
-                    }
-                });
-                hint(ui, "Your agents authenticate with this token (--token); keep it secret.");
-
-                // Sign-in provider (UI-44)
-                if let Some(s) = st.sso.clone().filter(|s| s.enabled) {
-                    ui.add_space(6.0);
-                    let waiting = st.linking.is_some();
-                    let (state, button, h) = s.texts(waiting, &viewer.user_id);
-                    ui.label(RichText::new(state).color(tok::TEXT));
-                    let enabled = waiting || !s.linked || s.can_disconnect;
-                    if ui.add_enabled_ui(enabled, |ui| kit::button(ui, button, Tone::Plain)).inner.clicked() {
-                        if waiting {
-                            // The pairing simply expires server-side.
-                            st.linking = None;
-                        } else if s.linked {
-                            modals.confirm(
-                                Tag::SsoDisconnect,
-                                format!("Disconnect {} from this account? You will sign in with your password again.", s.label),
-                                "Disconnect",
-                                true,
-                            );
-                        } else if st.sso_op.is_none() {
-                            asks.sso = Some(SsoOp::Start);
-                        }
-                    }
-                    hint(ui, &h);
-                }
-            }
-
-            // 4. Your avatar
-            section_gap(ui);
-            heading(ui, "Your avatar");
-            let avatar = account.avatar_id.clone();
-            let has_art = avatar.as_deref().is_some_and(|id| roster.thumb(&ctx, &access, id).is_some() || roster.has_art(id));
-            ui.horizontal(|ui| {
-                if let Some(id) = avatar.as_deref()
-                    && let (Some(tex), Some(t)) = (roster.thumb(&ctx, &access, id), roster.get(id))
-                {
-                    let h = 4.0 * tok::REM;
-                    let w = h * t.frame_w as f32 / t.frame_h as f32;
-                    ui.add(egui::Image::new((tex, Vec2::new(w, h))));
-                }
-                ui.vertical(|ui| {
-                    if kit::button(ui, "\u{2728} Create", Tone::Plain).clicked() {
-                        close_and_open = Some(PANEL_AVATAR_CREATOR);
-                    }
-                    if ui.add_enabled_ui(has_art, |ui| kit::button(ui, "\u{270f} Edit", Tone::Plain)).inner.clicked() {
-                        close_and_open = Some(PANEL_AVATAR_EDITOR);
-                    }
-                    let assets_admin = viewer.user_id.is_empty() || viewer.is_admin;
-                    if assets_admin
-                        && ui.add_enabled_ui(has_art, |ui| kit::button(ui, "Save as template", Tone::Plain)).inner.clicked()
-                    {
-                        let default = if viewer.username.is_empty() { "My Avatar" } else { viewer.username.as_str() };
-                        modals.prompt(Tag::SaveTemplate, "Name for the new template:", default, 16, "Save");
-                    }
-                });
-            });
-            hint(ui, "Your avatar is your own copy \u{2014} editing or deleting a template never changes it.");
-
-            // 5. Start from a template
-            section_gap(ui);
-            heading(ui, "Start from a template");
-            let offered: Vec<_> = roster.offered().cloned().collect();
-            if let Some(Some(id)) = swatch_row(ui, &ctx, &access, &mut roster, &offered, None, false) {
-                outbox.send("avatarFromTemplate", json!({ "templateId": id }));
-            }
-
-            // 6. Agents' avatar
-            section_gap(ui);
-            heading(ui, "Agents' avatar");
-            let sel = account.agent_skin.clone();
-            if let Some(pick) = swatch_row(ui, &ctx, &access, &mut roster, &offered, Some(sel.as_deref()), true) {
-                account.agent_skin = pick.clone();
-                let name = clean_name(&st.name);
-                outbox.send("setCharacter", json!({ "skin": pick.unwrap_or_default(), "name": name }));
-            }
-            hint(ui, "Pick a skin to keep your agents' look consistent.");
-
-            // 7. Toggles
-            section_gap(ui);
-            if kit::toggle(ui, &mut settings.sound_on, "Sound notifications").changed() {
-                outbox.send("setSoundEnabled", json!({ "enabled": settings.sound_on }));
-            }
-            ui.horizontal(|ui| {
-                kit::caption(ui, "Volume");
-                let mut v = st.volume_drag.unwrap_or((settings.volume * 100.0).round());
-                let r = ui.add(egui::Slider::new(&mut v, 0.0..=100.0).step_by(1.0).show_value(false));
-                if r.changed() {
-                    // `input` applies locally …
-                    settings.volume = v / 100.0;
-                    st.volume_drag = Some(v);
-                }
-                // … `change` (release, or a click without a drag) is what is stored.
-                if r.drag_stopped() || (r.changed() && !r.dragged()) {
-                    st.volume_drag = None;
-                    outbox.send("setAlertVolume", json!({ "volume": v / 100.0 }));
-                }
-            });
-            if kit::toggle(ui, &mut settings.always_show_labels, "Show player names").changed() {
-                outbox.send("setAlwaysShowLabels", json!({ "enabled": settings.always_show_labels }));
                 account.generation += 1;
             }
-            if kit::toggle(ui, &mut settings.camera_follow, "Camera follows you").changed() {
-                outbox.send("setCameraFollow", json!({ "enabled": settings.camera_follow }));
-            }
-            if kit::toggle(ui, &mut settings.iframe_overlay, "Web pages open as an overlay").changed() {
-                outbox.send("setIframeOverlay", json!({ "enabled": settings.iframe_overlay }));
-            }
-            hint(ui, "On: a window over the world. Off: a column beside it, and the world makes room.");
+        }
+        ui.add_space(8.0);
+        kit::hint_block(ui, "Shown on your avatar. Empty = your login id.");
 
-            // 8. How you arrive and leave
-            section_gap(ui);
-            heading(ui, "How you arrive and leave");
-            let mut warp = settings.warp_style.clone();
-            let opts: Vec<(String, &str)> = WARP_STYLES.iter().map(|(id, l)| ((*id).to_owned(), *l)).collect();
-            ui.horizontal_wrapped(|ui| {
-                if kit::segmented(ui, &mut warp, &opts) {
-                    outbox.send("setWarpStyle", json!({ "style": warp }));
-                    settings.warp_style = warp.clone();
+        // 3. Account
+        if logged_in {
+            ui.add_space(13.0);
+            field_row(ui, "New password", &mut st.password, "min 6 chars", true, true);
+            if st.password.chars().count() > 64 {
+                st.password = st.password.chars().take(64).collect();
+            }
+            ui.add_space(13.0);
+            let rr = row(ui, 38.0);
+            if kit::button_at_look(ui, rr, "Change password", kit::Look::PA_B, Tone::Plain).clicked() {
+                if st.password.chars().count() < 6 {
+                    modals.alert("Password must be at least 6 characters.");
+                } else {
+                    outbox.send("setPassword", json!({ "password": std::mem::take(&mut st.password) }));
+                    modals.alert("Password changed.");
                 }
-            });
-            hint(ui, "Everyone sees this one \u{2014} it plays on your avatar and on your agents.");
-
-            // 9. Your helmet
-            section_gap(ui);
-            heading(ui, "Your helmet");
-            if let Some(h) = crate::helmet::picker(ui, &settings.helmet) {
-                settings.helmet = h.clone();
-                outbox.send("setHelmet", json!({ "helmet": h }));
             }
-            hint(
-                ui,
-                "What everyone sees of you from above once you are in a kart. The first one takes the colours of your own avatar.",
+
+            // Two-factor (§3.3b): hidden unless the status arrived.
+            if let Some(t) = st.totp.clone() {
+                ui.add_space(13.0);
+                label_row(ui, &t.label());
+                ui.add_space(13.0);
+                let busy = st.totp_op.is_some();
+                if !t.enabled {
+                    let rr = row(ui, 38.0);
+                    let enabled = t.has_password && !busy;
+                    if ui
+                        .add_enabled_ui(enabled, |ui| {
+                            kit::button_at_look(ui, rr, "Set up", kit::Look::PA_B, Tone::Plain)
+                        })
+                        .inner
+                        .clicked()
+                    {
+                        asks.totp = Some(TotpOp::Start);
+                    }
+                } else {
+                    let rr = row(ui, 38.0);
+                    let half = (rr.width() - 10.0) / 2.0;
+                    let a = egui::Rect::from_min_size(rr.min, Vec2::new(half, 38.0));
+                    let b =
+                        egui::Rect::from_min_size(egui::pos2(rr.left() + half + 10.0, rr.top()), Vec2::new(half, 38.0));
+                    if kit::button_at_look(ui, a, "New recovery codes", kit::Look::PA_B, Tone::Plain).clicked() && !busy
+                    {
+                        totp_form(&mut modals, Tag::TotpCodes, None, None);
+                    }
+                    if kit::button_at_look(ui, b, "Turn off", kit::Look::PA_B, Tone::Plain).clicked() && !busy {
+                        totp_form(&mut modals, Tag::TotpOff, None, None);
+                    }
+                }
+                ui.add_space(8.0);
+                kit::hint_block(ui, &t.hint());
+            }
+
+            // Agent token
+            ui.add_space(13.0);
+            let mut token = account.agent_token.clone();
+            field_row(ui, "Agent token", &mut token, "", false, false);
+            ui.add_space(13.0);
+            let rr = row(ui, 38.0);
+            let half = (rr.width() - 10.0) / 2.0;
+            let a = egui::Rect::from_min_size(rr.min, Vec2::new(half, 38.0));
+            let b = egui::Rect::from_min_size(egui::pos2(rr.left() + half + 10.0, rr.top()), Vec2::new(half, 38.0));
+            if kit::button_at_look(ui, a, "Copy", kit::Look::PA_B, Tone::Plain).clicked() {
+                ctx.copy_text(account.agent_token.clone());
+            }
+            if kit::button_at_look(ui, b, "Regenerate", kit::Look::PA_B, Tone::Plain).clicked() {
+                modals.confirm(
+                    Tag::RegenerateToken,
+                    "Regenerate your agent token? The old one stops working.",
+                    "Regenerate",
+                    true,
+                );
+            }
+            ui.add_space(8.0);
+            // "… with this token (`--token`); keep it secret." — the code run is monospace.
+            let hf = egui::FontId::proportional(0.8 * tok::REM);
+            let cf = egui::FontId::new(0.8 * tok::REM, egui::FontFamily::Name("code".into()));
+            let hr = row(ui, 22.0);
+            let mut x = hr.left();
+            x += pa_client_core::emoji::paint_text(
+                ui.painter(),
+                x,
+                hr.center().y,
+                "Your agents authenticate with this token (",
+                &hf,
+                tok::DIM,
             );
+            x += ui
+                .painter()
+                .text(
+                    egui::pos2(x, hr.center().y),
+                    egui::Align2::LEFT_CENTER,
+                    "--token",
+                    cf,
+                    tok::DIM,
+                )
+                .width();
+            pa_client_core::emoji::paint_text(ui.painter(), x, hr.center().y, "); keep it secret.", &hf, tok::DIM);
 
-            // Your kart (also in the race setup panel; the same per-account choice).
-            section_gap(ui);
-            heading(ui, "Your kart");
-            let mut kart = settings.kart_spec.clone();
-            let kopts: Vec<(String, &str)> =
-                pa_race::kart_spec::KART_SPECS.iter().map(|k| (k.id.to_owned(), k.label)).collect();
-            if kit::segmented(ui, &mut kart, &kopts) {
-                settings.kart_spec = kart.clone();
-                outbox.send("setKartSpec", json!({ "spec": kart }));
+            // Sign-in provider (UI-44)
+            if let Some(s) = st.sso.clone().filter(|s| s.enabled) {
+                ui.add_space(13.0);
+                let waiting = st.linking.is_some();
+                let (state, button, h) = s.texts(waiting, &viewer.user_id);
+                label_row(ui, &state);
+                ui.add_space(13.0);
+                let enabled = waiting || !s.linked || s.can_disconnect;
+                let rr = row(ui, 38.0);
+                if ui
+                    .add_enabled_ui(enabled, |ui| {
+                        kit::button_at_look(ui, rr, &button, kit::Look::PA_B, Tone::Plain)
+                    })
+                    .inner
+                    .clicked()
+                {
+                    if waiting {
+                        // The pairing simply expires server-side.
+                        st.linking = None;
+                    } else if s.linked {
+                        modals.confirm(
+                            Tag::SsoDisconnect,
+                            format!(
+                                "Disconnect {} from this account? You will sign in with your password again.",
+                                s.label
+                            ),
+                            "Disconnect",
+                            true,
+                        );
+                    } else if st.sso_op.is_none() {
+                        asks.sso = Some(SsoOp::Start);
+                    }
+                }
+                ui.add_space(8.0);
+                kit::hint_block(ui, &h);
             }
+        }
 
-            // 10. Desktop: updates and server
-            #[cfg(not(target_arch = "wasm32"))]
+        // 4. Your avatar
+        ui.add_space(13.0);
+        label_row(ui, "Your avatar");
+        ui.add_space(13.0);
+        let avatar = account.avatar_id.clone();
+        let has_art = avatar
+            .as_deref()
+            .is_some_and(|id| roster.thumb(&ctx, &access, id).is_some() || roster.has_art(id));
+        let ar = row(ui, 134.0);
+        {
+            let pic = egui::Rect::from_min_size(egui::pos2(ar.left(), ar.top() + 25.0), Vec2::new(44.0, 84.0));
+            ui.painter().rect(
+                pic,
+                CornerRadius::same(5),
+                tok::DEEP_INSET,
+                Stroke::new(tok::BORDER_W, tok::BORDER),
+                egui::StrokeKind::Inside,
+            );
+            if let Some(id) = avatar.as_deref()
+                && let (Some(tex), Some(t)) = (roster.thumb(&ctx, &access, id), roster.get(id))
             {
-                section_gap(ui);
-                if kit::button_wide(ui, "Check for updates", Tone::Plain).clicked() {
-                    // No self-updater (decided with the owner): the release page, in the browser.
-                    st.open_url = Some(pa_client_core::app::RELEASE_PAGE.to_owned());
-                    st.update_status = Some(format!(
-                        "This is version {}. Newer builds are on the release page; install one over this app.",
-                        pa_client_core::app::BUILD_VERSION
-                    ));
-                }
-                if let Some(s) = &st.update_status {
-                    ui.label(RichText::new(s).size(13.0).color(tok::DIM));
-                }
-                if kit::button_wide(ui, "Change server", Tone::Plain).clicked() {
-                    modals.confirm(
-                        Tag::ChangeServer,
-                        "Disconnect and connect to a different server? You will need to sign in again.",
-                        "Change server",
-                        false,
-                    );
-                }
+                let inner = pic.shrink(tok::BORDER_W);
+                let sc = (inner.width() / t.frame_w as f32).min(inner.height() / t.frame_h as f32);
+                let r = egui::Rect::from_center_size(
+                    inner.center(),
+                    Vec2::new(t.frame_w as f32 * sc, t.frame_h as f32 * sc),
+                );
+                ui.painter()
+                    .image(tex, r, crate::avatars::thumb_uv(t.frame_w, t.frame_h), Color32::WHITE);
             }
-        });
-        },
-    );
+            let bx = ar.left() + 56.0;
+            let bw = ar.width() - 56.0;
+            let b1 = egui::Rect::from_min_size(egui::pos2(bx, ar.top()), Vec2::new(bw, 41.0));
+            let b2 = egui::Rect::from_min_size(egui::pos2(bx, ar.top() + 48.0), Vec2::new(bw, 41.0));
+            let b3 = egui::Rect::from_min_size(egui::pos2(bx, ar.top() + 96.0), Vec2::new(bw, 38.0));
+            if kit::button_at_look(ui, b1, "\u{2728} Create", kit::Look::PA_B, Tone::Plain).clicked() {
+                close_and_open = Some(PANEL_AVATAR_CREATOR);
+            }
+            if ui
+                .add_enabled_ui(has_art, |ui| {
+                    kit::button_at_look(ui, b2, "\u{270f} Edit", kit::Look::PA_B, Tone::Plain)
+                })
+                .inner
+                .clicked()
+            {
+                close_and_open = Some(PANEL_AVATAR_EDITOR);
+            }
+            let assets_admin = viewer.user_id.is_empty() || viewer.is_admin;
+            if assets_admin
+                && ui
+                    .add_enabled_ui(has_art, |ui| {
+                        kit::button_at_look(ui, b3, "Save as template", kit::Look::PA_B, Tone::Plain)
+                    })
+                    .inner
+                    .clicked()
+            {
+                let default = if viewer.username.is_empty() {
+                    "My Avatar"
+                } else {
+                    viewer.username.as_str()
+                };
+                modals.prompt(Tag::SaveTemplate, "Name for the new template:", default, 16, "Save");
+            }
+        }
+        ui.add_space(-1.0);
+        kit::hint_block(
+            ui,
+            "Your avatar is your own copy \u{2014} editing or deleting a template never changes it.",
+        );
+
+        // 5. Start from a template
+        ui.add_space(13.0);
+        label_row(ui, "Start from a template");
+        ui.add_space(13.0);
+        let offered: Vec<_> = roster.offered().cloned().collect();
+        if let Some(Some(id)) = swatch_row(ui, &ctx, &access, &mut roster, &offered, None, false) {
+            outbox.send("avatarFromTemplate", json!({ "templateId": id }));
+        }
+
+        // 6. Agents' avatar
+        ui.add_space(13.0);
+        label_row(ui, "Agents' avatar");
+        ui.add_space(13.0);
+        let sel = account.agent_skin.clone();
+        if let Some(pick) = swatch_row(ui, &ctx, &access, &mut roster, &offered, Some(sel.as_deref()), true) {
+            account.agent_skin = pick.clone();
+            let name = clean_name(&st.name);
+            outbox.send(
+                "setCharacter",
+                json!({ "skin": pick.unwrap_or_default(), "name": name }),
+            );
+        }
+        ui.add_space(8.0);
+        kit::hint_block(ui, "Pick a skin to keep your agents' look consistent.");
+
+        // 7. Toggles: the browser's own checkboxes and range.
+        let check_row = |ui: &mut egui::Ui, label: &str, on: &mut bool| -> bool {
+            let r = row(ui, 20.0);
+            let before = *on;
+            let boxr = egui::Rect::from_min_size(egui::pos2(r.left() + 4.0, r.top() + 3.5), Vec2::splat(13.0));
+            kit::chrome_checkbox(ui, boxr, on);
+            pa_client_core::emoji::paint_text(
+                ui.painter(),
+                r.left() + 30.0,
+                r.center().y,
+                label,
+                &text_font,
+                tok::TEXT,
+            );
+            let lab = ui.interact(
+                egui::Rect::from_min_size(r.min + Vec2::new(30.0, 0.0), Vec2::new(r.width() - 30.0, 20.0)),
+                ui.id().with(("chk-label", label)),
+                Sense::click(),
+            );
+            if lab.clicked() {
+                *on = !*on;
+            }
+            *on != before
+        };
+        ui.add_space(13.0);
+        if check_row(ui, "Sound notifications", &mut settings.sound_on) {
+            outbox.send("setSoundEnabled", json!({ "enabled": settings.sound_on }));
+        }
+        ui.add_space(13.0);
+        {
+            let r = row(ui, 20.0);
+            pa_client_core::emoji::paint_text(ui.painter(), r.left(), r.center().y, "Volume", &text_font, tok::TEXT);
+            let rng = egui::Rect::from_min_size(egui::pos2(r.left() + 222.0, r.top() + 2.0), Vec2::new(210.0, 16.0));
+            let mut v = st.volume_drag.unwrap_or((settings.volume * 100.0).round()) / 100.0;
+            let resp = kit::chrome_range(ui, rng, &mut v);
+            let v = (v * 100.0).round();
+            if resp.changed() {
+                // `input` applies locally …
+                settings.volume = v / 100.0;
+                st.volume_drag = Some(v);
+            }
+            // … `change` (release, or a click without a drag) is what is stored.
+            if resp.drag_stopped() || (resp.changed() && !resp.dragged()) {
+                st.volume_drag = None;
+                outbox.send("setAlertVolume", json!({ "volume": v / 100.0 }));
+            }
+        }
+        ui.add_space(13.0);
+        if check_row(ui, "Show player names", &mut settings.always_show_labels) {
+            outbox.send("setAlwaysShowLabels", json!({ "enabled": settings.always_show_labels }));
+            account.generation += 1;
+        }
+        ui.add_space(13.0);
+        if check_row(ui, "Camera follows you", &mut settings.camera_follow) {
+            outbox.send("setCameraFollow", json!({ "enabled": settings.camera_follow }));
+        }
+        ui.add_space(13.0);
+        if check_row(ui, "Web pages open as an overlay", &mut settings.iframe_overlay) {
+            outbox.send("setIframeOverlay", json!({ "enabled": settings.iframe_overlay }));
+        }
+        ui.add_space(8.0);
+        kit::hint_block(
+            ui,
+            "On: a window over the world. Off: a column beside it, and the world makes room.",
+        );
+
+        // 8. How you arrive and leave
+        ui.add_space(13.0);
+        label_row(ui, "How you arrive and leave");
+        let sr = row(ui, 51.0);
+        let labels: Vec<&str> = WARP_STYLES.iter().map(|(_, l)| *l).collect();
+        let on = WARP_STYLES
+            .iter()
+            .position(|(id, _)| *id == settings.warp_style)
+            .unwrap_or(0);
+        if let Some(i) = kit::seg_at(ui, sr, &labels, on) {
+            let warp = WARP_STYLES[i].0.to_owned();
+            outbox.send("setWarpStyle", json!({ "style": warp }));
+            settings.warp_style = warp;
+        }
+        ui.add_space(12.0);
+        kit::hint_block(
+            ui,
+            "Everyone sees this one \u{2014} it plays on your avatar and on your agents.",
+        );
+
+        // 9. Your helmet
+        ui.add_space(13.0);
+        label_row(ui, "Your helmet");
+        if let Some(h) = crate::helmet::picker(ui, &settings.helmet) {
+            settings.helmet = h.clone();
+            outbox.send("setHelmet", json!({ "helmet": h }));
+        }
+        ui.add_space(12.0);
+        kit::hint_block(
+            ui,
+            "What everyone sees of you from above once you are in a kart. The first one takes the colours of your own avatar.",
+        );
+        let _ = w;
+
+        // 10. Desktop: updates and server
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            ui.add_space(23.0);
+            let rr = row(ui, 45.0);
+            if kit::button_at_look(ui, rr, "Check for updates", kit::Look::WIDE, Tone::Plain).clicked() {
+                // No self-updater (decided with the owner): the release page, in the browser.
+                st.open_url = Some(pa_client_core::app::RELEASE_PAGE.to_owned());
+                st.update_status = Some(format!(
+                    "This is version {}. Newer builds are on the release page; install one over this app.",
+                    pa_client_core::app::BUILD_VERSION
+                ));
+            }
+            if let Some(s) = &st.update_status {
+                ui.add_space(8.0);
+                kit::hint_block(ui, s);
+            }
+            ui.add_space(10.0);
+            let rr = row(ui, 45.0);
+            if kit::button_at_look(ui, rr, "Change server", kit::Look::WIDE, Tone::Plain).clicked() {
+                modals.confirm(
+                    Tag::ChangeServer,
+                    "Disconnect and connect to a different server? You will need to sign in again.",
+                    "Change server",
+                    false,
+                );
+            }
+        }
+    });
     if let Some(p) = close_and_open {
         open = false;
         panels.open(p);
@@ -901,23 +1078,6 @@ fn draw_settings(
     Ok(())
 }
 
-fn section_gap(ui: &mut egui::Ui) {
-    ui.add_space(6.0);
-    let w = ui.available_width();
-    let (r, _) = ui.allocate_exact_size(Vec2::new(w, 2.0), Sense::hover());
-    ui.painter()
-        .rect_filled(r, CornerRadius::ZERO, Color32::from_rgb(0x2c, 0x2a, 0x28));
-    ui.add_space(6.0);
-}
-
-fn heading(ui: &mut egui::Ui, text: &str) {
-    ui.label(RichText::new(text).size(15.5).color(tok::TEXT_BRIGHT));
-}
-
-fn hint(ui: &mut egui::Ui, text: &str) {
-    ui.add(egui::Label::new(RichText::new(text).size(13.0).color(tok::DIM)).wrap());
-}
-
 /// A swatch row (2 × 4 rem tiles on `#141312`, selected = `#e2585a` border). `selected` is None
 /// for a row without a selection (templates), `Some(None)` when the random tile is selected.
 /// Returns `Some(pick)` on a click: `Some(None)` is the 🎲 tile.
@@ -932,12 +1092,12 @@ fn swatch_row(
 ) -> Option<Option<String>> {
     let mut picked = None;
     ui.horizontal_wrapped(|ui| {
-        ui.spacing_mut().item_spacing = Vec2::splat(4.0);
-        let tile = Vec2::new(2.0 * tok::REM, 4.0 * tok::REM);
+        ui.spacing_mut().item_spacing = Vec2::splat(8.0);
+        let tile = Vec2::new(44.0, 84.0);
         let frame = |ui: &mut egui::Ui, sel: bool, label: &str, draw: &mut dyn FnMut(&egui::Painter, egui::Rect)| {
             let (rect, resp) = ui.allocate_exact_size(tile, Sense::click());
             let p = ui.painter();
-            p.rect_filled(rect, CornerRadius::same(4), tok::DEEP_INSET);
+            p.rect_filled(rect, CornerRadius::same(6), tok::DEEP_INSET);
             draw(p, rect);
             let stroke = if sel {
                 Stroke::new(2.0, tok::PRIMARY_TOP)
@@ -946,17 +1106,20 @@ fn swatch_row(
             } else {
                 Stroke::new(tok::BORDER_W, tok::BORDER)
             };
-            p.rect_stroke(rect, CornerRadius::same(4), stroke, egui::StrokeKind::Inside);
+            p.rect_stroke(rect, CornerRadius::same(6), stroke, egui::StrokeKind::Inside);
             resp.on_hover_text(label).clicked()
         };
         if random {
             let sel = selected == Some(None);
             if frame(ui, sel, "Default (random skin)", &mut |p, rect| {
-                p.text(
-                    rect.center(),
-                    egui::Align2::CENTER_CENTER,
+                let f = egui::FontId::proportional(22.0);
+                let w = pa_client_core::emoji::text_width(p, "\u{1f3b2}", &f, tok::TEXT);
+                pa_client_core::emoji::paint_text(
+                    p,
+                    rect.center().x - w / 2.0,
+                    rect.center().y + 1.0,
                     "\u{1f3b2}",
-                    egui::FontId::proportional(18.0),
+                    &f,
                     tok::TEXT,
                 );
             }) {
@@ -969,14 +1132,10 @@ fn swatch_row(
             let (fw, fh) = (t.frame_w as f32, t.frame_h as f32);
             if frame(ui, sel, &skin_label(t, templates), &mut |p, rect| {
                 if let Some(tex) = tex {
-                    let scale = (rect.width() / fw).min(rect.height() / fh);
-                    let r = egui::Rect::from_center_size(rect.center(), Vec2::new(fw * scale, fh * scale));
-                    p.image(
-                        tex,
-                        r,
-                        egui::Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0)),
-                        Color32::WHITE,
-                    );
+                    let inner = rect.shrink(tok::BORDER_W);
+                    let scale = (inner.width() / fw).min(inner.height() / fh);
+                    let r = egui::Rect::from_center_size(inner.center(), Vec2::new(fw * scale, fh * scale));
+                    p.image(tex, r, crate::avatars::thumb_uv(t.frame_w, t.frame_h), Color32::WHITE);
                 }
             }) {
                 picked = Some(Some(t.id.clone()));

@@ -10,6 +10,12 @@ use crate::art::ArtStore;
 use crate::clock::FrameClock;
 use crate::draw::{AuxOf, Marker, PaceRequest, Textures, at, rot};
 use crate::karts::Drivers;
+
+/// A body hangs from its BOTTOM-centre, so at zoom 1.5 its source rows end on pixel centres where a
+/// top-left furniture piece's do not, and the tie the camera's `TIE_BREAK_PX` settles for furniture
+/// goes the other way for it (a figure whose feet sit on an odd world pixel was drawn a screen row
+/// high). Twice that nudge, downwards, settles it Phaser's way; it moves no edge.
+const BODY_TIE_PX: f32 = 2.0 / 64.0;
 use crate::shared::constants::*;
 use crate::shared::effects::warp_style_str;
 use crate::shared::helmet::{HelmetStyle, helmet_style};
@@ -224,13 +230,13 @@ fn draw_characters(
                     1.0
                 };
                 sprite.color = Color::srgba(v, v, v, alpha);
-                t.translation = at(x, y + sit - fh * (1.0 - bt.scale_y as f32) / 2.0, depth);
+                t.translation = at(x, y + sit - fh * (1.0 - bt.scale_y as f32) / 2.0 + BODY_TIE_PX, depth);
                 t.rotation = rot((bt.angle as f32).to_radians());
                 t.scale = Vec3::new(bt.scale_x as f32, bt.scale_y as f32, 1.0);
             }
             None => {
                 sprite.color = Color::srgba(1.0, 1.0, 1.0, alpha);
-                t.translation = at(x, y + sit, depth);
+                t.translation = at(x, y + sit + BODY_TIE_PX, depth);
                 t.rotation = Quat::IDENTITY;
                 t.scale = Vec3::ONE;
             }

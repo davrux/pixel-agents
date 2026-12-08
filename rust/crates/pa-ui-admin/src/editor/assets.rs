@@ -96,86 +96,25 @@ pub fn assets_panel(
     let is_admin = viewer.as_ref().is_some_and(|v| v.is_admin);
     if panels.is_open("assets") && is_admin {
         let mut open = true;
-        kit::panel(
-            &ctx,
-            "pa-assets",
-            "Assets",
-            &mut open,
-            Pos2::new(80.0, 80.0),
-            22.0 * tok::REM,
-            |ui| {
-                kit::segmented(ui, &mut st.tab, &[(Tab::Avatars, "Avatars"), (Tab::Pets, "Pets")]);
-                ui.add_space(4.0);
-                let tex = Textures::of(ui.ctx());
-                let rows: Vec<(String, String, bool)> = match st.tab {
-                    Tab::Avatars => gallery
-                        .gallery()
-                        .map(|e| (e.id.clone(), e.id.clone(), !gallery.bundled.contains(&e.id)))
-                        .collect(),
-                    Tab::Pets => gallery
-                        .pets
-                        .iter()
-                        .map(|e| (e.id.clone(), pet_label(&e.id, e.name.as_deref()), false))
-                        .collect(),
-                };
-                egui::ScrollArea::vertical().max_height(420.0).show(ui, |ui| {
-                    if rows.is_empty() {
-                        kit::caption(ui, "None yet.");
-                    }
-                    for (id, label, custom) in rows {
-                        ui.horizontal(|ui| {
-                            let thumb = gallery.thumbnail(&access, &id);
-                            match thumb {
-                                Some(f) => {
-                                    let s = (40.0 / f.h.max(1) as f32).min(2.0);
-                                    thumb_box(ui, &tex, &f, Vec2::new(f.w as f32 * s, f.h as f32 * s), None);
-                                }
-                                None => {
-                                    ui.allocate_exact_size(Vec2::new(24.0, 40.0), egui::Sense::hover());
-                                }
-                            }
-                            ui.label(&label);
-                            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                                let is_pet = st.tab == Tab::Pets;
-                                let (word, tone) = if custom {
-                                    ("Delete", Tone::Danger)
-                                } else {
-                                    ("Reset", Tone::Plain)
-                                };
-                                if kit::button(ui, word, tone).clicked() {
-                                    let name = gallery
-                                        .entry(&id)
-                                        .and_then(|e| e.name.clone())
-                                        .unwrap_or_else(|| label.clone());
-                                    st.pending = Some(Pending::Remove(
-                                        if is_pet { "pet" } else { "character" },
-                                        id.clone(),
-                                        name,
-                                        custom,
-                                    ));
-                                }
-                                if !is_pet && kit::button(ui, "Copy", Tone::Plain).clicked() && gallery.has_art(&id) {
-                                    let new_id = next_char_id(&gallery);
-                                    let path = format!("/art/asset/character/{}", http::enc(&new_id));
-                                    if let Some(t) = save_quietly(&access, path, &mut gallery, &id) {
-                                        st.copies.push(t);
-                                    }
-                                }
-                                if kit::button(ui, "Edit", Tone::Plain).clicked() {
-                                    target.request = Some(EditRequest {
-                                        category: if is_pet { Category::Pet } else { Category::Character },
-                                        id: Some(id.clone()),
-                                        back_to: Some("assets"),
-                                        composed: None,
-                                    });
-                                    panels.close("assets");
-                                    panels.open("editor");
-                                }
-                            });
-                        });
-                    }
-                });
-                if st.tab == Tab::Avatars && kit::button_wide(ui, "＋ New avatar", Tone::Primary).clicked() {
+        kit::popover(&ctx, "pa-assets", "Assets", false, &mut open, |ui| {
+            ui.spacing_mut().item_spacing = Vec2::ZERO;
+            let tex = Textures::of(ui.ctx());
+            // `.pa-chips`: .4 rem apart, .8 rem below.
+            ui.horizontal(|ui| {
+                ui.spacing_mut().item_spacing = Vec2::new(0.4 * tok::REM, 0.0);
+                if kit::pa_chip(ui, "Avatars", st.tab == Tab::Avatars).clicked() {
+                    st.tab = Tab::Avatars;
+                }
+                if kit::pa_chip(ui, "Pets", st.tab == Tab::Pets).clicked() {
+                    st.tab = Tab::Pets;
+                }
+            });
+            ui.add_space(0.8 * tok::REM);
+            // `button.pa-b.primary.wide`: 1 rem type, .6 rem padding, above the list.
+            if st.tab == Tab::Avatars {
+                let (r, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 48.0), egui::Sense::hover());
+                let look = kit::Look { size: tok::REM, ..kit::Look::PA_B };
+                if kit::button_at_look(ui, r, "＋ New avatar", look, Tone::Primary).clicked() {
                     target.request = Some(EditRequest {
                         category: Category::Character,
                         id: None,
@@ -185,8 +124,91 @@ pub fn assets_panel(
                     panels.close("assets");
                     panels.open("editor");
                 }
-            },
-        );
+            }
+            let rows: Vec<(String, String, bool)> = match st.tab {
+                Tab::Avatars => gallery
+                    .gallery()
+                    .map(|e| (e.id.clone(), e.id.clone(), !gallery.bundled.contains(&e.id)))
+                    .collect(),
+                Tab::Pets => gallery
+                    .pets
+                    .iter()
+                    .map(|e| (e.id.clone(), pet_label(&e.id, e.name.as_deref()), false))
+                    .collect(),
+            };
+            if rows.is_empty() {
+                kit::caption(ui, "None yet.");
+            }
+            for (id, label, custom) in rows {
+                // `.pa-list-row`: padding .5 rem / .15 rem, .55 rem gaps, a 1 px rule under it.
+                let (row, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 58.0), egui::Sense::hover());
+                ui.painter().rect_filled(
+                    egui::Rect::from_min_size(egui::pos2(row.left(), row.bottom() - 1.0), Vec2::new(row.width(), 1.0)),
+                    0,
+                    egui::Color32::from_rgb(0x2c, 0x2a, 0x28),
+                );
+                let cy = row.top() + 10.0 + 37.0 / 2.0;
+                let x0 = row.left() + 0.15 * tok::REM;
+                if let Some(f) = gallery.thumbnail(&access, &id) {
+                    // `.pa-thumb`: the sheet's own frame at its own size, 4 px of line gap under it.
+                    let (w, h) = (f.w as f32, f.h as f32);
+                    let top = (cy - (h + 4.0) / 2.0).floor() + 0.5;
+                    super::gfx::paint_frame(
+                        ui,
+                        &tex,
+                        &f,
+                        egui::Rect::from_min_size(egui::pos2(x0, top.round()), Vec2::new(w, h)),
+                        egui::Color32::WHITE,
+                    );
+                }
+                pa_client_core::emoji::paint_text(
+                    ui.painter(),
+                    x0 + 27.0,
+                    cy,
+                    &label,
+                    &egui::FontId::proportional(tok::REM),
+                    egui::Color32::from_rgb(0xf0, 0xee, 0xea),
+                );
+                let is_pet = st.tab == Tab::Pets;
+                let (word, tone) = if custom { ("Delete", Tone::Danger) } else { ("Reset", Tone::Plain) };
+                let mut right = row.right() - 0.15 * tok::REM;
+                let mut place = |ui: &mut egui::Ui, label: &str, tone: Tone| -> bool {
+                    let size = kit::pa_b_size(ui.painter(), label);
+                    let rect = egui::Rect::from_min_size(egui::pos2(right - size.x, row.top() + 10.0), size);
+                    right -= size.x + 0.55 * tok::REM;
+                    kit::button_at_look(ui, rect, label, kit::Look::PA_B_17, tone).clicked()
+                };
+                if place(ui, word, tone) {
+                    let name = gallery
+                        .entry(&id)
+                        .and_then(|e| e.name.clone())
+                        .unwrap_or_else(|| label.clone());
+                    st.pending = Some(Pending::Remove(
+                        if is_pet { "pet" } else { "character" },
+                        id.clone(),
+                        name,
+                        custom,
+                    ));
+                }
+                if !is_pet && place(ui, "Copy", Tone::Plain) && gallery.has_art(&id) {
+                    let new_id = next_char_id(&gallery);
+                    let path = format!("/art/asset/character/{}", http::enc(&new_id));
+                    if let Some(t) = save_quietly(&access, path, &mut gallery, &id) {
+                        st.copies.push(t);
+                    }
+                }
+                if place(ui, "Edit", Tone::Plain) {
+                    target.request = Some(EditRequest {
+                        category: if is_pet { Category::Pet } else { Category::Character },
+                        id: Some(id.clone()),
+                        back_to: Some("assets"),
+                        composed: None,
+                    });
+                    panels.close("assets");
+                    panels.open("editor");
+                }
+            }
+        });
         if !open {
             panels.close("assets");
         }

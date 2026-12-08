@@ -9,7 +9,7 @@ use bevy::tasks::Task;
 use serde::Deserialize;
 use serde_json::{Value, json};
 
-use crate::egui::{self, RichText, Ui};
+use crate::egui::{self, Color32, RichText, Ui};
 use crate::http::{self, Reply, Request, enc};
 use crate::kit::{self, Tone, tok};
 use crate::server_io::ServerAccess;
@@ -143,6 +143,27 @@ pub fn login_field_id(
             .background_color(tok::DEEP_INSET)
             .margin(egui::Margin::symmetric(8, 6)),
     );
+    suggestions(ui, &r, r.rect, text, users, width);
+    r
+}
+
+/// [`login_field_id`] drawn as the original's dialogs draw it: a `.pa-input` 39 px high.
+pub fn login_field_pa(
+    ui: &mut Ui,
+    id: egui::Id,
+    text: &mut String,
+    users: &[AcUser],
+    hint: &str,
+    width: f32,
+) -> egui::Response {
+    let (rect, _) = ui.allocate_exact_size(egui::vec2(width, 39.0), egui::Sense::hover());
+    let r = kit::pa_input_id(ui, rect, Some(id), text, hint, false, true, 32);
+    suggestions(ui, &r, rect, text, users, width);
+    r
+}
+
+/// The account list under a login field while it has focus.
+pub fn suggestions(ui: &mut Ui, r: &egui::Response, field: egui::Rect, text: &mut String, users: &[AcUser], width: f32) {
     let popup_id = r.id.with("ac");
     if r.has_focus() {
         ui.data_mut(|d| d.insert_temp(popup_id, true));
@@ -153,11 +174,11 @@ pub fn login_field_id(
         let mut picked = None;
         let area = egui::Area::new(popup_id)
             .order(egui::Order::Foreground)
-            .fixed_pos(r.rect.left_bottom() + egui::vec2(0.0, 2.0))
+            .fixed_pos(field.left_bottom() + egui::vec2(0.0, 2.0))
             .show(ui.ctx(), |ui| {
                 kit::inset_frame().show(ui, |ui| {
                     ui.set_min_width(width);
-                    egui::ScrollArea::vertical().max_height(220.0).show(ui, |ui| {
+                    kit::pa_scroll(ui, "pa-user-pick", 220.0, [true, true], 0.0, false, |ui| {
                         for u in matches {
                             let star = if u.is_admin { "★ " } else { "" };
                             if ui
@@ -177,7 +198,6 @@ pub fn login_field_id(
             ui.data_mut(|d| d.insert_temp(popup_id, false));
         }
     }
-    r
 }
 
 /// A masked password input with the `👁`/`🙈` toggle and `🎲 Generate`.
@@ -217,6 +237,17 @@ pub enum WidgetEvent {
     Failed(&'static str, Option<String>),
 }
 
+/// Which page a zone widget is drawn for.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Skin {
+    /// The client's own panels.
+    Plain,
+    /// The zone-settings dialog (`.pa-b` buttons, unstyled native input).
+    Pa,
+    /// The admin page's zone detail (`button.act`, the page's styled input).
+    Admin,
+}
+
 /// The zone entry-password widget.
 #[derive(Default)]
 pub struct ZonePasswordWidget {
@@ -236,6 +267,22 @@ impl ZonePasswordWidget {
     }
 
     pub fn show(&mut self, ui: &mut Ui, access: &ServerAccess, zone: &str) -> Option<WidgetEvent> {
+        self.run(ui, access, zone, Skin::Plain)
+    }
+
+    /// [`ZonePasswordWidget::show`] laid out as the original's zone-settings dialog draws it.
+    pub fn show_pa(&mut self, ui: &mut Ui, access: &ServerAccess, zone: &str) -> Option<WidgetEvent> {
+        self.run(ui, access, zone, Skin::Pa)
+    }
+
+    /// [`ZonePasswordWidget::show`] laid out as the admin page's zone detail draws it.
+    pub fn show_admin(&mut self, ui: &mut Ui, access: &ServerAccess, zone: &str) -> Option<WidgetEvent> {
+        self.run(ui, access, zone, Skin::Admin)
+    }
+
+    fn run(&mut self, ui: &mut Ui, access: &ServerAccess, zone: &str, skin: Skin) -> Option<WidgetEvent> {
+        let pa = skin != Skin::Plain;
+        let admin = skin == Skin::Admin;
         let mut ev = None;
         for (clear, r) in self.calls.drain() {
             if r.ok() {
@@ -250,6 +297,47 @@ impl ZonePasswordWidget {
             }
         }
         let path = format!("/admin/zone/{}/password", enc(zone));
+        if pa && !self.editing {
+            let font = egui::FontId::proportional(20.0);
+            let label = if self.locked { "\u{1F512} locked" } else { "\u{2014} not locked" };
+            // The admin page sets the text at 18.4 px in a line box of its own: 18 px, or 21 with
+            // an emoji, whose font raises the line.
+            let emoji_line = label.chars().any(|c| c as u32 >= 0x1F000);
+            let (line_h, text_dy, font) = if admin {
+                (if emoji_line { 21.0 } else { 18.0 }, if emoji_line { 11.0 } else { 9.0 }, egui::FontId::proportional(18.4))
+            } else {
+                (20.0, 10.0, font)
+            };
+            let (row, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), line_h), egui::Sense::hover());
+            crate::emoji::paint_text(ui.painter(), row.left(), row.top() + text_dy, label, &font, tok::TEXT);
+            let (row, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 40.0), egui::Sense::hover());
+            let mut x = row.left();
+            let mut place = |ui: &mut Ui, label: &str, tone: Tone| {
+                let size = kit::dialog_b_size(ui.painter(), label);
+                let r = egui::Rect::from_min_size(egui::pos2(x, row.top()), size);
+                x += size.x + if admin { 13.0 } else { 7.0 };
+                kit::button_at_look_dy(ui, r, label, kit::Look::PA_B_17, tone, if admin { 1.0 } else { 0.0 })
+            };
+            if place(ui, "\u{1F511} Set new password\u{2026}", Tone::Plain).clicked() {
+                self.editing = true;
+                self.text.clear();
+                self.shown = false;
+            }
+            let clear = ui.scope(|ui| {
+                if admin && !self.locked {
+                    ui.multiply_opacity(0.45);
+                }
+                place(ui, "\u{2715} Clear lock", Tone::Danger).clicked()
+            });
+            if clear.inner && self.locked {
+                self.calls.start(
+                    access,
+                    true,
+                    Request::new("PUT", path.clone()).json(&json!({ "password": "" })),
+                );
+            }
+            return ev;
+        }
         ui.horizontal_wrapped(|ui| {
             if self.editing {
                 let r = password_field(ui, &mut self.text, &mut self.shown);
@@ -309,6 +397,20 @@ pub struct ZoneAdminsWidget {
 
 impl ZoneAdminsWidget {
     pub fn show(&mut self, ui: &mut Ui, access: &ServerAccess, zone: &str, users: &[AcUser]) -> Option<WidgetEvent> {
+        self.run(ui, access, zone, users, Skin::Plain)
+    }
+
+    /// [`ZoneAdminsWidget::show`] laid out as the original's zone-admins dialog draws it.
+    pub fn show_pa(&mut self, ui: &mut Ui, access: &ServerAccess, zone: &str, users: &[AcUser]) -> Option<WidgetEvent> {
+        self.run(ui, access, zone, users, Skin::Pa)
+    }
+
+    /// [`ZoneAdminsWidget::show`] laid out as the admin page's zone detail draws it.
+    pub fn show_admin(&mut self, ui: &mut Ui, access: &ServerAccess, zone: &str, users: &[AcUser]) -> Option<WidgetEvent> {
+        self.run(ui, access, zone, users, Skin::Admin)
+    }
+
+    fn run(&mut self, ui: &mut Ui, access: &ServerAccess, zone: &str, users: &[AcUser], skin: Skin) -> Option<WidgetEvent> {
         let base = format!("/admin/zone/{}/admins", enc(zone));
         if !self.started {
             self.started = true;
@@ -332,6 +434,14 @@ impl ZoneAdminsWidget {
                 (AdminsCall::Grant, false) => ev = Some(WidgetEvent::Failed("Grant", r.error())),
                 (AdminsCall::Revoke, false) => ev = Some(WidgetEvent::Failed("Revoke", r.error())),
             }
+        }
+        if skin == Skin::Admin {
+            self.show_body_admin(ui, access, &base, users);
+            return ev;
+        }
+        if skin == Skin::Pa {
+            self.show_body_pa(ui, access, &base, users);
+            return ev;
         }
         kit::inset_frame().show(ui, |ui| {
             ui.set_width(ui.available_width());
@@ -370,6 +480,142 @@ impl ZoneAdminsWidget {
             }
         });
         ev
+    }
+
+    /// The admin page's body: 17 px names with a right-aligned Revoke on 37 px rows, then the
+    /// page's styled input and a primary Grant, both 38 px high.
+    fn show_body_admin(&mut self, ui: &mut Ui, access: &ServerAccess, base: &str, users: &[AcUser]) {
+        let font = egui::FontId::proportional(17.0);
+        let line = |ui: &mut Ui, text: &str| {
+            let (r, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 17.0), egui::Sense::hover());
+            crate::emoji::paint_text(ui.painter(), r.left(), r.center().y, text, &font, tok::DIM);
+        };
+        match &self.admins {
+            None => line(ui, "Loading\u{2026}"),
+            Some(list) if list.is_empty() => line(ui, "No zone-admins yet."),
+            Some(list) => {
+                for m in list.clone() {
+                    let (r, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 37.0), egui::Sense::hover());
+                    let name = format!("{}{}", if m.is_admin { "\u{2605} " } else { "" }, m.name);
+                    crate::emoji::paint_text(ui.painter(), r.left(), r.center().y, &name, &font, tok::TEXT);
+                    let size = kit::pa_b_size(ui.painter(), "Revoke");
+                    let b = egui::Rect::from_min_size(egui::pos2(r.right() - size.x, r.top()), size);
+                    if kit::button_at_look(ui, b, "Revoke", kit::Look::PA_B_17, Tone::Danger).clicked() {
+                        self.calls.start(
+                            access,
+                            AdminsCall::Revoke,
+                            Request::new("DELETE", format!("{base}/{}", enc(&m.user_id))),
+                        );
+                    }
+                }
+            }
+        }
+        ui.add_space(10.0);
+        let grant = kit::pa_b_size(ui.painter(), "Grant");
+        let (row, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 38.0), egui::Sense::hover());
+        let field = egui::Rect::from_min_size(row.min, egui::vec2(row.width() - grant.x - 7.0, 38.0));
+        let id = egui::Id::new(("zone-admins-input", base));
+        let r = kit::adm_field(ui, field, id, &mut self.input, "login id", false, 32);
+        suggestions(ui, &r, field, &mut self.input, users, field.width());
+        let g = egui::Rect::from_min_size(egui::pos2(row.right() - grant.x, row.top()), egui::vec2(grant.x, 38.0));
+        if kit::button_at_look(ui, g, "Grant", kit::Look::PA_B_17, Tone::Primary).clicked() {
+            let id = js_trim(&self.input).to_owned();
+            if !id.is_empty() {
+                self.calls.start(
+                    access,
+                    AdminsCall::Grant,
+                    Request::new("POST", base.to_owned()).json(&json!({ "userId": id })),
+                );
+            }
+        }
+    }
+
+    /// The dialog's body: the list as 17 px lines, then the native text field (white, as the
+    /// browser draws an unstyled `<input list>`) and the primary Grant.
+    fn show_body_pa(&mut self, ui: &mut Ui, access: &ServerAccess, base: &str, users: &[AcUser]) {
+        let font = egui::FontId::proportional(17.0);
+        let line = |ui: &mut Ui, text: &str| {
+            let (r, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 17.0), egui::Sense::hover());
+            crate::emoji::paint_text(ui.painter(), r.left(), r.center().y, text, &font, tok::TEXT);
+        };
+        // The empty state is `opacity: .7`: the text colour over the dialog's #1c1a19, composited.
+        let faded = |ui: &mut Ui, text: &str| {
+            let (r, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 17.0), egui::Sense::hover());
+            let c = egui::Color32::from_rgb(177, 175, 173);
+            crate::emoji::paint_text(ui.painter(), r.left(), r.center().y, text, &font, c);
+        };
+        match &self.admins {
+            None => line(ui, "Loading\u{2026}"),
+            Some(list) if list.is_empty() => faded(ui, "No zone-admins yet."),
+            Some(list) => {
+                for m in list.clone() {
+                    let (r, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 37.0), egui::Sense::hover());
+                    let name = format!("{}{}", if m.is_admin { "\u{2605} " } else { "" }, m.name);
+                    crate::emoji::paint_text(ui.painter(), r.left(), r.center().y, &name, &font, tok::TEXT);
+                    let size = kit::dialog_b_size(ui.painter(), "Revoke");
+                    let b = egui::Rect::from_min_size(egui::pos2(r.right() - size.x, r.top()), size);
+                    if kit::button_at_look(ui, b, "Revoke", kit::Look::PA_B_17, Tone::Danger).clicked() {
+                        self.calls.start(
+                            access,
+                            AdminsCall::Revoke,
+                            Request::new("DELETE", format!("{base}/{}", enc(&m.user_id))),
+                        );
+                    }
+                }
+            }
+        }
+        ui.add_space(10.0);
+        let grant = kit::dialog_b_size(ui.painter(), "Grant");
+        let (row, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 37.0), egui::Sense::hover());
+        let field = egui::Rect::from_min_size(row.min, egui::vec2(row.width() - grant.x - 7.0, 37.0));
+        let p = ui.painter();
+        // The focus ring (1 px white outside), the 2 px near-black border and the white inside.
+        p.rect_stroke(field.expand(1.0), egui::CornerRadius::same(5), egui::Stroke::new(1.0, Color32::WHITE), egui::StrokeKind::Inside);
+        p.rect(field, egui::CornerRadius::same(4), Color32::WHITE, egui::Stroke::new(2.0, Color32::from_rgb(0x10, 0x10, 0x10)), egui::StrokeKind::Inside);
+        let arrow = egui::pos2(field.right() - 13.0, field.center().y + 0.5);
+        p.add(egui::Shape::convex_polygon(
+            vec![arrow + egui::vec2(-5.5, -3.5), arrow + egui::vec2(5.5, -3.5), arrow + egui::vec2(0.0, 3.5)],
+            Color32::BLACK,
+            egui::Stroke::NONE,
+        ));
+        let mut child = ui.new_child(
+            egui::UiBuilder::new()
+                .max_rect(field.shrink2(egui::vec2(4.0, 2.0)).with_max_x(field.right() - 28.0))
+                .layout(egui::Layout::left_to_right(egui::Align::Center)),
+        );
+        // A native input: the system sans at 13.33 px, black on white, its placeholder #757575.
+        let sans = egui::FontId::new(13.333, egui::FontFamily::Name("sans".into()));
+        child.visuals_mut().override_text_color = Some(Color32::BLACK);
+        let r = child.add(
+            egui::TextEdit::singleline(&mut self.input)
+                .id(egui::Id::new(("zone-admins-input", base)))
+                .font(sans.clone())
+                .frame(egui::Frame::NONE)
+                .margin(egui::Margin::ZERO)
+                .char_limit(32)
+                .desired_width(field.width() - 34.0),
+        );
+        if self.input.is_empty() {
+            ui.painter().text(
+                egui::pos2(field.left() + 4.0, field.center().y + 1.0),
+                egui::Align2::LEFT_CENTER,
+                "login id",
+                sans,
+                Color32::from_rgb(0x75, 0x75, 0x75),
+            );
+        }
+        suggestions(ui, &r, field, &mut self.input, users, field.width());
+        let g = egui::Rect::from_min_size(egui::pos2(row.right() - grant.x, row.top()), grant);
+        if kit::button_at_look(ui, g, "Grant", kit::Look::PA_B_17, Tone::Primary).clicked() {
+            let id = js_trim(&self.input).to_owned();
+            if !id.is_empty() {
+                self.calls.start(
+                    access,
+                    AdminsCall::Grant,
+                    Request::new("POST", base.to_owned()).json(&json!({ "userId": id })),
+                );
+            }
+        }
     }
 }
 

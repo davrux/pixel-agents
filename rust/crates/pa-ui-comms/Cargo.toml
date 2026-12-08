@@ -27,6 +27,8 @@ tokio = { version = "1.54.1", default-features = false, features = ["sync", "rt"
 futures-util = { version = "0.3.34", default-features = false, features = ["std"] }
 thiserror = "2.0.17"
 tracing = "0.1.44"
+# The Mumble settings' `Choose .p12…` (a system file dialog over the window, like the admin editors).
+rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "async-std"] }
 # feature `calls`: livekit 0.12.1 with its built-in network transport (`native`: tokio-tungstenite
 # + reqwest over rustls with webpki roots — without it every call fails with "no network transport
 # registered") and the prebuilt

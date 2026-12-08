@@ -14,6 +14,7 @@ pa-world.workspace = true
 pa-race.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+png = "0.18"
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 ureq.workspace = true

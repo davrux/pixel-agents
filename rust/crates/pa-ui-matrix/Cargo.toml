@@ -17,6 +17,8 @@ pa-matrix.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 web-time = "1.1"
+# Probe only: the fixed local time of the comparison fixture (`probe.rs`).
+jiff = "1.0.3"
 # GIF frames (MATRIX-75): pa-matrix decodes only the first frame.
 # PNG: a picture pasted from the clipboard is sent as one.
 image = { version = "0.25", default-features = false, features = ["gif", "png"] }

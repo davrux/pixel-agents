@@ -310,7 +310,7 @@ fn draw_meeting(
                         common::note(ui, "You have no meeting rooms yet.", tok::MUTED);
                         return;
                     }
-                    egui::ScrollArea::vertical().max_height(16.0 * tok::REM).show(ui, |ui| {
+                    kit::pa_scroll(ui, "pa-meeting-rooms", 16.0 * tok::REM, [true, true], 0.0, false, |ui| {
                         for r in rooms.iter_mut() {
                             kit::list_row(ui, false, |ui| {
                                 ui.horizontal(|ui| {

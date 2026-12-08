@@ -321,7 +321,7 @@ impl Composed {
 /// The animation tracks of the preview and their slot ranges in the 12-frame list.
 pub const TRACKS: [(&str, &str, usize, usize); 5] = [
     ("walk", "🚶 Walk", 0, 5),
-    ("idle", "👤 Idle", 5, 1),
+    ("idle", "🧍 Idle", 5, 1),
     ("typing", "⌨ Typing", 6, 2),
     ("reading", "📖 Reading", 8, 2),
     ("coffee", "☕ Coffee", 10, 2),

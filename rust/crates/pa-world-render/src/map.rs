@@ -108,8 +108,20 @@ fn rebuild_map(
         .filter(|q| q.uid.is_none() && !(q.src == [0; 4] && q.depth == IMAGE_DEPTH as f32))
         .collect();
     info!("map: {} pictures", quads.len());
+    // Pictures of one depth stack in draw order (Phaser's stable depth sort; two layers' flat decals
+    // and a tall bush that ties a rock rely on it). Bevy gives equal z no guaranteed order, so each
+    // repeat of a depth is lifted by two ulps of its z, far below the 0.1 that one pixel of depth is.
+    let mut seen: std::collections::HashMap<u32, u32> = std::collections::HashMap::new();
     for q in &quads {
-        spawn_quad(&mut commands, &assets, q);
+        let rank = if q.depth > -1000.0 && q.depth < 999_000.0 {
+            let n = seen.entry(q.depth.to_bits()).or_insert(0);
+            let r = *n;
+            *n += 1;
+            r.min(1000)
+        } else {
+            0
+        };
+        spawn_quad(&mut commands, &assets, q, rank);
     }
     for pi in layout.images() {
         spawn_image(&mut commands, &assets, pi);
@@ -119,7 +131,33 @@ fn rebuild_map(
     }
 }
 
-fn spawn_quad(commands: &mut Commands, assets: &AssetServer, q: &Quad) {
+/// Where a source row or column ends EXACTLY on a pixel centre (zoom 1.5 at a scroll of .0 or .5 does
+/// this on every second texel), which texel the pixel shows is not arithmetic. The original's
+/// browser has no vertex rounding at that zoom (Phaser 4 `vertexRoundMode` is `safeAuto`: only a
+/// matrix without scale is rounded) and the answer comes from the float error of its software
+/// rasteriser's interpolation. It is not even constant inside one sprite: a tree's tie row takes the
+/// earlier texel in some columns and the later one in others, and three identical desks, the same
+/// fraction of a pixel from the pixel grid, resolve two one way and one the other. So there is no rule to
+/// derive, only the majority, and it was measured per class on uponu, raceway and monza (the count
+/// of differing pixels outside the bar: wall 3 600 fewer on uponu, world-owned ground 4 900 fewer on
+/// raceway and 6 000 on monza, a vertical nudge for standing decals no change at any size):
+/// ground drawn from a world-owned sheet (`scenery`, `track`) and wall pieces take the EARLIER texel
+/// horizontally; everything else keeps the exact tie, which the camera's `TIE_BREAK_PX` and the
+/// furniture's `FURNITURE_TIE_PX` already send to the later one. A sixty-fourth of a screen pixel
+/// (1/96 world px at the default zoom) moves no edge.
+const TIE_NUDGE_WORLD_PX: f32 = 1.0 / 96.0;
+
+fn tie_nudge(q: &Quad) -> (f32, f32) {
+    let ground = q.depth == -100000.0;
+    let owned_sheet = !q.image.contains("/baked/") && !q.image.contains("/sheets/");
+    if (ground && owned_sheet) || (!ground && q.image.contains("wall")) {
+        (TIE_NUDGE_WORLD_PX, 0.0)
+    } else {
+        (0.0, 0.0)
+    }
+}
+
+fn spawn_quad(commands: &mut Commands, assets: &AssetServer, q: &Quad, rank: u32) {
     let sprite = Sprite {
         image: image(assets, &q.image),
         rect: rect(q.src),
@@ -129,7 +167,9 @@ fn spawn_quad(commands: &mut Commands, assets: &AssetServer, q: &Quad) {
         color: Color::srgba(1.0, 1.0, 1.0, q.alpha),
         ..default()
     };
-    let center = at(q.x + q.w / 2.0, q.y + q.h / 2.0, q.depth);
+    let (ex, ey) = tie_nudge(q);
+    let mut center = at(q.x + q.w / 2.0 + ex, q.y + q.h / 2.0 + ey, q.depth);
+    center.z += rank as f32 * 3e-5;
     commands.spawn((
         MapPiece,
         sprite,
@@ -178,6 +218,20 @@ fn css_colour(s: Option<&str>) -> Color {
     .unwrap_or(Color::BLACK)
 }
 
+/// How far below Bevy's line bottom Phaser's text box ends, in world px at a 16 px font (measured
+/// against the original's PADDOCK label).
+const TEXT_BOX_DROP: f32 = 5.0;
+
+/// A little over half a screen pixel at the default zoom (3/8 world px, not the exact third: that one
+/// lands on a texel boundary and flips with float error) to the right. Phaser rasterises a label into
+/// a canvas of whole pixels and draws it with nearest sampling, so at zoom 1.5 its stems are 2 / 1
+/// screen px wide in a fixed phase; Bevy lays the glyphs out from the line's real width, which puts
+/// the same texel columns half a screen pixel to the left of that phase (stem 1 px + a blended
+/// column where the original has 2 crisp ones). Measured on the PADDOCK label of raceway: pixels
+/// differing in its box, at x offsets 0 / 0.33 / 0.5 / 1.0 world px: 465 / 316 / 252 / 386, and
+/// 204 at 0.35 and at 0.4 (0.33 sits on a tie, 316). Scales with the font size as the box drop does.
+const TEXT_PHASE_X: f32 = 0.375;
+
 /// A text label (RENDER-21): bottom-centre anchored, size/colour/angle from the layout, a 1 px
 /// black stroke, depth = y. Always in FS Pixel Sans (a family named in the map that is not
 /// bundled cannot be honoured on every target).
@@ -191,15 +245,18 @@ fn spawn_text(commands: &mut Commands, font: &PixelFont, pt: &PlacedText) {
         font_smoothing: FontSmoothing::None,
         ..default()
     };
-    let base = at(pt.x as f32, pt.y as f32, pt.y as f32);
-    // The stroke: four black copies a half pixel out, just behind the fill.
+    // Phaser's text box is taller than the glyphs below the baseline (descent plus the stroke), and
+    // the label hangs from the BOTTOM of that box; Bevy's bottom-centre is the line's own bottom.
+    let base = at(pt.x as f32 + TEXT_PHASE_X * size / 16.0, pt.y as f32 + TEXT_BOX_DROP * size / 16.0, pt.y as f32);
+    // The stroke (Phaser: 1 px, centred on the outline, so half of it shows): four copies a whole pixel
+    // out at half strength, just behind the fill.
     if colour != Color::BLACK {
-        for (ox, oy) in [(0.5, 0.0), (-0.5, 0.0), (0.0, 0.5), (0.0, -0.5)] {
+        for (ox, oy) in [(1.0, 0.0), (-1.0, 0.0), (0.0, 1.0), (0.0, -1.0)] {
             commands.spawn((
                 MapPiece,
                 Text2d::new(pt.text.clone()),
                 tf.clone(),
-                TextColor(Color::BLACK),
+                TextColor(Color::srgba(0.0, 0.0, 0.0, 0.5)),
                 Anchor::BOTTOM_CENTER,
                 Transform::from_translation(base + rotation * Vec3::new(ox, oy, -0.001)).with_rotation(rotation),
             ));
@@ -254,6 +311,8 @@ fn build_furniture(state: &mut MapState, layout: &Layout, cat: &Catalog) {
     state.generation = state.generation.wrapping_add(1);
 }
 
+const FURNITURE_TIE_PX: f32 = 1.0 / 64.0;
+
 fn spawn_furniture(commands: &mut Commands, assets: &AssetServer, cat: &Catalog, f: &Instance) {
     let Some(e) = cat.entry(&f.sprite_id) else { return };
     let (dw, dh) = if f.angle == 0.0 {
@@ -270,7 +329,9 @@ fn spawn_furniture(commands: &mut Commands, assets: &AssetServer, cat: &Catalog,
         color: Color::srgba(1.0, 1.0, 1.0, f.opacity as f32),
         ..default()
     };
-    let centre = at((f.x + f.width / 2.0) as f32, (f.y + f.height / 2.0) as f32, f.z as f32);
+    // A 64th of a pixel LEFT: the horizontal twin of the camera's vertical tie-break. A piece whose
+    // columns end on pixel centres at zoom 1.5 (the kiosk of uponu) lost a column without it.
+    let centre = at((f.x + f.width / 2.0) as f32 - FURNITURE_TIE_PX, (f.y + f.height / 2.0) as f32, f.z as f32);
     let mut cmd = commands.spawn((
         FurniturePiece,
         sprite,

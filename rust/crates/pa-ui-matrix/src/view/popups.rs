@@ -2,6 +2,7 @@
 //! (MATRIX-67), the user card (MATRIX-60), the lightbox (MATRIX-75), the upload confirmation
 //! (MATRIX-70), the delete and sign-out confirmations (MATRIX-64, 16) and the toast (MATRIX-95).
 
+use super::paint;
 use bevy_egui::egui::{self, Align2, Color32, CornerRadius, Key, RichText, Sense, Stroke, Vec2};
 use pa_client_core::kit::{self, Tone, tok};
 use pa_matrix::text::actions::{QUICK_REACTIONS, message_actions_for};
@@ -308,63 +309,97 @@ fn modal(ctx: &egui::Context, id: &str, width: f32, body: impl FnOnce(&mut egui:
     backdrop.inner.clicked()
 }
 
-/// The lightbox: name, Copy, Save, Close; backdrop and Escape close.
+/// The lightbox (`dialog.mx-lightbox`): a bar with the name and `Copy`, `Save`, `Close`, then the
+/// picture at its own size (at most what the window leaves). Backdrop and Escape close.
 pub fn lightbox(ctx: &egui::Context, chat: &mut Chat, media: &mut MediaStore) {
     let Some((key, name)) = chat.lightbox.clone() else {
         return;
     };
     let screen = ctx.content_rect();
+    let backdrop = egui::Area::new(egui::Id::new("pa-mx-lightbox-backdrop"))
+        .order(egui::Order::Foreground)
+        .fixed_pos(screen.min)
+        .show(ctx, |ui| {
+            ui.painter().rect_filled(screen, CornerRadius::ZERO, Color32::from_black_alpha(184));
+            ui.allocate_rect(screen, Sense::click())
+        })
+        .inner;
+    // The picture's size: natural, scaled down to `max-width: min(94vw, 80rem)` less the padding and
+    // `max-height: calc(92vh - 4rem)`.
+    let max_w = (screen.width() * 0.94).min(80.0 * tok::REM) - 28.0;
+    let max_h = screen.height() * 0.92 - 4.0 * tok::REM;
+    let (tex, size, next) = match media.pic(&key) {
+        Some(PicState::Ready(p)) => {
+            let (t, n) = p.frame_at(chat.now);
+            let s = Vec2::new(p.size[0] as f32, p.size[1] as f32);
+            let f = (max_w / s.x).min(max_h / s.y).min(1.0);
+            (Some(t.id()), s * f, n)
+        }
+        _ => (None, Vec2::new(320.0, 180.0), None),
+    };
+    if let Some(n) = next {
+        ctx.request_repaint_after(std::time::Duration::from_secs_f64(n.max(0.016)));
+    }
+    let failed = match media.pic(&key) {
+        Some(PicState::Failed(e)) => Some(e.clone()),
+        _ => None,
+    };
+    let inner_w = size.x + 24.0;
+    let outer = Vec2::new(inner_w + 4.0, 4.0 + 24.0 + 47.0 + size.y);
+    let rect = egui::Rect::from_center_size(screen.center() + Vec2::new(0.0, 0.5), outer);
     let mut close = false;
-    let backdrop = modal(ctx, "pa-mx-lightbox", (screen.width() * 0.8).min(1000.0), |ui| {
-        ui.horizontal(|ui| {
-            widgets::one_line(ui, RichText::new(&name).color(tok::TEXT_BRIGHT));
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if kit::button(ui, "Close", Tone::Plain).clicked() {
-                    close = true;
+    egui::Area::new(egui::Id::new("pa-mx-lightbox"))
+        .order(egui::Order::Foreground)
+        .fixed_pos(rect.min)
+        .show(ctx, |ui| {
+            ui.allocate_rect(rect, Sense::click());
+            let p = ui.painter().clone();
+            p.rect(rect, CornerRadius::same(12), tok::SURFACE, Stroke::new(tok::BORDER_W, tok::BORDER), egui::StrokeKind::Inside);
+            kit::paint_bevel(ui, rect, tok::BEVEL_TOP, tok::BEVEL_BOTTOM, 12);
+            let inner = rect.shrink(2.0 + 12.0);
+            // The bar: the name, then the three buttons from the right.
+            let cy = inner.top() + 18.0;
+            let btn = |ui: &mut egui::Ui, right: f32, label: &str| {
+                let w = paint::width(ui, label, 17.0) + 2.0 * (14.0 + tok::BORDER_W);
+                let r = egui::Rect::from_min_size(egui::pos2(right - w, cy - 18.5), Vec2::new(w, 37.0));
+                (paint::button(ui, r, label, Tone::Plain, 17.0).clicked(), r.left())
+            };
+            let (c_close, l) = btn(ui, inner.right(), "Close");
+            let (c_save, l) = btn(ui, l - 10.6, "Save");
+            let (c_copy, l) = btn(ui, l - 10.6, "Copy");
+            paint::text(ui, inner.left(), cy, &paint::ellipsize(ui, &name, 18.0, l - 10.6 - inner.left()), 18.0, tok::TEXT);
+            close |= c_close;
+            let at = egui::Rect::from_min_size(egui::pos2(inner.left(), inner.top() + 47.0), size);
+            match (tex, &failed) {
+                (Some(t), _) => {
+                    ui.painter().image(t, at, egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0)), Color32::WHITE);
                 }
-                if kit::button(ui, "Save", Tone::Plain).clicked() {
-                    let src = key.strip_prefix("full:").unwrap_or(&key).to_owned();
-                    let content = pa_matrix::model::attach::FileContent {
-                        msgtype: "m.image".into(),
-                        body: name.clone(),
-                        mimetype: String::new(),
-                        size: 0.0,
-                        url: Some(src.clone()).filter(|s| s.starts_with("mxc://") && key.starts_with("full:")),
-                        file: None,
-                    };
-                    let content = find_image_file(chat, &key).unwrap_or(content);
-                    chat.saves.push(SaveRequest {
-                        key: format!("save:{key}"),
-                        name: pa_matrix::model::attach::sanitize_filename(&name, "image"),
-                    });
-                    chat.send(MatrixCommand::FetchFile {
-                        key: format!("save:{key}"),
-                        content,
-                    });
+                (None, Some(e)) => {
+                    paint::text(ui, at.left(), at.top() + 12.0, e, 17.0, Color32::from_rgb(0xf6, 0xcd, 0xd4));
                 }
-                if kit::button(ui, "Copy", Tone::Plain).clicked() {
-                    chat.fx.push(Fx::CopyImage(key.clone()));
-                }
-            });
-        });
-        ui.add_space(6.0);
-        let max = Vec2::new(ui.available_width(), screen.height() * 0.7);
-        match media.pic(&key) {
-            Some(PicState::Ready(p)) => {
-                let (tex, next) = p.frame_at(chat.now);
-                let s = Vec2::new(p.size[0] as f32, p.size[1] as f32);
-                let f = (max.x / s.x).min(max.y / s.y).min(1.0);
-                ui.vertical_centered(|ui| ui.image((tex.id(), s * f)));
-                if let Some(n) = next {
-                    ui.ctx()
-                        .request_repaint_after(std::time::Duration::from_secs_f64(n.max(0.016)));
+                _ => {
+                    paint::text(ui, at.left(), at.top() + 12.0, "Loading\u{2026}", 17.0, tok::DIM);
                 }
             }
-            Some(PicState::Failed(e)) => widgets::error_line(ui, e),
-            _ => muted(ui, "Loading\u{2026}"),
-        }
-    });
-    if close || backdrop || ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, Key::Escape)) {
+            if c_save {
+                let src = key.strip_prefix("full:").unwrap_or(&key).to_owned();
+                let content = pa_matrix::model::attach::FileContent {
+                    msgtype: "m.image".into(),
+                    body: name.clone(),
+                    mimetype: String::new(),
+                    size: 0.0,
+                    url: Some(src.clone()).filter(|s| s.starts_with("mxc://") && key.starts_with("full:")),
+                    file: None,
+                };
+                let content = find_image_file(chat, &key).unwrap_or(content);
+                chat.saves.push(SaveRequest { key: format!("save:{key}"), name: pa_matrix::model::attach::sanitize_filename(&name, "image") });
+                chat.send(MatrixCommand::FetchFile { key: format!("save:{key}"), content });
+            }
+            if c_copy {
+                chat.fx.push(Fx::CopyImage(key.clone()));
+            }
+        });
+    if close || backdrop.clicked() || ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, Key::Escape)) {
         chat.lightbox = None;
     }
 }

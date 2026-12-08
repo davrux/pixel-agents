@@ -10,11 +10,12 @@
 use bevy::prelude::*;
 use bevy_egui::{EguiContexts, EguiPrimaryContextPass};
 use pa_client_core::Panels;
-use pa_client_core::egui::{self, Color32, CornerRadius, RichText, Sense, Stroke, StrokeKind, Ui, vec2};
+use pa_client_core::egui::{self, Color32, CornerRadius, Sense, Stroke, StrokeKind, Ui, Vec2};
 use pa_client_core::kit::{self, tok};
 
 use crate::audio_settings::{AudioSettings, MicLevel, SharedAudio};
 use crate::ids;
+use crate::look;
 
 /// The disabled `Test` button's tooltip.
 pub const TEST_BLOCKED: &str = "A call is using the mic — this is its live level";
@@ -73,90 +74,56 @@ pub fn device_label(d: &DeviceEntry, i: usize) -> String {
     }
 }
 
-/// A device picker: `System default` (`""`) first, then each device; with none of that kind a
-/// single disabled `—`. Returns the new id when the selection changed.
-pub fn device_picker(ui: &mut Ui, salt: &str, list: &[DeviceEntry], current: &str, width: f32) -> Option<String> {
-    if list.is_empty() {
-        ui.add_enabled_ui(false, |ui| {
-            egui::ComboBox::from_id_salt(salt)
-                .selected_text("—")
-                .width(width)
-                .show_ui(ui, |_| {});
-        });
-        return None;
-    }
-    let mut pick = None;
-    let shown = list
-        .iter()
-        .enumerate()
-        .find(|(_, d)| d.id == current)
-        .map_or_else(|| "System default".to_owned(), |(i, d)| device_label(d, i));
-    egui::ComboBox::from_id_salt(salt)
-        .selected_text(shown)
-        .width(width)
-        .show_ui(ui, |ui| {
-            let on_default = !list.iter().any(|d| d.id == current);
-            if ui.selectable_label(on_default, "System default").clicked() && !on_default {
-                pick = Some(String::new());
-            }
-            for (i, d) in list.iter().enumerate() {
-                if ui.selectable_label(d.id == current, device_label(d, i)).clicked() && d.id != current {
-                    pick = Some(d.id.clone());
-                }
-            }
-        });
-    pick
-}
-
-/// The level meter: width = level, a threshold marker, lit when `level > 0.001 && level >= threshold`.
-pub fn level_meter(ui: &mut Ui, width: f32, level: f32, threshold: f32) {
-    let (rect, _) = ui.allocate_exact_size(vec2(width.max(40.0), 12.0), Sense::hover());
+/// The level meter (`#pa-as-meter`, `#pa-mb-meter`): a 16 px well with a 2 px border and .3 rem
+/// corners, the fill as wide as the level (lit green when `level > 0.001 && level >= threshold`)
+/// and a 2 px yellow marker at the threshold.
+pub fn level_meter(ui: &mut Ui, pen: look::Pen, rect: egui::Rect, level: f32, threshold: f32) {
     let p = ui.painter();
     p.rect(
         rect,
-        CornerRadius::same(5),
-        tok::DEEP_INSET,
-        Stroke::new(tok::BORDER_W, tok::BORDER),
+        CornerRadius::same(6),
+        pen.c(tok::DEEP_INSET),
+        Stroke::new(tok::BORDER_W, pen.c(tok::BORDER)),
         StrokeKind::Inside,
     );
     let inner = rect.shrink(tok::BORDER_W);
     let lit = level > 0.001 && level >= threshold;
     let mut fill = inner;
-    fill.set_width(inner.width() * level.clamp(0.0, 1.0));
+    fill.set_width((inner.width() * level.clamp(0.0, 1.0)).round());
     p.rect_filled(
         fill,
         CornerRadius::ZERO,
-        if lit {
-            tok::LIVE_DARK
-        } else {
-            Color32::from_rgb(0x6b, 0x72, 0x80)
-        },
+        pen.c(if lit { tok::LIVE_DARK } else { Color32::from_rgb(0x6b, 0x72, 0x80) }),
     );
     let x = inner.left() + inner.width() * threshold.clamp(0.0, 1.0);
-    p.line_segment(
-        [egui::pos2(x, inner.top()), egui::pos2(x, inner.bottom())],
-        Stroke::new(2.0, tok::HIGHLIGHT),
+    p.rect_filled(
+        egui::Rect::from_min_max(egui::pos2(x, inner.top()), egui::pos2(x + 2.0, inner.bottom())),
+        0,
+        pen.c(tok::HIGHLIGHT),
     );
 }
 
-/// A row: muted label in a 4.5 rem column, then the control.
-pub fn row<R>(ui: &mut Ui, label: &str, add: impl FnOnce(&mut Ui) -> R) -> R {
-    ui.horizontal(|ui| {
-        ui.add_sized(
-            vec2(4.5 * tok::REM, 20.0),
-            egui::Label::new(RichText::new(label).color(tok::MUTED).size(14.0)),
-        );
-        add(ui)
-    })
-    .inner
+/// The options of a device `<select>` (`System default` first when `with_default`).
+pub fn device_options(list: &[DeviceEntry], with_default: bool) -> Vec<(String, String)> {
+    let mut v = Vec::new();
+    if with_default {
+        v.push((String::new(), "System default".to_owned()));
+    }
+    v.extend(list.iter().enumerate().map(|(i, d)| (d.id.clone(), device_label(d, i))));
+    v
 }
 
-/// A slider without a number beside it; true when it moved.
-pub fn slider(ui: &mut Ui, v: &mut f32, range: std::ops::RangeInclusive<f32>) -> bool {
-    let w = ui.available_width();
-    ui.spacing_mut().slider_width = w - 4.0;
-    ui.add(egui::Slider::new(v, range).show_value(false).step_by(1.0))
-        .changed()
+/// What a device `<select>` shows: with none of that kind a disabled `—`; otherwise the active
+/// device's label, and `System default` (or the first device where there is no such entry).
+pub fn device_shown(list: &[DeviceEntry], current: &str, with_default: bool) -> String {
+    if list.is_empty() {
+        return "\u{2014}".to_owned();
+    }
+    match list.iter().enumerate().find(|(_, d)| d.id == current) {
+        Some((i, d)) => device_label(d, i),
+        None if with_default => "System default".to_owned(),
+        None => device_label(&list[0], 0),
+    }
 }
 
 fn tick(
@@ -269,77 +236,121 @@ fn draw(
     }
     let mut s: AudioSettings = audio.settings.clone();
     let mut test_clicked = false;
-    let screen = ctx.content_rect();
-    kit::panel(
-        &ctx,
-        "pa-audio",
-        "🔊 Audio",
-        &mut open,
-        egui::pos2(screen.right() - 360.0, 56.0),
-        20.0 * tok::REM,
-        |ui| {
-            let w = ui.available_width() - 4.5 * tok::REM - 8.0;
-            if let Some(id) = row(ui, "Mic", |ui| {
-                device_picker(ui, "pa-as-mic", &panel.inputs, &s.mic_id, w)
-            }) {
-                s.mic_id = id;
-            }
-            if let Some(id) = row(ui, "Speaker", |ui| {
-                device_picker(ui, "pa-as-spk", &panel.outputs, &s.speaker_id, w)
-            }) {
-                s.speaker_id = id;
-            }
-            let mut g = (s.mic_gain * 100.0).round();
-            if row(ui, "Mic sens.", |ui| slider(ui, &mut g, 0.0..=2000.0)) {
-                s.mic_gain = g / 100.0;
-            }
-            let mut m = (s.master * 100.0).round();
-            if row(ui, "Volume", |ui| slider(ui, &mut m, 0.0..=200.0)) {
-                s.master = m / 100.0;
-            }
-            let mut t = (s.mic_threshold * 100.0).round();
-            if row(ui, "Threshold", |ui| slider(ui, &mut t, 0.0..=100.0)) {
-                s.mic_threshold = t / 100.0;
-            }
-            let shown = if level.from_call { level.level } else { panel.test_level };
-            row(ui, "Level", |ui| {
-                let label = if panel.failed_until.is_some() {
-                    "No mic"
-                } else if panel.testing {
-                    "Stop"
+    kit::popover(&ctx, "pa-audio", "Audio", false, &mut open, |ui| {
+        ui.spacing_mut().item_spacing = Vec2::ZERO;
+        let pen = look::Pen::default();
+        let w = ui.available_width();
+        let label_w = 4.5 * tok::REM;
+        let gap = 0.55 * tok::REM;
+        let row = |ui: &mut Ui, h: f32| ui.allocate_exact_size(Vec2::new(w, h), Sense::hover()).0;
+        let label = |ui: &Ui, r: egui::Rect, text: &str, cy: f32| {
+            look::text(ui, r.left(), cy, text, 18.0, tok::MUTED);
+        };
+        let ctl_x = label_w + gap;
+        ui.add_space(9.0);
+        // Mic and Speaker: a <select> 39 px high.
+        for (which, name) in [(0, "Mic"), (1, "Speaker")] {
+            let r = row(ui, 39.0);
+            label(ui, r, name, r.center().y);
+            let sel = egui::Rect::from_min_max(egui::pos2(r.left() + ctl_x, r.top()), r.right_bottom());
+            let (list, cur) = if which == 0 { (&panel.inputs, &s.mic_id) } else { (&panel.outputs, &s.speaker_id) };
+            let shown = device_shown(list, cur, true);
+            let picked = look::select(
+                ui,
+                pen,
+                sel,
+                ("pa-as", which),
+                &shown,
+                17.0,
+                13.0,
+                &device_options(list, true),
+                !list.is_empty(),
+            );
+            if let Some(id) = picked {
+                if which == 0 {
+                    s.mic_id = id;
                 } else {
-                    "Test"
-                };
-                let bw = 56.0;
-                level_meter(ui, ui.available_width() - bw - 8.0, shown, s.mic_threshold);
-                ui.add_enabled_ui(!level.from_call, |ui| {
-                    let r = kit::button(
-                        ui,
-                        label,
-                        if panel.testing {
-                            kit::Tone::Primary
-                        } else {
-                            kit::Tone::Plain
-                        },
-                    );
-                    let r = if level.from_call {
-                        r.on_disabled_hover_text(TEST_BLOCKED)
-                    } else {
-                        r.on_hover_text("Open the mic to check your level")
-                    };
-                    if r.clicked() {
-                        test_clicked = true;
-                    }
-                });
-            });
-            ui.add_space(6.0);
-            ui.label(
-            RichText::new("Used by every call you join. Below the threshold nothing is transmitted, so raise it until the meter stops twitching at silence.")
-                .size(12.5)
-                .color(tok::DIM),
+                    s.speaker_id = id;
+                }
+            }
+            ui.add_space(9.0);
+        }
+        // The three ranges: 20 px rows, the input 2 px in from its box.
+        let ranges = |ui: &mut Ui, name: &str, id: &str, v: &mut f32, max: f32| -> bool {
+            let r = row(ui, 20.0);
+            label(ui, r, name, r.top() + 10.0);
+            let rng = egui::Rect::from_min_max(
+                egui::pos2(r.left() + ctl_x + 2.0, r.top() + 2.0),
+                egui::pos2(r.right() - 2.0, r.top() + 18.0),
+            );
+            let mut f = *v / max;
+            let resp = look::range(ui, pen, rng, id, &mut f);
+            ui.add_space(9.0);
+            if resp.changed() {
+                *v = (f * max).round();
+                true
+            } else {
+                false
+            }
+        };
+        let mut g = (s.mic_gain * 100.0).round();
+        if ranges(ui, "Mic sens.", "gain", &mut g, 2000.0) {
+            s.mic_gain = g / 100.0;
+        }
+        let mut m = (s.master * 100.0).round();
+        if ranges(ui, "Volume", "master", &mut m, 200.0) {
+            s.master = m / 100.0;
+        }
+        let mut t = (s.mic_threshold * 100.0).round();
+        if ranges(ui, "Threshold", "thresh", &mut t, 100.0) {
+            s.mic_threshold = t / 100.0;
+        }
+        // Level: the meter (16 px, centred in a 30 px row) and the Test button.
+        let r = row(ui, 30.0);
+        label(ui, r, "Level", r.top() + 15.0 - 0.5);
+        let shown = if level.from_call { level.level } else { panel.test_level };
+        let meter = egui::Rect::from_min_size(
+            egui::pos2(r.left() + ctl_x, r.top() + 7.0),
+            Vec2::new(r.width() - ctl_x - 50.0 - gap, 16.0),
         );
-        },
-    );
+        level_meter(ui, pen, meter, shown, s.mic_threshold);
+        let name = if panel.failed_until.is_some() {
+            "No mic"
+        } else if panel.testing {
+            "Stop"
+        } else {
+            "Test"
+        };
+        let bw = look::width(ui, name, 16.0) + 2.0 * (12.0 + tok::BORDER_W);
+        let br = egui::Rect::from_min_size(egui::pos2(r.right() - bw.max(50.0), r.top()), Vec2::new(bw.max(50.0), 30.0));
+        ui.add_enabled_ui(!level.from_call, |ui| {
+            let look = kit::Look { size: 16.0, radius: 7, ..kit::Look::SMALL };
+            let resp = kit::button_at_look(
+                ui,
+                br,
+                name,
+                kit::Look { text: tok::TEXT, ..look },
+                if panel.testing { kit::Tone::Primary } else { kit::Tone::Plain },
+            );
+            let resp = if level.from_call {
+                resp.on_disabled_hover_text(TEST_BLOCKED)
+            } else {
+                resp.on_hover_text("Open the mic to check your level")
+            };
+            if resp.clicked() {
+                test_clicked = true;
+            }
+        });
+        // The explanation: .78 rem, 1.5 line height, 12 px under the row.
+        ui.add_space(12.0);
+        let hint = "Used by every call you join. Below the threshold nothing is transmitted, so raise it until the meter stops twitching at silence.";
+        let font = egui::FontId::proportional(15.6);
+        let lines = kit::wrap_words(ui.painter(), hint, &font, w);
+        let (hr, _) = ui.allocate_exact_size(Vec2::new(w, 23.4 * lines.len() as f32), Sense::hover());
+        for (i, l) in lines.iter().enumerate() {
+            pa_client_core::emoji::paint_text(ui.painter(), hr.left(), hr.top() + 23.4 * i as f32 + 10.7, l, &font, tok::DIM);
+        }
+    });
     if s != audio.settings {
         let before = audio.settings.clone();
         if audio.set(s.clone()) {
