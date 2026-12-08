@@ -542,3 +542,46 @@ fn tick_cost_on_uponu() {
     assert!(per < 50.0);
     let _ = Arc::strong_count(&h.w.api);
 }
+
+/// `pixel.db` has a second writer while the port runs beside the Node server: a picture stored,
+/// replaced or cleared by the other process raises no event here, so the room reads the store
+/// again every `TV_REFRESH_SEC`. Without that it announces a hash the picture route no longer
+/// answers for.
+#[test]
+fn a_television_follows_a_picture_another_process_stored() {
+    use pa_api::tv::{store, tv_screen_src};
+    let mut h = harness();
+    h.w.connect(1, "ann", None, false);
+    let key = h.w.zones["uponu"]
+        .tv_screen_keys()
+        .into_iter()
+        .min()
+        .expect("the uponu fixture has a television");
+    assert!(!h.w.zones["uponu"].tv_screens.contains_key(&key));
+    let mut pass = |h: &mut Harness| {
+        for _ in 0..((crate::room::TV_REFRESH_SEC + 0.5) * 20.0) as usize {
+            h.w.tick(0.05);
+        }
+    };
+    // Stored behind the room's back: no bus event.
+    let db = h.w.api.db.clone();
+    let first = store::set(&db, "uponu", &key, b"one", 32, 24, &[100]);
+    pass(&mut h);
+    assert_eq!(h.w.zones["uponu"].tv_screens[&key].src, tv_screen_src("uponu", &key, &first.hash));
+    // Replaced: the announced address moves to the new hash.
+    let second = store::set(&db, "uponu", &key, b"two", 32, 24, &[100]);
+    assert_ne!(first.hash, second.hash);
+    pass(&mut h);
+    assert_eq!(h.w.zones["uponu"].tv_screens[&key].src, tv_screen_src("uponu", &key, &second.hash));
+    // A picture for a tile with no television here is neither shown nor deleted by the re-read.
+    let elsewhere = "9999,9999";
+    assert!(!h.w.zones["uponu"].tv_screen_keys().contains(elsewhere));
+    store::set(&db, "uponu", elsewhere, b"other", 32, 24, &[100]);
+    pass(&mut h);
+    assert!(!h.w.zones["uponu"].tv_screens.contains_key(elsewhere));
+    assert!(store::get(&db, "uponu", elsewhere).is_some(), "only a map change deletes");
+    // Cleared: the television goes dark.
+    assert!(store::clear(&db, "uponu", &key));
+    pass(&mut h);
+    assert!(!h.w.zones["uponu"].tv_screens.contains_key(&key));
+}

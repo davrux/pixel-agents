@@ -83,11 +83,17 @@ pub fn get(db: &Db, zone: &str, key: &str) -> Option<TvScreen> {
 
 /// Every picture in a zone, without the bytes — what a room syncs (`png` left empty).
 pub fn list(db: &Db, zone: &str) -> Vec<TvScreen> {
+    try_list(db, zone).unwrap_or_default()
+}
+
+/// `list`, telling "the zone has no pictures" (`Some` of nothing) from "the question could not be
+/// asked" (`None`): a caller that asks again and again must not blank every television because
+/// one read met a lock.
+pub fn try_list(db: &Db, zone: &str) -> Option<Vec<TvScreen>> {
     let conn = db.lock();
-    let Ok(mut st) = conn.prepare("SELECT screen, frame_w, frame_h, delays, hash FROM tv_screens WHERE zone_id = ?1")
-    else {
-        return Vec::new();
-    };
+    let mut st = conn
+        .prepare("SELECT screen, frame_w, frame_h, delays, hash FROM tv_screens WHERE zone_id = ?1")
+        .ok()?;
     st.query_map([zone], |r| {
         Ok((
             r.get::<_, String>(0)?,
@@ -111,7 +117,7 @@ pub fn list(db: &Db, zone: &str) -> Vec<TvScreen> {
             })
             .collect()
     })
-    .unwrap_or_default()
+    .ok()
 }
 
 pub fn clear(db: &Db, zone: &str, key: &str) -> bool {

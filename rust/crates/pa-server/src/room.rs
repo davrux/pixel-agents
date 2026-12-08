@@ -47,6 +47,11 @@ pub const TICK_HZ: f64 = 20.0;
 pub const WORK_STATUS_TTL_MS: f64 = 5.0 * 60_000.0;
 /// How often a player's spot is written down.
 pub const SPOT_CHECKPOINT_SEC: f64 = 5.0;
+/// How often a zone with viewers reads its televisions from the store again. `pixel.db` can have a
+/// second writer — while the port runs beside the Node server the two share the file — and a
+/// picture changed through the other one raises no event in this process: the room would go on
+/// announcing a hash the picture route no longer answers for (a 404 for every viewer, for good).
+pub const TV_REFRESH_SEC: f64 = 5.0;
 /// The chat ring buffer joiners receive.
 pub const CHAT_LOG_MAX: usize = 50;
 /// Per-session chat rate limit (~1.4/s).
@@ -196,6 +201,7 @@ pub struct Zone {
     pub voice_channels: HashMap<i32, String>,
     pub records: RaceRecords,
     spot_checkpoint_in: f64,
+    tv_refresh_in: f64,
     saved_spots: HashMap<String, String>,
     pub avatar_data: HashMap<String, AssetRow>,
     avatar_refs: HashMap<String, u32>,
@@ -440,6 +446,7 @@ impl Zone {
             voice_channels: HashMap::new(),
             records: RaceRecords::default(),
             spot_checkpoint_in: SPOT_CHECKPOINT_SEC,
+            tv_refresh_in: TV_REFRESH_SEC,
             saved_spots: HashMap::new(),
             avatar_data: HashMap::new(),
             avatar_refs: HashMap::new(),
@@ -1230,11 +1237,35 @@ impl Zone {
                 }
             }
         }
+        self.show_tv_screens(&stored, &here);
+    }
+
+    /// The synced set becomes what `stored` says, for the televisions in `here`.
+    fn show_tv_screens(&mut self, stored: &[pa_api::tv::store::TvScreen], here: &HashSet<String>) {
         let kept: Vec<&pa_api::tv::store::TvScreen> = stored.iter().filter(|s| here.contains(&s.key)).collect();
         let keep: HashSet<&str> = kept.iter().map(|s| s.key.as_str()).collect();
         self.tv_screens.retain(|k, _| keep.contains(k.as_str()));
         for s in kept {
             self.set_tv_screen_state(s);
+        }
+    }
+
+    /// Every `TV_REFRESH_SEC`: what the store says now, in case another process changed it. It
+    /// only READS — deleting the picture of a television this map lacks stays with
+    /// `sync_tv_screens`, on a map change, and is not repeated every few seconds against a file
+    /// somebody else is writing. A read that fails changes nothing.
+    fn refresh_tv_screens(&mut self, api: &ApiState, dt: f64) {
+        self.tv_refresh_in -= dt;
+        if self.tv_refresh_in > 0.0 {
+            return;
+        }
+        self.tv_refresh_in = TV_REFRESH_SEC;
+        let here = self.tv_screen_keys();
+        if here.is_empty() && self.tv_screens.is_empty() {
+            return;
+        }
+        if let Some(stored) = pa_api::tv::store::try_list(&api.db, &self.id) {
+            self.show_tv_screens(&stored, &here);
         }
     }
 
@@ -1320,6 +1351,8 @@ impl Zone {
     /// mirrored by the Bevy layer after this returns).
     fn tick_once(&mut self, ctx: &mut Ctx, dt: f64) {
         if self.clients.is_empty() {
+            // Nobody to show a television to; the first tick with a viewer reads them afresh.
+            self.tv_refresh_in = 0.0;
             return;
         }
         self.os.update(dt.min(0.1), ctx.now_ms);
@@ -1331,6 +1364,7 @@ impl Zone {
             pa_api::scores::record_scuffle(&ctx.api.db, &self.id, &r.winner, &r.loser);
         }
         self.checkpoint_spots(ctx.api, dt);
+        self.refresh_tv_screens(ctx.api, dt);
     }
 
     /// The meeting-area half of `syncCharacters`: every HUMAN pawn's tile, every tick.
