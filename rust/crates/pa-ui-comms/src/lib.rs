@@ -23,6 +23,7 @@ pub mod audio_panel;
 pub mod audio_settings;
 pub mod conference;
 pub use conference::probe::ProbeCall;
+pub mod devices;
 pub mod hud;
 pub mod look;
 

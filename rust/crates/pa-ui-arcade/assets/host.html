@@ -32,6 +32,9 @@
   #bar button.leave{background:#7c2634;color:#f1d0d6;box-shadow:inset 0 2px 0 #b34a5a,inset 0 -3px 0 #45111a;}
   #stage{flex:1;min-height:0;position:relative;background:#000;}
   #dos{position:absolute;inset:0;}
+  #sound{position:absolute;top:0.6rem;right:0.6rem;z-index:5;display:none;cursor:pointer;background:#242220;
+    border:2px solid #0a0908;color:#f1efec;border-radius:0.45rem;font:0.85rem 'FS Pixel Sans',monospace;
+    padding:0.35rem 0.6rem;box-shadow:inset 0 2px 0 #4a4744,inset 0 -3px 0 #050505;}
   #msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#adb0b2;
     font-size:1rem;text-align:center;padding:1rem;white-space:pre-line;}
 </style>
@@ -43,12 +46,49 @@
     <button data-full title="Fullscreen">&#x26F6; Fullscreen</button>
     <button data-leave class="leave">Leave</button>
   </div>
-  <div id="stage"><div id="dos"></div><div id="msg">Loading emulator&#x2026;</div></div>
+  <div id="stage"><div id="dos"></div><button id="sound">&#x1F507; Click for sound</button><div id="msg">Loading emulator&#x2026;</div></div>
 </div>
 <script>
 (function () {
   'use strict';
   var MODE = window.PA_MODE === 'iframe' ? 'iframe' : 'bridge';
+
+  // ---- sound ----------------------------------------------------------------------------------
+  // A browser starts every AudioContext suspended until the page has seen a click or a key. In the
+  // Phaser client the click on the cabinet happened in the same page, so the emulator's context
+  // was allowed; this page is often a fresh tab (the desktop's system-browser fallback) that never
+  // got one, and the game ran silent. So every context the emulator makes is remembered, resumed
+  // on the first gesture, and while one is still suspended a button asks for that gesture.
+  var contexts = [];
+  ['AudioContext', 'webkitAudioContext'].forEach(function (name) {
+    var Orig = window[name];
+    if (!Orig) return;
+    var Wrapped = function (opts) {
+      var c = opts === undefined ? new Orig() : new Orig(opts);
+      contexts.push(c);
+      setTimeout(updateSoundHint, 500);
+      if (c.addEventListener) c.addEventListener('statechange', updateSoundHint);
+      return c;
+    };
+    Wrapped.prototype = Orig.prototype;
+    window[name] = Wrapped;
+  });
+  function suspended() {
+    return contexts.some(function (c) { return c.state === 'suspended'; });
+  }
+  function updateSoundHint() {
+    var b = document.getElementById('sound');
+    if (b) b.style.display = suspended() ? 'block' : 'none';
+  }
+  function unlockSound() {
+    contexts.forEach(function (c) {
+      if (c.state === 'suspended') c.resume().then(updateSoundHint, function () {});
+    });
+  }
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+    window.addEventListener(ev, unlockSound, true);
+  });
+  document.getElementById('sound').onclick = function () { unlockSound(); focusStage(); };
   var $ = function (s) { return document.querySelector(s); };
   var dosEl = $('#dos'), msgEl = $('#msg');
   var s = { dos: null, ci: null, cfg: null, alias: null, host: false, closing: false };

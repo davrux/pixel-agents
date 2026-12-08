@@ -944,6 +944,8 @@ fn popovers(ui: &mut Ui, bar: Rect, conf: &mut Conference, call: &mut ActiveCall
                 look::text(ui, rect.left() + 16.0, rect.top() + 16.0 + 10.0, "No selectable devices.", 20.0, tok::MUTED);
                 return;
             }
+            // What is picked here is remembered (`remember_devices`), like a pick in the popup.
+            let mut picked = Vec::new();
             for (i, (icon_label, list, active, which)) in rows.into_iter().enumerate() {
                 let y = rect.top() + 16.0 + i as f32 * 50.0;
                 let x = rect.left() + 16.0;
@@ -956,6 +958,9 @@ fn popovers(ui: &mut Ui, bar: Rect, conf: &mut Conference, call: &mut ActiveCall
                 if let Some(id) = look::select(ui, Pen::default(), sel, ("pa-conf-dev", which), &shown, 18.0, SELECT_TEXT_X, &options, true)
                     && let Some(c) = call.0.as_mut()
                 {
+                    if let Some(dev) = list.iter().find(|d| d.id == id) {
+                        picked.push((which, dev.clone()));
+                    }
                     match which {
                         0 => c.switch_camera(&id),
                         1 => c.switch_mic(&id),
@@ -963,6 +968,7 @@ fn popovers(ui: &mut Ui, bar: Rect, conf: &mut Conference, call: &mut ActiveCall
                     }
                 }
             }
+            conf.ui.picked.extend(picked);
         }
     }
 }

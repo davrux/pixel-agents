@@ -476,16 +476,28 @@ impl Shared {
 struct HandleInner {
     tx: tokio::sync::mpsc::UnboundedSender<Cmd>,
     shared: Arc<Shared>,
-    /// The runtime of a call connected outside any (dropped, with the call, on leave).
-    _runtime: Option<tokio::runtime::Runtime>,
+    /// The runtime of a call connected outside any, with the call's task (dropped, with the
+    /// call, once the task has left).
+    runtime: Option<(tokio::runtime::Runtime, tokio::task::JoinHandle<()>)>,
 }
 
 impl Drop for HandleInner {
     fn drop(&mut self) {
         let _ = self.tx.send(Cmd::Leave);
-        if let Some(rt) = self._runtime.take() {
-            // Dropping a runtime from inside another one panics; this does not wait.
-            rt.shutdown_background();
+        if let Some((rt, task)) = self.runtime.take() {
+            // Shutting the runtime down at once cancelled the Leave above mid-way, so the camera
+            // and the microphone stayed open until the runtime's threads happened to drop them —
+            // and the next call (straight into the next meeting area) found the camera busy. The
+            // runtime is therefore handed to a thread that lets the call leave first, bounded.
+            // Not here: dropping or blocking on a runtime from inside another one panics.
+            let _ = std::thread::Builder::new()
+                .name("pa-conference-leave".into())
+                .spawn(move || {
+                    rt.block_on(async {
+                        let _ = tokio::time::timeout(std::time::Duration::from_secs(5), task).await;
+                    });
+                    rt.shutdown_background();
+                });
         }
     }
 }
@@ -528,14 +540,10 @@ impl CallHandle {
     pub(crate) fn new(
         tx: tokio::sync::mpsc::UnboundedSender<Cmd>,
         shared: Arc<Shared>,
-        runtime: Option<tokio::runtime::Runtime>,
+        runtime: Option<(tokio::runtime::Runtime, tokio::task::JoinHandle<()>)>,
     ) -> Self {
         Self {
-            inner: Arc::new(HandleInner {
-                tx,
-                shared,
-                _runtime: runtime,
-            }),
+            inner: Arc::new(HandleInner { tx, shared, runtime }),
         }
     }
 

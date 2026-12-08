@@ -95,7 +95,10 @@ impl Plugin for ConferencePlugin {
             .init_resource::<ui::Textures>()
             .init_resource::<probe::ProbeCall>()
             .init_non_send::<ActiveCall>()
-            .add_systems(Update, (on_server, poll_call, follow_settings).chain())
+            .add_systems(
+                Update,
+                (on_server, poll_call, remember_devices, follow_settings).chain(),
+            )
             .add_systems(Update, probe::apply.run_if(|r: Res<probe::ProbeCall>| r.0.is_some()))
             .add_systems(EguiPrimaryContextPass, ui::draw);
     }
@@ -138,6 +141,9 @@ fn on_server(
     let me = viewer.player_id.map(i64::from);
     let mut effects = Vec::new();
     for m in rx.read() {
+        if m.ty.starts_with("meetingRoom") {
+            debug!("call: got {} {}", m.ty, redact_token(&m.body));
+        }
         match m.ty.as_str() {
             "meetingRoomMembers" => effects.extend(conf.calls.members(&m.body, me)),
             "meetingRoomToken" => effects.extend(conf.calls.token(&m.body)),
@@ -156,6 +162,11 @@ fn on_server(
         }));
     }
     for e in effects {
+        match &e {
+            Effect::Connect { kind, video, .. } => debug!("call: connect {kind:?} video={video}"),
+            Effect::Send(ty, body) => debug!("call: send {ty} {body}"),
+            other => debug!("call: {other:?}"),
+        }
         match e {
             Effect::Send(ty, body) => out.send(ty, body),
             Effect::Confirm(a) => conf.confirm = Some(a),
@@ -175,7 +186,15 @@ fn on_server(
                 #[cfg(not(target_arch = "wasm32"))]
                 {
                     let handle = engine.as_ref().map(|e| &e.handle);
-                    call.0 = Some(native::connect(&url, &token, video, handle, &audio.settings, saved));
+                    call.0 = Some(native::connect(
+                        &url,
+                        &token,
+                        video,
+                        handle,
+                        &audio.settings,
+                        saved,
+                        stored_camera(&audio.prefs),
+                    ));
                 }
                 #[cfg(target_arch = "wasm32")]
                 {
@@ -206,6 +225,17 @@ fn on_server(
     {
         conf.title = title(&conf.calls, kind, &zone);
     }
+}
+
+/// A server message for the log, without its LiveKit token.
+fn redact_token(body: &serde_json::Value) -> serde_json::Value {
+    let mut b = body.clone();
+    if let Some(o) = b.as_object_mut()
+        && o.contains_key("token")
+    {
+        o.insert("token".into(), "…".into());
+    }
+    b
 }
 
 /// The window titles (CONFERENCE-13).
@@ -384,11 +414,103 @@ fn particle(seed: u64, i: u64) -> [f32; 5] {
 }
 
 /// A change of the shared audio settings reaches the running call (CONFERENCE-72).
+/// Where the camera picked last is remembered (`{"id","label"}`). Mic and speaker live in the shared
+/// audio settings (`pa-zv-mic` / `pa-zv-speaker`), which the audio panel and every call read.
+pub const CAMERA_KEY: &str = "pa-conf-cam";
+
+/// The camera picked last, as stored: `(id, label)`.
+pub fn stored_camera(prefs: &crate::store::Prefs) -> Option<(String, String)> {
+    let v: serde_json::Value = serde_json::from_str(&prefs.get(CAMERA_KEY)?).ok()?;
+    let field = |k: &str| v.get(k).and_then(|x| x.as_str()).unwrap_or_default().to_owned();
+    Some((field("id"), field("label")))
+}
+
+/// The remembered camera in this call's list (`crate::devices::remembered_camera`).
+pub fn remembered_camera<'a>(stored: &(String, String), cameras: &'a [media::Device]) -> Option<&'a media::Device> {
+    let id = crate::devices::remembered_camera(
+        Some(&stored.0),
+        Some(&stored.1),
+        cameras.iter().map(|c| (c.id.as_str(), c.label.as_str())),
+    )?;
+    cameras.iter().find(|c| c.id == id)
+}
+
+/// Remember what is picked in a call's device pickers. Mic and speaker go through the shared audio
+/// settings, so `follow_settings` carries them to the running call and the next one starts with
+/// them. The camera is stored under [`CAMERA_KEY`]: the desktop engine opens it on the next call's
+/// first camera start (`CallOptions::camera_pref`); the browser moves to it once per call, as soon
+/// as a camera actually runs (`cam_id` known) — later picks win.
+fn remember_devices(mut conf: ResMut<Conference>, mut audio: ResMut<SharedAudio>, mut call: NonSendMut<ActiveCall>) {
+    if !conf.ui.picked.is_empty() {
+        let picked = std::mem::take(&mut conf.ui.picked);
+        let mut next = audio.settings.clone();
+        for (which, dev) in picked {
+            match which {
+                0 => {
+                    let v = serde_json::json!({ "id": dev.id, "label": dev.label }).to_string();
+                    audio.prefs.set(CAMERA_KEY, &v);
+                    conf.ui.cam_restored = true;
+                }
+                1 => next.mic_id = dev.id,
+                _ => next.speaker_id = dev.id,
+            }
+        }
+        if next != audio.settings {
+            audio.set(next);
+        }
+    }
+    if !cfg!(target_arch = "wasm32") || conf.ui.cam_restored {
+        return;
+    }
+    let Some(c) = call.0.as_mut() else { return };
+    let Some(current) = conf.devices.cam_id.clone() else {
+        return;
+    };
+    conf.ui.cam_restored = true;
+    if let Some(stored) = stored_camera(&audio.prefs)
+        && let Some(cam) = remembered_camera(&stored, &conf.devices.cameras)
+        && cam.id != current
+    {
+        c.switch_camera(&cam.id);
+    }
+}
+
 fn follow_settings(audio: Res<SharedAudio>, mut call: NonSendMut<ActiveCall>) {
     if audio.is_changed()
         && !audio.is_added()
         && let Some(c) = call.0.as_mut()
     {
         c.apply_audio(&audio.settings);
+    }
+}
+
+#[cfg(test)]
+mod remember_tests {
+    use super::media::Device;
+    use super::remembered_camera;
+
+    fn d(id: &str, label: &str) -> Device {
+        Device {
+            id: id.into(),
+            label: label.into(),
+        }
+    }
+
+    #[test]
+    fn a_camera_is_found_by_name_before_id() {
+        let cams = [d("0", "Integrated"), d("4", "HD Pro Webcam C920")];
+        // Plugged in another order: the stored id now names the other camera; the name wins.
+        let s = |id: &str, label: &str| (id.to_owned(), label.to_owned());
+        assert_eq!(
+            remembered_camera(&s("0", "HD Pro Webcam C920"), &cams).map(|c| c.id.as_str()),
+            Some("4")
+        );
+        // A name nobody has any more falls back to the id.
+        assert_eq!(
+            remembered_camera(&s("0", "Gone"), &cams).map(|c| c.id.as_str()),
+            Some("0")
+        );
+        assert!(remembered_camera(&s("9", "Gone"), &cams).is_none());
+        assert!(remembered_camera(&s("", ""), &cams).is_none());
     }
 }

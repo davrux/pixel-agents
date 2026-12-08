@@ -22,6 +22,7 @@ pub fn connect(
     audio: Option<&pa_audio::EngineHandle>,
     settings: &AudioSettings,
     saved_volumes: Vec<(String, f32)>,
+    camera_pref: Option<(String, String)>,
 ) -> Box<dyn CallBackend> {
     let Some(audio) = audio else {
         return Box::new(Unavailable::new("No audio device engine — calls need one."));
@@ -37,6 +38,7 @@ pub fn connect(
     let opts = lk::CallOptions {
         audio: lk_audio(settings),
         saved_volumes,
+        camera_pref,
         ..lk::CallOptions::default()
     };
     match lk::Call::connect(reply, audio, opts) {

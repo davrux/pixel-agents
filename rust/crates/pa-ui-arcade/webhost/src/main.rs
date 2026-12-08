@@ -123,12 +123,25 @@ fn main() -> std::process::ExitCode {
 
     #[cfg(target_os = "linux")]
     {
-        use webkit2gtk::{SettingsExt as _, WebViewExt as _};
+        use webkit2gtk::glib::prelude::ObjectExt as _;
+        use webkit2gtk::{PermissionRequestExt as _, SettingsExt as _, WebViewExt as _};
         use wry::WebViewExtUnix;
-        if let Some(settings) = webview.webview().settings() {
+        let view = webview.webview();
+        if let Some(settings) = view.settings() {
             settings.set_enable_webrtc(true);
             settings.set_media_playback_requires_user_gesture(false);
         }
+        // Doom's mouse look needs the pointer lock (js-dos `mouseCapture`). WebKitGTK asks for it
+        // as a permission, and an unanswered one is left to its default; the page is the client's
+        // own loopback one, so it is granted. The bindings have no type for this request, hence
+        // the GType name; every other request keeps WebKit's default.
+        view.connect_permission_request(|_, req| {
+            if req.type_().name() == "WebKitPointerLockPermissionRequest" {
+                req.allow();
+                return true;
+            }
+            false
+        });
     }
 
     event_loop.run(move |event, _, control_flow| {
