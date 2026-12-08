@@ -80,9 +80,14 @@ pub fn panel(ctx: &egui::Context, chat: &mut Chat, f: Frame<'_>) -> Drawn {
     egui::Area::new(egui::Id::new("pa-mx-dock"))
         .order(egui::Order::Middle)
         .fixed_pos(win.min)
+        .constrain(false)
         .show(ctx, |ui| {
             ui.set_clip_rect(win);
             ui.spacing_mut().item_spacing = Vec2::ZERO;
+            // The area is as big as the window (everything below is painted, not allocated): an
+            // area of no size does not count as "over the chrome", and a click or the wheel on
+            // the dock would reach the world as well.
+            ui.allocate_rect(win, Sense::hover());
             // The window swallows what is pressed on it.
             ui.interact(win, egui::Id::new("pa-mx-body"), Sense::click_and_drag());
             let p = ui.painter();

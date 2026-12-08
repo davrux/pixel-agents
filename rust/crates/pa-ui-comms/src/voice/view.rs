@@ -209,6 +209,11 @@ pub fn draw(
     egui::Area::new(Id::new("pa-mumble"))
         .order(Order::Middle)
         .fixed_pos(win.min)
+        // Not kept on screen by egui: it does that with LAST frame's size, so a window that was
+        // just made narrower got pushed left by the difference and then stayed that wide for good
+        // (it starts there and still reaches the right edge), swallowing every click in a strip
+        // of the world beside it.
+        .constrain(false)
         .show(&ctx, |ui| {
             ui.set_clip_rect(win);
             ui.spacing_mut().item_spacing = Vec2::ZERO;
