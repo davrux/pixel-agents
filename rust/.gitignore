@@ -2,3 +2,4 @@
 /target-*/
 /web/pkg/
 /trace-*.json
+__pycache__/

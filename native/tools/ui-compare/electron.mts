@@ -254,6 +254,20 @@ for (const shot of SHOTS.filter((s) => only.length === 0 || only.includes(s.name
     const selector = await shot.run(page);
     await page.waitForTimeout(300);
     const file = join(outDir, `${shot.name}.png`);
+    // rust/tools/ui-compare (scripts/rust-ui-compare.sh) also wants the whole window at the same
+    // moment and where the element sits in it. Extra files only: with the variable unset nothing
+    // here differs from before, and no picture of any shot changes either way.
+    if (process.env.PA_SHOT_EXTRA === '1') {
+      const { writeFileSync } = await import('node:fs');
+      await page.screenshot({ path: join(outDir, `${shot.name}.window.png`) });
+      const rect = selector
+        ? await page.locator(selector).first().evaluate((el: Element) => {
+            const r = el.getBoundingClientRect();
+            return { x: r.left, y: r.top, w: r.width, h: r.height };
+          })
+        : { x: 0, y: 0, w: 1600, h: 900 };
+      writeFileSync(join(outDir, `${shot.name}.rect.json`), JSON.stringify({ selector, ...rect }) + '\n');
+    }
     if (selector) await page.locator(selector).first().screenshot({ path: file });
     else await page.screenshot({ path: file });
     // The boxes behind the picture: every element of the surface with its rectangle (relative to

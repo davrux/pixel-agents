@@ -57,6 +57,33 @@ zone when that one is gone or closed to the account. `PIXEL_RS_ZONE` sets the se
 screenshots, walk, open/close panels, chat, travel, measure CPU, reload, sign out
 (`crates/pa-client/src/probe.rs`).
 
+**Looking exactly like the original** (`scripts/rust-ui-compare.sh`, parts in `tools/ui-compare/`, output in
+`target/ui-compare/`; usage in the script's header). One world feeds both clients: a fresh Node server with no
+agents, joined once per zone by the account `shots`, is the seed (pets off in it); the Phaser bundle runs against
+a copy in headless Chromium (`native/tools/ui-compare/shots/*.mts`, 1600x900, scale 1) and `pa-client` (debug
+build) runs against the Rust server on another copy, floating at 1600x900 on DP-9 with
+`WINIT_X11_SCALE_FACTOR=1` (XWayland would otherwise scale it by this desktop's Xft.dpi). Each shot has a recipe in
+`tools/ui-compare/recipes.json` (probe steps, how to crop, `dynamic` for animation); the surface's rectangle on the
+Rust side comes from the `dump` probe step, which writes every text, rectangle, image and egui area of that frame
+(`probe_dump.rs`; it also adds `click <label>`, `hoverui`, `key`, `scroll`, `text`, `closeall`, `mark`; `probe.rs` adds `bevykey F8` — a key to bevy's keyboard input, which `key` does not reach — and `docks <left>,<right>`, the dock widths the bar is laid out inside, for `bar-tight`/`bar-squeezed`). A session that needs a state the others would change gets its own entry under `sessions` (`world-*`, `race-*`, `window`, `perf`, `bar-docks`). The result Crops: a popover whose position does not depend on its content uses `{"rect":[x,y,w,h]}` (the settings shots, because the text-based crop picked a wrong egui area once the popover was scrolled); a centred dialog has no `crop` at all, so it is cut like the reference (the browser's element screenshot rounds outwards, and egui snaps a window to whole pixels where the browser lays it out at fractions); an `area` crop within 1 px of the reference's rectangle is cropped as the reference. A popover now opens at the top like the original (`display:none` throws the scroll position away). A shot taken right after a rebuilt binary's first start can come back with the world instead of the popover (the click arrives before the panel exists): run it again.
+is `side/<shot>.png` (original left), `diff/<shot>.png` and `report.json` (share of differing pixels, mean colour
+distance, bounding box of the difference, sizes and positions), plus `compare.py zoom`/`rust-ui-compare.sh zoom` for
+a magnified region of both.
+The original draws its icons with the browser's colour emoji font, which egui cannot; `scripts/rust-emoji.sh` bakes
+the emoji used in `rust/crates/**` (plus a few text symbols whose fallback glyph differs) into PNGs
+(`pa-client/assets/emoji`, `pa-client-core/src/emoji_table.rs`) that `pa_client_core::emoji` draws as images. Rerun it
+when a new emoji appears in the sources. Under the probe each picture also leaves an invisible text of its glyph, so
+`click 💬` still finds it.
+
+The admin sessions (`admin`, `admin-live`, `admin-unset`) seed the Rust side's own copy of the world with the rows the
+original's page stub fakes (`admin_fixture` in `ui_compare.py`: accounts, the Vault/Lobby zones with their access lists and
+zone admins, kate's two-factor, the arcade catalog via `ARCADE_CONTENT_DIR`, the sign-in override, and for `admin-live` rooms that
+have not expired); the sign-in environment is a complete provider, because a real server answers nothing else. The `-live`
+shots (`native/tools/ui-compare/shots/admin_live.mts`) change only what the stub states and no server can. `click` also
+matches a text by substring as a last resort; `key` takes `ctrl+`/`shift+`/`alt+` prefixes and `text` turns a literal `\n` into
+Enter. Known data differences that no seed can remove: the stub's cabinets (a real zone layout has none) and its owner row for an
+ownerless zone.
+
 ## Layout
 
 | crate | role | TypeScript counterpart |

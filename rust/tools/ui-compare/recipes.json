@@ -1,0 +1,2538 @@
+{
+ "gap": 0.45,
+ "settle": 0.8,
+ "first": 4.0,
+ "reset": [
+  "key Escape",
+  "closeall"
+ ],
+ "sessions": {
+  "default": {
+   "zone": "uponu"
+  },
+  "world-raceway": {
+   "zone": "raceway"
+  },
+  "world-monza": {
+   "zone": "monza"
+  },
+  "tooltip": {
+   "zone": "uponu"
+  },
+  "collapsed": {
+   "zone": "uponu"
+  },
+  "owner": {
+   "zone": "uponu"
+  },
+  "admin": {
+   "zone": "uponu",
+   "fixture": "admin"
+  },
+  "editors": {
+   "zone": "uponu",
+   "env": {
+    "PIXEL_RS_PROBE_PICK": "/home/erics/software/pixel-agents/assets/characters/char_6.png"
+   }
+  },
+  "world-uponu": {
+   "zone": "uponu"
+  },
+  "race-raceway": {
+   "zone": "raceway"
+  },
+  "race-monza": {
+   "zone": "monza"
+  },
+  "window": {
+   "zone": "uponu"
+  },
+  "perf": {
+   "zone": "uponu"
+  },
+  "bar-docks": {
+   "zone": "uponu"
+  },
+  "admin-live": {
+   "zone": "uponu",
+   "fixture": "admin-live"
+  },
+  "admin-unset": {
+   "zone": "uponu",
+   "fixture": "admin-unset"
+  },
+  "alert": {
+   "zone": "uponu"
+  },
+  "boot-connect": {
+   "start": true,
+   "unset": [
+    "PIXEL_RS_URL",
+    "PIXEL_RS_USER",
+    "PIXEL_RS_PASSWORD"
+   ]
+  },
+  "boot-signin": {
+   "start": true,
+   "unset": [
+    "PIXEL_RS_USER",
+    "PIXEL_RS_PASSWORD"
+   ]
+  },
+  "boot-world": {
+   "zone": "uponu"
+  },
+  "mumble": {
+   "zone": "uponu"
+  },
+  "matrix": {
+   "zone": "uponu"
+  },
+  "time": {
+   "zone": "uponu"
+  },
+  "call": {
+   "zone": "uponu"
+  }
+ },
+ "shots": {
+  "bar": {
+   "session": "default",
+   "steps": [],
+   "crop": {
+    "texts": [
+     "Audio",
+     "Assets"
+    ]
+   }
+  },
+  "menu": {
+   "session": "default",
+   "steps": [
+    "click \u2630"
+   ],
+   "crop": {
+    "texts": [
+     "Menu",
+     "Collapse toolbar"
+    ]
+   }
+  },
+  "settings": {
+   "session": "default",
+   "steps": [
+    "click \u2630",
+    "click Settings"
+   ],
+   "crop": {
+    "texts": [
+     "Settings",
+     "Display name"
+    ]
+   }
+  },
+  "world-uponu": {
+   "session": "world-uponu",
+   "steps": [],
+   "dynamic": true
+  },
+  "audio": {
+   "session": "default",
+   "steps": [
+    "mumble devices",
+    "wait 0.3",
+    "click Audio",
+    "wait 0.4"
+   ],
+   "crop": {
+    "texts": [
+     "Mic sens.",
+     "Volume"
+    ]
+   }
+  },
+  "zones": {
+   "session": "default",
+   "steps": [
+    "click uponu"
+   ],
+   "crop": {
+    "texts": [
+     "Travel",
+     "Go"
+    ]
+   }
+  },
+  "space": {
+   "session": "default",
+   "steps": [
+    "click Space"
+   ],
+   "crop": {
+    "texts": [
+     "Space",
+     "Set arrival point"
+    ]
+   }
+  },
+  "assets": {
+   "session": "default",
+   "steps": [
+    "click Assets"
+   ],
+   "crop": {
+    "texts": [
+     "Avatars",
+     "Pets"
+    ]
+   }
+  },
+  "help": {
+   "session": "default",
+   "steps": [
+    "click \u2630",
+    "click Help"
+   ],
+   "crop": {
+    "texts": [
+     "Controls",
+     "MOVE & CAMERA"
+    ]
+   }
+  },
+  "hud-strip": {
+   "session": "default",
+   "steps": [],
+   "crop": {
+    "texts": [
+     "\ud83d\udcac",
+     "\ud83d\udc65"
+    ]
+   }
+  },
+  "hud-strip-on": {
+   "session": "default",
+   "steps": [
+    "click \ud83d\udcac"
+   ],
+   "crop": {
+    "texts": [
+     "\ud83d\udcac",
+     "\ud83d\udc65"
+    ]
+   }
+  },
+  "chat-empty": {
+   "session": "default",
+   "steps": [
+    "click \ud83d\udcac"
+   ],
+   "crop": {
+    "texts": [
+     "Press Enter to chat\u2026"
+    ]
+   }
+  },
+  "chat-lines": {
+   "session": "default",
+   "steps": [
+    "click @32,868",
+    "wait 0.4",
+    "text hello there",
+    "key Enter",
+    "wait 0.3",
+    "text /help",
+    "key Enter",
+    "wait 0.3",
+    "text half typed",
+    "wait 0.3"
+   ],
+   "crop": {
+    "rect": [
+     10,
+     504,
+     480,
+     334
+    ]
+   }
+  },
+  "online": {
+   "session": "default",
+   "steps": [
+    "click \ud83d\udc65"
+   ],
+   "crop": {
+    "texts": [
+     "Online (1)"
+    ]
+   }
+  },
+  "online-strip": {
+   "session": "default",
+   "steps": [
+    "click \ud83d\udc65"
+   ],
+   "crop": {
+    "texts": [
+     "\ud83d\udcac",
+     "\ud83d\udc65"
+    ]
+   }
+  },
+  "tooltip": {
+   "session": "tooltip",
+   "steps": [
+    "hoverui @907,432",
+    "hover 907,432",
+    "wait 0.8"
+   ],
+   "crop": {
+    "texts": [
+     "shots"
+    ]
+   }
+  },
+  "hud-window": {
+   "session": "default",
+   "steps": []
+  },
+  "world-raceway": {
+   "session": "world-raceway",
+   "steps": [],
+   "dynamic": true
+  },
+  "world-monza": {
+   "session": "world-monza",
+   "steps": [],
+   "dynamic": true
+  },
+  "bar-hover": {
+   "session": "default",
+   "steps": [
+    "hoverui Mumble",
+    "wait 0.3"
+   ],
+   "crop": {
+    "rect": [
+     15,
+     12,
+     1570,
+     46
+    ]
+   }
+  },
+  "bar-active": {
+   "session": "default",
+   "steps": [
+    "click Space",
+    "hoverui @800,600",
+    "wait 0.3"
+   ],
+   "crop": {
+    "rect": [
+     15,
+     12,
+     1570,
+     46
+    ]
+   }
+  },
+  "bar-collapsed": {
+   "session": "collapsed",
+   "steps": [
+    "click \u2630",
+    "click Collapse toolbar",
+    "hoverui @800,600",
+    "wait 0.3"
+   ],
+   "crop": {
+    "rect": [
+     15,
+     12,
+     1570,
+     46
+    ]
+   }
+  },
+  "menus-help-end": {
+   "session": "default",
+   "steps": [
+    "click \u2630",
+    "click Help",
+    "hoverui @1578,400",
+    "scroll 9000",
+    "wait 0.5"
+   ],
+   "crop": {
+    "texts": [
+     "Controls",
+     "Collapse toolbar"
+    ]
+   }
+  },
+  "menus-menu-collapsed": {
+   "session": "default",
+   "steps": [
+    "click \u2630",
+    "click Collapse toolbar",
+    "hoverui @700,700"
+   ],
+   "crop": {
+    "texts": [
+     "Menu",
+     "Expand toolbar"
+    ]
+   }
+  },
+  "menus-settings-mid": {
+   "session": "default",
+   "steps": [
+    "click \u2630",
+    "click Settings",
+    "hoverui @1578,400",
+    "scroll 760",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     1101,
+     74,
+     484,
+     810
+    ]
+   }
+  },
+  "menus-settings-end": {
+   "session": "default",
+   "steps": [
+    "click \u2630",
+    "click Settings",
+    "hoverui @1578,400",
+    "scroll 9000",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     1101,
+     74,
+     484,
+     810
+    ]
+   }
+  },
+  "assets-pets": {
+   "session": "default",
+   "steps": [
+    "click Assets",
+    "click Pets",
+    "hoverui @700,800"
+   ],
+   "crop": {
+    "texts": [
+     "Avatars",
+     "Reset"
+    ]
+   }
+  },
+  "menus-zone-admins": {
+   "session": "owner",
+   "steps": [
+    "click Space",
+    "click \ud83d\udc64#3",
+    "wait 0.6"
+   ],
+   "crop": {
+    "texts": [
+     "Zone admins",
+     "Cancel"
+    ]
+   }
+  },
+  "dialog-pa": {
+   "session": "owner",
+   "steps": [
+    "click Space",
+    "click \ud83d\udc64#3",
+    "wait 0.6"
+   ],
+   "crop": {
+    "texts": [
+     "Zone admins",
+     "Cancel"
+    ]
+   }
+  },
+  "menus-pets": {
+   "session": "owner",
+   "steps": [
+    "click Space",
+    "click \ud83d\udc3e#5",
+    "wait 0.6"
+   ],
+   "crop": {
+    "texts": [
+     "pets",
+     "Close"
+    ]
+   }
+  },
+  "menus-zone-settings": {
+   "session": "owner",
+   "steps": [
+    "click Space",
+    "click \ud83d\udc51#3",
+    "wait 0.6",
+    "click \u2699#1",
+    "wait 0.6"
+   ],
+   "crop": {
+    "texts": [
+     "Zone settings",
+     "Cancel"
+    ]
+   }
+  },
+  "kit-settings-fields": {
+   "session": "default",
+   "steps": [
+    "click \u2630",
+    "click Settings"
+   ],
+   "crop": {
+    "texts": [
+     "Settings",
+     "Display name"
+    ]
+   }
+  },
+  "dialog-prompt": {
+   "session": "owner",
+   "steps": [
+    "click Space",
+    "click \u270e#3",
+    "wait 0.6"
+   ]
+  },
+  "dialog-confirm-danger": {
+   "session": "owner",
+   "steps": [
+    "click Space",
+    "click \u2715#2",
+    "wait 0.6"
+   ]
+  },
+  "dialog-window": {
+   "session": "owner",
+   "steps": [
+    "click Space",
+    "click \u2715#2",
+    "wait 0.6"
+   ]
+  },
+  "dialog-confirm": {
+   "session": "default",
+   "steps": [
+    "click \u2630",
+    "click Settings",
+    "hoverui @1578,400",
+    "scroll 9000",
+    "wait 0.5",
+    "click Change server",
+    "wait 0.5"
+   ]
+  },
+  "dialog-alert": {
+   "session": "alert",
+   "steps": [
+    "click \u2630",
+    "click Settings",
+    "hoverui @1578,400",
+    "scroll -9000",
+    "wait 0.5",
+    "click @1401,287",
+    "text abc",
+    "click @1400,338",
+    "wait 0.5"
+   ]
+  },
+  "dialog-form": {
+   "session": "default",
+   "steps": [
+    "click \u2630",
+    "click Settings",
+    "totpform off",
+    "wait 0.5"
+   ]
+  },
+  "dialog-form-error": {
+   "session": "default",
+   "steps": [
+    "click \u2630",
+    "click Settings",
+    "totpform off-error",
+    "wait 0.5"
+   ]
+  },
+  "menus-totp-off": {
+   "session": "default",
+   "steps": [
+    "click \u2630",
+    "click Settings",
+    "totpform off-error",
+    "wait 0.5"
+   ]
+  },
+  "menus-totp-setup": {
+   "session": "default",
+   "steps": [
+    "click \u2630",
+    "click Settings",
+    "click Set up",
+    "wait 2.5"
+   ],
+   "mask_rects": [
+    [
+     166,
+     102,
+     200,
+     200
+    ],
+    [
+     26,
+     316,
+     480,
+     16
+    ]
+   ]
+  },
+  "menus-settings-account": {
+   "session": "default",
+   "steps": [
+    "click \u2630",
+    "click Settings",
+    "wait 1.5",
+    "accountstub",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     1101,
+     74,
+     484,
+     810
+    ]
+   }
+  },
+  "admin-zones": {
+   "session": "admin",
+   "steps": [
+    "wait 0.6",
+    "open admin",
+    "wait 1",
+    "click Zones",
+    "wait 1.5"
+   ],
+   "crop": {
+    "rect": [
+     160,
+     45,
+     1280,
+     810
+    ]
+   }
+  },
+  "admin-meetings": {
+   "session": "admin",
+   "steps": [
+    "wait 0.6",
+    "open admin",
+    "wait 1",
+    "click Meetings",
+    "wait 1.5"
+   ],
+   "crop": {
+    "rect": [
+     160,
+     45,
+     1280,
+     810
+    ]
+   }
+  },
+  "admin-arcade": {
+   "session": "admin",
+   "steps": [
+    "wait 0.6",
+    "open admin",
+    "wait 1",
+    "click Arcade",
+    "wait 1.5"
+   ],
+   "crop": {
+    "rect": [
+     160,
+     45,
+     1280,
+     810
+    ]
+   }
+  },
+  "admin-quotes": {
+   "session": "admin",
+   "steps": [
+    "wait 0.6",
+    "open admin",
+    "wait 1",
+    "click Quotes",
+    "wait 1.5"
+   ],
+   "crop": {
+    "rect": [
+     160,
+     45,
+     1280,
+     810
+    ]
+   }
+  },
+  "admin-signin": {
+   "session": "admin",
+   "steps": [
+    "wait 0.6",
+    "open admin",
+    "wait 1",
+    "click Sign-in",
+    "wait 1.5"
+   ],
+   "crop": {
+    "rect": [
+     160,
+     45,
+     1280,
+     810
+    ]
+   }
+  },
+  "generator": {
+   "session": "editors",
+   "steps": [
+    "wait 0.6",
+    "open avatar-creator",
+    "wait 1.5"
+   ]
+  },
+  "admin-users-sorted": {
+   "session": "admin",
+   "steps": [
+    "wait 0.6",
+    "open admin",
+    "wait 1",
+    "click Users",
+    "wait 1.5"
+   ],
+   "crop": {
+    "rect": [
+     160,
+     45,
+     1280,
+     810
+    ]
+   }
+  },
+  "admin-users-dialog": {
+   "session": "admin",
+   "steps": [
+    "wait 0.6",
+    "open admin",
+    "wait 1",
+    "click Users",
+    "wait 1.2",
+    "click Reset password#3",
+    "wait 1"
+   ],
+   "crop": {
+    "texts": [
+     "New password for \"ida\" (min 6 chars):",
+     "OK"
+    ]
+   }
+  },
+  "admin-users-confirm": {
+   "session": "admin",
+   "steps": [
+    "wait 0.6",
+    "open admin",
+    "wait 1",
+    "click Users",
+    "wait 1.2",
+    "click Delete#2",
+    "wait 1"
+   ],
+   "crop": {
+    "texts": [
+     "Cancel",
+     "Delete"
+    ]
+   }
+  },
+  "editor-character": {
+   "session": "editors",
+   "steps": [
+    "wait 0.6",
+    "click Assets",
+    "wait 1",
+    "click Avatars",
+    "wait 0.5",
+    "click @309,288",
+    "wait 1.5"
+   ],
+   "crop": {
+    "rect": [
+     1065,
+     74,
+     520,
+     806
+    ]
+   }
+  },
+  "race-setup-raceway": {
+   "session": "race-raceway",
+   "steps": [],
+   "crop": {
+    "rect": [
+     400,
+     649,
+     800,
+     207
+    ]
+   }
+  },
+  "race-setup-monza": {
+   "session": "race-monza",
+   "steps": [],
+   "crop": {
+    "rect": [
+     400,
+     649,
+     800,
+     207
+    ]
+   }
+  },
+  "window": {
+   "session": "window",
+   "steps": []
+  },
+  "perf": {
+   "session": "perf",
+   "steps": [
+    "bevykey F8",
+    "wait 0.8"
+   ],
+   "crop": {
+    "texts": [
+     "fps"
+    ]
+   }
+  },
+  "bar-tight": {
+   "session": "bar-docks",
+   "steps": [
+    "docks 400,330",
+    "wait 0.5"
+   ]
+  },
+  "bar-squeezed": {
+   "session": "bar-docks",
+   "steps": [
+    "docks 520,480",
+    "wait 0.5"
+   ]
+  },
+  "admin-signin-unset": {
+   "session": "admin-unset",
+   "steps": [
+    "wait 0.6",
+    "open admin",
+    "wait 1",
+    "click Sign-in",
+    "wait 1.5"
+   ],
+   "crop": {
+    "rect": [
+     160,
+     45,
+     1280,
+     810
+    ]
+   }
+  },
+  "admin-meetings-live": {
+   "session": "admin-live",
+   "steps": [
+    "wait 0.6",
+    "open admin",
+    "wait 1",
+    "click Meetings",
+    "wait 1.5"
+   ],
+   "crop": {
+    "rect": [
+     160,
+     45,
+     1280,
+     810
+    ]
+   }
+  },
+  "admin-signin-live": {
+   "session": "admin",
+   "steps": [
+    "wait 0.6",
+    "open admin",
+    "wait 1",
+    "click Sign-in",
+    "wait 1.5"
+   ],
+   "crop": {
+    "rect": [
+     160,
+     45,
+     1280,
+     810
+    ]
+   }
+  },
+  "admin-signin-live-end": {
+   "session": "admin",
+   "steps": [
+    "wait 0.6",
+    "open admin",
+    "wait 1",
+    "click Sign-in",
+    "wait 1.5",
+    "hoverui @800,500",
+    "wait 0.3",
+    "scroll 5000",
+    "wait 1"
+   ],
+   "crop": {
+    "rect": [
+     160,
+     45,
+     1280,
+     810
+    ]
+   }
+  },
+  "admin-quotes-dirty": {
+   "session": "admin",
+   "steps": [
+    "wait 0.6",
+    "open admin",
+    "wait 1",
+    "click Quotes",
+    "wait 1.5",
+    "click @800,720",
+    "wait 0.2",
+    "key ctrl+End",
+    "text Has anybody seen my stapler?\\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nA fresh line.",
+    "wait 0.8"
+   ],
+   "crop": {
+    "rect": [
+     160,
+     45,
+     1280,
+     810
+    ]
+   }
+  },
+  "admin-zone-detail": {
+   "session": "admin",
+   "steps": [
+    "wait 0.6",
+    "open admin",
+    "wait 1",
+    "click Zones",
+    "wait 1.5",
+    "click uponu",
+    "wait 1.5"
+   ],
+   "crop": {
+    "rect": [
+     160,
+     45,
+     1280,
+     810
+    ]
+   }
+  },
+  "admin-zone-private": {
+   "session": "admin",
+   "steps": [
+    "wait 0.6",
+    "open admin",
+    "wait 1",
+    "click Zones",
+    "wait 1.5",
+    "click Vault",
+    "wait 1.5"
+   ],
+   "crop": {
+    "rect": [
+     160,
+     45,
+     1280,
+     810
+    ]
+   }
+  },
+  "admin-zone-menu": {
+   "session": "admin",
+   "steps": [
+    "wait 0.6",
+    "open admin",
+    "wait 1",
+    "click Zones",
+    "wait 1.5",
+    "click Lobby",
+    "wait 1.5",
+    "click Actions",
+    "wait 0.8"
+   ],
+   "crop": {
+    "rect": [
+     160,
+     45,
+     1280,
+     810
+    ]
+   }
+  },
+  "admin-zone-transfer": {
+   "session": "admin",
+   "steps": [
+    "wait 0.6",
+    "open admin",
+    "wait 1",
+    "click Zones",
+    "wait 1.5",
+    "click Lobby",
+    "wait 1.5",
+    "click Actions",
+    "wait 0.8",
+    "click Transfer owner",
+    "wait 1"
+   ],
+   "crop": {
+    "rect": [
+     160,
+     45,
+     1280,
+     810
+    ]
+   }
+  },
+  "admin-users": {
+   "session": "admin",
+   "steps": [
+    "wait 0.6",
+    "open admin",
+    "wait 1.5"
+   ],
+   "crop": {
+    "rect": [
+     160,
+     45,
+     1280,
+     810
+    ]
+   }
+  },
+  "admin-zone-private-end": {
+   "session": "admin",
+   "steps": [
+    "wait 0.6",
+    "open admin",
+    "wait 1",
+    "click Zones",
+    "wait 1.5",
+    "click Vault",
+    "wait 1.5",
+    "hoverui @800,500",
+    "wait 0.3",
+    "scroll 5000",
+    "wait 1"
+   ],
+   "crop": {
+    "rect": [
+     160,
+     45,
+     1280,
+     810
+    ]
+   }
+  },
+  "editor-character-end": {
+   "session": "editors",
+   "steps": [
+    "wait 0.6",
+    "click Assets",
+    "wait 1",
+    "click Avatars",
+    "wait 0.5",
+    "click @309,288",
+    "wait 1.5",
+    "hoverui @1300,400",
+    "scroll 9000",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     1065,
+     74,
+     520,
+     806
+    ]
+   }
+  },
+  "editor-pet": {
+   "session": "editors",
+   "steps": [
+    "wait 0.6",
+    "click Assets",
+    "wait 1",
+    "click Pets",
+    "wait 0.5",
+    "click @377,240",
+    "wait 1.5"
+   ],
+   "crop": {
+    "rect": [
+     1065,
+     74,
+     520,
+     806
+    ]
+   }
+  },
+  "editor-pet-end": {
+   "session": "editors",
+   "steps": [
+    "wait 0.6",
+    "click Assets",
+    "wait 1",
+    "click Pets",
+    "wait 0.5",
+    "click @377,240",
+    "wait 1.5",
+    "hoverui @1300,400",
+    "scroll 9000",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     1065,
+     74,
+     520,
+     806
+    ]
+   }
+  },
+  "editor-import": {
+   "session": "editors",
+   "steps": [
+    "wait 0.6",
+    "click Assets",
+    "wait 1",
+    "click Avatars",
+    "wait 0.5",
+    "click @309,288",
+    "wait 1.5",
+    "hoverui @1300,400",
+    "scroll 9000",
+    "wait 0.5",
+    "click Import frames\u2026",
+    "wait 0.5",
+    "click Load PNG\u2026",
+    "wait 1"
+   ],
+   "crop": {
+    "rect": [
+     10,
+     68,
+     600,
+     516
+    ]
+   }
+  },
+  "boot-connect": {
+   "session": "boot-connect",
+   "steps": [
+    "hover 800,450",
+    "boot connect"
+   ],
+   "crop": {
+    "texts": [
+     "Connect to server",
+     "Connect"
+    ]
+   }
+  },
+  "boot-connect-invalid": {
+   "session": "boot-connect",
+   "steps": [
+    "hover 800,450",
+    "boot connect",
+    "click Connect",
+    "wait 0.3"
+   ],
+   "crop": {
+    "texts": [
+     "Connect to server",
+     "Connect"
+    ]
+   }
+  },
+  "boot-connect-unreachable": {
+   "session": "boot-connect",
+   "steps": [
+    "hover 800,450",
+    "boot connect",
+    "text http://127.0.0.1:1",
+    "click Connect",
+    "wait 1.5",
+    "hoverui Connect"
+   ],
+   "crop": {
+    "texts": [
+     "Connect to server",
+     "Connect"
+    ]
+   }
+  },
+  "boot-connect-busy": {
+   "session": "boot-connect",
+   "steps": [
+    "hover 800,450",
+    "boot connect",
+    "text https://pixels.example.com",
+    "boot +busy",
+    "hover 800,554"
+   ],
+   "crop": {
+    "texts": [
+     "Connect to server",
+     "Connect"
+    ]
+   }
+  },
+  "boot-signin": {
+   "session": "boot-signin",
+   "steps": [
+    "hover 800,450",
+    "boot signin"
+   ],
+   "crop": {
+    "texts": [
+     "Enter your login id and password.",
+     "Developer tools"
+    ]
+   },
+   "mask_port": true
+  },
+  "boot-signin-filled": {
+   "session": "boot-signin",
+   "steps": [
+    "hover 800,450",
+    "boot signin",
+    "text shots",
+    "click password",
+    "text hunter22"
+   ],
+   "crop": {
+    "texts": [
+     "Enter your login id and password.",
+     "Developer tools"
+    ]
+   },
+   "mask_port": true
+  },
+  "boot-signin-error": {
+   "session": "boot-signin",
+   "steps": [
+    "hover 800,450",
+    "boot signin",
+    "text shots",
+    "click password",
+    "text hunter22",
+    "booterr Wrong login id or password.",
+    "hoverui Sign in"
+   ],
+   "crop": {
+    "texts": [
+     "Enter your login id and password.",
+     "Developer tools"
+    ]
+   },
+   "mask_port": true
+  },
+  "boot-signin-busy": {
+   "session": "boot-signin",
+   "steps": [
+    "hover 800,450",
+    "boot signin",
+    "text shots",
+    "click password",
+    "text hunter22",
+    "boot +busy",
+    "hover 800,561"
+   ],
+   "crop": {
+    "texts": [
+     "Enter your login id and password.",
+     "Developer tools"
+    ]
+   },
+   "mask_port": true
+  },
+  "boot-register": {
+   "session": "boot-signin",
+   "steps": [
+    "hover 800,450",
+    "boot signin",
+    "click Create an account",
+    "wait 0.3"
+   ],
+   "crop": {
+    "texts": [
+     "Create account",
+     "Developer tools"
+    ]
+   },
+   "mask_port": true
+  },
+  "boot-register-error": {
+   "session": "boot-signin",
+   "steps": [
+    "hover 800,450",
+    "boot signin",
+    "click Create an account",
+    "text newuser",
+    "click @800,619",
+    "wait 0.3"
+   ],
+   "crop": {
+    "texts": [
+     "Create account",
+     "Developer tools"
+    ]
+   },
+   "mask_port": true
+  },
+  "boot-totp": {
+   "session": "boot-signin",
+   "steps": [
+    "hover 800,450",
+    "boot totp"
+   ],
+   "crop": {
+    "texts": [
+     "Two-factor sign-in",
+     "Developer tools"
+    ]
+   },
+   "mask_port": true
+  },
+  "boot-totp-error": {
+   "session": "boot-signin",
+   "steps": [
+    "hover 800,450",
+    "boot totp",
+    "text 123456",
+    "booterr That code did not match.",
+    "hoverui Verify"
+   ],
+   "crop": {
+    "texts": [
+     "Two-factor sign-in",
+     "Developer tools"
+    ]
+   },
+   "mask_port": true
+  },
+  "boot-signin-provider": {
+   "session": "boot-signin",
+   "steps": [
+    "hover 800,450",
+    "boot signin provider"
+   ],
+   "crop": {
+    "texts": [
+     "Sign in with Zitadel",
+     "Developer tools"
+    ]
+   },
+   "mask_port": true
+  },
+  "boot-signin-provider-waiting": {
+   "session": "boot-signin",
+   "steps": [
+    "hover 800,450",
+    "boot pairing provider",
+    "hoverui Cancel \u2014 waiting for your browser\u2026"
+   ],
+   "crop": {
+    "texts": [
+     "Cancel \u2014 waiting for your browser\u2026",
+     "Developer tools"
+    ]
+   },
+   "mask_port": true
+  },
+  "boot-loading": {
+   "session": "boot-world",
+   "steps": [
+    "loading 4/5 characters",
+    "wait 0.3"
+   ],
+   "crop": {
+    "texts": [
+     "Loading the world\u2026",
+     "characters"
+    ]
+   },
+   "reset": [
+    "loading none",
+    "key Escape"
+   ]
+  },
+  "boot-kicked": {
+   "session": "boot-world",
+   "steps": [
+    "curtain kicked",
+    "wait 0.3"
+   ],
+   "crop": {
+    "texts": [
+     "Kicked",
+     "Reload"
+    ]
+   },
+   "reset": [
+    "curtain none"
+   ]
+  },
+  "boot-lost": {
+   "session": "boot-world",
+   "steps": [
+    "curtain lost",
+    "wait 0.3"
+   ],
+   "reset": [
+    "curtain none"
+   ]
+  },
+  "mumble-off": {
+   "session": "mumble",
+   "steps": [
+    "wait 0.5",
+    "mumble off",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     1118,
+     0,
+     482,
+     900
+    ]
+   }
+  },
+  "mumble-connected": {
+   "session": "mumble",
+   "steps": [
+    "wait 0.5",
+    "mumble connected",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     1118,
+     0,
+     482,
+     900
+    ]
+   }
+  },
+  "mumble-error": {
+   "session": "mumble",
+   "steps": [
+    "wait 0.5",
+    "mumble error",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     1118,
+     0,
+     482,
+     900
+    ]
+   }
+  },
+  "mumble-talking": {
+   "session": "mumble",
+   "steps": [
+    "wait 0.5",
+    "mumble connected talk",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     1118,
+     0,
+     482,
+     900
+    ]
+   }
+  },
+  "mumble-user-muted": {
+   "session": "mumble",
+   "steps": [
+    "wait 0.5",
+    "mumble connected",
+    "wait 0.5",
+    "click @1436,626"
+   ],
+   "crop": {
+    "rect": [
+     1118,
+     0,
+     482,
+     900
+    ]
+   }
+  },
+  "mumble-ears": {
+   "session": "mumble",
+   "steps": [
+    "wait 0.5",
+    "hover 5,5",
+    "mumble connected ears",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     1118,
+     0,
+     482,
+     900
+    ]
+   }
+  },
+  "mumble-note": {
+   "session": "mumble",
+   "steps": [
+    "wait 0.5",
+    "mumble connected note",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     1118,
+     0,
+     482,
+     900
+    ]
+   }
+  },
+  "mumble-activity": {
+   "session": "mumble",
+   "steps": [
+    "wait 0.5",
+    "mumble connected",
+    "wait 0.5",
+    "click Activity"
+   ],
+   "crop": {
+    "rect": [
+     1118,
+     0,
+     482,
+     900
+    ]
+   }
+  },
+  "mumble-activity-badge": {
+   "session": "mumble",
+   "steps": [
+    "wait 0.5",
+    "mumble connected activity",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     1118,
+     0,
+     482,
+     900
+    ]
+   }
+  },
+  "mumble-activity-empty": {
+   "session": "mumble",
+   "steps": [
+    "wait 0.5",
+    "mumble connected",
+    "wait 0.5",
+    "click Activity"
+   ],
+   "crop": {
+    "rect": [
+     1118,
+     0,
+     482,
+     900
+    ]
+   }
+  },
+  "mumble-activity-full": {
+   "session": "mumble",
+   "steps": [
+    "wait 0.5",
+    "mumble connected activity",
+    "wait 0.5",
+    "click Activity"
+   ],
+   "crop": {
+    "rect": [
+     1118,
+     0,
+     482,
+     900
+    ]
+   }
+  },
+  "mumble-channel-menu": {
+   "session": "mumble",
+   "steps": [
+    "wait 0.5",
+    "mumble connected perm",
+    "wait 0.5",
+    "hoverui Meeting room",
+    "click @1535,741"
+   ],
+   "crop": {
+    "rect": [
+     1118,
+     0,
+     482,
+     900
+    ]
+   }
+  },
+  "mumble-channel-menu-ear": {
+   "session": "mumble",
+   "steps": [
+    "wait 0.5",
+    "mumble connected ears",
+    "wait 0.5",
+    "hoverui Meeting room",
+    "click @1535,741"
+   ],
+   "crop": {
+    "rect": [
+     1118,
+     0,
+     482,
+     900
+    ]
+   }
+  },
+  "mumble-compact": {
+   "session": "mumble",
+   "steps": [
+    "wait 0.5",
+    "mumble connected ears compact",
+    "wait 0.5",
+    "click @1458,570"
+   ],
+   "crop": {
+    "rect": [
+     1218,
+     0,
+     382,
+     900
+    ]
+   }
+  },
+  "mumble-compact-activity": {
+   "session": "mumble",
+   "steps": [
+    "wait 0.5",
+    "mumble connected activity compact",
+    "wait 0.5",
+    "click Activity"
+   ],
+   "crop": {
+    "rect": [
+     1218,
+     0,
+     382,
+     900
+    ]
+   }
+  },
+  "mumble-compact-settings": {
+   "session": "mumble",
+   "steps": [
+    "wait 0.5",
+    "mumble connected compact",
+    "wait 0.5",
+    "click \u2699"
+   ],
+   "crop": {
+    "rect": [
+     1218,
+     0,
+     382,
+     900
+    ]
+   }
+  },
+  "mumble-settings": {
+   "session": "mumble",
+   "steps": [
+    "wait 0.5",
+    "mumble connected",
+    "wait 0.5",
+    "click \u2699"
+   ],
+   "crop": {
+    "rect": [
+     1118,
+     0,
+     482,
+     900
+    ]
+   }
+  },
+  "mumble-settings-end": {
+   "session": "mumble",
+   "steps": [
+    "wait 0.5",
+    "mumble connected blank nokeychain",
+    "wait 0.5",
+    "click \u2699",
+    "wait 0.3",
+    "hoverui @1575,500",
+    "wait 0.3",
+    "scroll 5000",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     1118,
+     0,
+     482,
+     900
+    ]
+   }
+  },
+  "mumble-settings-suggest": {
+   "session": "mumble",
+   "steps": [
+    "wait 0.5",
+    "mumble connected blank nokeychain",
+    "wait 0.5",
+    "click \u2699"
+   ],
+   "crop": {
+    "rect": [
+     1118,
+     0,
+     482,
+     900
+    ]
+   }
+  },
+  "mumble-hotkey-recording": {
+   "session": "mumble",
+   "steps": [
+    "wait 0.5",
+    "mumble connected",
+    "wait 0.5",
+    "click \u2699",
+    "wait 0.3",
+    "hoverui @1575,500",
+    "wait 0.3",
+    "scroll 3",
+    "wait 0.5",
+    "click @1348,862",
+    "wait 0.3"
+   ],
+   "crop": {
+    "rect": [
+     1118,
+     0,
+     482,
+     900
+    ]
+   }
+  },
+  "mumble-hotkey-set": {
+   "session": "mumble",
+   "steps": [
+    "wait 0.5",
+    "mumble connected",
+    "wait 0.5",
+    "click \u2699",
+    "wait 0.3",
+    "hoverui @1575,500",
+    "wait 0.3",
+    "scroll 3",
+    "wait 0.5",
+    "click @1348,862",
+    "wait 0.3",
+    "key ctrl+shift+M",
+    "wait 0.3"
+   ],
+   "crop": {
+    "rect": [
+     1118,
+     0,
+     482,
+     900
+    ]
+   }
+  },
+  "matrix-login": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix login",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     522,
+     900
+    ]
+   }
+  },
+  "matrix-rooms": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix rooms",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     522,
+     900
+    ]
+   }
+  },
+  "matrix-rooms-compact": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix rooms compact",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     402,
+     900
+    ]
+   }
+  },
+  "matrix-rooms-empty": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix empty",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     522,
+     900
+    ]
+   }
+  },
+  "matrix-rooms-nomatch": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix nomatch",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     522,
+     900
+    ]
+   }
+  },
+  "matrix-groups": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix groups",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     522,
+     900
+    ]
+   }
+  },
+  "matrix-room": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix room",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     522,
+     900
+    ]
+   }
+  },
+  "matrix-room-top": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix room top",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     522,
+     900
+    ]
+   }
+  },
+  "matrix-room-mid": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix room mid",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     522,
+     900
+    ]
+   }
+  },
+  "matrix-reply": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix room reply",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     522,
+     900
+    ]
+   }
+  },
+  "matrix-threads": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix room threads",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     522,
+     900
+    ]
+   }
+  },
+  "matrix-members": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix room members",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     522,
+     900
+    ]
+   }
+  },
+  "matrix-info": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix room info",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     522,
+     900
+    ]
+   }
+  },
+  "matrix-media": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix room media",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     522,
+     900
+    ]
+   }
+  },
+  "matrix-notifications": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix notifications",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     522,
+     900
+    ]
+   }
+  },
+  "matrix-newchat": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix newchat",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     522,
+     900
+    ]
+   }
+  },
+  "matrix-newgroup": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix newgroup",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     522,
+     900
+    ]
+   }
+  },
+  "matrix-join": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix join",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     522,
+     900
+    ]
+   }
+  },
+  "matrix-lightbox": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix room media lightbox",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     1600,
+     900
+    ]
+   }
+  },
+  "clock-off": {
+   "session": "time",
+   "steps": [
+    "wait 0.5",
+    "time off",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     1101,
+     74,
+     484,
+     307
+    ]
+   }
+  },
+  "clock-unconfigured": {
+   "session": "time",
+   "steps": [
+    "wait 0.5",
+    "time unconfigured",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     1101,
+     74,
+     484,
+     227
+    ]
+   }
+  },
+  "clock-no-keychain": {
+   "session": "time",
+   "steps": [
+    "wait 0.5",
+    "time nokeychain",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     1101,
+     74,
+     484,
+     185
+    ]
+   }
+  },
+  "clock-loading": {
+   "session": "time",
+   "steps": [
+    "wait 0.5",
+    "time loading",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     1101,
+     74,
+     484,
+     303
+    ]
+   }
+  },
+  "clock-unknown": {
+   "session": "time",
+   "steps": [
+    "wait 0.5",
+    "time unknown",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     1101,
+     74,
+     484,
+     303
+    ]
+   }
+  },
+  "clock-working": {
+   "session": "time",
+   "steps": [
+    "wait 0.5",
+    "time working",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     1101,
+     74,
+     484,
+     307
+    ]
+   }
+  },
+  "clock-break": {
+   "session": "time",
+   "steps": [
+    "wait 0.5",
+    "time break",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     1101,
+     74,
+     484,
+     307
+    ]
+   }
+  },
+  "clock-error": {
+   "session": "time",
+   "steps": [
+    "wait 0.5",
+    "time error",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     1101,
+     74,
+     484,
+     341
+    ]
+   }
+  },
+  "clock-settings-new": {
+   "session": "time",
+   "steps": [
+    "wait 0.5",
+    "time settings-new",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     1101,
+     74,
+     484,
+     532
+    ]
+   }
+  },
+  "clock-settings-connected": {
+   "session": "time",
+   "steps": [
+    "wait 0.5",
+    "time settings-connected",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     1101,
+     74,
+     484,
+     587
+    ]
+   }
+  },
+  "clock-settings-error": {
+   "session": "time",
+   "steps": [
+    "wait 0.5",
+    "time settings-error",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     1101,
+     74,
+     484,
+     623
+    ]
+   }
+  },
+  "clock-settings-suggest": {
+   "session": "time",
+   "steps": [
+    "wait 0.5",
+    "time settings-suggest",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     1101,
+     74,
+     484,
+     553
+    ]
+   }
+  },
+  "tooltip-settled": {
+   "session": "tooltip",
+   "steps": [
+    "hoverui @907,432",
+    "hover 907,432",
+    "wait 0.8"
+   ],
+   "crop": {
+    "texts": [
+     "shots"
+    ]
+   }
+  },
+  "generator-idle": {
+   "session": "editors",
+   "steps": [
+    "wait 0.6",
+    "open avatar-creator",
+    "wait 1.5",
+    "click Idle",
+    "wait 0.8"
+   ]
+  },
+  "call-grid": {
+   "session": "call",
+   "steps": [
+    "wait 0.5",
+    "hover 429,853",
+    "call grid",
+    "wait 0.8"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     1600,
+     900
+    ]
+   },
+   "reset": [
+    "key Escape",
+    "closeall",
+    "call none"
+   ]
+  },
+  "call-grid3": {
+   "session": "call",
+   "steps": [
+    "wait 0.5",
+    "hover 429,853",
+    "call grid3",
+    "wait 0.8"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     1600,
+     900
+    ]
+   },
+   "reset": [
+    "key Escape",
+    "closeall",
+    "call none"
+   ]
+  },
+  "call-chat": {
+   "session": "call",
+   "steps": [
+    "wait 0.5",
+    "hover 853,853",
+    "call chat",
+    "wait 0.8"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     1600,
+     900
+    ]
+   },
+   "reset": [
+    "key Escape",
+    "closeall",
+    "call none"
+   ]
+  },
+  "call-people": {
+   "session": "call",
+   "steps": [
+    "wait 0.5",
+    "hover 959,853",
+    "call people",
+    "wait 0.8"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     1600,
+     900
+    ]
+   },
+   "reset": [
+    "key Escape",
+    "closeall",
+    "call none"
+   ]
+  },
+  "call-react": {
+   "session": "call",
+   "steps": [
+    "wait 0.5",
+    "hover 641,853",
+    "call react",
+    "wait 0.8"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     1600,
+     900
+    ]
+   },
+   "reset": [
+    "key Escape",
+    "closeall",
+    "call none"
+   ]
+  },
+  "call-filter": {
+   "session": "call",
+   "steps": [
+    "wait 0.5",
+    "hover 747,853",
+    "call filter",
+    "wait 0.8"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     1600,
+     900
+    ]
+   },
+   "reset": [
+    "key Escape",
+    "closeall",
+    "call none"
+   ]
+  },
+  "call-devices": {
+   "session": "call",
+   "steps": [
+    "wait 0.5",
+    "hover 1065,853",
+    "call devices",
+    "wait 0.8"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     1600,
+     900
+    ]
+   },
+   "reset": [
+    "key Escape",
+    "closeall",
+    "call none"
+   ]
+  },
+  "call-focus": {
+   "session": "call",
+   "steps": [
+    "wait 0.5",
+    "hover 400,300",
+    "call focus",
+    "wait 0.8"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     1600,
+     900
+    ]
+   },
+   "reset": [
+    "key Escape",
+    "closeall",
+    "call none"
+   ]
+  },
+  "call-camera": {
+   "session": "call",
+   "steps": [
+    "wait 0.5",
+    "hover 5,5",
+    "call camera",
+    "wait 0.8"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     804,
+     1600,
+     96
+    ]
+   },
+   "reset": [
+    "key Escape",
+    "closeall",
+    "call none"
+   ],
+   "dynamic": true,
+   "mask_window_rects": [
+    [
+     8,
+     207,
+     789,
+     444
+    ]
+   ]
+  }
+ }
+}

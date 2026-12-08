@@ -20,23 +20,56 @@ const ROOT = '#pa-conf';
 
 /** A meeting room row for the signed-in account, written straight into the isolated server's
  *  database (the room is created by a room message in the app; the table is all that matters). */
-function makeRoom(page: Page, label: string): string {
+async function makeRoom(page: Page, label: string): Promise<string> {
   const port = new URL(page.url()).port;
-  const db = new DatabaseSync(join(NATIVE, `target/test-data/${port}/pixel.db`));
-  db.exec('PRAGMA busy_timeout = 5000');
+  // PA_SHOT_NODE_DATA: the data directory of the server (rust/tools/ui-compare keeps it elsewhere);
+  // unset, the native tool's own layout.
+  const dir = process.env.PA_SHOT_NODE_DATA ?? join(NATIVE, `target/test-data/${port}`);
   const slug = `callshot${label}${Date.now().toString(36)}`;
   const now = Date.now();
-  db.prepare('INSERT INTO meeting_rooms(slug, owner_id, label, created_at, expires_at, pw_hash) VALUES(?,?,?,?,?,NULL)')
-    .run(slug, 'shots', label, now, now + 3_600_000);
-  db.close();
+  // The server has the file open; a write can meet its lock, so retry a few times.
+  for (let i = 0; ; i++) {
+    const db = new DatabaseSync(join(dir, 'pixel.db'));
+    try {
+      db.exec('PRAGMA busy_timeout = 5000');
+      db.prepare('INSERT INTO meeting_rooms(slug, owner_id, label, created_at, expires_at, pw_hash) VALUES(?,?,?,?,?,NULL)')
+        .run(slug, 'shots', label, now, now + 3_600_000);
+      break;
+    } catch (e) {
+      if (i >= 5) throw e;
+      await new Promise((r) => setTimeout(r, 1000));
+    } finally {
+      db.close();
+    }
+  }
   return slug;
 }
+
+/** Replaces the fake microphone's periodic beep with silence, so no tile shows the "speaking" ring
+ *  at a random moment (the beep is what the SFU reports as an active speaker). Video, when asked
+ *  for, still comes from the fake camera. Active only with PA_SHOT_REPEATABLE=1 (which also pins the clock of the chat's time stamps). */
+const SILENT_MIC = `{
+  const md = navigator.mediaDevices;
+  const gum = md.getUserMedia.bind(md);
+  md.getUserMedia = async (c) => {
+    if (!c || !c.audio) return gum(c);
+    const ac = new AudioContext();
+    const dst = ac.createMediaStreamDestination();
+    const out = new MediaStream(dst.stream.getAudioTracks());
+    if (c.video) for (const t of (await gum({ video: c.video })).getVideoTracks()) out.addTrack(t);
+    return out;
+  };
+}`;
+/** The chat prints the wall clock (HH:MM) before every line; pinned to 12:00 for a repeatable picture. */
+const FIXED_CLOCK = `{ Date.prototype.getHours = () => 12; Date.prototype.getMinutes = () => 0; }`;
+const silent = process.env.PA_SHOT_REPEATABLE === '1';
 
 /** A guest in the same room, in a page of its own. */
 async function guest(page: Page, slug: string, name: string, cam: boolean): Promise<Page> {
   // A context of its own, so the guest has no session and is asked for a name.
   const ctx = await page.context().browser().newContext({ viewport: { width: 1600, height: 900 } });
   await ctx.grantPermissions(['microphone']);
+  if (silent) await ctx.addInitScript(SILENT_MIC);
   // The guest has no camera to offer: its tile is the placeholder one, as for a viewer without
   // a camera (a muted remote camera keeps its black video element and no placeholder).
   await ctx.addInitScript(`{
@@ -62,19 +95,36 @@ async function switchOff(page: Page, sel: string): Promise<void> {
 
 /** Brings up the viewer's own call window with `others` guests in it. */
 async function bringUp(page: Page, others: string[], opts: { cam?: boolean; micOff?: boolean } = {}): Promise<Page[]> {
-  const slug = makeRoom(page, 'r');
+  const slug = await makeRoom(page, 'r');
   const guests: Page[] = [];
-  for (const n of others) guests.push(await guest(page, slug, n, false));
-  await page.goto(`${new URL(page.url()).origin}/meet/${slug}`, { waitUntil: 'load' });
-  await page.waitForSelector('#gate button', { timeout: 15_000 });
-  await page.click('#gate button');
-  await page.waitForSelector('#pa-conf .pa-conf-tile', { timeout: 20_000 });
-  await remTo20(page);
-  await page.waitForFunction(
-    (n: number) => document.querySelectorAll('#pa-conf-stage .pa-conf-tile, #pa-conf-focus .pa-conf-tile').length >= n,
-    others.length + 1,
-    { timeout: 20_000 },
-  );
+  const origin = new URL(page.url()).origin;
+  const joinSelf = async (): Promise<void> => {
+    await page.goto(`${origin}/meet/${slug}`, { waitUntil: 'load' });
+    await page.waitForSelector('#gate button', { timeout: 15_000 });
+    await page.click('#gate button');
+    await page.waitForSelector('#pa-conf .pa-conf-tile', { timeout: 20_000 });
+    await remTo20(page);
+  };
+  const tiles = (n: number): Promise<unknown> =>
+    page.waitForFunction(
+      (k: number) => document.querySelectorAll('#pa-conf-stage .pa-conf-tile, #pa-conf-focus .pa-conf-tile').length >= k,
+      n,
+      { timeout: 20_000 },
+    );
+  if (silent) {
+    // The viewer first, then the guests one by one, each waited for: the tiles then come in the
+    // order of the arguments, where joining the viewer last gives them in the SFU's own order,
+    // which is not the same on two runs.
+    await joinSelf();
+    for (const n of others) {
+      guests.push(await guest(page, slug, n, false));
+      await tiles(guests.length + 1);
+    }
+  } else {
+    for (const n of others) guests.push(await guest(page, slug, n, false));
+    await joinSelf();
+  }
+  await tiles(others.length + 1);
   if (!opts.cam) await switchOff(page, '[data-cam]');
   if (opts.micOff) await switchOff(page, '[data-mic]');
   // The guests muted their cameras above; give the room a moment to say so to everyone.
@@ -106,7 +156,7 @@ const cmd = async (page: Page, sel: string): Promise<void> => {
 
 
 
-export const shots: Shot[] = [
+const callShots: Shot[] = [
   {
 
     name: 'call-grid',
@@ -186,3 +236,5 @@ export const shots: Shot[] = [
     },
   },
 ];
+
+export const shots: Shot[] = silent ? callShots.map((x) => ({ ...x, initScript: x.name === 'call-chat' ? SILENT_MIC + FIXED_CLOCK : SILENT_MIC })) : callShots;
