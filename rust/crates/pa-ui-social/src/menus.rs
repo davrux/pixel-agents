@@ -438,10 +438,15 @@ fn draw_bar(
                         exit.write(AppExit::Success);
                     }
                     // `OfficeScene` shows a DevTools toggle on desktop; here it flips egui's debug overlay.
+                    // egui has that overlay in debug builds only, so in a release build the button
+                    // is there for the bar's layout and does nothing.
                     #[cfg(not(target_arch = "wasm32"))]
                     if bar_button(ui, Btn { icon: "\u{1F6E0}", ..base }, "Toggle developer tools").clicked() {
-                        let c = ui.ctx().clone();
-                        c.set_debug_on_hover(!c.debug_on_hover());
+                        #[cfg(debug_assertions)]
+                        {
+                            let c = ui.ctx().clone();
+                            c.set_debug_on_hover(!c.debug_on_hover());
+                        }
                     }
                     let more_active = [ids::MORE, ids::SETTINGS, ids::HELP].iter().any(|m| panels.is_open(m));
                     if bar_button(ui, Btn { icon: "\u{2630}", active: more_active, min_w: 2.9 * tok::REM, ..base }, "Menu").clicked() {
