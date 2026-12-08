@@ -11,7 +11,7 @@ use bevy::prelude::*;
 use bevy::sprite::Anchor;
 use bevy::tasks::futures_lite::future::{block_on, poll_once};
 use bevy::tasks::{IoTaskPool, Task};
-use pa_client_core::server_io::{ServerAccess, get};
+use pa_client_core::server_io::{FetchError, ServerAccess, get};
 use pa_proto::{TvScreens, ZoneEntity};
 
 use crate::clock::FrameClock;
@@ -45,11 +45,32 @@ struct Shown {
     frame: usize,
 }
 
+/// How long a picture that failed for a reason that may pass (the network, a 5xx) is left alone
+/// before it is asked for again.
+const RETRY_MS: f64 = 30_000.0;
+
 #[derive(Resource, Default)]
 struct TvLayer {
     pictures: HashMap<String, Picture>,
-    loading: HashMap<String, Task<Result<Vec<u8>, String>>>,
+    loading: HashMap<String, Task<Result<Vec<u8>, FetchError>>>,
     shown: HashMap<String, Shown>,
+    /// Pictures that did not arrive: when to ask again, or `None` for never — the URL answers only
+    /// for its current hash, so a 4xx stays one, and bytes that are not a picture stay that (a new
+    /// picture comes with a new URL). Without this a failed picture was fetched again every frame.
+    /// An entry goes when no television names its URL any more.
+    failed: HashMap<String, Option<f64>>,
+}
+
+impl TvLayer {
+    /// Notes a failure and says it once per picture, not once per attempt.
+    fn fail(&mut self, src: String, retry_at: Option<f64>, why: &dyn std::fmt::Display) {
+        if self.failed.insert(src, retry_at).is_none() {
+            match retry_at {
+                Some(_) => warn!("[tv] could not load a picture: {why} (asking again every {} s)", RETRY_MS / 1000.0),
+                None => warn!("[tv] could not load a picture: {why} (not asked for again)"),
+            }
+        }
+    }
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -83,7 +104,8 @@ fn reconcile(
         let bytes = match r {
             Ok(b) => b,
             Err(e) => {
-                warn!("[tv] could not load a picture: {e}");
+                let gone = matches!(e, FetchError::Status(400..=499));
+                layer.fail(src, (!gone).then_some(clock.now_ms + RETRY_MS), &e);
                 continue;
             }
         };
@@ -100,6 +122,7 @@ fn reconcile(
                 let cols = (img.width() / fw).max(1);
                 let rows = (img.height() / fh).max(1);
                 let frames = (show.delays.len() as u32).min(cols * rows).max(1);
+                layer.failed.remove(&src);
                 layer.pictures.insert(
                     src,
                     Picture {
@@ -109,7 +132,7 @@ fn reconcile(
                     },
                 );
             }
-            Err(e) => warn!("[tv] could not load a picture: {e}"),
+            Err(e) => layer.fail(src, None, &e),
         }
     }
     // What each television wants.
@@ -123,13 +146,23 @@ fn reconcile(
             layer.shown.remove(&target.key);
         }
         let Some(pic) = layer.pictures.get(&show.src) else {
-            if !layer.loading.contains_key(&show.src)
+            let due = match layer.failed.get(&show.src) {
+                None => true,
+                Some(None) => false,
+                Some(Some(at)) => {
+                    // Wake the frame loop for the retry: an idle scene would otherwise never ask.
+                    pace.after((at - clock.now_ms).max(0.0));
+                    clock.now_ms >= *at
+                }
+            };
+            if due
+                && !layer.loading.contains_key(&show.src)
                 && let Some(access) = access.as_ref()
             {
                 let (a, u) = ((**access).clone(), show.src.clone());
                 layer.loading.insert(
                     show.src.clone(),
-                    IoTaskPool::get().spawn(async move { get(&a, &u).await.map_err(|e| e.to_string()) }),
+                    IoTaskPool::get().spawn(async move { get(&a, &u).await }),
                 );
             }
             continue;
@@ -217,6 +250,7 @@ fn reconcile(
         }
         keep
     });
+    layer.failed.retain(|src, _| wanted.contains(&src.as_str()));
     // The frame phase.
     for sh in layer.shown.values_mut() {
         let elapsed = clock.now_ms - sh.started_ms;
