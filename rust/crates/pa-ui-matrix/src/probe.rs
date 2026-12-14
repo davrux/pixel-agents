@@ -14,7 +14,7 @@ use std::sync::atomic::{AtomicI64, Ordering};
 use pa_matrix::model::ops::MemberVm;
 use pa_matrix::model::{Diff, EventVm, Membership, ReactionVm, ReaderVm, ReplyVm, RoomRowVm, RowKind, SendState, ThreadInfoVm};
 use pa_matrix::model::attach::{FileContent, ImageContent};
-use pa_matrix::session::{ConnStatus, SessionSignal};
+use pa_matrix::session::{BackupStatus, ConnStatus, CryptoState, DeviceInfo, Devices, SessionSignal};
 use pa_matrix::{MatrixEvent, RoomKey};
 use serde_json::json;
 
@@ -266,6 +266,7 @@ pub fn stage(chat: &mut Chat, arg: &str) {
             chat.probe_focus_filter = true;
         }
         "notifications" => chat.nav.toggle_root_view(View::Notifications),
+        "encryption" => stage_encryption(chat, &mods),
         "newchat" => chat.open_new_dm(),
         "newgroup" => chat.open_new_group(),
         "join" => chat.open_join(),
@@ -312,6 +313,50 @@ pub fn stage(chat: &mut Chat, arg: &str) {
         }
         _ => {}
     }
+}
+
+/// The encryption view in the state the original's stub homeserver reaches (an account with no
+/// recovery, one device, no fingerprint) or, by a modifier, in one it cannot: `locked` (the last key
+/// was refused), `ready` (unlocked, a backup connected and restored), `devices` (a fingerprint and
+/// three other devices).
+fn stage_encryption(chat: &mut Chat, mods: &[&str]) {
+    let has = |w: &str| mods.contains(&w);
+    // The game account the original names under "This device belongs to".
+    chat.identity = "shots".into();
+    chat.nav.toggle_root_view(View::Encryption);
+    chat.enc.loaded = true;
+    chat.crypto = if has("locked") {
+        CryptoState::WrongKey
+    } else if has("ready") {
+        CryptoState::Ready
+    } else {
+        CryptoState::NeverSetUp
+    };
+    if has("ready") {
+        chat.enc.backup = Some(BackupStatus { version: Some("3".into()), active: true });
+        chat.enc.restore_result = Some("Restored 12 of 12 keys.".into());
+    }
+    let dev = |name: Option<&str>, id: &str, verified: bool, key: &str| DeviceInfo {
+        device_id: id.into(),
+        display_name: name.map(Into::into),
+        ed25519: key.into(),
+        verified,
+        is_current: false,
+    };
+    let rich = has("devices");
+    let own = dev(None, "SHOTDEV", false, if rich { "k3Jd0nQ7vT1xYpL9wE5aGm2RbHs8UcZfNiO4eKtX6hA" } else { "" });
+    let others = if rich {
+        vec![
+            dev(Some("Phone"), "PHONE1ABCD", true, ""),
+            dev(None, "LAPTOP7XYZ", false, ""),
+            dev(Some("Work laptop with a very long device name"), "WORK9QRSTU", false, ""),
+        ]
+    } else {
+        Vec::new()
+    };
+    chat.enc.devices = Some(Devices { own, others });
+    chat.enc.devices_loading = false;
+    chat.out.clear();
 }
 
 /// The picture the original's stub serves for every `mxc://hs.test/shot` (640x360: a blue ground,

@@ -264,6 +264,20 @@ pub fn subhead(ui: &mut Ui, g: G, title: &str, _unused: Option<()>) -> bool {
     clicked
 }
 
+/// `.mx-subhead` of a view whose section has no padding (the encryption view pins it above its own
+/// scroller): the whole width, `◀` and the title on one line, the 2 px rule across the bottom.
+pub fn subhead_pinned(ui: &mut Ui, g: G, title: &str) -> bool {
+    let (padx, pady, gap) = if g.compact { (9.0, 8.0, 7.0) } else { (12.0, 10.0, 10.0) };
+    let rect = row(ui, g.w, pady * 2.0 + 40.0 + 2.0);
+    let cy = rect.top() + pady + 20.0;
+    let back = Rect::from_min_size(pos2(rect.left() + padx, rect.top() + pady), vec2(button_w(ui, "\u{25c0}"), 40.0));
+    let clicked = button(ui, back, "\u{25c0}", Tone::Plain, 17.0).on_hover_text("Back to chats").clicked();
+    text(ui, back.right() + gap, cy, title, 20.0, tok::TEXT);
+    rule_h(ui, rect.left(), rect.right(), rect.bottom() - 3.0, 1.0, HAIR);
+    rule_h(ui, rect.left(), rect.right(), rect.bottom() - 2.0, 2.0, tok::BORDER);
+    clicked
+}
+
 /// Runs an old-style (flow-layout) view inside the section's padding. Views not yet laid out at the
 /// stylesheet's offsets go through here.
 pub fn legacy(ui: &mut Ui, g: G, f: impl FnOnce(&mut Ui)) {
@@ -354,7 +368,13 @@ impl Sec {
 
 /// `.pa-input` in `rect`, with the browser's focus ring when focused.
 pub fn input(ui: &mut Ui, rect: Rect, id: &str, text: &mut String, hint: &str, password: bool, autofocus: bool) -> Response {
-    let r = kit::pa_input_id(ui, rect, Some(egui::Id::new(("pa-mx-in", id))), text, hint, password, true, 512);
+    field(ui, rect, id, text, hint, password, true, autofocus)
+}
+
+/// [`input`] that may be read-only (`readonly`: the same box, text that cannot be typed into).
+#[allow(clippy::too_many_arguments)]
+pub fn field(ui: &mut Ui, rect: Rect, id: &str, text: &mut String, hint: &str, password: bool, editable: bool, autofocus: bool) -> Response {
+    let r = kit::pa_input_id(ui, rect, Some(egui::Id::new(("pa-mx-in", id))), text, hint, password, editable, 512);
     if autofocus {
         // Once per opening of the view: the browser focuses the field its view opens on.
         let key = egui::Id::new(("pa-mx-af", id));

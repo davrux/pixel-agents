@@ -2533,6 +2533,174 @@
      444
     ]
    ]
+  },
+  "matrix-enc": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix encryption",
+    "wait 0.5",
+    "hoverui @260,600",
+    "scroll -9000",
+    "wait 0.3",
+    "hoverui @1000,450",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     522,
+     900
+    ]
+   }
+  },
+  "matrix-enc-end": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix encryption",
+    "wait 0.5",
+    "hoverui @260,600",
+    "scroll 9000",
+    "wait 0.3",
+    "hoverui @1000,450",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     522,
+     900
+    ]
+   }
+  },
+  "matrix-enc-compact": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix encryption compact",
+    "wait 0.5",
+    "hoverui @260,600",
+    "scroll -9000",
+    "wait 0.3",
+    "hoverui @1000,450",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     402,
+     900
+    ]
+   }
+  },
+  "matrix-enc-compact-end": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix encryption compact",
+    "wait 0.5",
+    "hoverui @260,600",
+    "scroll 9000",
+    "wait 0.3",
+    "hoverui @1000,450",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     402,
+     900
+    ]
+   }
+  },
+  "matrix-enc-locked": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix encryption locked",
+    "wait 0.5",
+    "hoverui @260,600",
+    "scroll -9000",
+    "wait 0.3",
+    "hoverui @1000,450",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     522,
+     900
+    ]
+   }
+  },
+  "matrix-enc-ready": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix encryption ready",
+    "wait 0.5",
+    "hoverui @260,600",
+    "scroll -9000",
+    "wait 0.3",
+    "hoverui @1000,450",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     522,
+     900
+    ]
+   }
+  },
+  "matrix-enc-devices": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix encryption devices",
+    "wait 0.5",
+    "hoverui @260,600",
+    "scroll 9000",
+    "wait 0.3",
+    "hoverui @1000,450",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     522,
+     900
+    ]
+   }
+  },
+  "matrix-enc-devices-compact": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix encryption devices compact",
+    "wait 0.5",
+    "hoverui @260,600",
+    "scroll 9000",
+    "wait 0.3",
+    "hoverui @1000,450",
+    "wait 0.5"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     402,
+     900
+    ]
+   }
   }
  }
 }

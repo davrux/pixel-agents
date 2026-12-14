@@ -1,9 +1,8 @@
 //! The session's surfaces: the connection strip (MATRIX-22), the login form (MATRIX-08..11, 18,
 //! 19), the encryption view (MATRIX-24..31) and the notification preferences (MATRIX-93).
 
-use bevy_egui::egui::{self, Color32, Rect, RichText, Sense, Ui, pos2, vec2};
+use bevy_egui::egui::{self, Color32, Rect, Sense, Ui, pos2, vec2};
 use pa_client_core::kit::{self, Tone, tok};
-use pa_client_core::widgets::password_field;
 use pa_matrix::MatrixCommand;
 use pa_matrix::session::format::{fmt_fingerprint, format_kb};
 use pa_matrix::session::keyfile::validate_export_passphrase;
@@ -11,7 +10,7 @@ use pa_matrix::session::texts as st;
 use pa_matrix::session::{BootRefusal, CryptoState, Dot, LoginRequest};
 
 use super::paint::{self, G};
-use super::widgets::{self, button, dim, error_line, group_label, muted};
+use super::widgets;
 use crate::media::MediaStore;
 use crate::state::{Chat, Fx, MAX_KEY_FILE_BYTES, Phase, PickFor, View};
 
@@ -100,8 +99,8 @@ pub fn strip(ui: &mut Ui, chat: &mut Chat, media: &mut MediaStore, g: G) {
         bx += sizes[i].x + gap;
         match i {
             0 => {
-                let on = chat.nav.top().view == View::Encryption;
-                let resp = paint::button(ui, r, l, if on { Tone::Primary } else { Tone::Plain }, 17.0);
+                // The original never lights the lock either (only its marker, below).
+                let resp = paint::button(ui, r, l, Tone::Plain, 17.0);
                 if chat.crypto.needs_attention() {
                     let c = pos2(r.right() - 2.0 - 1.0 - 4.2, r.top() + 2.0 + 1.0 + 4.2);
                     paint::dot(ui, c, 10.4, tok::BORDER);
@@ -241,294 +240,335 @@ pub fn login(ui: &mut Ui, chat: &mut Chat, g: G) {
     }
 }
 
-/// The encryption view.
+/// The encryption view (`EncryptionUI.ts`): the subhead pinned above a scrolling body, which is a
+/// column of blocks — group labels, `.mx-lbl` captions, `.pa-input`s, `.mx-btns` rows, notes — laid
+/// out at the stylesheet's measured heights with the section's gap between them.
 pub fn encryption(ui: &mut Ui, chat: &mut Chat, g: G) {
-    let (top, side, _) = g.pad();
-    let rect = Rect::from_min_max(pos2(side, ui.cursor().top() + top), pos2(g.w - side, ui.max_rect().bottom()));
-    let mut inner = ui.new_child(egui::UiBuilder::new().max_rect(rect).layout(egui::Layout::top_down(egui::Align::Min)));
-    inner.spacing_mut().item_spacing = vec2(8.0, 6.0);
-    egui::ScrollArea::vertical().auto_shrink([false, false]).id_salt("pa-mx-enc").show(&mut inner, |ui| encryption_body(ui, chat));
-}
-
-fn encryption_body(ui: &mut Ui, chat: &mut Chat) {
     chat.load_encryption();
-    if widgets::sub_head(ui, "\u{1f510} Encryption & keys", "Back to chats") {
+    if paint::subhead_pinned(ui, g, "Encryption") {
         chat.nav.go_root();
         return;
     }
-    let state = chat.crypto;
-    let own = chat.own_user().to_owned();
-    if chat.enc.verification_line {
-        widgets::notice(ui, st::VERIFICATION_REQUESTED, false);
+    // The section has no gap of its own, but the compact column's `.4rem` rule reaches it.
+    if g.compact {
+        ui.add_space(g.gap());
     }
-    match state {
-        CryptoState::Unavailable => {
-            widgets::notice(ui, st::ENCRYPTION_UNAVAILABLE_NOTICE, true);
-        }
-        CryptoState::MemoryOnly => {
-            widgets::notice(ui, st::MEMORY_ONLY_WARNING, true);
-        }
-        CryptoState::Unknown => {
-            muted(ui, st::COULDNT_CHECK_RECOVERY);
-            if widgets::link(ui, "Retry").clicked() {
-                chat.send(MatrixCommand::RefreshCrypto);
+    let (top, _, bottom) = g.pad();
+    let inner_h = ui.max_rect().bottom() - ui.cursor().top() - top - bottom;
+    paint::section(ui, g, "enc", |ui, s| encryption_body(ui, chat, g, s, inner_h));
+}
+
+/// What a `.mx-err` / `.mx-warn` box is.
+#[derive(Clone, Copy, PartialEq)]
+enum Note {
+    Err,
+    Warn,
+}
+
+/// `.mx-lbl`: `.85rem` caption, `.5rem` above and `.15rem` below.
+fn lbl(ui: &mut Ui, s: paint::Sec, text: &str, gap: bool) {
+    ui.add_space(10.0);
+    let r = s.row(ui, 17.0, false);
+    paint::text(ui, r.left(), r.center().y, text, 17.0, tok::DIM);
+    ui.add_space(3.0 + if gap { s.gap } else { 0.0 });
+}
+
+/// A `.grouplbl` that sits inside a group block (no section gap after it).
+fn group_head(ui: &mut Ui, s: paint::Sec, text: &str) {
+    ui.add_space(14.0);
+    let r = paint::row(ui, s.iw, 15.0);
+    paint::group_label(ui, r.left() + s.side + 3.0, r.center().y, text, tok::DIM);
+    ui.add_space(5.0);
+}
+
+/// `.muted`: 20 px lines, wrapped.
+fn muted_text(ui: &mut Ui, s: paint::Sec, text: &str, gap: bool) {
+    s.text(ui, text, 20.0, 20.0, tok::DIM, gap);
+}
+
+/// `.mx-err` (the dark red box) and `.mx-warn` (the amber one): 17 px, padded `.4rem .6rem` / `.5rem .6rem`.
+fn note(ui: &mut Ui, s: paint::Sec, text: &str, kind: Note, gap: bool) {
+    let pad = if kind == Note::Err { 8.0 } else { 10.0 };
+    let lines = kit::wrap_words(ui.painter(), text, &paint::font(17.0), s.w() - 2.0 * (12.0 + 2.0));
+    let h = lines.len() as f32 * 17.0 + 2.0 * pad + 4.0;
+    let r = s.row(ui, h, gap);
+    let ink = if kind == Note::Err {
+        paint::boxed(ui, r, tok::DANGER, 9);
+        kit::paint_bevel(ui, r, tok::DANGER_TOP, tok::DANGER_BOTTOM, 9);
+        Color32::from_rgb(0xf6, 0xcd, 0xd4)
+    } else {
+        paint::raised(ui, r, tok::INSET, 9);
+        tok::WARN
+    };
+    for (i, l) in lines.iter().enumerate() {
+        paint::text(ui, r.left() + 14.0, r.top() + 2.0 + pad + 8.5 + 17.0 * i as f32, l, 17.0, ink);
+    }
+}
+
+/// `.mx-chip` in `rect`: a pill on the segment surface, `.75rem` type, green (`ok`) or amber.
+fn chip_at(ui: &Ui, rect: Rect, text: &str, ok: bool) {
+    paint::raised(ui, rect, tok::SEGMENT_ON, 12);
+    let ink = if ok { tok::LIVE_DARK } else { tok::WARN };
+    paint::text(ui, rect.left() + 12.0, rect.center().y, text, 15.0, ink);
+}
+
+/// The width of an inline `.mx-chip` for `text`.
+fn chip_w(ui: &Ui, text: &str) -> f32 {
+    paint::width(ui, text, 15.0) + 24.0
+}
+
+/// A `.pa-input` row (39 px). `shrink` narrows it (a `.mx-keyrow` leaves room for its second column).
+#[allow(clippy::too_many_arguments)]
+fn field(ui: &mut Ui, s: paint::Sec, id: &str, text: &mut String, hint: &str, password: bool, editable: bool, enabled: bool, shrink: f32, gap: bool) -> egui::Response {
+    let r = s.row(ui, 39.0, gap);
+    let rect = Rect::from_min_size(r.min, vec2(r.width() - shrink, 39.0));
+    ui.add_enabled_ui(enabled, |ui| paint::field(ui, rect, id, text, hint, password, editable, false)).inner
+}
+
+/// `.mx-btns`: equal buttons across the row, `.5rem` apart (37 px). Reports which were clicked.
+fn btns(ui: &mut Ui, s: paint::Sec, items: &[(&str, Tone, bool)], gap: bool) -> Vec<bool> {
+    let r = s.row(ui, 37.0, gap);
+    let n = items.len() as f32;
+    let w = (r.width() - 10.0 * (n - 1.0)) / n;
+    items
+        .iter()
+        .enumerate()
+        .map(|(i, (label, tone, enabled))| {
+            let rect = Rect::from_min_size(pos2(r.left() + i as f32 * (w + 10.0), r.top()), vec2(w, 37.0));
+            ui.add_enabled_ui(*enabled, |ui| paint::button(ui, rect, label, *tone, 17.0).clicked()).inner
+        })
+        .collect()
+}
+
+/// `.pa-b.wide`: the full-width 48 px button.
+fn wide(ui: &mut Ui, s: paint::Sec, label: &str, tone: Tone, enabled: bool, gap: bool) -> bool {
+    let r = s.row(ui, 48.0, gap);
+    ui.add_enabled_ui(enabled, |ui| paint::button(ui, r, label, tone, 20.0).clicked()).inner
+}
+
+/// `.mx-fp`: the fingerprint's `<textarea rows=2>` — a read-only box that wraps anywhere, 28.5 px
+/// lines, `.08em` apart. In a column that overflows (every window shorter than the page) the
+/// browser shrinks it to its own padding, 20 px, where no line shows: `h` carries that.
+fn fingerprint(ui: &mut Ui, s: paint::Sec, text: &str, h: f32) {
+    let r = s.row(ui, h, true);
+    ui.painter().rect(r, egui::CornerRadius::same(7), tok::INSET, egui::Stroke::new(tok::BORDER_W, tok::BORDER), egui::StrokeKind::Inside);
+    kit::paint_bevel(ui, r, tok::BEVEL_TOP, tok::BEVEL_BOTTOM, 7);
+    if h > 20.0 {
+        let font = paint::font(19.0);
+        let max = r.width() - 2.0 * (2.0 + 11.0);
+        let mut lines: Vec<String> = vec![String::new()];
+        let mut w = 0.0;
+        for c in text.chars() {
+            let cw = paint::width(ui, &c.to_string(), 19.0) + 1.52;
+            if w + cw > max && !lines.last().is_some_and(String::is_empty) {
+                lines.push(String::new());
+                w = 0.0;
             }
+            lines.last_mut().expect("one line").push(c);
+            w += cw;
         }
+        for (i, l) in lines.iter().take(2).enumerate() {
+            kit::paint_spaced(ui.painter(), r.left() + 13.0, r.top() + 2.0 + 8.0 + 14.25 + 28.5 * i as f32, l, &font, tok::TEXT, 1.52);
+        }
+    }
+    // The resize grip: two short diagonals in the bottom-right corner.
+    let c = pos2(r.right() - 3.0, r.bottom() - 3.0);
+    let stroke = egui::Stroke::new(1.0, tok::DIM);
+    ui.painter().line_segment([c + vec2(-8.0, 0.0), c + vec2(0.0, -8.0)], stroke);
+    ui.painter().line_segment([c + vec2(-4.0, 0.0), c + vec2(0.0, -4.0)], stroke);
+}
+
+/// One other device: a `.pa-list-row` with the name (which wraps, it does not ellipsise), the small
+/// id and the trust chip.
+fn device_row(ui: &mut Ui, g: G, s: paint::Sec, d: &pa_matrix::session::DeviceInfo) {
+    let (pady, pad, gap, small_max) = if g.compact { (7.0, 2.0, 8.0, 0.28) } else { (10.0, 3.0, 11.0, 0.40) };
+    let label = if d.verified { "Verified \u{2713}" } else { "Not verified" };
+    let cw = chip_w(ui, label);
+    let width = s.w();
+    let small = paint::ellipsize(ui, &d.device_id, 16.667, width * small_max);
+    let sw = paint::width(ui, &small, 16.667);
+    let name = d.display_name.clone().filter(|n| !n.is_empty()).unwrap_or_else(|| d.device_id.clone());
+    let lines = kit::wrap_words(ui.painter(), &name, &paint::font(20.0), width - 2.0 * pad - sw - cw - 2.0 * gap);
+    let content = (lines.len() as f32 * 20.0).max(31.0);
+    let h = content + 2.0 * pady + 1.0;
+    let r = s.row(ui, h, false);
+    paint::hairline(ui, r);
+    let cy = r.top() + pady + content / 2.0;
+    let chip = Rect::from_min_size(pos2(r.right() - pad - cw, cy - 15.5), vec2(cw, 31.0));
+    chip_at(ui, chip, label, d.verified);
+    let sx = chip.left() - gap - sw;
+    paint::text(ui, sx, cy, &small, 16.667, tok::DIM);
+    let top = cy - lines.len() as f32 * 10.0;
+    for (i, l) in lines.iter().enumerate() {
+        paint::text(ui, r.left() + pad, top + 10.0 + 20.0 * i as f32, l, 20.0, paint::NAME);
+    }
+}
+
+fn encryption_body(ui: &mut Ui, chat: &mut Chat, g: G, s: paint::Sec, inner_h: f32) {
+    let state = chat.crypto;
+    let unavailable = state == CryptoState::Unavailable;
+    let y0 = ui.cursor().top();
+    match state {
+        CryptoState::Unavailable => note(ui, s, st::ENCRYPTION_UNAVAILABLE_NOTICE, Note::Err, true),
+        CryptoState::MemoryOnly => note(ui, s, st::MEMORY_ONLY_WARNING, Note::Warn, true),
         _ => {}
     }
-    if let Some(key) = chat.enc.revealed_key.clone() {
-        group_label(ui, st::LABEL_KEY);
-        let mut k = key.clone();
-        ui.add(
-            egui::TextEdit::multiline(&mut k)
-                .font(egui::TextStyle::Monospace)
-                .desired_rows(2)
-                .desired_width(f32::INFINITY)
-                .interactive(true),
-        );
-        ui.horizontal(|ui| {
-            if kit::button(ui, "Copy", Tone::Plain).clicked() {
-                chat.fx.push(Fx::CopyText(key.clone()));
-                chat.toast("Copied.");
-            }
-            if kit::button(ui, "I\u{2019}ve saved it", Tone::Primary).clicked() {
-                chat.enc.revealed_key = None;
-                chat.send(MatrixCommand::RefreshCrypto);
-            }
-        });
-        widgets::notice(ui, st::SAVE_KEY_WARNING, true);
-        return;
-    }
-    if state == CryptoState::NeverSetUp {
-        group_label(ui, "RECOVERY");
-        muted(ui, st::NEVER_SET_UP);
-        if chat.enc.setup_needs_password {
-            kit::caption(ui, st::CONFIRM_PASSWORD);
-            let mut shown = false;
-            password_field(ui, &mut chat.enc.setup_password, &mut shown);
+
+    // RECOVERY: one block, whichever state the account is in.
+    s.label(ui, "RECOVERY", tok::DIM);
+    if state == CryptoState::Unknown {
+        muted_text(ui, s, st::COULDNT_CHECK_RECOVERY, false);
+        if wide(ui, s, "Retry", Tone::Plain, true, false) {
+            chat.send(MatrixCommand::RefreshCrypto);
         }
-        let label = if chat.enc.setup_busy {
-            "Setting up\u{2026}"
-        } else {
-            "Set up recovery"
-        };
-        if button(ui, label, Tone::Primary, !chat.enc.setup_busy).clicked() {
+    }
+    if state == CryptoState::NeverSetUp && chat.enc.revealed_key.is_none() {
+        muted_text(ui, s, st::NEVER_SET_UP, false);
+        if chat.enc.setup_needs_password {
+            lbl(ui, s, st::CONFIRM_PASSWORD, false);
+            let busy = chat.enc.setup_busy;
+            field(ui, s, "setup-pw", &mut chat.enc.setup_password, "", true, true, !busy, 0.0, false);
+        }
+        let label = if chat.enc.setup_busy { "Setting up\u{2026}" } else { "Set up recovery" };
+        if wide(ui, s, label, Tone::Primary, !unavailable && !chat.enc.setup_busy, false) {
             chat.enc.setup_busy = true;
             chat.enc.setup_error = None;
-            let password = (chat.enc.setup_needs_password && !chat.enc.setup_password.is_empty())
-                .then(|| chat.enc.setup_password.clone());
+            let password = (chat.enc.setup_needs_password && !chat.enc.setup_password.is_empty()).then(|| chat.enc.setup_password.clone());
             chat.send(MatrixCommand::SetUpRecovery { password });
         }
-        if let Some(e) = &chat.enc.setup_error {
-            error_line(ui, e);
+        if let Some(e) = chat.enc.setup_error.clone() {
+            note(ui, s, &e, Note::Err, false);
         }
     }
-    if state.shows_unlock_panel() || chat.enc.focus_unlock && state != CryptoState::Ready {
-        group_label(ui, "UNLOCK");
-        kit::caption(
-            ui,
-            if chat.enc.key_only {
-                st::LABEL_KEY
-            } else {
-                st::LABEL_KEY_OR_PHRASE
-            },
-        );
-        let mut shown = false;
-        let r = password_field(ui, &mut chat.enc.unlock, &mut shown);
+    if let Some(key) = chat.enc.revealed_key.clone() {
+        lbl(ui, s, st::LABEL_KEY, false);
+        let copy_w = paint::button_w(ui, "Copy");
+        let col = if g.compact { 9.0 } else { 12.0 };
+        let mut shown = key.clone();
+        field(ui, s, "revealed", &mut shown, "", false, false, true, copy_w + col, false);
+        let r = Rect::from_min_size(pos2(s.side + s.w() - copy_w, ui.cursor().top() - 39.0 + 1.0), vec2(copy_w, 37.0));
+        if paint::button(ui, r, "Copy", Tone::Plain, 17.0).clicked() {
+            chat.fx.push(Fx::CopyText(key.clone()));
+            chat.toast("Copied.");
+        }
+        note(ui, s, st::SAVE_KEY_WARNING, Note::Warn, false);
+        let r = s.row(ui, 37.0, false);
+        let saved = "I\u{2019}ve saved it";
+        let r = Rect::from_min_size(r.min, vec2(paint::button_w(ui, saved), 37.0));
+        if paint::button(ui, r, saved, Tone::Primary, 17.0).clicked() {
+            chat.enc.revealed_key = None;
+            chat.send(MatrixCommand::RefreshCrypto);
+        }
+    }
+    if state.shows_unlock_panel() {
+        let busy = chat.enc.unlock_busy || state == CryptoState::Unlocking;
+        lbl(ui, s, if chat.enc.key_only { st::LABEL_KEY } else { st::LABEL_KEY_OR_PHRASE }, false);
+        let r = field(ui, s, "unlock", &mut chat.enc.unlock, "", true, true, !busy && !unavailable, 0.0, false);
         if std::mem::take(&mut chat.enc.focus_unlock) {
             r.request_focus();
         }
         let enter = r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
-        let busy = chat.enc.unlock_busy || state == CryptoState::Unlocking;
-        ui.horizontal(|ui| {
-            let label = if busy { "Checking\u{2026}" } else { "Unlock" };
-            if (button(ui, label, Tone::Primary, !busy).clicked() || enter) && !busy {
-                let key = std::mem::take(&mut chat.enc.unlock);
-                if !key.trim().is_empty() {
-                    chat.enc.unlock_busy = true;
-                    chat.enc.unlock_error = None;
-                    chat.send(MatrixCommand::Unlock(key));
-                }
-            }
-            if kit::button(ui, "Cancel", Tone::Plain).clicked() {
-                chat.enc.unlock.clear();
+        let err = if state == CryptoState::WrongKey {
+            Some(st::WRONG_KEY.to_owned())
+        } else {
+            chat.enc.unlock_error.clone()
+        };
+        if let Some(e) = err {
+            note(ui, s, &e, Note::Err, false);
+        }
+        let label = if busy { "Checking\u{2026}" } else { "Unlock" };
+        let hit = btns(ui, s, &[(label, Tone::Primary, !busy && !unavailable), ("Cancel", Tone::Plain, true)], false);
+        if (hit[0] || enter) && !busy {
+            let key = std::mem::take(&mut chat.enc.unlock);
+            if !key.trim().is_empty() {
+                chat.enc.unlock_busy = true;
                 chat.enc.unlock_error = None;
-                chat.send(MatrixCommand::CancelUnlock);
+                chat.send(MatrixCommand::Unlock(key));
             }
-        });
-        if let Some(e) = &chat.enc.unlock_error {
-            error_line(ui, e);
         }
+        if hit[1] {
+            chat.enc.unlock.clear();
+            chat.enc.unlock_error = None;
+            chat.send(MatrixCommand::CancelUnlock);
+        }
+    } else {
+        chat.enc.focus_unlock = false;
     }
-    if state == CryptoState::Ready {
-        muted(ui, st::RECOVERY_READY);
-        group_label(ui, "KEY BACKUP");
-        let chip = chat
-            .enc
-            .backup
-            .as_ref()
-            .map(|b| b.chip())
-            .unwrap_or_else(|| "Not connected".into());
+    let ready = state == CryptoState::Ready && chat.enc.revealed_key.is_none();
+    if ready {
+        muted_text(ui, s, st::RECOVERY_READY, false);
+    }
+    ui.add_space(s.gap);
+
+    // KEY BACKUP, once the device is unlocked.
+    if ready {
+        group_head(ui, s, "KEY BACKUP");
+        let chip = chat.enc.backup.as_ref().map(|b| b.chip()).unwrap_or_else(|| "Not connected".into());
         let active = chat.enc.backup.as_ref().is_some_and(|b| b.active);
-        kit::chip(ui, &chip, active);
-        ui.horizontal_wrapped(|ui| {
-            let busy = chat.enc.backup_busy;
-            if button(
-                ui,
-                if busy { "Connecting\u{2026}" } else { "Connect backup" },
-                Tone::Plain,
-                !busy,
-            )
-            .clicked()
-            {
-                chat.enc.backup_busy = true;
-                chat.send(MatrixCommand::ConnectBackup);
-            }
-            let label = match chat.enc.restore {
-                None => "Restore from backup".to_owned(),
-                Some(None) => "Restoring\u{2026}".to_owned(),
-                Some(Some(p)) => format!("Restoring\u{2026} {p}%"),
-            };
-            if button(ui, &label, Tone::Plain, active && chat.enc.restore.is_none()).clicked() {
-                chat.enc.restore = Some(None);
-                chat.enc.restore_result = None;
-                chat.send(MatrixCommand::RestoreBackup);
-            }
-        });
-        if let Some(r) = &chat.enc.restore_result {
-            muted(ui, r);
+        let r = s.row(ui, 31.0, false);
+        chip_at(ui, Rect::from_min_size(r.min, vec2(chip_w(ui, &chip), 31.0)), &chip, active);
+        let busy = chat.enc.backup_busy;
+        let restore = match chat.enc.restore {
+            None => "Restore from backup".to_owned(),
+            Some(None) => "Restoring\u{2026}".to_owned(),
+            Some(Some(p)) => format!("Restoring\u{2026} {p}%"),
+        };
+        let hit = btns(
+            ui,
+            s,
+            &[
+                (if busy { "Connecting\u{2026}" } else { "Connect backup" }, Tone::Plain, !busy),
+                (&restore, Tone::Plain, active && chat.enc.restore.is_none() && !busy),
+            ],
+            false,
+        );
+        if hit[0] {
+            chat.enc.backup_busy = true;
+            chat.send(MatrixCommand::ConnectBackup);
         }
+        if hit[1] {
+            chat.enc.restore = Some(None);
+            chat.enc.restore_result = None;
+            chat.send(MatrixCommand::RestoreBackup);
+        }
+        if let Some(r) = chat.enc.restore_result.clone() {
+            muted_text(ui, s, &r, false);
+        }
+        ui.add_space(s.gap);
     }
-    devices(ui, chat, &own);
-    if state != CryptoState::Unavailable {
-        export_keys(ui, chat);
-        import_keys(ui, chat);
-    }
+
+    import_keys(ui, chat, g, s);
+    export_keys(ui, chat, s);
+    devices(ui, chat, g, s, y0, inner_h);
 }
 
-fn devices(ui: &mut Ui, chat: &mut Chat, own: &str) {
-    group_label(ui, "THIS DEVICE");
-    match chat.enc.devices.clone() {
-        None if chat.enc.devices_loading => muted(ui, "Loading devices\u{2026}"),
-        None => muted(ui, "Loading devices\u{2026}"),
-        Some(d) => {
-            ui.label(RichText::new(d.own.device_id.clone()).monospace());
-            dim(ui, &fmt_fingerprint(&d.own.ed25519));
-            kit::chip(
-                ui,
-                if d.own.verified {
-                    "Verified \u{2713}"
-                } else {
-                    "Not verified"
-                },
-                d.own.verified,
-            );
-            muted(ui, &format!("This device belongs to {}.", chat.identity));
-            ui.horizontal(|ui| {
-                if kit::button(ui, "Verify this device", Tone::Plain).clicked() {
-                    chat.enc.focus_unlock = true;
-                }
-                if kit::button(ui, "Sign out", Tone::Danger).clicked() {
-                    chat.confirm_sign_out = true;
-                }
-            });
-            group_label(ui, &format!("OTHER DEVICES ({})", d.others.len()));
-            if d.others.is_empty() {
-                muted(ui, st::ONLY_DEVICE);
-            }
-            for o in &d.others {
-                ui.horizontal(|ui| {
-                    ui.vertical(|ui| {
-                        widgets::one_line(ui, o.display_name.clone().unwrap_or_else(|| o.device_id.clone()));
-                        dim(ui, &o.device_id);
-                    });
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        kit::chip(
-                            ui,
-                            if o.verified {
-                                "Verified \u{2713}"
-                            } else {
-                                "Not verified"
-                            },
-                            o.verified,
-                        );
-                    });
-                });
-            }
-        }
+fn import_keys(ui: &mut Ui, chat: &mut Chat, g: G, s: paint::Sec) {
+    let off = chat.crypto == CryptoState::Unavailable || chat.enc.import_busy;
+    s.label(ui, "ROOM KEY FILE", tok::DIM);
+    lbl(ui, s, "Key file", true);
+    let mut shown = chat
+        .enc
+        .import_file
+        .as_ref()
+        .map(|(n, b)| format!("{n} ({})", format_kb(b.len() as f64)))
+        .unwrap_or_default();
+    let col = if g.compact { 9.0 } else { 12.0 };
+    field(ui, s, "keyfile", &mut shown, "(none selected)", false, false, true, col, true);
+    let hit = btns(ui, s, &[("Choose file\u{2026}", Tone::Plain, !off), ("Clear", Tone::Plain, !off)], true);
+    if hit[0] {
+        chat.fx.push(Fx::Pick(PickFor::KeyFile));
     }
-    let _ = own;
-}
-
-fn export_keys(ui: &mut Ui, chat: &mut Chat) {
-    group_label(ui, "EXPORT ROOM KEYS");
-    let mut a = false;
-    let mut b = false;
-    kit::caption(ui, "Passphrase");
-    password_field(ui, &mut chat.enc.export_pass, &mut a);
-    kit::caption(ui, "Confirm passphrase");
-    password_field(ui, &mut chat.enc.export_confirm, &mut b);
-    let busy = chat.enc.export_busy;
-    if button(
-        ui,
-        if busy { "Encrypting\u{2026}" } else { "Export keys" },
-        Tone::Plain,
-        !busy,
-    )
-    .clicked()
-    {
-        match validate_export_passphrase(&chat.enc.export_pass, &chat.enc.export_confirm) {
-            Err(e) => chat.enc.export_error = Some(e.to_owned()),
-            Ok(()) => {
-                chat.enc.export_error = None;
-                chat.enc.export_busy = true;
-                let passphrase = std::mem::take(&mut chat.enc.export_pass);
-                chat.enc.export_confirm.clear();
-                chat.send(MatrixCommand::ExportKeys { passphrase });
-            }
-        }
+    if hit[1] {
+        chat.enc.import_file = None;
+        chat.enc.import_pass.clear();
+        chat.enc.import_error = None;
+        chat.enc.import_result = None;
     }
-    if let Some(e) = &chat.enc.export_error {
-        error_line(ui, e);
-    }
-    dim(ui, st::EXPORT_WARNING);
-}
-
-fn import_keys(ui: &mut Ui, chat: &mut Chat) {
-    group_label(ui, "IMPORT ROOM KEYS");
-    ui.horizontal(|ui| {
-        let shown = chat
-            .enc
-            .import_file
-            .as_ref()
-            .map(|(n, b)| format!("{n} ({} kB)", format_kb(b.len() as f64)))
-            .unwrap_or_else(|| "(none selected)".into());
-        ui.add(egui::Label::new(RichText::new(shown).color(tok::MUTED)).truncate());
-    });
-    ui.horizontal(|ui| {
-        if kit::button(ui, "Choose file\u{2026}", Tone::Plain).clicked() {
-            chat.fx.push(Fx::Pick(PickFor::KeyFile));
-        }
-        if kit::button(ui, "Clear", Tone::Plain).clicked() {
-            chat.enc.import_file = None;
-            chat.enc.import_pass.clear();
-            chat.enc.import_error = None;
-            chat.enc.import_result = None;
-        }
-    });
-    kit::caption(ui, "Passphrase");
-    let mut shown = false;
-    password_field(ui, &mut chat.enc.import_pass, &mut shown);
+    lbl(ui, s, "Passphrase", true);
+    field(ui, s, "import-pass", &mut chat.enc.import_pass, "", true, true, !off, 0.0, true);
     chat.enc.import_pass.truncate(256);
-    let busy = chat.enc.import_busy;
-    if button(
-        ui,
-        if busy { "Importing\u{2026}" } else { "Import keys" },
-        Tone::Plain,
-        !busy,
-    )
-    .clicked()
-    {
+    let label = if chat.enc.import_busy { "Importing\u{2026}" } else { "Import keys" };
+    if wide(ui, s, label, Tone::Primary, !off, true) {
         chat.enc.import_result = None;
         match chat.enc.import_file.clone() {
             None => chat.enc.import_error = Some(st::CHOOSE_KEY_FILE.to_owned()),
@@ -540,13 +580,94 @@ fn import_keys(ui: &mut Ui, chat: &mut Chat) {
             }
         }
     }
-    if let Some(e) = &chat.enc.import_error {
-        error_line(ui, e);
+    s.text(ui, st::IMPORT_HINT, 16.0, 16.0, tok::DIM, true);
+    if let Some(e) = chat.enc.import_error.clone() {
+        note(ui, s, &e, Note::Err, true);
     }
-    if let Some(r) = &chat.enc.import_result {
-        muted(ui, r);
+    if let Some(r) = chat.enc.import_result.clone() {
+        muted_text(ui, s, &r, true);
     }
-    dim(ui, st::IMPORT_HINT);
+}
+
+fn export_keys(ui: &mut Ui, chat: &mut Chat, s: paint::Sec) {
+    let off = chat.crypto == CryptoState::Unavailable || chat.enc.export_busy;
+    s.label(ui, "EXPORT", tok::DIM);
+    lbl(ui, s, "Passphrase", true);
+    field(ui, s, "export-pass", &mut chat.enc.export_pass, "", true, true, !off, 0.0, true);
+    lbl(ui, s, "Confirm", true);
+    field(ui, s, "export-confirm", &mut chat.enc.export_confirm, "", true, true, !off, 0.0, true);
+    let label = if chat.enc.export_busy { "Encrypting\u{2026}" } else { "Export room keys" };
+    if wide(ui, s, label, Tone::Plain, !off, true) {
+        match validate_export_passphrase(&chat.enc.export_pass, &chat.enc.export_confirm) {
+            Err(e) => chat.enc.export_error = Some(e.to_owned()),
+            Ok(()) => {
+                chat.enc.export_error = None;
+                chat.enc.export_busy = true;
+                let passphrase = std::mem::take(&mut chat.enc.export_pass);
+                chat.enc.export_confirm.clear();
+                chat.send(MatrixCommand::ExportKeys { passphrase });
+            }
+        }
+    }
+    note(ui, s, st::EXPORT_WARNING, Note::Warn, true);
+    if let Some(e) = chat.enc.export_error.clone() {
+        note(ui, s, &e, Note::Err, true);
+    }
+}
+
+/// THIS DEVICE and OTHER DEVICES, then the persistent verification line.
+fn devices(ui: &mut Ui, chat: &mut Chat, g: G, s: paint::Sec, y0: f32, inner_h: f32) {
+    let unavailable = chat.crypto == CryptoState::Unavailable;
+    let d = chat.enc.devices.clone();
+    let own = d.as_ref().map(|d| d.own.clone());
+    s.label(ui, "THIS DEVICE", tok::DIM);
+    lbl(ui, s, "Device", true);
+    let mut id = own.as_ref().map(|o| o.device_id.clone()).unwrap_or_default();
+    field(ui, s, "device-id", &mut id, "", false, false, true, 0.0, true);
+    lbl(ui, s, "Fingerprint", true);
+    // The textarea is the one block that gives way when the page is taller than the window.
+    let memo = egui::Id::new("pa-mx-enc-rest");
+    let rest = ui.ctx().data(|m| m.get_temp::<f32>(memo));
+    let fp_h = rest.map_or(20.0, |r| (inner_h - r).clamp(20.0, 77.0));
+    fingerprint(ui, s, &own.as_ref().map(|o| fmt_fingerprint(&o.ed25519)).unwrap_or_default(), fp_h);
+    let verified = own.as_ref().is_some_and(|o| o.verified);
+    let r = s.row(ui, 31.0, true);
+    chip_at(ui, r, if verified { "Verified \u{2713}" } else { "Not verified" }, verified);
+    muted_text(ui, s, &format!("This device belongs to {}.", chat.identity), true);
+    let hit = btns(ui, s, &[("Verify this device", Tone::Primary, !unavailable), ("Sign out", Tone::Danger, true)], true);
+    if hit[0] {
+        chat.enc.focus_unlock = true;
+    }
+    if hit[1] {
+        chat.confirm_sign_out = true;
+    }
+
+    let others = d.as_ref().map(|d| d.others.clone()).unwrap_or_default();
+    s.label(ui, &format!("OTHER DEVICES ({})", others.len()), tok::DIM);
+    for o in &others {
+        device_row(ui, g, s, o);
+    }
+    let pending = s.gap;
+    if d.is_none() || others.is_empty() {
+        ui.add_space(pending);
+        muted_text(ui, s, if d.is_none() { "Loading devices\u{2026}" } else { st::ONLY_DEVICE }, false);
+    }
+    if chat.enc.verification_line {
+        ui.add_space(pending);
+        muted_text(ui, s, st::VERIFICATION_REQUESTED, false);
+    }
+    let total = ui.cursor().top() - y0;
+    let rest = total - fp_h;
+    if rest_changed(ui, memo, rest) {
+        ui.ctx().request_repaint();
+    }
+}
+
+/// Remembers the height of everything but the fingerprint; whether it changed.
+fn rest_changed(ui: &Ui, memo: egui::Id, rest: f32) -> bool {
+    let old = ui.ctx().data(|m| m.get_temp::<f32>(memo));
+    ui.ctx().data_mut(|m| m.insert_temp(memo, rest));
+    old.is_none_or(|o| (o - rest).abs() > 0.5)
 }
 
 /// A key file arrived from the chooser.
