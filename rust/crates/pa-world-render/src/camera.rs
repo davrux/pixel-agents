@@ -244,7 +244,10 @@ fn update_camera(
     let cursor = window.cursor_position();
     for ev in wheel.read() {
         if !focus.pointer {
-            wc.wheel(ev.y, cursor);
+            // `wheel_zoom` takes the browser's `deltaY`, which is positive for a turn TOWARDS the
+            // user (zoom out). Bevy's `y` is positive for a turn away, so the sign flips here;
+            // passed through as it was, every turn zoomed the wrong way.
+            wc.wheel(-ev.y, cursor);
         }
     }
     let (figure, kart) = follow_target(own.0, &chars, &karts);
