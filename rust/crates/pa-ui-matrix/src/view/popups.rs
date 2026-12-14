@@ -36,14 +36,17 @@ pub fn popover(ctx: &egui::Context, chat: &mut Chat, media: &mut MediaStore, rec
     let Some(p) = chat.popover.clone() else { return };
     let (at, id) = match &p {
         Popover::Menu { at, .. } => (*at, "pa-mx-menu"),
-        Popover::Emoji { at, .. } => (*at, "pa-mx-emoji"),
+        Popover::Emoji { react_to, at } => {
+            // The picker places and dismisses itself (emojiPicker.ts does both its own way).
+            if emoji_picker(ctx, chat, recents, panel, *at, react_to.as_deref()) {
+                chat.popover = None;
+            }
+            return;
+        }
         Popover::User { at, .. } => (*at, "pa-mx-user"),
     };
     let anchor = egui::pos2(at[0], at[1]);
-    let width = match &p {
-        Popover::Emoji { .. } => 8.0 * 30.0 + 24.0,
-        _ => 210.0,
-    };
+    let width = 210.0;
     // Right-aligned to the anchor, clamped 6 px inside the panel.
     let x = (anchor.x - width).clamp(
         panel.left() + 6.0,
@@ -58,7 +61,7 @@ pub fn popover(ctx: &egui::Context, chat: &mut Chat, media: &mut MediaStore, rec
                 ui.set_width(width);
                 match &p {
                     Popover::Menu { row, .. } => close = menu(ui, chat, row),
-                    Popover::Emoji { react_to, .. } => close = picker(ui, chat, recents, react_to.as_deref()),
+                    Popover::Emoji { .. } => {}
                     Popover::User { user_id, .. } => close = user_card(ui, chat, media, user_id),
                 }
             });
@@ -152,87 +155,285 @@ fn menu(ui: &mut egui::Ui, chat: &mut Chat, row_key: &str) -> bool {
     close
 }
 
-fn picker(ui: &mut egui::Ui, chat: &mut Chat, recents: &mut Recents, react_to: Option<&str>) -> bool {
-    let qid = egui::Id::new("pa-mx-emoji-q");
-    let mut q: String = ui.ctx().data(|d| d.get_temp(qid)).unwrap_or_default();
-    let field = ui.add(
-        egui::TextEdit::singleline(&mut q)
-            .hint_text("Search \u{2014} or paste any emoji")
-            .char_limit(64)
-            .desired_width(f32::INFINITY),
-    );
-    if !ui.ctx().memory(|m| m.focused().is_some()) {
-        field.request_focus();
+// ---- the emoji picker (emojiPicker.ts; `.mx-emoji` in matrixSkin.ts) ----------------------------
+// Measured on the original at 1600x900 (`matrix-emoji` in native/tools/ui-compare/shots/matrix.mts).
+
+/// `.mx-emoji`: 19 rem of content inside .4 rem of padding and the 2 px border (400 px over all).
+const EP_INNER_W: f32 = 380.0;
+const EP_PAD: f32 = 8.0;
+/// The flex gap between the search field and the body.
+const EP_GAP: f32 = 7.0;
+/// `.mx-emoji-q`: a `.pa-input` at .85 rem.
+const EP_SEARCH_H: f32 = 37.0;
+const EP_SEARCH_TYPE: f32 = 17.0;
+/// `.mx-emoji-body`: `max-height: 13rem`.
+const EP_BODY_H: f32 = 260.0;
+/// `.mx-emoji-h`: .72 rem capitals .04 em apart, 15 px high, .35 rem above (not the first one) and
+/// .15 rem below.
+const EP_HEAD_H: f32 = 15.0;
+const EP_HEAD_TYPE: f32 = 14.4;
+const EP_HEAD_ABOVE: f32 = 7.0;
+const EP_HEAD_BELOW: f32 = 3.0;
+/// `.mx-emoji-b`: 1.05 rem type on a 1.3 line, .15 rem padding and a 2 px border; the grid's gap is
+/// .15 rem, its eight columns share the width.
+const EP_CELL_H: f32 = 37.3;
+const EP_CELL_GAP: f32 = 3.0;
+const EP_CELL_TYPE: f32 = 21.0;
+/// `.mx-emoji-none`: .8 rem, padded .3 rem .1 rem.
+const EP_NONE_TYPE: f32 = 16.0;
+/// messageMenu.ts's geometry, which the picker shares: the gap to its anchor and the least distance
+/// to the panel's edge.
+const EP_ANCHOR_GAP: f32 = 4.0;
+const EP_EDGE: f32 = 6.0;
+/// The composer's emoji button (the picker's anchor there), whose right-top corner is the anchor point.
+const EP_BUTTON: Vec2 = Vec2::new(54.0, 40.0);
+/// A row's `⋯` button, the anchor of a reaction: its height, for the placement below it.
+const EP_ROW_BUTTON_H: f32 = 26.0;
+
+/// What the picker keeps from one frame to the next.
+#[derive(Clone, Default)]
+struct PickerState {
+    /// The search field's text.
+    q: String,
+    /// The grid cell with the keyboard focus (`None`: the search field has it).
+    focus: Option<usize>,
+    /// The frame it was last drawn in: a gap means it was closed since, and opens fresh.
+    frame: Option<u64>,
+    /// Where it was placed when it opened. It stays there: a search that shortens the list leaves
+    /// the field where it is being typed into, as the original does (it places once).
+    pos: Option<egui::Pos2>,
+}
+
+/// One emoji centred in `rect`, as the picture the browser draws. A sequence no single picture
+/// stands for (two of the curated set are joined pairs, and anything may have been pasted) is drawn
+/// as its parts, scaled down to the cell.
+fn paint_cell_emoji(ui: &egui::Ui, rect: egui::Rect, e: &str) {
+    let shown: String = e.chars().filter(|c| *c != '\u{200d}').collect();
+    let w = paint::width(ui, &shown, EP_CELL_TYPE);
+    let room = rect.width() - 6.0;
+    let size = if w > room { (EP_CELL_TYPE * room / w).floor().max(8.0) } else { EP_CELL_TYPE };
+    let w = if size < EP_CELL_TYPE { paint::width(ui, &shown, size) } else { w };
+    paint::text(ui, rect.center().x - w / 2.0, rect.center().y, &shown, size, tok::TEXT);
+}
+
+/// The emoji picker: the search field over a scrolling body of eight-column sections, placed above
+/// its anchor. Arrow keys walk the grid, Enter picks, Escape and a press outside close it. Returns
+/// whether it is done (picked or dismissed).
+fn emoji_picker(ctx: &egui::Context, chat: &mut Chat, recents: &mut Recents, panel: egui::Rect, at: [f32; 2], react_to: Option<&str>) -> bool {
+    let state_id = egui::Id::new("pa-mx-emoji-state");
+    let search_id = egui::Id::new("pa-mx-emoji-q");
+    let frame = ctx.cumulative_frame_nr();
+    let mut st: PickerState = ctx.data(|d| d.get_temp(state_id)).unwrap_or_default();
+    let opened = st.frame.is_none_or(|f| f + 1 < frame);
+    if opened {
+        st = PickerState::default();
     }
-    let enter = field.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter));
+    let mut want_search = opened;
+    let mut scroll_to_focus = false;
     let mut picked: Option<String> = None;
-    if enter {
-        picked = emoji::enter_pick(&q, &recents.0);
-    }
-    egui::ScrollArea::vertical()
-        .max_height(260.0)
-        .id_salt("pa-mx-emoji-grid")
-        .show(ui, |ui| match emoji::body(&q, &recents.0) {
-            Body::Nothing(t) => muted(ui, &t),
-            Body::Sections(sections) => {
-                // The curated set is the TypeScript client's, which a browser draws from the
-                // system's colour emoji font; the fonts bundled here lack about a quarter of it,
-                // and an empty box is not something anybody can pick on purpose. "Recent" stays
-                // whole: what is in it was chosen (or pasted) by the user.
-                let font = egui::FontId::proportional(18.0);
-                let ctx = ui.ctx().clone();
-                let drawable = |e: &str| {
-                    let bare: String = e.chars().filter(|c| !matches!(c, '\u{fe0f}' | '\u{200d}')).collect();
-                    ctx.fonts_mut(|f| f.has_glyphs(&font, &bare))
-                };
-                for s in sections {
-                    let entries: Vec<&(String, String)> = s
-                        .entries
-                        .iter()
-                        .filter(|(e, kw)| kw.is_empty() || drawable(e))
-                        .collect();
-                    if entries.is_empty() {
-                        continue;
+
+    // Keys first, before a widget can read them: Enter and ↓ in the search field, the walk in the grid.
+    let key = |k: Key| ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, k));
+    let mut body = emoji::body(&st.q, &recents.0);
+    let count = body.cells().len();
+    if ctx.memory(|m| m.focused()) == Some(search_id) {
+        // Also the way back from the grid by a click into the field.
+        st.focus = None;
+        if key(Key::Enter) {
+            picked = emoji::enter_pick(&st.q, &recents.0);
+        } else if key(Key::ArrowDown) && count > 0 {
+            st.focus = Some(0);
+            scroll_to_focus = true;
+        }
+    } else if let Some(cell) = st.focus {
+        for (k, walk) in [
+            (Key::ArrowRight, emoji::Walk::Right),
+            (Key::ArrowLeft, emoji::Walk::Left),
+            (Key::ArrowDown, emoji::Walk::Down),
+            (Key::ArrowUp, emoji::Walk::Up),
+        ] {
+            if key(k) {
+                match emoji::walk(cell, count, walk) {
+                    Some(n) => {
+                        st.focus = Some(n);
+                        scroll_to_focus = true;
                     }
-                    dim(ui, &s.label);
-                    egui::Grid::new(("pa-mx-emoji", &s.label))
-                        .spacing([2.0, 2.0])
-                        .show(ui, |ui| {
-                            for (i, (e, kw)) in entries.into_iter().enumerate() {
-                                let b = ui.add(
-                                    egui::Button::new(RichText::new(e).size(18.0))
-                                        .fill(Color32::TRANSPARENT)
-                                        .min_size(Vec2::splat(28.0)),
-                                );
-                                let b = if kw.is_empty() { b } else { b.on_hover_text(kw) };
-                                if b.clicked() {
-                                    picked = Some(e.clone());
-                                }
-                                if (i + 1) % emoji::COLS == 0 {
-                                    ui.end_row();
-                                }
-                            }
-                        });
+                    // ↑ off the top hands the focus back to the search field.
+                    None => {
+                        st.focus = None;
+                        want_search = true;
+                    }
                 }
-            }
-        });
-    ui.ctx().data_mut(|d| d.insert_temp(qid, q));
-    let Some(e) = picked else { return false };
-    recents.push(&e);
-    ui.ctx().data_mut(|d| d.remove::<String>(qid));
-    match react_to {
-        Some(row_key) => {
-            if let Some(row) = chat
-                .timeline()
-                .and_then(|t| t.rows.iter().find(|r| r.key() == row_key))
-                .cloned()
-            {
-                chat.toggle_reaction(&row, &e);
+                break;
             }
         }
-        None => insert_at_caret(ui.ctx(), chat, &e),
+        if key(Key::Enter) {
+            picked = body.cells().get(cell).map(|c| c.0.clone());
+        }
     }
-    true
+
+    // Above the anchor when there is room (both anchors live in the lower half of the panel),
+    // otherwise below it; right-aligned to it; inside the panel either way. Placed at its full size.
+    let pos = *st.pos.get_or_insert_with(|| {
+        let frame_w = 2.0 * (EP_PAD + tok::BORDER_W);
+        let size = Vec2::new(EP_INNER_W + frame_w, EP_SEARCH_H + EP_GAP + EP_BODY_H + frame_w);
+        let anchor_h = if react_to.is_some() { EP_ROW_BUTTON_H } else { EP_BUTTON.y };
+        let above = at[1] - size.y - EP_ANCHOR_GAP;
+        let below = at[1] + anchor_h + EP_ANCHOR_GAP;
+        let top = if above >= panel.top() + EP_EDGE || below + size.y + EP_EDGE > panel.bottom() { above } else { below };
+        let top = top.min(panel.bottom() - size.y - EP_EDGE).max(panel.top() + EP_EDGE);
+        let left = (at[0] - size.x).max(panel.left() + EP_EDGE).min((panel.right() - size.x - EP_EDGE).max(panel.left() + EP_EDGE));
+        egui::pos2(left, top)
+    });
+
+    let area = egui::Area::new(egui::Id::new("pa-mx-emoji"))
+        .order(egui::Order::Foreground)
+        .fixed_pos(pos)
+        .show(ctx, |ui| {
+            egui::Frame::new()
+                .fill(tok::SURFACE)
+                .stroke(Stroke::new(tok::BORDER_W, tok::BORDER))
+                .corner_radius(CornerRadius::same(tok::PANEL_RADIUS))
+                .shadow(egui::Shadow {
+                    offset: [0, 12],
+                    blur: 28,
+                    spread: 0,
+                    color: Color32::from_black_alpha(140),
+                })
+                .inner_margin(egui::Margin::same(EP_PAD as i8))
+                .show(ui, |ui| {
+                    ui.spacing_mut().item_spacing = Vec2::ZERO;
+                    ui.set_width(EP_INNER_W);
+                    let (field, _) = ui.allocate_exact_size(Vec2::new(EP_INNER_W, EP_SEARCH_H), Sense::hover());
+                    let before = st.q.clone();
+                    let search = kit::pa_input_sized(
+                        ui,
+                        field,
+                        Some(search_id),
+                        &mut st.q,
+                        "",
+                        false,
+                        true,
+                        emoji::SEARCH_MAX,
+                        0.0,
+                        EP_SEARCH_TYPE,
+                        EP_SEARCH_TYPE,
+                    );
+                    if st.q.is_empty() {
+                        // The placeholder sits on the box's centre line at this type size (a pixel lower
+                        // than the stock field's, measured), in the browser's placeholder grey.
+                        paint::text(ui, field.left() + 13.0, field.center().y, "Search \u{2014} or paste any emoji", EP_SEARCH_TYPE, Color32::from_rgb(0x75, 0x75, 0x75));
+                    }
+                    if want_search {
+                        search.request_focus();
+                    }
+                    if ui.memory(|m| m.focused()) == Some(search.id) {
+                        // The browser's focus ring, as on every `.pa-input` of this window.
+                        let p = ui.painter();
+                        p.rect_stroke(field, CornerRadius::same(7), Stroke::new(tok::BORDER_W, Color32::from_rgb(16, 16, 16)), egui::StrokeKind::Inside);
+                        p.rect_stroke(field, CornerRadius::same(7), Stroke::new(1.0, Color32::WHITE), egui::StrokeKind::Outside);
+                    }
+                    let retyped = st.q != before;
+                    if retyped {
+                        // A new list: nothing in it is focused, and it starts at its top.
+                        st.focus = None;
+                        body = emoji::body(&st.q, &recents.0);
+                    }
+                    ui.add_space(EP_GAP);
+                    kit::pa_scroll_k(ui, "pa-mx-emoji-body", EP_BODY_H, [false, true], 0.0, opened || retyped, 1.5, |ui| {
+                        ui.spacing_mut().item_spacing = Vec2::ZERO;
+                        let w = ui.available_width();
+                        match &body {
+                            Body::Nothing(line) => {
+                                let r = paint::row(ui, w, EP_NONE_TYPE + 12.0);
+                                paint::text(ui, r.left() + 2.0, r.center().y, line, EP_NONE_TYPE, tok::DIM);
+                            }
+                            Body::Sections(sections) => {
+                                let cell_w = (w - (emoji::COLS - 1) as f32 * EP_CELL_GAP) / emoji::COLS as f32;
+                                let mut index = 0usize;
+                                for (n, s) in sections.iter().enumerate() {
+                                    if n > 0 {
+                                        ui.add_space(EP_HEAD_ABOVE);
+                                    }
+                                    let head = paint::row(ui, w, EP_HEAD_H);
+                                    kit::paint_spaced(ui.painter(), head.left(), head.center().y, &s.label, &paint::font(EP_HEAD_TYPE), tok::DIM, 0.04 * EP_HEAD_TYPE);
+                                    ui.add_space(EP_HEAD_BELOW);
+                                    let rows = s.entries.len().div_ceil(emoji::COLS);
+                                    let grid = paint::row(ui, w, rows as f32 * EP_CELL_H + rows.saturating_sub(1) as f32 * EP_CELL_GAP);
+                                    for (i, (e, name)) in s.entries.iter().enumerate() {
+                                        let at = egui::pos2(
+                                            grid.left() + (i % emoji::COLS) as f32 * (cell_w + EP_CELL_GAP),
+                                            grid.top() + (i / emoji::COLS) as f32 * (EP_CELL_H + EP_CELL_GAP),
+                                        );
+                                        let rect = egui::Rect::from_min_size(at, Vec2::new(cell_w, EP_CELL_H));
+                                        let focused = st.focus == Some(index);
+                                        index += 1;
+                                        if !focused && !ui.is_rect_visible(rect) {
+                                            continue;
+                                        }
+                                        let cell = ui.interact(rect, ui.id().with(("pa-mx-emoji-b", index)), Sense::click());
+                                        let cell = if name.is_empty() { cell } else { cell.on_hover_text(name) };
+                                        if cell.hovered() {
+                                            ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+                                            ui.painter().rect(rect, CornerRadius::same(7), tok::SEGMENT_ON, Stroke::new(tok::BORDER_W, tok::BORDER), egui::StrokeKind::Inside);
+                                        }
+                                        if focused {
+                                            // The cell holds egui's focus so the keyboard stays with the window
+                                            // (unfocused, the arrows would walk the avatar), and keeps the arrows
+                                            // from egui's own focus walk: the grid walk above is the original's.
+                                            cell.request_focus();
+                                            ui.memory_mut(|m| {
+                                                m.set_focus_lock_filter(cell.id, egui::EventFilter { horizontal_arrows: true, vertical_arrows: true, ..Default::default() });
+                                            });
+                                            if scroll_to_focus {
+                                                cell.scroll_to_me(None);
+                                            }
+                                            // `:focus-visible`: a 2 px outline 1 px off the box.
+                                            ui.painter().rect_stroke(rect.expand(1.0), CornerRadius::same(8), Stroke::new(2.0, tok::LINK), egui::StrokeKind::Outside);
+                                        }
+                                        paint_cell_emoji(ui, rect, e);
+                                        if cell.clicked() {
+                                            picked = Some(e.clone());
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                });
+        });
+    let rect = area.response.rect;
+    // `.mx-emoji`'s inset shadow: a 2 px light band under the top border, a 3 px dark one above the bottom.
+    ctx.layer_painter(area.response.layer_id).extend(kit::bevel_shapes(rect, tok::PANEL_BEVEL_TOP, tok::PANEL_BEVEL_BOTTOM, tok::PANEL_RADIUS));
+    st.frame = Some(frame);
+
+    if let Some(e) = picked {
+        // Remembered before the pick is acted on, as the original does.
+        recents.push(&e);
+        ctx.data_mut(|d| d.remove::<PickerState>(state_id));
+        match react_to {
+            Some(row_key) => {
+                if let Some(row) = chat
+                    .timeline()
+                    .and_then(|t| t.rows.iter().find(|r| r.key() == row_key))
+                    .cloned()
+                {
+                    chat.toggle_reaction(&row, &e);
+                }
+            }
+            None => insert_at_caret(ctx, chat, &e),
+        }
+        return true;
+    }
+    ctx.data_mut(|d| d.insert_temp(state_id, st));
+    // Escape closes, and so does a press outside the picker and its anchor (a press ON the
+    // composer's button is that button's own toggle).
+    let anchor = react_to.is_none().then(|| egui::Rect::from_min_max(egui::pos2(at[0] - EP_BUTTON.x, at[1]), egui::pos2(at[0], at[1] + EP_BUTTON.y)));
+    let outside = !opened
+        && ctx.input(|i| {
+            i.pointer.any_pressed() && i.pointer.interact_pos().is_some_and(|p| !rect.contains(p) && !anchor.is_some_and(|a| a.contains(p)))
+        });
+    outside || ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, Key::Escape))
 }
 
 fn user_card(ui: &mut egui::Ui, chat: &mut Chat, media: &mut MediaStore, user_id: &str) -> bool {

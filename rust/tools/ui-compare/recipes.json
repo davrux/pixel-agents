@@ -1952,6 +1952,48 @@
     ]
    }
   },
+  "matrix-emoji": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix room",
+    "wait 0.5",
+    "click \ud83d\ude0a",
+    "wait 0.6"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     522,
+     900
+    ]
+   }
+  },
+  "matrix-emoji-keys": {
+   "session": "matrix",
+   "steps": [
+    "wait 0.5",
+    "matrix room",
+    "wait 0.5",
+    "click \ud83d\ude0a",
+    "wait 0.4",
+    "text fire",
+    "wait 0.3",
+    "key ArrowDown",
+    "wait 0.2",
+    "key ArrowRight",
+    "wait 0.4"
+   ],
+   "crop": {
+    "rect": [
+     0,
+     0,
+     522,
+     900
+    ]
+   }
+  },
   "matrix-reply": {
    "session": "matrix",
    "steps": [

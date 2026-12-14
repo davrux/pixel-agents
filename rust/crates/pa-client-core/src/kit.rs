@@ -1229,6 +1229,26 @@ pub fn pa_input_inset(
     char_limit: usize,
     trim: f32,
 ) -> Response {
+    pa_input_sized(ui, rect, id, text, hint, password, editable, char_limit, trim, 0.95 * tok::REM, tok::REM)
+}
+
+/// [`pa_input_inset`] at another type size (`.mx-emoji-q` is .85 rem): the same box and padding,
+/// `size` for the typed text and `hint_size` for the placeholder (measured per field on the
+/// original: 20 px over the stock 19 px field, 17 px over the 17 px one).
+#[allow(clippy::too_many_arguments)]
+pub fn pa_input_sized(
+    ui: &mut Ui,
+    rect: egui::Rect,
+    id: Option<egui::Id>,
+    text: &mut String,
+    hint: &str,
+    password: bool,
+    editable: bool,
+    char_limit: usize,
+    trim: f32,
+    size: f32,
+    hint_size: f32,
+) -> Response {
     ui.painter().rect(rect, CornerRadius::same(7), tok::INSET, Stroke::new(tok::BORDER_W, tok::BORDER), egui::StrokeKind::Inside);
     paint_bevel(ui, rect, tok::BEVEL_TOP, tok::BEVEL_BOTTOM, 7);
     let inner = egui::Rect::from_min_max(
@@ -1238,7 +1258,7 @@ pub fn pa_input_inset(
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(inner).layout(egui::Layout::left_to_right(egui::Align::Center)));
     child.visuals_mut().override_text_color = Some(tok::TEXT);
     let mut edit = egui::TextEdit::singleline(text)
-        .font(FontId::proportional(0.95 * tok::REM))
+        .font(FontId::proportional(size))
         .frame(Frame::NONE)
         .margin(Margin::ZERO)
         .password(password)
@@ -1252,7 +1272,7 @@ pub fn pa_input_inset(
     if text.is_empty() {
         // The browser's own placeholder grey (`::placeholder` is darkgray at .54 = #757575), a pixel
         // above where the typed text would sit.
-        crate::emoji::paint_text(ui.painter(), inner.left(), inner.center().y, hint, &FontId::proportional(tok::REM), Color32::from_rgb(0x75, 0x75, 0x75));
+        crate::emoji::paint_text(ui.painter(), inner.left(), inner.center().y, hint, &FontId::proportional(hint_size), Color32::from_rgb(0x75, 0x75, 0x75));
     }
     r
 }

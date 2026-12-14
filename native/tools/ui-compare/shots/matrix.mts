@@ -404,6 +404,45 @@ export const shots: Shot[] = [
     },
   },
   {
+    // The emoji picker over the open room (emojiPicker.ts): the composer's button opens it above itself.
+    name: 'matrix-emoji',
+    initScript: homeserver(),
+    run: async (page) => {
+      await openMatrix(page);
+      await page.waitForSelector('.mx-room', { timeout: 20_000 });
+      await click(page, '#pa-mx .pa-seg .seg:has-text("Groups")');
+      await click(page, '.mx-room:has-text("Pixel Crew")');
+      await page.waitForSelector('.mx-msg', { timeout: 20_000 });
+      await page.waitForTimeout(800);
+      await click(page, '#pa-mx button.pa-b:has-text("\u{1f60a}")');
+      await page.waitForSelector('.mx-emoji .mx-emoji-b', { timeout: 5_000 });
+      await page.mouse.move(700, 450);
+      await page.waitForTimeout(300);
+      return WIN;
+    },
+  },
+  {
+    // The picker searched and walked with the keyboard: the Results section, the second hit focused.
+    name: 'matrix-emoji-keys',
+    initScript: homeserver(),
+    run: async (page) => {
+      await openMatrix(page);
+      await page.waitForSelector('.mx-room', { timeout: 20_000 });
+      await click(page, '#pa-mx .pa-seg .seg:has-text("Groups")');
+      await click(page, '.mx-room:has-text("Pixel Crew")');
+      await page.waitForSelector('.mx-msg', { timeout: 20_000 });
+      await page.waitForTimeout(800);
+      await click(page, '#pa-mx button.pa-b:has-text("\u{1f60a}")');
+      await page.waitForSelector('.mx-emoji .mx-emoji-b', { timeout: 5_000 });
+      await page.mouse.move(700, 450);
+      await page.keyboard.type('fire');
+      await page.keyboard.press('ArrowDown');
+      await page.keyboard.press('ArrowRight');
+      await page.waitForTimeout(300);
+      return WIN;
+    },
+  },
+  {
     name: 'matrix-room-top',
     initScript: homeserver(),
     run: async (page) => {
