@@ -1,11 +1,19 @@
-// VENDORED bevy_winit 0.20.1 (crates.io source) with ONE change, in state.rs `window_event`:
+// VENDORED bevy_winit 0.20.1 (crates.io source) with two changes, in state.rs `window_event`. First:
 // on native, a `WindowEvent::RedrawRequested` received while the update mode is `Reactive` no
 // longer sets `window_event_received`. That event is the echo of the `request_redraw()` the loop
 // issues itself after an update; counting it as input made the next `about_to_wait` run a second
 // full update and render 2-3 ms after every wake. Continuous mode still counts it (on Linux its
 // updates are driven by exactly that event), and the wasm build keeps the old behaviour.
 // Exception: the echo of an app-sent `RequestRedraw` (egui delayed repaint) still counts.
-// Re-apply this one change when upgrading Bevy, or drop the patch if upstream fixes it.
+// A SECOND change, in the same place: in reactive mode, input (a pointer, keys, buttons, the wheel,
+// touch) does not run an update of its own when a timed wake is armed soon enough to draw it — 40 ms
+// for a pointer that only moves, 21 ms for the rest (`input_wake_horizon`, `input_waits`). A mouse
+// reports 125-1000 positions a second and each one ran an update and drew a frame; the client's pacer
+// (pa-world-render/src/pace.rs) keeps such a wake armed while input is fresh. A repaint the app asks
+// for itself (egui's `RequestRedraw` and `WakeUp`, which egui sends after every pointer movement it
+// sees) waits like a pointer that moves, or else until 33 ms after the last update (`app_wakes_now`),
+// so that nothing draws faster than the client's 60 Hz cap. Native only as well.
+// Re-apply both changes when upgrading Bevy, or drop the patch if upstream fixes them.
 #![cfg_attr(docsrs, feature(doc_cfg))]
 #![forbid(unsafe_code)]
 #![doc(

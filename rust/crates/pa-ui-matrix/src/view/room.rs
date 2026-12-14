@@ -877,7 +877,6 @@ fn draw_row(
             text_runs(ui, &mut cy, runs, 28.5);
         }
         RowBody::Picture(c) => {
-            media.want_image(c, &mut chat.out);
             let cap = format!("\u{1f4ce} {}", c.body);
             paint::text(ui, tx, cy + 12.0, &paint::ellipsize(ui, &cap, 16.0, tw), 16.0, tok::DIM);
             cy += 24.0 + 6.0;
@@ -1110,6 +1109,10 @@ fn draw_row(
     h
 }
 
+/// How far beyond the viewport (points) a picture is still fetched and kept drawn: about a screen,
+/// so scrolling in finds it loaded.
+const PICTURE_PREFETCH: f32 = 600.0;
+
 /// A picture: a well of the event's own proportions, the bytes inside once they arrive. Returns
 /// its height.
 fn picture(
@@ -1133,6 +1136,23 @@ fn picture(
         vec2(ww, hh)
     };
     let (iw, ih) = (c.w.map(|v| v as f32), c.h.map(|v| v as f32));
+    // A picture well away from the viewport is neither fetched nor drawn, only measured: the
+    // timeline lays out up to 400 rows, and counting all of their pictures as on screen would
+    // leave the texture budget nothing to evict. The height is what the drawn branches below give.
+    let placeholder = || match (iw, ih) {
+        (Some(w), Some(h)) => size_for(w, h),
+        _ => Vec2::splat((8.0 * tok::REM).min(max_w)),
+    };
+    let height = match media.peek(&k) {
+        Some(PicState::Failed(_)) => 40.0,
+        Some(PicState::Ready(p)) => size_for(iw.unwrap_or(p.size[0] as f32), ih.unwrap_or(p.size[1] as f32)).y,
+        _ => placeholder().y,
+    };
+    let near = Rect::from_min_size(at, vec2(max_w, height)).expand(PICTURE_PREFETCH);
+    if !near.intersects(ui.clip_rect()) {
+        return height;
+    }
+    media.want_image(c, &mut chat.out);
     match media.pic(&k) {
         Some(PicState::Failed(e)) => {
             let text = if e.contains("format") || e.contains("could not be read") {
@@ -1176,15 +1196,13 @@ fn picture(
                 .on_hover_text(&c.body)
                 .on_hover_cursor(egui::CursorIcon::ZoomIn);
             if resp.clicked() {
-                acts.push(Act::Lightbox(k, c.body.clone()));
+                let full = media.want_full_image(c, &mut chat.out);
+                acts.push(Act::Lightbox(full, c.body.clone()));
             }
             sz.y
         }
         _ => {
-            let sz = match (iw, ih) {
-                (Some(w), Some(h)) => size_for(w, h),
-                _ => Vec2::splat((8.0 * tok::REM).min(max_w)),
-            };
+            let sz = placeholder();
             let rr = Rect::from_min_size(at, sz);
             let a = widgets::pulse_alpha(chat.now);
             let mut cc = ui.new_child(egui::UiBuilder::new().max_rect(rr));

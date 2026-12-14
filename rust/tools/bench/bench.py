@@ -30,13 +30,24 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 RUST = REPO / "rust"
 TARGET = RUST / "target" / "perf"
+# The pa-client that runs (--bin PATH replaces it; the server and the fixtures always come from TARGET).
+CLIENT_BIN = TARGET / "release" / "pa-client"
+MEM_EVERY_S = 2.0
 WORK = RUST / "target" / "perf-work"
 DEV_DB = REPO / "tmp" / "data" / "pixel.db"
 PORTS = range(27200, 27300)
 ADMIN_TOKEN = "benchadmin12"
 LOGIN, PASSWORD = "bench", "benchpass-12345"
-MONITOR = "DP-9"
+# The one monitor the bench may open its window on: PIXEL_BENCH_MONITOR, a connector name ("DP-9") or a
+# part of the monitor's description (its serial). The description is the sturdier one: Hyprland renames
+# connectors when a dock reconnects. There is no default, so a machine nobody configured starts nothing.
+MONITOR = os.environ.get("PIXEL_BENCH_MONITOR", "")
+# The gate: the process under GATE_CPU percent of the WHOLE machine (all cores) and GATE_RSS MB of RSS.
 GATE_CPU, GATE_RSS = 2.0, 200.0
+CORES = sample.CORES
+# The client draws motion at 60 frames a second at most, whatever the monitor (MOTION_HZ in
+# rust/crates/pa-world-render/src/pace.rs): an active window that drew more than this fails the gate.
+ACTIVE_MAX_FPS = 62.0
 # This desktop is rarely quiet: the person at it runs builds and test suites (load average 20-60 on
 # 16 cores) and a periodic job burns about three cores for half a minute. A window is therefore
 # invalid only when the rest of the machine used more than half of it (8 cores); before each window the
@@ -46,6 +57,13 @@ BUSY_LIMIT_PCT = 800.0
 QUIET_PCT = 300.0
 MATRIX_USER, MATRIX_PASSWORD = "alice", "benchpw"
 HIDE_WORKSPACE = "special:benchhide"
+# "active": the own avatar walks between two far tiles of uponu, a new target every 3 s (the figure is
+# redirected before it arrives, so it never stands), and the window is paced as a focused one: both are
+# the client's PIXEL_RS_ACTIVE (probe.rs).
+ACTIVE_TARGETS = ((6, 45), (50, 45))
+# A window of "active" is valid only when the client chose the motion tier on at least this share
+# of its passes: the proof that it paced as a window in use does.
+ACTIVE_MOTION_SHARE = 0.9
 
 # ------------------------------------------------------------------------------------------ scenarios
 
@@ -69,6 +87,9 @@ class Run:
     lock_fds: list[int] = field(default_factory=list)
     fixtures: dict[str, str] = field(default_factory=dict)
     audio: dict = field(default_factory=dict)
+    # Extra arguments of the homeserver fixture for the `account` part (`--account-args`).
+    account_args: list[str] = field(default_factory=list)
+    bus_dir: Path | None = None
 
     @property
     def db(self) -> Path:
@@ -95,6 +116,14 @@ class Scenario:
     matrix: bool = False
     # The window is moved to a workspace that is not shown, and must be found there.
     hidden: bool = False
+    # The window must have run the motion tier (see ACTIVE_MOTION_SHARE).
+    active: bool = False
+    # What the owner's session has that the daily fixture does not (the memory round, `--with` / `--without`):
+    # a secret store, so Matrix runs on the sqlite stores; a real account on the homeserver (hundreds of rooms,
+    # members, avatars, pictures, encrypted rooms); the docks open on a room (PIXEL_RS_USE).
+    keyring: bool = False
+    account: bool = False
+    ui: bool = False
     db: list[Callable[[Path], None]] = field(default_factory=list)
     before_client: list[Callable[[Run], None]] = field(default_factory=list)
     after_client: list[Callable[[Run], None]] = field(default_factory=list)
@@ -133,11 +162,9 @@ def start_fixture(run: Run, name: str, binary: str, extra: list[str], wait_for: 
     raise SystemExit(f"the {name} fixture did not start (see {log})")
 
 
-def fixtures(run: Run) -> None:
-    """The daily state's two other servers, and the client's way to them: Mumble from the files the
-    client itself reads (mumble.json, comms-prefs.json, trusted-certs.json), Matrix signed in by the
-    client's own login command (`PIXEL_RS_MATRIX_LOGIN`, stats.rs). A Murmur on loopback with four
-    users who say nothing, a homeserver with forty rooms."""
+def fixture_mumble(run: Run) -> None:
+    """Mumble from the files the client itself reads (mumble.json, comms-prefs.json, trusted-certs.json):
+    a Murmur on loopback with four users who say nothing, the microphone off."""
     cfg = run.dir / "config"
     cfg.mkdir(parents=True, exist_ok=True)
     mport = start_fixture(run, "murmur", "bench-murmur", [], ["fingerprint"])
@@ -145,8 +172,99 @@ def fixtures(run: Run) -> None:
         "host": "127.0.0.1", "port": mport, "username": "bench", "channel": "", "autoConnect": True}))
     (cfg / "comms-prefs.json").write_text(json.dumps({"pa-mb-enabled": "1", "pa-mb-micon": "0"}))
     (cfg / "trusted-certs.json").write_text(json.dumps({"127.0.0.1": [run.fixtures["murmur_fingerprint"]]}))
-    hport = start_fixture(run, "homeserver", "bench-homeserver", ["--rooms", "40", "--messages", "250", "--message-every", "20"], [])
+
+
+BUS_CONFIG = """<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-Bus Bus Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+<busconfig><type>session</type><listen>unix:path={sock}</listen><auth>EXTERNAL</auth>
+<policy context="default"><allow send_destination="*" eavesdrop="true"/><allow eavesdrop="true"/><allow own="*"/></policy></busconfig>
+"""
+
+
+def fixture_keyring(run: Run) -> None:
+    """A secret store the unmodified client accepts, so its Matrix session runs on the sqlite stores of a
+    signed-in desktop and not on in-memory ones: a private session bus (a dbus-daemon of the run, with no
+    service directory, so nothing can be activated on it) and the fake org.freedesktop.secrets of
+    `secrets.py` on it. The client's DBUS_SESSION_BUS_ADDRESS is that bus; the person's is never used."""
+    # A unix socket path is at most 107 bytes, and a run's directory below perf-work is nearly that long already.
+    import tempfile
+
+    run.bus_dir = Path(tempfile.mkdtemp(prefix="pab-"))
+    sock = run.bus_dir / "bus.sock"
+    (run.dir / "bus.conf").write_text(BUS_CONFIG.format(sock=sock))
+    log = run.dir / "bus.log"
+    spawn(["dbus-daemon", "--config-file", str(run.dir / "bus.conf"), "--nofork"], env=clean_env(), log=log)
+    end = time.time() + 10
+    while not sock.exists() and time.time() < end:
+        time.sleep(0.05)
+    if not sock.exists():
+        raise SystemExit(f"the private session bus did not start (see {log})")
+    addr = f"unix:path={sock}"
+    slog = run.dir / "secrets.log"
+    spawn([sys.executable, str(HERE / "secrets.py"), addr], env=clean_env(), log=slog)
+    end = time.time() + 15
+    while time.time() < end:
+        if "ready" in (slog.read_text(errors="replace") if slog.exists() else ""):
+            run.client_env["DBUS_SESSION_BUS_ADDRESS"] = addr
+            return
+        time.sleep(0.1)
+    raise SystemExit(f"the fake secret service did not start (see {slog})")
+
+
+def fixture_matrix(run: Run) -> None:
+    """Matrix signed in by the client's own login command (`PIXEL_RS_MATRIX_LOGIN`, stats.rs): a
+    homeserver with forty rooms."""
+    args = ["--rooms", "40", "--messages", "250", "--message-every", "20"]
+    if run.scenario.account:
+        args = ["--profile", "real", *run.account_args]
+    hport = start_fixture(run, "homeserver", "bench-homeserver", args, [])
     run.client_env["PIXEL_RS_MATRIX_LOGIN"] = f"http://127.0.0.1:{hport} {MATRIX_USER} {MATRIX_PASSWORD}"
+
+
+def fixtures(run: Run) -> None:
+    """The daily state's two other servers, and the client's way to them."""
+    if run.scenario.keyring:
+        fixture_keyring(run)
+    if run.scenario.mumble:
+        fixture_mumble(run)
+    if run.scenario.matrix:
+        fixture_matrix(run)
+    if run.scenario.ui:
+        run.client_env["PIXEL_RS_USE"] = str(USE_ROOMS)
+
+
+def edit_layout(db: Path, change: Callable[[dict], None]) -> None:
+    """Rewrite the stored uponu map (the world's copy, before the server opens it)."""
+    con = sqlite3.connect(db)
+    (data,) = con.execute("select data from layouts where name='uponu'").fetchone()
+    d = json.loads(data)
+    change(d)
+    con.execute("update layouts set data=? where name='uponu'", (json.dumps(d),))
+    con.commit()
+    con.close()
+
+
+def no_furniture(db: Path) -> None:
+    edit_layout(db, lambda d: d.update(furniture=[]))
+
+
+def void_map(db: Path) -> None:
+    """Twenty-five ground cells around the spawn and nothing else: no furniture, decals, images,
+    texts or walls."""
+    def change(d: dict) -> None:
+        cols = d["cols"]
+        keep = {(c, r) for c in range(31, 36) for r in range(38, 43)}
+        d["tiles"] = [t if (i % cols, i // cols) in keep else -1 for i, t in enumerate(d["tiles"])]
+        for k in ("furniture", "decals", "images", "texts"):
+            d[k] = []
+        d.pop("walls", None)
+    edit_layout(db, change)
+
+
+def active_use(run: Run) -> None:
+    """The window in use: paced as a focused one (the bench never takes the keyboard focus) and the own
+    avatar walking all the time, so the motion tier holds."""
+    run.client_env["PIXEL_RS_ACTIVE"] = ";".join(f"{c},{r}" for c, r in ACTIVE_TARGETS)
 
 
 def hide_window(run: Run) -> None:
@@ -178,11 +296,56 @@ SCENARIOS: dict[str, Scenario] = {
     "daily": Scenario("the owner's day: agents8 with Mumble connected (nobody talking, microphone off), Matrix signed in "
                       "and syncing (40 rooms, a message every 20 s), every panel closed, window shown and not focused",
                       agents=8, mumble=True, matrix=True, before_client=[fixtures], after_client=[start_agents]),
+    # The sub-scenarios the attribution of the daily state relied on: one ingredient at a time.
+    "active": Scenario("the owner USING the client: daily, paced as a focused window (PIXEL_RS_ACTIVE) with the own "
+                       "avatar walking all the time, so the window draws at the monitor's refresh rate",
+                       agents=8, mumble=True, matrix=True, active=True, before_client=[fixtures, active_use],
+                       after_client=[start_agents]),
+    "bare": Scenario("no pets, no agents: the world standing still", pets=False),
+    "pets": Scenario("the world's pets, no agents (the same world as still, under the name the attribution used)"),
+    "ag8": Scenario("8 agents kept working over /feed, no pets", agents=8, pets=False, after_client=[start_agents]),
+    "ag8mm": Scenario("8 agents, Mumble connected and Matrix syncing, no pets (daily without the pets)",
+                      agents=8, pets=False, mumble=True, matrix=True, before_client=[fixtures],
+                      after_client=[start_agents]),
+    "floorbare": Scenario("the floor only: no furniture, no pets, no agents", pets=False, db=[no_furniture]),
+    "voidmap": Scenario("a void map: 25 ground cells and nothing else, no pets, no agents", pets=False, db=[void_map]),
     "hidden": Scenario("daily, with the window on a workspace that is not shown (informational)",
                        agents=8, mumble=True, matrix=True, hidden=True, before_client=[fixtures],
                        after_client=[start_agents]),
 }
-GATE_DEFAULT = "daily"
+GATE_DEFAULT = "daily,active"
+# The memory round: the heaviest combination (`real`) is daily plus everything the owner's session has that the
+# daily fixture lacks. `--with` adds and `--without` removes one part at a time, on any scenario.
+SCENARIOS["real"] = Scenario(
+    "the owner's session as far as a bench can have it: daily + a secret store (Matrix on its sqlite stores) + a real "
+    "account (hundreds of rooms, members, avatars, pictures, encrypted rooms) + the Matrix and Mumble docks open on a "
+    "room, the emoji picker used + paced as a focused window with the avatar walking",
+    agents=8, mumble=True, matrix=True, active=True, keyring=True, account=True, ui=True)
+# Rooms a person at the docks opens one after another in the `ui` part (PIXEL_RS_USE, 25 s each).
+USE_ROOMS = 8
+# The memory rounds the gate judges by RSS at every mark (`real` restored on its own stores, as a day starts):
+# `--gate` runs GATE_REAL after daily and active, `--walk` runs LONG_WALK (60 rooms opened one after another).
+GATE_REAL = {"name": "real", "restart_after": 230.0, "timeline": 10.0, "marks": "1,3,6,10", "env": []}
+LONG_WALK = {"name": "real", "restart_after": 200.0, "timeline": 25.0, "marks": "3,7,10,15,20,25",
+             "env": ["PIXEL_RS_USE=60"]}
+TOGGLES = ("keyring", "account", "ui", "active", "mumble", "matrix", "pets", "agents", "audio")
+
+
+def toggled(sc: Scenario, add: list[str], drop: list[str]) -> Scenario:
+    """`sc` with parts switched on (`--with`) or off (`--without`). Hooks are rebuilt from the flags."""
+    import dataclasses
+
+    for t in (*add, *drop):
+        if t not in TOGGLES:
+            raise SystemExit(f"unknown part {t!r}; known: {', '.join(TOGGLES)}")
+    f = {k: getattr(sc, k) for k in ("keyring", "account", "ui", "active", "mumble", "matrix", "pets")}
+    f.update({k: True for k in add if k in f})
+    f.update({k: False for k in drop if k in f})
+    agents = 0 if "agents" in drop else (sc.agents or (8 if "agents" in add else 0))
+    before = [fixtures] if (f["keyring"] or f["mumble"] or f["matrix"] or f["ui"]) else []
+    if f["active"]:
+        before.append(active_use)
+    return dataclasses.replace(sc, agents=agents, before_client=before, after_client=[start_agents] if agents else [], **f)
 
 
 # ------------------------------------------------------------------------------------------ processes
@@ -294,16 +457,24 @@ def hypr_client(pid: int) -> dict | None:
 
 
 def monitor() -> dict | None:
-    return next((m for m in hypr_json("monitors") or [] if m["name"] == MONITOR), None)
+    if not MONITOR:
+        return None
+    found = [m for m in hypr_json("monitors") or [] if m["name"] == MONITOR or MONITOR in m.get("description", "")]
+    return found[0] if len(found) == 1 else None
+
+
+def refresh_hz() -> float | None:
+    m = monitor()
+    return round(m["refreshRate"], 2) if m else None
 
 
 def place_window(pid: int, size: tuple[int, int], secs: float = 90.0) -> tuple[bool, str]:
-    """Floating on DP-9's active workspace at `size`, found by PID. The window takes focus when it
+    """Floating on MONITOR's active workspace at `size`, found by PID. The window takes focus when it
     maps (Hyprland's default), so the window that had it is given it straight back; the pointer is
     never moved (`follow = false`, and the cursor position is compared before and after)."""
     mon = monitor()
     if mon is None:
-        return False, f"no monitor {MONITOR}"
+        return False, f"no monitor {MONITOR!r}"
     before = hypr_json("activewindow") or {}
     cursor = hypr("cursorpos").strip()
     ws = mon["activeWorkspace"]["id"]
@@ -337,6 +508,25 @@ def place_window(pid: int, size: tuple[int, int], secs: float = 90.0) -> tuple[b
                 return True, f"placed{moved}"
         time.sleep(0.05)
     return False, "the window did not map or could not be placed"
+
+
+def placed_or_stop(client: subprocess.Popen, size: tuple[int, int]) -> str:
+    """`place_window`, and a window that could not be put on MONITOR is closed at once: Hyprland maps a
+    new window tiled and focused on the monitor the person is using, so leaving it there for the length
+    of a run would take their screen and their keyboard."""
+    ok, why = place_window(client.pid, size)
+    if not ok:
+        stop(client)
+        raise SystemExit(f"the client's window: {why}; the client was stopped (the bench only ever uses {MONITOR})")
+    return why
+
+
+def require_monitor() -> None:
+    """Before anything is started: no MONITOR (not named, unplugged, or matching more than one) means no run."""
+    if monitor() is None:
+        names = "; ".join(f"{m['name']} = {m.get('description', '')}" for m in hypr_json("monitors") or [])
+        what = f"PIXEL_BENCH_MONITOR={MONITOR!r} matches no single monitor" if MONITOR else "PIXEL_BENCH_MONITOR is not set"
+        raise SystemExit(f"{what} (there are: {names}); the bench opens its window on that monitor and nowhere else")
 
 
 def desktop_problem(pid: int | None, expect_hidden: bool = False) -> str | None:
@@ -487,7 +677,7 @@ def proof(c: dict | None) -> tuple[str, str]:
 
 
 def measure_window(pid: int, others: list[int], seconds: float, stats: Path | None, busy_limit: float,
-                   require: tuple[str, ...] = (), hidden: bool = False) -> dict:
+                   require: tuple[str, ...] = (), hidden: bool = False, active: bool = False) -> dict:
     """One window: counters and /proc at its start and end, the desktop checked at both ends.
     `require` names the connections ("mumble", "matrix") the client must report at both ends."""
     problems: list[str] = []
@@ -496,24 +686,43 @@ def measure_window(pid: int, others: list[int], seconds: float, stats: Path | No
         problems.append(p)
     family = [pid, *others]
     s0, c0 = sample.Snapshot(pid, family), (read_stats(stats) if stats else None)
-    mem0 = sample.memory(pid)
-    time.sleep(seconds)
-    if not sample.alive(pid):
+    # Memory is read every MEM_EVERY_S inside the window and reported as the median: pa-mem's page-out
+    # passes take 23-26 MB off the rss for 12-15 s every minute, so one reading at the window's end
+    # decided the figure by where the window happened to stop.
+    series: list[dict] = []
+    end = time.monotonic() + seconds
+    while True:
+        if sample.alive(pid):
+            try:
+                series.append(sample.memory(pid))
+            except OSError:
+                pass
+        left = end - time.monotonic()
+        if left <= 0:
+            break
+        time.sleep(min(MEM_EVERY_S, left))
+    if not sample.alive(pid) or not series:
         return {"valid": False, "reason": "the process died (see client_log_tail)", "error": "process gone"}
     s1, c1 = sample.Snapshot(pid, family), (read_stats(stats) if stats else None)
     w = sample.window_delta(s0, s1)
     p = desktop_problem(pid if stats else None, hidden)
     if p and p not in problems:
         problems.append(p)
-    w.update(sample.memory(pid))
-    w["rss_start_mb"] = mem0["rss_mb"]
+    w.update(sample.memory_summary(series))
+    w["rss_start_mb"] = series[0]["rss_mb"]
     w["top_mappings"] = sample.mappings(pid)
     if c0 and c1 and c1["at"] > c0["at"]:
         span = c1["at"] - c0["at"]
         w["frames_per_s"] = round((c1["frames"] - c0["frames"]) / span, 2)
         w["passes_per_s"] = round((c1["passes"] - c0["passes"]) / span, 2)
         w["frames"], w["passes"] = c1["frames"] - c0["frames"], c1["passes"] - c0["passes"]
+        if "late_frames" in c1 and "late_frames" in c0:
+            w["late_frames"] = c1["late_frames"] - c0["late_frames"]
+        if w["frames_per_s"] > 0 and "cpu_pct" in w:
+            w["ms_per_frame"] = round(w["cpu_pct"] / 100.0 / w["frames_per_s"] * 1000.0, 2)
         w["tiers"] = {k: v - c0["tiers"].get(k, 0) for k, v in c1["tiers"].items() if v - c0["tiers"].get(k, 0)}
+        if w["tiers"]:
+            w["motion_share"] = round(w["tiers"].get("motion", 0) / sum(w["tiers"].values()), 3)
     # Proven from the client itself, at both ends of the window.
     (m0, x0), (m1, x1) = proof(c0), proof(c1)
     w["mumble"] = "connected" if m0 == m1 == "connected" else "absent"
@@ -524,6 +733,9 @@ def measure_window(pid: int, others: list[int], seconds: float, stats: Path | No
         problems.append("mumble is absent")
     if "matrix" in require and w["matrix"] != "syncing":
         problems.append("matrix is not syncing")
+    if active and w.get("motion_share", 0.0) < ACTIVE_MOTION_SHARE:
+        problems.append(f"the window did not run the motion tier (motion on {w.get('motion_share', 0) * 100:.0f} % of passes, "
+                        f"tiers {w.get('tiers')}): it was not paced as a window in use")
     if w.get("machine_busy_pct", 0) > busy_limit:
         problems.append(f"other processes used {w['machine_busy_pct'] / 100:.1f} cores")
     w["valid"] = not problems
@@ -532,7 +744,7 @@ def measure_window(pid: int, others: list[int], seconds: float, stats: Path | No
     return w
 
 
-MEDIAN_KEYS = ["cpu_pct", "rss_mb", "pss_mb", "uss_mb", "pss_anon_mb", "pss_file_mb", "pss_shmem_mb", "threads",
+MEDIAN_KEYS = ["cpu_pct", "cpu_machine_pct", "motion_share", "ms_per_frame", "rss_mb", "rss_min_mb", "rss_max_mb", "pss_mb", "uss_mb", "pss_anon_mb", "pss_file_mb", "pss_shmem_mb", "threads",
                "vol_ctxt_per_s", "machine_busy_pct", "frames_per_s", "passes_per_s"]
 
 
@@ -549,7 +761,8 @@ def medians(windows: list[dict]) -> dict:
     return out
 
 
-def run_windows(pid: int, others: list[int], stats: Path | None, a, require: tuple[str, ...] = (), hidden: bool = False) -> list[dict]:
+def run_windows(pid: int, others: list[int], stats: Path | None, a, require: tuple[str, ...] = (), hidden: bool = False,
+                active: bool = False) -> list[dict]:
     """`a.windows` valid windows in a row. A window that came out invalid (the machine was busy, the
     session locked) is kept in the result with its reason and measured again, up to `a.retries`
     times in all. Before each window the bench waits for a quiet machine. A client that restarts
@@ -562,7 +775,7 @@ def run_windows(pid: int, others: list[int], stats: Path | None, a, require: tup
             wait_quiet(pid, others, min(a.busy_limit, QUIET_PCT))
         say(f"  window {valid + 1}/{a.windows} ({a.window:.0f} s)")
         if sample.alive(pid):
-            w = measure_window(pid, others, a.window, stats, a.busy_limit, require, hidden)
+            w = measure_window(pid, others, a.window, stats, a.busy_limit, require, hidden, active)
         else:
             w = {"valid": False, "reason": "the process died (see client_log_tail)", "error": "process gone"}
         out.append(w)
@@ -600,6 +813,58 @@ def wait_ready(stats: Path, require: tuple[str, ...], secs: float = 120.0) -> tu
     return False, c
 
 
+def run_timeline(pid: int, others: list[int], t0: float, a, stats: Path | None) -> dict:
+    """The memory round: from the client's start until `a.timeline` minutes, /proc figures every `a.sample_every`
+    seconds (rss, its anon / file / shmem parts from status, pss from smaps_rollup, the [heap] mapping, threads,
+    cpu share of the interval, and `busy`: what the rest of the machine used over the interval, % of one core,
+    the bench's own family excluded) and, at each of `a.marks` minutes, the full classification
+    (`sample.classify`), the thread names and what the client says about its connections."""
+    marks = sorted(float(m) for m in a.marks.split(",") if m)
+    points: list[dict] = []
+    snaps: dict[str, dict] = {}
+    last = (t0, 0)
+    family = lambda: sum(sample.proc_ticks(p) or 0 for p in others)  # noqa: E731
+    machine = (time.time(), sample.machine_ticks()[0], family() + (sample.proc_ticks(pid) or 0))
+    nxt = 0
+    evict = sorted(float(e) for e in a.evict_at.split(",") if e)
+    end = t0 + a.timeline * 60 + a.sample_every
+    while time.time() < end and sample.alive(pid):
+        now = time.time()
+        while evict and now - t0 >= evict[0]:
+            sample.drop_from_page_cache(CLIENT_BIN)
+            say(f"  t={now - t0:.0f} s: the client's executable dropped from the page cache (--evict-at)")
+            evict.pop(0)
+        try:
+            st, mem = sample.status(pid), sample.memory(pid)
+            heap = next((e["rss"] for e in sample.smaps_entries(pid) if e["name"] == "[heap]"), 0)
+        except OSError:
+            break
+        ticks = sample.proc_ticks(pid) or 0
+        cpu = round((ticks - last[1]) / sample.TICK / max(now - last[0], 1e-6) * 100.0, 1)
+        busy_now, family_now = sample.machine_ticks()[0], family() + ticks
+        busy = round((busy_now - machine[1] - (family_now - machine[2])) / sample.TICK / max(now - machine[0], 1e-6) * 100.0, 1)
+        last, machine = (now, ticks), (now, busy_now, family_now)
+        c = read_stats(stats) if stats else None
+        pt = {"t": round(now - t0, 1), "rss": st["rss_mb"], "pss": mem["pss_mb"], "anon": st["anon_mb"], "file": st["file_mb"],
+              "shmem": st["shmem_mb"], "heap": round(heap / 1024.0, 1), "threads": st["threads"], "cpu_pct": cpu, "busy": busy,
+              "majflt": sample.major_faults(pid), "late": (c or {}).get("late_frames"), "max_gap_ms": (c or {}).get("max_gap_ms")}
+        points.append(pt)
+        while nxt < len(marks) and now - t0 >= marks[nxt] * 60:
+            snaps[f"{marks[nxt]:g}"] = {**pt, "classify": sample.classify(pid), "thread_names": sample.thread_names(pid),
+                                        "majflt_by_thread": sample.major_faults_by_thread(pid),
+                                        "frames": (c or {}).get("frames"), "mumble": proof(c)[0], "matrix": proof(c)[1],
+                                        "matrix_detail": (c or {}).get("matrix_detail")}
+            say(f"  t={marks[nxt]:g} min: rss {pt['rss']} anon {pt['anon']} file {pt['file']} heap {pt['heap']} pss {pt['pss']} threads {pt['threads']} "
+                f"cpu {pt['cpu_pct']} % ({proof(c)[0]}, {proof(c)[1]})")
+            nxt += 1
+        time.sleep(max(0.0, a.sample_every - (time.time() - now)))
+    c = (read_stats(stats) if stats else None) or {}
+    first = c.get("first_frame_s")
+    return {"points": points, "marks": snaps, "gaps": c.get("gaps", []), "max_gap_ms": c.get("max_gap_ms"),
+            "late_frames": c.get("late_frames"), "first_frame_after_spawn_s":
+            round(c["epoch_unix"] + first - t0, 2) if first is not None and c.get("epoch_unix") else None}
+
+
 def log_proof(log: Path) -> list[str]:
     """The lines of the client's own log that speak of Mumble or Matrix (the first ten)."""
     try:
@@ -611,9 +876,10 @@ def log_proof(log: Path) -> list[str]:
 
 
 def run_scenario(name: str, a, label: str) -> dict:
-    sc = SCENARIOS[name]
+    sc = toggled(SCENARIOS[name], a.with_, a.without)
     port, lock_fd = free_port()
-    run = Run(sc, WORK / "runs" / f"{label}-{os.getpid()}-{name}", port, a.agents if a.agents is not None and sc.agents else sc.agents, a.size)
+    run = Run(sc, WORK / "runs" / f"{label}-{os.getpid()}-{name}", port, a.agents if a.agents is not None and sc.agents else sc.agents, a.size,
+              account_args=a.account_args.split() if a.account_args else [])
     run.lock_fds.append(lock_fd)
     require = tuple(n for n, on in (("mumble", sc.mumble), ("matrix", sc.matrix)) if on or a.gate)
     shutil.rmtree(run.dir, ignore_errors=True)
@@ -637,15 +903,20 @@ def run_scenario(name: str, a, label: str) -> dict:
         run.agent_token = agent_token(run.db)
         stats = run.dir / "stats.json"
         cenv = client_env(run, stats)
-        if a.no_audio:
+        if a.no_audio or "audio" in a.without:
             cenv["PIXEL_RS_NO_AUDIO"] = "1"
+        if a.no_vsync:
+            cenv["PIXEL_RS_NO_VSYNC"] = "1"
         cenv.update(run.client_env)
         for f in sc.before_client:
             f(run)
         cenv.update(run.client_env)
-        run.client = spawn([str(TARGET / "release" / "pa-client")], env=cenv, log=run.dir / "client.log")
+        cenv.update(dict(kv.split("=", 1) for kv in a.env if "=" in kv))
+        if a.cold:
+            sample.drop_from_page_cache(CLIENT_BIN)
+        run.client = spawn([str(CLIENT_BIN)], env=cenv, log=run.dir / "client.log")
         t_client = time.time()
-        ok, why = place_window(run.client.pid, a.size)
+        why = placed_or_stop(run.client, a.size)
         say(f"  window: {why}")
         for f in sc.after_client:
             f(run)
@@ -655,23 +926,43 @@ def run_scenario(name: str, a, label: str) -> dict:
             say(f"  connections: {'up' if up else 'NOT up'} after {time.time() - t_client:.0f} s ({', '.join(proof(connected))})")
             if up:
                 time.sleep(20.0)  # past the first sync's and the first roster's work
+        if a.restart_after:
+            # The owner's day starts from a stored session, not a login: the first run signs in, syncs and is used,
+            # and what is measured is the second one, which restores the sqlite stores and syncs from its token.
+            say(f"  first run: {a.restart_after:.0f} s, then the client is stopped and started again on the same stores")
+            time.sleep(a.restart_after)
+            stop(run.client, 20.0)
+            time.sleep(2.0)
+            stats.unlink(missing_ok=True)
+            if a.cold:
+                sample.drop_from_page_cache(CLIENT_BIN)
+            run.client = spawn([str(CLIENT_BIN)], env=cenv, log=run.dir / "client-restored.log")
+            t_client = time.time()
+            why = placed_or_stop(run.client, a.size)
+            say(f"  window: {why}")
+            if require:
+                up, connected = wait_ready(stats, require)
+                say(f"  connections: {'up' if up else 'NOT up'} after {time.time() - t_client:.0f} s ({', '.join(proof(connected))})")
         if sc.hidden:
             hide_window(run)
         others = [p for p in children if p != run.client.pid]
+        if a.timeline:
+            tl = run_timeline(run.client.pid, others, t_client, a, stats)
+            return {"scenario": name, "doc": sc.doc, "agents": run.agents, "client_pid": run.client.pid, "cores": CORES,
+                    "toggles": {"with": a.with_, "without": a.without}, "timeline": tl, "windows": [], "medians": {},
+                    "fixtures": run.fixtures, "client_log_proof": log_proof(run.dir / "client.log")}
         left = a.settle - (time.time() - t_client)
         say(f"  settling {max(0.0, left):.0f} s more")
         time.sleep(max(0.0, left))
         if run.client.poll() is not None:
             raise SystemExit(f"the client exited (see {run.dir / 'client.log'})")
         run.audio = sample.audio_streams([run.client.pid])
-        ws = run_windows(run.client.pid, others, stats, a, require, sc.hidden)
+        ws = run_windows(run.client.pid, others, stats, a, require, sc.hidden, sc.active)
         for w in ws:
             if "error" in w:
                 w["client_log_tail"] = (run.dir / "client.log").read_text(errors="replace").splitlines()[-12:]
-        if not ok:
-            for w in ws:
-                w["valid"], w["reason"] = False, why
         return {"scenario": name, "doc": sc.doc, "agents": run.agents, "client_pid": run.client.pid,
+                "cores": CORES, "refresh_hz": refresh_hz(), "no_vsync": a.no_vsync,
                 "windows": ws, "medians": medians(ws), "fixtures": run.fixtures, "audio": run.audio,
                 "client_log_proof": log_proof(run.dir / "client.log")}
     finally:
@@ -679,6 +970,8 @@ def run_scenario(name: str, a, label: str) -> dict:
         kill_tagged(str(run.dir / "stats.json"))
         for fd in run.lock_fds:
             os.close(fd)
+        if run.bus_dir:
+            shutil.rmtree(run.bus_dir, ignore_errors=True)
         if not a.keep:
             shutil.rmtree(run.dir, ignore_errors=True)
 
@@ -786,8 +1079,8 @@ def run_pictures(a, out: Path) -> int:
         edit_db(run.db, f"UPDATE users SET agent_token = '{'0123456789abcdef' * 4}' WHERE user_id = '{LOGIN}'")
         cenv = client_env(run, run.dir / "stats.json")
         cenv.update(PIXEL_RS_NO_AUDIO="1", PIXEL_RS_PROBE=picture_script(out))
-        run.client = spawn([str(TARGET / "release" / "pa-client")], env=cenv, log=run.dir / "client.log")
-        ok, why = place_window(run.client.pid, a.size)
+        run.client = spawn([str(CLIENT_BIN)], env=cenv, log=run.dir / "client.log")
+        why = placed_or_stop(run.client, a.size)
         say(f"  window: {why}")
         end = time.time() + PICTURE_TIMES["quit"] + 90
         while run.client.poll() is None and time.time() < end:
@@ -865,14 +1158,84 @@ def compare_pictures(dir_a: Path, dir_b: Path, tolerance: int, threshold: float)
 # ------------------------------------------------------------------------------------------ output
 
 
+def both(core_pct: float | None) -> str:
+    """A CPU figure in both units: % of the whole machine (the gate's) and % of one core."""
+    if core_pct is None:
+        return "unknown"
+    return f"{core_pct / CORES:.2f} % of the machine ({core_pct:.1f} % of one core)"
+
+
 def verdict(m: dict) -> list[tuple[str, float | None, str, bool]]:
-    return [("cpu_pct", m.get("cpu_pct"), f"< {GATE_CPU}", m.get("cpu_pct", 1e9) < GATE_CPU),
+    """The gate's two criteria: the process under GATE_CPU % of the WHOLE machine and under GATE_RSS MB."""
+    cpu = m.get("cpu_machine_pct")
+    return [("cpu %mach", cpu, f"< {GATE_CPU}", cpu is not None and cpu < GATE_CPU),
             ("rss_mb", m.get("rss_mb"), f"< {GATE_RSS:.0f}", m.get("rss_mb", 1e9) < GATE_RSS)]
 
 
-COLS = [("cpu %", "cpu_pct"), ("frames/s", "frames_per_s"), ("passes/s", "passes_per_s"), ("rss", "rss_mb"),
+def gate_rows(label: str, cpu_machine: float | None, rss: float | None) -> tuple[list[str], bool]:
+    ok_cpu = cpu_machine is not None and cpu_machine < GATE_CPU
+    ok_rss = rss is not None and rss < GATE_RSS
+    c = "unknown" if cpu_machine is None else f"{cpu_machine:.2f}"
+    return [f"  {label:<24} cpu    {c:>8} % of the machine ({'-' if cpu_machine is None else f'{cpu_machine * CORES:.1f}'} % of one core)"
+            f"  limit < {GATE_CPU}  {'PASS' if ok_cpu else 'FAIL'}",
+            f"  {label:<24} rss    {'-' if rss is None else f'{rss:.0f}':>8} MB  limit < {GATE_RSS:.0f}  {'PASS' if ok_rss else 'FAIL'}"], ok_cpu and ok_rss
+
+
+COLS = [("cpu %mach", "cpu_machine_pct"), ("cpu %core", "cpu_pct"), ("frames/s", "frames_per_s"), ("ms/frame", "ms_per_frame"), ("passes/s", "passes_per_s"), ("late", "late_frames"), ("rss", "rss_mb"),
+        ("rss min", "rss_min_mb"), ("rss max", "rss_max_mb"),
         ("pss", "pss_mb"), ("uss", "uss_mb"), ("anon", "pss_anon_mb"), ("file", "pss_file_mb"),
-        ("thr", "threads"), ("ctx/s", "vol_ctxt_per_s"), ("busy %", "machine_busy_pct"), ("mumble", "mumble"), ("matrix", "matrix")]
+        ("motion", "motion_share"), ("thr", "threads"), ("ctx/s", "vol_ctxt_per_s"), ("busy %", "machine_busy_pct"), ("mumble", "mumble"), ("matrix", "matrix")]
+
+
+def memory_round(spec: dict, a, label: str) -> dict:
+    """One memory round of the gate (GATE_REAL or LONG_WALK) with the command line's other options."""
+    import copy
+
+    b = copy.copy(a)
+    b.restart_after, b.timeline, b.marks = spec["restart_after"], spec["timeline"], spec["marks"]
+    b.env = [*a.env, *spec["env"]]
+    r = run_scenario(spec["name"], b, label)
+    r["round"], r["marks_wanted"] = label, spec["marks"].split(",")
+    return r
+
+
+def memory_rows(title: str, r: dict, judge_cpu: bool) -> tuple[list[str], dict]:
+    """The gate's judgement of a memory round: RSS under GATE_RSS at EVERY mark, the session proven (Mumble
+    connected, Matrix syncing) at the last one, and with `judge_cpu` the process under GATE_CPU % of the whole
+    machine: the median over the last 3 minutes of the samples taken while the rest of the machine used at most
+    BUSY_LIMIT_PCT (a timeline cannot wait for a quiet machine as a window does, so it drops the busy samples
+    instead, and it cannot be judged when fewer than half of them are left). Without `judge_cpu` the CPU is
+    printed for information."""
+    tl = r["timeline"]
+    marks = {k: m["rss"] for k, m in tl["marks"].items()}
+    pts = tl["points"]
+    tail = [p for p in pts if pts and p["t"] >= pts[-1]["t"] - 180]
+    quiet = [p for p in tail if p.get("busy", 1e9) <= BUSY_LIMIT_PCT]
+    med = statistics.median(p["rss"] for p in tail) if tail else None
+    cpu = statistics.median(p["cpu_pct"] for p in quiet) if quiet else None
+    cpu_known = bool(tail) and len(quiet) * 2 >= len(tail)
+    last = list(tl["marks"].values())[-1] if tl["marks"] else {}
+    proven = last.get("mumble") == "connected" and last.get("matrix") == "syncing"
+    ok_marks = bool(marks) and all(v < GATE_RSS for v in marks.values())
+    ok_cpu = cpu_known and cpu is not None and cpu / CORES < GATE_CPU
+    want = len([m for m in r.get("marks_wanted", []) if m])
+    rows = [f"  {title:<24} rss    " + ", ".join(f"{k} min {v:.0f}" for k, v in marks.items())
+            + f" MB  limit < {GATE_RSS:.0f} at every mark  {'PASS' if ok_marks else 'FAIL'}",
+            f"  {'':<24} rss median of the last 3 min {'-' if med is None else f'{med:.0f}'} MB; proof at the last mark: "
+            f"mumble {last.get('mumble')}, matrix {last.get('matrix')}" + ("" if proven else "  FAIL")]
+    quiet_note = f"{len(quiet)}/{len(tail)} samples of the last 3 min on a quiet machine"
+    if judge_cpu:
+        rows.append(f"  {'':<24} cpu    " + (both(cpu) if cpu_known else "unknown")
+                    + f" (median, {quiet_note})  limit < {GATE_CPU} % of the machine  "
+                    + ("PASS" if ok_cpu else "FAIL" if cpu_known else "FAIL (the machine was too busy to judge)"))
+    else:
+        rows.append(f"  {'':<24} cpu    {both(cpu)} (informational; {quiet_note})")
+    if want and len(marks) < want:
+        rows.append(f"  {'':<24} only {len(marks)}/{want} marks were reached (the client exited?): FAIL")
+    ok = ok_marks and proven and (not want or len(marks) >= want) and (ok_cpu or not judge_cpu)
+    return rows, {"rss_at_marks": marks, "rss_median_last_3min": med, "cpu_pct_median_last_3min": cpu,
+                  "cpu_machine_pct_median_last_3min": None if cpu is None else round(cpu / CORES, 3),
+                  "cpu_judged": judge_cpu, "quiet_samples": len(quiet), "tail_samples": len(tail), "pass": ok}
 
 
 def table(results: list[dict]) -> str:
@@ -887,12 +1250,36 @@ def table(results: list[dict]) -> str:
     return "\n".join("  ".join(c.ljust(widths[i]) for i, c in enumerate(row)).rstrip() for row in rows)
 
 
+def timeline_table(r: dict) -> str:
+    """The marks of a memory round: one row per mark, then what each class held at the last of them."""
+    tl = r["timeline"]
+    rows = [["t min", "rss", "pss", "anon", "heap", "file", "threads", "cpu %core", "mumble", "matrix"]]
+    for k, m in tl["marks"].items():
+        rows.append([k, m["rss"], m["pss"], m["anon"], m["heap"], m["file"], m["threads"], m["cpu_pct"], m["mumble"], m["matrix"]])
+    rows = [[str(c) for c in row] for row in rows]
+    w = [max(len(row[i]) for row in rows) for i in range(len(rows[0]))]
+    out = [f"[{r['scenario']}] toggles {r.get('toggles')}"] + ["  ".join(c.ljust(w[i]) for i, c in enumerate(row)).rstrip() for row in rows]
+    pts = tl["points"]
+    out.append(f"  first frame {tl.get('first_frame_after_spawn_s')} s after the start; major faults {pts[-1].get('majflt') if pts else '-'}; "
+               f"frames later than 40 ms {tl.get('late_frames')}, longest gap {tl.get('max_gap_ms')} ms, "
+               f"{len(tl.get('gaps') or [])} gaps of 50 ms or more logged")
+    if tl["marks"]:
+        last = list(tl["marks"].items())[-1]
+        out.append(f"  classes at {last[0]} min (RSS MB / anon MB / mappings):")
+        out += [f"    {v['rss_mb']:7.1f} {v['anon_mb']:7.1f} {v['maps']:5d}  {k}" for k, v in last[1]["classify"]["classes"].items()]
+    return "\n".join(out)
+
+
 def threads_table(r: dict) -> str:
     w = next((w for w in reversed(r["windows"]) if w.get("cpu_by_thread")), None)
     if not w:
         return ""
-    lines = [f"[{r['scenario']}] cpu by thread (last window, % of one core):"]
+    lines = [f"[{r['scenario']}] cpu by thread (last window, % of ONE core; the machine has {CORES}):"]
     lines += [f"  {v:6.2f}  {k}" for k, v in list(w["cpu_by_thread"].items())[:12]]
+    tids, vols = w.get("cpu_by_tid", {}), w.get("vol_ctxt_by_tid_per_s", {})
+    lines.append(f"[{r['scenario']}] cpu and voluntary context switches by thread id (same window; the {len(tids)} threads shown "
+                 f"+ {w.get('cpu_exited_pct', 0):.2f} from threads that ended = {w['cpu_pct']:.2f}):")
+    lines += [f"  {v:6.2f}  {vols.get(k, 0):7.1f}/s  {k}" for k, v in list(tids.items())[:16]]
     return "\n".join(lines)
 
 
@@ -912,9 +1299,31 @@ def parse() -> argparse.Namespace:
     ap.add_argument("--label", default=datetime.datetime.now().strftime("%Y%m%d-%H%M%S"))
     ap.add_argument("--attach", type=int, default=None, metavar="PID", help="read-only on a running pa-client")
     ap.add_argument("--gate", action="store_true")
+    ap.add_argument("--walk", action="store_true", help="the long memory check: the real scenario restored, 60 rooms opened one "
+                    "after another, 25 minutes, RSS judged at every mark (alone or after --gate)")
+    ap.add_argument("--bin", type=Path, default=None, metavar="PATH", help="run this pa-client instead of the built one (A/B without a rebuild; the server and fixtures stay the built ones)")
     ap.add_argument("--no-build", action="store_true")
+    ap.add_argument("--no-vsync", action="store_true", help="start the client with PIXEL_RS_NO_VSYNC (frames as fast as it can: cpu per frame without the compositor's cap)")
     ap.add_argument("--no-audio", action="store_true", help="start the client with PIXEL_RS_NO_AUDIO")
     ap.add_argument("--keep", action="store_true", help="keep the scratch world and logs")
+    ap.add_argument("--with", dest="with_", default="", type=lambda v: [x for x in v.split(",") if x],
+                    help="parts to switch ON in the scenario, comma list of: " + ", ".join(TOGGLES))
+    ap.add_argument("--without", default="", type=lambda v: [x for x in v.split(",") if x],
+                    help="parts to switch OFF in the scenario, comma list (one at a time is how the memory is attributed)")
+    ap.add_argument("--timeline", type=float, default=None, metavar="MIN",
+                    help="the memory round: instead of windows, follow the client for MIN minutes from its start and write /proc "
+                         "figures every --sample-every seconds and a full smaps classification at --marks")
+    ap.add_argument("--restart-after", type=float, default=None, metavar="S",
+                    help="run the client S seconds, stop it and start it again on the same stores (needs --with keyring): the second run "
+                         "restores its Matrix session as a day-to-day start does, and is what --timeline follows")
+    ap.add_argument("--env", action="append", default=[], metavar="KEY=VALUE",
+                    help="an extra variable for the client (repeatable): LD_PRELOAD for the sampling allocator profiler, glibc tunables, PIXEL_RS_* switches")
+    ap.add_argument("--marks", default="1,3,6,10", help="minutes (from the client's start) of the classified snapshots of --timeline (1,3,6,10)")
+    ap.add_argument("--sample-every", type=float, default=5.0, help="seconds between two /proc readings of --timeline (5)")
+    ap.add_argument("--cold", action="store_true", help="drop the client's executable from the page cache before every start of it (a cold start)")
+    ap.add_argument("--evict-at", default="", metavar="S,S", help="--timeline: drop the client's executable from the page cache at these seconds after the "
+                    "client's start, as a second client started from the same file does in its first two upkeep passes")
+    ap.add_argument("--account-args", default="", help="extra arguments for the homeserver fixture's real account (see bench-homeserver --help)")
     ap.add_argument("--build-only", action="store_true")
     ap.add_argument("--picture", type=Path, default=None, metavar="DIR", help="take the four regression pictures into DIR (and nothing else)")
     ap.add_argument("--picture-compare", type=Path, nargs=2, default=None, metavar=("A", "B"), help="compare two picture directories; exit 1 above the threshold")
@@ -933,22 +1342,45 @@ def parse() -> argparse.Namespace:
     return a
 
 
+def attached_stats(pid: int) -> Path | None:
+    """The stats file a running process writes (PIXEL_RS_STATS in its own environment, readable by its
+    owner), when it has one and the file is there."""
+    try:
+        for kv in Path(f"/proc/{pid}/environ").read_bytes().split(b"\0"):
+            if kv.startswith(b"PIXEL_RS_STATS="):
+                p = Path(kv.split(b"=", 1)[1].decode())
+                return p if p.exists() else None
+    except OSError:
+        pass
+    return None
+
+
 def main() -> int:
+    global CLIENT_BIN
     a = parse()
+    if a.bin:
+        CLIENT_BIN = a.bin.resolve()
+        if not os.access(CLIENT_BIN, os.X_OK):
+            raise SystemExit(f"--bin {a.bin}: not an executable file")
     if a.picture_compare:
         return compare_pictures(*a.picture_compare, a.picture_tolerance, a.picture_threshold)
-    names = (a.scenario.split(",") if a.scenario else ([GATE_DEFAULT] if a.gate else ["still", "agents8"]))
+    # --walk alone is the walk alone: the default scenarios are not run before it.
+    names = (a.scenario.split(",") if a.scenario else (GATE_DEFAULT.split(",") if a.gate else [] if a.walk else ["still", "agents8"]))
     if a.picture:
         if not a.no_build:
             build()
+        require_monitor()
         return run_pictures(a, a.picture)
     results: list[dict] = []
     if a.attach:
         if not sample.alive(a.attach):
             raise SystemExit(f"no process {a.attach}")
         say(f"attached to {a.attach} (read-only): {a.windows} window(s) of {a.window:.0f} s")
-        ws = run_windows(a.attach, [], None, a)
-        results.append({"scenario": f"attach:{a.attach}", "doc": "a running pa-client", "windows": ws, "medians": medians(ws)})
+        stats = attached_stats(a.attach)
+        say(f"  the process writes its stats to {stats}" if stats else "  the process writes no stats file: frames/s unknown")
+        ws = run_windows(a.attach, [], stats, a)
+        results.append({"scenario": f"attach:{a.attach}", "doc": "a running pa-client", "cores": CORES, "windows": ws,
+                        "medians": medians(ws)})
     else:
         for n in names:
             if n not in SCENARIOS:
@@ -957,31 +1389,77 @@ def main() -> int:
             build()
         if a.build_only:
             return 0
+        require_monitor()
         for n in names:
             results.append(run_scenario(n, a, a.label))
-    print(table(results))
+        if a.gate and not a.scenario:
+            results.append(memory_round(GATE_REAL, a, f"{a.label}-real"))
+        if a.walk:
+            results.append(memory_round(LONG_WALK, a, f"{a.label}-walk"))
+    for r in results:
+        if r.get("timeline"):
+            print(timeline_table(r))
+    print(table([r for r in results if not r.get("timeline")]) if any(not r.get("timeline") for r in results) else "")
     for r in results:
         t = threads_table(r)
         if t:
             print("\n" + t)
     code = 0
+    gate: dict = {}
     if a.gate:
-        print("\ngate (median of the valid windows):")
+        print(f"\ngate: the process under {GATE_CPU} % of the WHOLE machine ({CORES} cores: {GATE_CPU * CORES:.0f} % of one core) "
+              f"and under {GATE_RSS:.0f} MB RSS, medians of the valid windows:")
+        by = {r["scenario"]: r for r in results if not r.get("timeline")}
         for r in results:
-            for crit, val, rule, ok in verdict(r["medians"]):
-                print(f"  {r['scenario']:<10} {crit:<8} {val!s:>8}  {rule:<8} {'PASS' if ok else 'FAIL'}")
-                code |= 0 if ok else 1
+            if r.get("timeline"):
+                continue
             m = r["medians"]
-            print(f"  {r['scenario']:<10} proof    mumble {m['mumble']}, matrix {m['matrix']}")
-            if r["medians"]["mumble"] != "connected" or r["medians"]["matrix"] != "syncing":
+            if r["scenario"].startswith("attach:"):
+                rows, ok = gate_rows("measured", m.get("cpu_machine_pct"), m.get("rss_mb"))
+                print("\n".join(rows))
+                fps = m.get("frames_per_s")
+                print(f"  {'':<24} frames/s {'unknown' if fps is None else fps}; tiers {m.get('motion_share', 'unknown')} on motion")
+                code |= 0 if ok else 1
+                if m.get("valid_windows", 0) < a.windows:
+                    print(f"  only {m.get('valid_windows', 0)}/{a.windows} windows were valid: FAIL")
+                    code = 1
+                continue
+            label = {"daily": "daily (measured)", "active": f"active (measured, monitor {r.get('refresh_hz')} Hz)"}.get(r["scenario"], r["scenario"])
+            rows, ok = gate_rows(label, m.get("cpu_machine_pct"), m.get("rss_mb"))
+            print("\n".join(rows))
+            code |= 0 if ok else 1
+            print(f"  {'':<24} proof   mumble {m['mumble']}, matrix {m['matrix']}"
+                  + (f", motion tier on {m.get('motion_share', 0) * 100:.0f} % of passes, {m.get('frames_per_s')} frames/s, "
+                     f"{sum(w.get('late_frames', 0) for w in r['windows'] if w.get('valid'))} frames later than 40 ms" if r["scenario"] == "active" else ""))
+            if m["mumble"] != "connected" or m["matrix"] != "syncing":
                 print(f"  {r['scenario']:<10} the daily state is not proven (Mumble connected and Matrix syncing, from the client): FAIL")
                 code = 1
-            if r["medians"]["valid_windows"] < a.windows:
-                print(f"  {r['scenario']:<10} only {r['medians']['valid_windows']}/{a.windows} windows were valid: FAIL")
+            if m["valid_windows"] < a.windows:
+                print(f"  {r['scenario']:<10} only {m['valid_windows']}/{a.windows} windows were valid: FAIL")
                 code = 1
+        if "active" in by:
+            fast = [w["frames_per_s"] for w in by["active"]["windows"] if w.get("valid") and w.get("frames_per_s", 0) > ACTIVE_MAX_FPS]
+            gate["active_max_fps"] = ACTIVE_MAX_FPS
+            gate["active_windows_over_cap"] = fast
+            print(f"  {'active frame cap':<24} frames/s at most {ACTIVE_MAX_FPS:.0f} in every valid window: "
+                  + (f"FAIL ({', '.join(str(f) for f in fast)})" if fast else "PASS"))
+            code |= 1 if fast else 0
+    rounds = [r for r in results if r.get("round")]
+    if rounds:
+        print(f"\nmemory rounds: RSS under {GATE_RSS:.0f} MB at every mark; the real session also under {GATE_CPU} % of the machine:")
+        gate["memory"] = {}
+        for r in rounds:
+            real = r["round"].endswith("-real")
+            title = "real (8 rooms, restored)" if real else "walk (60 rooms, restored)"
+            rows, judged = memory_rows(title, r, judge_cpu=real)
+            print("\n".join(rows))
+            gate["memory"][r["round"]] = judged
+            code |= 0 if judged["pass"] else 1
+    if a.gate or rounds:
+        gate["pass"] = code == 0
     out = WORK / "bench" / f"{a.label}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({"label": a.label, "args": {k: v for k, v in vars(a).items()}, "results": results}, indent=2, default=str))
+    out.write_text(json.dumps({"label": a.label, "args": {k: v for k, v in vars(a).items()}, "cores": CORES, "gate": gate, "results": results}, indent=2, default=str))
     say(f"written: {out}")
     return code
 

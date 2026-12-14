@@ -55,9 +55,10 @@ futures-util = { version = "0.3", default-features = false, features = ["sink", 
 ureq = { version = "3", default-features = false, features = ["rustls", "json"] }
 blocking = "1"
 
-# bevy_winit 0.20.1 with one line changed (see the header of vendor/bevy_winit/src/lib.rs).
+# bevy_winit 0.20.1 with two changes to its runner (see the header of vendor/bevy_winit/src/lib.rs).
 [patch.crates-io]
 bevy_winit = { path = "vendor/bevy_winit" }
+offset-allocator = { path = "vendor/offset-allocator" }
 
 # Pixel art and an ECS want optimised dependencies even in a debug build; our own code stays fast to
 # compile.

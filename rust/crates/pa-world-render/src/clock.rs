@@ -1,6 +1,8 @@
 //! The two client clocks of the Phaser client (RENDER-51): the raw wall clock every PHASE follows
-//! (furniture animation, scuffle frame, sip loop, TV, skid fade) and Phaser's smoothed delta every
-//! ACCUMULATOR follows (character animation timer, warp timer, eases).
+//! (furniture animation, scuffle frame, sip loop, TV, skid fade, and since the pace work the
+//! character pose animation, which differs from the Phaser accumulator so that figures in one pose
+//! step on the same instants) and Phaser's smoothed delta every ACCUMULATOR follows (warp timer,
+//! eases).
 
 use bevy::prelude::*;
 

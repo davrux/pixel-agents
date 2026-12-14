@@ -43,7 +43,8 @@ pub struct CharView {
     anim_pose: String,
     /// The animation frame counter (presentation timing).
     pub frame: u32,
-    anim_timer: f64,
+    /// Wall-clock ms at which the current pose began.
+    pose_start_ms: f64,
     warp_effect: String,
     /// The warp timer, re-seeded from the wire only when the effect starts or changes.
     pub warp_timer: f64,
@@ -69,7 +70,7 @@ fn attach(new: Query<Entity, (With<Character>, Without<CharView>)>, mut commands
         let view = CharView {
             anim_pose: String::new(),
             frame: 0,
-            anim_timer: 0.0,
+            pose_start_ms: 0.0,
             warp_effect: String::new(),
             warp_timer: 0.0,
             overlay: aux(&mut commands, e),
@@ -132,22 +133,20 @@ fn draw_characters(
         let spec = art.skin_spec(&ch.skin);
         let pose = ch.pose.as_str();
 
-        // The animation clock (OfficeScene.ts:2675-2694): reset on a pose change, else advance.
+        // The animation clock: a pose starts on frame 0 and then steps on the global multiples of
+        // its cadence, so every figure in a pose flips at the same instants and one wake serves all.
         if view.anim_pose != pose {
             view.anim_pose = pose.to_owned();
+            view.pose_start_ms = clock.now_ms;
             view.frame = 0;
-            view.anim_timer = 0.0;
         } else {
             let dur = pose_frame_ms(pose, PoseKind::Character);
             if dur > 0.0 {
-                view.anim_timer += clock.delta_ms;
                 let len = pose_playback_length(Some(&spec), pose, sheet.cols).max(1);
-                while view.anim_timer >= dur {
-                    view.anim_timer -= dur;
-                    view.frame = (view.frame + 1) % len;
-                }
+                let steps = (clock.now_ms / dur).floor() - (view.pose_start_ms / dur).floor();
+                view.frame = (steps.max(0.0) as u64 % len as u64) as u32;
                 if len > 1 {
-                    pace.after(dur - view.anim_timer);
+                    pace.every(dur, clock.now_ms);
                 }
             }
         }

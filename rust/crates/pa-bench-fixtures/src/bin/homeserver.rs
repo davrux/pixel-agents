@@ -9,7 +9,13 @@
 //! ```text
 //! bench-homeserver [--port N] [--rooms N] [--messages N] [--sync-limit N] [--encrypted-every N]
 //!                  [--hold SECS] [--message-every SECS] [--log]
+//! bench-homeserver --profile real [--rooms N] [--dms N] [--invites N] [--users N] [--history N]
+//!                  [--encrypted-pct N] [--image-pct N] [--max-members N] [--devices N] [--seed N] [...]
 //! ```
+//!
+//! `--profile real` replaces the generated rooms with the account of `real/mod.rs` (a few hundred rooms
+//! with members, avatars, pictures, history, signed device keys, push rules, presence); `--hold`,
+//! `--message-every`, `--port` and `--log` still apply, `--messages` and `--encrypted-every` do not.
 //!
 //! * `--port` listens there (default 0: any free port). The first line on stdout is
 //!   `listening 127.0.0.1:<port>`; the script reads it.
@@ -42,6 +48,9 @@ use serde_json::{Value, json};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
 
+#[path = "../real/mod.rs"]
+mod real;
+
 const ME: &str = "@alice:localhost";
 const BOB: &str = "@bob:localhost";
 const CAROL: &str = "@carol:localhost";
@@ -55,6 +64,7 @@ struct Cfg {
     hold: Duration,
     message_every: Option<Duration>,
     log: bool,
+    real: Option<Arc<real::Real>>,
 }
 
 struct Shared {
@@ -87,6 +97,7 @@ async fn main() {
             s => Some(Duration::from_secs(s)),
         },
         log: args.iter().any(|a| a == "--log"),
+        real: (arg(&args, "--profile").as_deref() == Some("real")).then(|| real::Real::new(real::Cfg::from_args(&args))),
     };
     let listener = TcpListener::bind(("127.0.0.1", num("--port", 0) as u16))
         .await
@@ -112,6 +123,7 @@ struct Request {
     method: String,
     path: String,
     query: Vec<(String, String)>,
+    body: Vec<u8>,
 }
 
 impl Request {
@@ -153,6 +165,7 @@ async fn read_request(tcp: &mut TcpStream, buf: &mut Vec<u8>) -> Option<Request>
         }
     }
     buf.drain(..head_end);
+    let mut body = Vec::new();
     if chunked {
         // size CRLF data CRLF ... 0 CRLF CRLF
         loop {
@@ -192,6 +205,7 @@ async fn read_request(tcp: &mut TcpStream, buf: &mut Vec<u8>) -> Option<Request>
             }
             buf.extend_from_slice(&chunk[..n]);
         }
+        body = buf[..length].to_vec();
         buf.drain(..length);
     }
     let (path, query) = target.split_once('?').unwrap_or((&target, ""));
@@ -207,12 +221,26 @@ async fn read_request(tcp: &mut TcpStream, buf: &mut Vec<u8>) -> Option<Request>
         method,
         path: path.to_owned(),
         query,
+        body,
     })
 }
 
 async fn serve(mut tcp: TcpStream, shared: Arc<Shared>) {
     let mut buf = Vec::new();
     while let Some(req) = read_request(&mut tcp, &mut buf).await {
+        if let Some(real) = &shared.cfg.real
+            && let Some((status, ct, body)) = real_route(real, &req, &shared).await
+        {
+            if shared.cfg.log {
+                eprintln!("{} {} -> {status} ({} bytes)", req.method, req.path, body.len());
+            }
+            let reason = if status == 200 { "OK" } else { "Not Found" };
+            let head = format!("HTTP/1.1 {status} {reason}\r\ncontent-type: {ct}\r\ncontent-length: {}\r\n\r\n", body.len());
+            if tcp.write_all(head.as_bytes()).await.is_err() || tcp.write_all(&body).await.is_err() {
+                return;
+            }
+            continue;
+        }
         let (status, body) = route(&req, &shared).await;
         if shared.cfg.log {
             eprintln!("{} {} -> {status}", req.method, req.path);
@@ -493,4 +521,88 @@ async fn sync(req: &Request, shared: &Arc<Shared>) -> (u16, Value) {
         "unread_notifications": {"highlight_count": 0, "notification_count": 1},
     }}});
     (200, body)
+}
+
+/// The routes the real account answers itself; `None` falls through to the generic ones (login, versions, filters,
+/// key upload, the 404 for anything unknown).
+async fn real_route(real: &Arc<real::Real>, req: &Request, shared: &Arc<Shared>) -> Option<(u16, &'static str, Vec<u8>)> {
+    let p = req.path.as_str();
+    let get = req.method == "GET";
+    let json = |status: u16, v: Value| Some((status, "application/json", v.to_string().into_bytes()));
+    if get && p.contains("/media/") && (p.contains("/thumbnail/") || p.contains("/download/")) {
+        let mut parts = p.rsplit('/');
+        let id = parts.next()?;
+        let thumb = match (req.q("width"), req.q("height")) {
+            (Some(w), Some(h)) => Some((w.parse().ok()?, h.parse().ok()?)),
+            _ => None,
+        };
+        return match real.media(id, thumb) {
+            Some((ct, body)) => Some((200, ct, body.as_ref().clone())),
+            None => json(404, json!({"errcode": "M_NOT_FOUND", "error": "no such media"})),
+        };
+    }
+    if get && p.ends_with("/sync") {
+        return real_sync(real, req, shared).await.map(|(s, v)| (s, "application/json", v.to_string().into_bytes()));
+    }
+    if req.method == "POST" && p.ends_with("/keys/query") {
+        let body: Value = serde_json::from_slice(&req.body).unwrap_or(Value::Null);
+        let users: Vec<String> = body["device_keys"].as_object().map(|m| m.keys().cloned().collect()).unwrap_or_default();
+        return json(200, real.keys_query(&users));
+    }
+    if get && p.ends_with("/pushrules/") {
+        return json(200, real.push_rules());
+    }
+    if get && p.contains("/rooms/") && p.ends_with("/messages") {
+        let room = p.split("/rooms/").nth(1)?.split('/').next()?.replace("%21", "!").replace("%3A", ":").replace("%3a", ":");
+        let limit = req.q("limit").and_then(|l| l.parse().ok()).unwrap_or(20);
+        return json(200, real.messages(&room, req.q("from"), limit));
+    }
+    if get && (p.ends_with("/members") || p.ends_with("/joined_members")) {
+        let room = p.split("/rooms/").nth(1)?.split('/').next()?.replace("%21", "!").replace("%3A", ":").replace("%3a", ":");
+        let members = real.members(&room);
+        if p.ends_with("/joined_members") {
+            let joined: serde_json::Map<String, Value> = members
+                .iter()
+                .map(|m| (m["state_key"].as_str().unwrap_or_default().to_owned(), json!({"display_name": m["content"]["displayname"], "avatar_url": m["content"]["avatar_url"]})))
+                .collect();
+            return json(200, json!({"joined": joined}));
+        }
+        return json(200, json!({"chunk": members}));
+    }
+    if get && p.contains("/profile/") {
+        return json(200, json!({"displayname": "Alice"}));
+    }
+    None
+}
+
+/// The first sync is the account; later ones are empty until the next live message (a rotation over the first
+/// eight rooms), which the poll that is waiting returns with at once.
+async fn real_sync(real: &Arc<real::Real>, req: &Request, shared: &Arc<Shared>) -> Option<(u16, Value)> {
+    let cfg = &shared.cfg;
+    let Some(since) = req.q("since") else {
+        return Some((200, real.first_sync(20)));
+    };
+    let n = since.trim_start_matches('s').parse::<u64>().unwrap_or(1).saturating_add(1);
+    let asked = Duration::from_millis(req.q("timeout").and_then(|t| t.parse().ok()).unwrap_or(30_000));
+    let mut hold = asked.min(cfg.hold);
+    let due = cfg.message_every.map(|every| {
+        let k = shared.live_messages.load(Ordering::Relaxed) + 1;
+        (every * k as u32).saturating_sub(shared.started.elapsed())
+    });
+    let deliver = due.is_some_and(|d| d <= hold);
+    if let Some(d) = due.filter(|d| *d <= hold) {
+        hold = d;
+    }
+    tokio::time::sleep(hold).await;
+    shared.polls.fetch_add(1, Ordering::Relaxed);
+    let mut body = empty_sync(n);
+    if deliver {
+        let k = shared.live_messages.fetch_add(1, Ordering::Relaxed) + 1;
+        let r = (k as usize) % 8.min(real.rooms.len().max(1));
+        body["rooms"] = json!({"join": {real::room_id(r): {
+            "timeline": {"events": [real.live_event(r, k)], "limited": false, "prev_batch": format!("live{k}")},
+            "unread_notifications": {"highlight_count": 0, "notification_count": 1},
+        }}});
+    }
+    Some((200, body))
 }

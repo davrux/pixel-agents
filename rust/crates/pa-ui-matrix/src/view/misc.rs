@@ -144,10 +144,15 @@ pub fn media_view(ui: &mut Ui, chat: &mut Chat, media: &mut MediaStore, g: G, ro
             let rows = pics.len().div_ceil(cols);
             let area = s.row(ui, rows as f32 * tile + 8.0 * (rows as f32 - 1.0), true);
             for (i, (c, who, ts)) in pics.iter().enumerate() {
-                media.want_image(c, &mut chat.out);
-                let k = media::image_key(c);
                 let (cx, cy) = (i % cols, i / cols);
                 let rect = Rect::from_min_size(pos2(area.left() + cx as f32 * (tile + 8.0), area.top() + cy as f32 * (tile + 8.0)), vec2(tile, tile));
+                // Only what is in view is fetched and drawn: a room's whole picture history would
+                // otherwise be on screen, as far as the texture budget can tell.
+                if !ui.is_rect_visible(rect) {
+                    continue;
+                }
+                media.want_image(c, &mut chat.out);
+                let k = media::image_key(c);
                 let tip = format!("{} \u{b7} {who} \u{b7} {}", c.body, fmt_relative(*ts as i64, now, &clock));
                 let resp = ui.interact(rect, ui.id().with(("mx-thumb", &k)), Sense::click()).on_hover_text(tip);
                 match media.pic(&k) {
@@ -159,7 +164,7 @@ pub fn media_view(ui: &mut Ui, chat: &mut Chat, media: &mut MediaStore, g: G, ro
                         let uv = Rect::from_center_size(pos2(0.5, 0.5), vec2(inner.width() / (sz.x * f), inner.height() / (sz.y * f)));
                         ui.painter().image(p.tex.id(), inner, uv, Color32::WHITE);
                         if resp.clicked() {
-                            lightbox = Some((k.clone(), c.body.clone()));
+                            lightbox = Some((media.want_full_image(c, &mut chat.out), c.body.clone()));
                         }
                     }
                     Some(PicState::Failed(_)) => {

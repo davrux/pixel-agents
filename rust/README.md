@@ -206,17 +206,57 @@ requested delay into `pace.rs` instead is the next saving and is not built. Unve
 `pace.rs` change (shared code) and the vendored `bevy_winit` (the change is cfg'd out on wasm); the
 wasm target is not installed here.
 
+**Client CPU and RAM, third pass** (release, `scripts/rust-bench.sh --gate` and `--walk`, 2026-12-14, a 60 Hz
+monitor under XWayland; cpu is % of the WHOLE machine, 16 cores, with % of one core in brackets; memory is RSS).
+In day-to-day use the client had held 373-421 MB and rising, and a focused window drew 70-190 frames/s on a 60 Hz
+output. Measured now against before (daily's "before" is the unchanged binary; the other three states had no
+scenario yet and were first measured once (5) was in, so their "before" already includes it):
+
+| state | before | now |
+|---|---|---|
+| daily (shown, not focused) | 1.12 % (17.9), 213 MB | 0.70 % (11.2), 136 MB |
+| active (focused, avatar walking) | 2.67 % (42.8) at 92 frames/s, 153 MB | 1.58 % (25.3) at 60 frames/s, 137 MB |
+| real session, 8 rooms, 10 min | 322 MB | 177-179 MB at every mark, 2.03 % (32.5) |
+| 60 rooms opened in 25 min | 647 MB, rising | 206 MB, level from minute 15, 2.09 % (33.4) |
+
+So the 2 % / 200 MB gate holds for daily and active, the real session passes on memory and sits ON the cpu line
+(1.9-2.03 % across runs), and the 60-room walk misses memory by 6 MB. What did it: (1) motion is drawn on a
+60 Hz wall-clock grid at most, on any monitor (`pace.rs`, `MOTION_HZ`), and input and egui repaints wait for the
+armed wake instead of each running an update of their own (vendored `bevy_winit`: `input_waits`, `deferred_wake`).
+Under XWayland nothing held a focused window to the refresh rate, and every pointer report ran a frame. (2) Matrix
+pictures, avatars and GIF frames are Bevy images that live on the GPU only (`pa-ui-matrix/src/media.rs`); as
+egui-managed textures each had two CPU copies and none was released when its room closed. (3) They stay under
+`TEXTURE_BUDGET_BYTES` (32 MiB, least recently drawn out first, avatars exempt), timeline pictures are decoded at
+1024 px and the viewer asks for the full one, a room's pictures go 30 s after it closes, and a picture is fetched
+only near the viewport; the media cache holds 24 MiB and no second decoded copy. (4) A closed room's stream tasks
+end with it (`room_vm.rs`); they had kept every room ever opened alive. (5) The mesh slabs are capped (vendored
+`offset-allocator`) and `pa-mem` discards loader-owned pages.
+**Open, none of it decided:** `pa-mem` also releases the executable's pages one by one (`MADV_RANDOM` plus
+`posix_fadvise` in the first two passes), which measures 3 MB less RSS (180-187 against 183-188 MB) for about
+3 400 disk reads on a warm start (5 without) and a first frame at 0.21 s instead of 0.12: a candidate for removal.
+The heap still climbs about 0.27 MB a minute while NEW rooms keep being opened, which is either state per room
+(bounded) or a leak; no run reopens rooms and none is longer than 25 minutes, so no leak is measured and none is
+excluded. Dragging at the frame cap was checked by reading and unit tests, not with a real pointer, and no
+day-to-day session has been read with `--attach` yet.
+
 **The bench** (`scripts/rust-bench.sh`, engine in `tools/bench/`, replaces the lost `bench-rs.sh`; usage in the
 script's header). It builds `pa-server`, `pa-client` and the fixtures in release into `target/perf`, starts a Rust server
 on a copy of the dev world (zone uponu gets the default pet selection) and a bench account, starts the client signed in
-with all of its data below `target/perf-work`, floats its window on DP-9 at 2548x1384 without taking the focus, and
+with all of its data below `target/perf-work`, floats its window at 2548x1384 without taking the focus on the monitor `PIXEL_BENCH_MONITOR` names (a connector, or a
+part of the monitor's description such as its serial, because Hyprland renames connectors when one is plugged in
+again; unset, or matching no single monitor, the bench starts nothing), and
 samples `/proc` over windows: cpu of the whole process and by thread name, frames and main-schedule passes
 (the client writes them to `PIXEL_RS_STATS=<file>` once a second: `stats.rs`, no overlay), rss / pss / uss, the
 largest mappings, threads, context switches, and how busy the rest of the machine was. A window on a locked session,
-a sleeping monitor or a busy machine is marked invalid with the reason. `--gate` is three 60 s windows of the
-**daily** scenario against cpu < 2 % and rss < 200 MB: agents8 plus Mumble connected (a fixture Murmur, nobody
+a sleeping monitor or a busy machine is marked invalid with the reason. `--gate` judges the process against cpu < 2 % of the WHOLE
+machine (16 cores here, so 32 % of one core) and rss < 200 MB in three states. **daily**: agents8 plus Mumble connected (a fixture Murmur, nobody
 talking, microphone off) and Matrix signed in and syncing (a fixture homeserver: 40 rooms, ten encrypted, 250 events
-each, a new message every 20 s), panels closed, window shown and not focused. The two fixtures are
+each, a new message every 20 s), panels closed, window shown and not focused. **active**: the same, held focused
+with the own avatar walking (`PIXEL_RS_ACTIVE`), which must also stay at 62 frames/s or fewer. **real**: a restored
+session on an account with 263 rooms (`homeserver --profile real`, a fake secret service so Matrix runs on its
+sqlite stores), the Matrix and Mumble docks open, 8 rooms opened one after another (`PIXEL_RS_USE`), rss judged at
+every mark of 10 minutes and cpu over the last 3. `--walk` is the long memory check: 60 rooms in 25 minutes, rss at
+every mark. The fixtures are
 `crates/pa-bench-fixtures` (nothing depends on it; its own processes, so their memory is not the client's). Mumble
 reaches its server through the files the client reads (`mumble.json`, `comms-prefs.json`, `trusted-certs.json`),
 Matrix through `PIXEL_RS_MATRIX_LOGIN`, because its access token lives in the OS keyring, which a bench has none of.

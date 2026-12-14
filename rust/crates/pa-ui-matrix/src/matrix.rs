@@ -141,6 +141,12 @@ impl MatrixUi {
         &self.chat
     }
 
+    /// The chat state, mutable: for the bench's `PIXEL_RS_USE` hook (`pa-client/src/stats.rs`), which opens
+    /// rooms and the emoji picker the way a hand would.
+    pub fn chat_mut(&mut self) -> &mut Chat {
+        &mut self.chat
+    }
+
     /// Signs in with a password, as the login form's Sign in does: the same command through the
     /// same queue. For the bench (`PIXEL_RS_MATRIX_LOGIN`, `pa-client/src/stats.rs`), which has no
     /// hands to fill the form; `false` when the form is not what the session is showing.
@@ -441,13 +447,17 @@ fn draw(
     link: Res<MatrixLink>,
     windows: Query<&Window, With<PrimaryWindow>>,
     time: Res<Time<Real>>,
+    mut images: ResMut<Assets<Image>>,
 ) -> Result {
     let ctx = contexts.ctx_mut()?.clone();
     let ui = &mut *ui_res;
     ui.chat.now = time.elapsed_secs_f64();
-    ui.media.upload(&ctx);
-    let app_visible = windows.single().map(|w| w.focused && w.visible).unwrap_or(true);
     let open = panels.is_open(PANEL);
+    let shown_room = ui.chat.open_key.as_ref().filter(|_| open).map(|k| k.room_id.clone());
+    ui.media.set_room(shown_room.as_deref(), ui.chat.now);
+    ui.media
+        .upload(&mut images, |id| contexts.add_image(bevy_egui::EguiTextureHandle::Weak(id)));
+    let app_visible = windows.single().map(|w| w.focused && w.visible).unwrap_or(true);
     let mut dock_w = 0.0;
     if open {
         if let Some(e) = &link.error {
@@ -495,7 +505,7 @@ fn draw(
     let attention = Attention {
         panel_open: open,
         app_focused: app_visible,
-        open_room_id: ui.chat.open_key.as_ref().filter(|_| open).map(|k| k.room_id.clone()),
+        open_room_id: shown_room,
     };
     if ui.attention.as_ref() != Some(&attention) {
         ui.chat.send(MatrixCommand::SetAttention(attention.clone()));
@@ -600,26 +610,31 @@ fn copy_image(ctx: &egui::Context, ui: &mut MatrixUi, key: &str) {
         return;
     }
     // Fetch the original as a picture and copy it when it lands.
-    let content = if let Some(mxc) = key.strip_prefix("full:") {
-        Some(pa_matrix::model::attach::ImageContent {
-            body: "picture".into(),
-            mimetype: String::new(),
-            size: 0.0,
-            w: None,
-            h: None,
-            url: Some(mxc.to_owned()),
-            file: None,
-        })
-    } else {
-        ui.chat.timeline().and_then(|t| {
+    // The viewer's key is `view:` plus a message picture's own (encrypted address included, found
+    // by that) or `full:` plus a room picture's address.
+    let plain = key.strip_prefix("full:").or_else(|| key.strip_prefix("view:")).unwrap_or(key);
+    let content = ui
+        .chat
+        .timeline()
+        .and_then(|t| {
             t.rows.iter().find_map(|r| match &r.kind {
-                pa_matrix::model::RowKind::Message { image: Some(i), .. } if crate::media::image_key(i) == key => {
+                pa_matrix::model::RowKind::Message { image: Some(i), .. } if crate::media::image_key(i) == plain => {
                     Some((**i).clone())
                 }
                 _ => None,
             })
         })
-    };
+        .or_else(|| {
+            key.strip_prefix("full:").map(|mxc| pa_matrix::model::attach::ImageContent {
+                body: "picture".into(),
+                mimetype: String::new(),
+                size: 0.0,
+                w: None,
+                h: None,
+                url: Some(mxc.to_owned()),
+                file: None,
+            })
+        });
     match content {
         Some(c) => ui.chat.send(MatrixCommand::FetchImage {
             key: format!("copy:{key}"),

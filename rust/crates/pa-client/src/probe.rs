@@ -24,6 +24,14 @@
 //!     `matrix <variant> [compact]` (the Matrix window staged without a homeserver),
 //!     `closeall` (every `Panels` flag), `mark <name>` (prints `PROBE_MARK`; a failed step prints
 //!     `PROBE_FAIL`).
+//! - `PIXEL_RS_ACTIVE=<col>,<row>;<col>,<row>` is a window in use, for the bench's `active` scenario
+//!   (`scripts/rust-bench.sh`): the own avatar is sent to the two tiles in turn, a new target every
+//!   [`ACTIVE_PERIOD_S`] (so it is redirected before it arrives and never stands), and the window is
+//!   paced as a FOCUSED one. bevy_winit picks `focused_mode` or `unfocused_mode` from
+//!   `Window::focused`; the bench may not take the keyboard focus of the person at the machine, so
+//!   the probe holds that flag true. It is a variable of its own, not a step of `PIXEL_RS_PROBE`,
+//!   because `PIXEL_RS_PROBE` also stages the app for a comparison picture (no Mumble from the
+//!   files, alternative emoji text) and the scenario measures the daily state.
 //! - `PIXEL_RS_NO_VSYNC=1` (read in `main.rs`) presents without vsync: with it, `cpu` divided by
 //!   the frame rate is the CPU one frame costs, whatever the compositor would have allowed.
 
@@ -43,11 +51,60 @@ impl Plugin for ProbePlugin {
         if std::env::var_os("PIXEL_RS_SCREENSHOT").is_some() || std::env::var_os("PIXEL_RS_AUTOWALK").is_some() {
             app.add_systems(Update, probe);
         }
+        if let Some(targets) = std::env::var("PIXEL_RS_ACTIVE").ok().and_then(|v| parse_targets(&v)) {
+            app.insert_resource(ActiveUse { targets, next_at: None, turn: 0 })
+                .add_systems(Update, active_use);
+        }
         if let Ok(script) = std::env::var("PIXEL_RS_PROBE") {
             app.insert_resource(Script::parse(&script))
                 .add_plugins(crate::probe_dump::ProbeDumpPlugin)
                 .add_systems(Update, run_script);
         }
+    }
+}
+
+/// Seconds between two targets of `PIXEL_RS_ACTIVE`.
+const ACTIVE_PERIOD_S: f32 = 3.0;
+
+#[derive(Resource)]
+struct ActiveUse {
+    targets: [(i32, i32); 2],
+    next_at: Option<f32>,
+    turn: usize,
+}
+
+fn parse_targets(v: &str) -> Option<[(i32, i32); 2]> {
+    let tile = |t: &str| {
+        let (c, r) = t.split_once(',')?;
+        Some((c.trim().parse().ok()?, r.trim().parse().ok()?))
+    };
+    let (a, b) = v.split_once(';')?;
+    Some([tile(a)?, tile(b)?])
+}
+
+/// A window in use: paced as focused, and the own avatar always walking.
+fn active_use(
+    time: Res<Time<Real>>,
+    mut state: ResMut<ActiveUse>,
+    conn: Res<Connection>,
+    mut outbox: ResMut<Outbox>,
+    mut windows: Query<&mut Window, With<bevy::window::PrimaryWindow>>,
+) {
+    if let Ok(mut w) = windows.single_mut()
+        && !w.focused
+    {
+        // Past change detection, like the cursor in `run_script`: nothing is sent to the compositor.
+        w.bypass_change_detection().focused = true;
+    }
+    if *conn != Connection::Connected {
+        return;
+    }
+    let now = time.elapsed_secs();
+    if now >= *state.next_at.get_or_insert(now) {
+        let (col, row) = state.targets[state.turn % 2];
+        outbox.send("playerMove", serde_json::json!({ "col": col, "row": row }));
+        state.turn += 1;
+        state.next_at = Some(now + ACTIVE_PERIOD_S);
     }
 }
 

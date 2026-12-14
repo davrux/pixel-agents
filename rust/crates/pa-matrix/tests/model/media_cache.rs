@@ -338,3 +338,17 @@ async fn decrypting_a_big_file_does_not_stall_the_runtime() {
         ticks.load(Ordering::SeqCst)
     );
 }
+
+/// The service hands the cache the cache's own default: one number, 24 MiB, and a config built
+/// without a size of its own carries exactly that number to the cache.
+#[test]
+fn the_service_applies_the_cache_default() {
+    assert_eq!(pa_matrix::model::media_cache::DEFAULT_CAP_BYTES, 24 * 1024 * 1024);
+    let config = pa_matrix::service::MatrixConfig::new(
+        "",
+        pa_matrix::session::StorePaths {
+            dir: std::env::temp_dir().join("pa-matrix-unused"),
+        },
+    );
+    assert_eq!(config.media_cache_bytes, pa_matrix::model::media_cache::DEFAULT_CAP_BYTES);
+}

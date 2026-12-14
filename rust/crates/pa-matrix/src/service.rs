@@ -33,8 +33,9 @@ use crate::session::{
     SessionHandle, SessionServices, SessionSignal, SetUpOutcome, StorePaths, UnlockOutcome,
 };
 
-/// The media cache's default byte cap (the native client's).
-pub const DEFAULT_MEDIA_CACHE_BYTES: usize = 64 * 1024 * 1024;
+/// The media cache's default byte cap: the cache's own default (`media_cache.rs` is the one place
+/// that says what it is).
+pub const DEFAULT_MEDIA_CACHE_BYTES: usize = crate::model::media_cache::DEFAULT_CAP_BYTES;
 
 /// Everything the service needs to start.
 pub struct MatrixConfig {

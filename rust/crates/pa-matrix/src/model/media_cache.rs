@@ -22,9 +22,11 @@ use crate::model::attach::{
 };
 use crate::model::vm::ModelError;
 
-/// The default byte cap of the cache: 24 MiB of bytes and decoded pictures together. It was 64 MiB;
-/// the anonymous memory budget of the whole client is 100 MB, and a picture that falls out of the
-/// LRU is simply downloaded again (thumbnails are capped at 256 px by the host).
+/// The default byte cap of the cache: 24 MiB of downloaded bytes. It was 64 MiB; the anonymous
+/// memory budget of the whole client is 100 MB, and a picture that falls out of the LRU is simply
+/// downloaded again (thumbnails are capped at 256 px by the host). Decoded pictures are NOT kept
+/// here: the panel turns one into a texture, and a second copy of its pixels (12 MB for a 4032x3024
+/// photo, one per picture) held beside the texture was most of this cache.
 pub const DEFAULT_CAP_BYTES: usize = 24 * 1024 * 1024;
 
 fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
@@ -92,8 +94,6 @@ impl MediaFetcher for ReqwestFetcher {
 enum Slot {
     /// Plain bytes of a download (decrypted).
     Bytes,
-    /// A decoded picture.
-    Decoded,
     /// A cropped avatar thumbnail; the key carries the size.
     Thumb,
 }
@@ -103,14 +103,12 @@ type Key = (Slot, String);
 #[derive(Clone)]
 enum Entry {
     Bytes(Arc<Vec<u8>>),
-    Image(Arc<RgbaImage>),
 }
 
 impl Entry {
     fn size(&self) -> usize {
         match self {
             Entry::Bytes(b) => b.len(),
-            Entry::Image(i) => i.pixels.len(),
         }
     }
 }
@@ -307,18 +305,14 @@ impl MediaCache {
                 Ok(Entry::Bytes(Arc::new(plain)))
             })
             .await?;
-        match e {
-            Entry::Bytes(b) => Ok(b),
-            Entry::Image(_) => Err(ModelError::local("Couldn't load this file.")),
-        }
+        let Entry::Bytes(b) = e;
+        Ok(b)
     }
 
-    /// A picture row's pixels (MATRIX-75): downloaded (16 MiB cap), decrypted, decoded once.
+    /// A picture row's pixels (MATRIX-75): downloaded (16 MiB cap, the bytes stay cached),
+    /// decrypted and decoded. The pixels are the caller's alone: a second request decodes again from
+    /// the cached bytes.
     pub async fn image(&self, c: &ImageContent) -> Result<Arc<RgbaImage>, ModelError> {
-        let key = attach::media_key_of(c.url.as_deref(), c.file.as_ref());
-        if let Some(Entry::Image(i)) = self.cached(&(Slot::Decoded, key.clone())) {
-            return Ok(i);
-        }
         let bytes = self
             .bytes(c.url.as_deref(), c.file.as_ref(), MAX_IMAGE_BYTES, "picture")
             .await?;
@@ -330,11 +324,7 @@ impl MediaCache {
             .ok()
             .flatten()
             .ok_or_else(|| ModelError::local("this client can't display that picture format"))?;
-        let img = Arc::new(img);
-        if !self.inner.destroyed.load(Ordering::SeqCst) {
-            lock(&self.inner.lru).put((Slot::Decoded, key), Entry::Image(img.clone()), self.inner.cap);
-        }
-        Ok(img)
+        Ok(Arc::new(img))
     }
 
     /// A clicked file's bytes (250 MiB cap, nothing downloads until asked).
@@ -386,10 +376,8 @@ impl MediaCache {
                 Ok(Entry::Bytes(Arc::new(raw)))
             })
             .await?;
-        match e {
-            Entry::Bytes(b) => Ok(b),
-            Entry::Image(_) => Err(ModelError::local("Not a displayable picture.")),
-        }
+        let Entry::Bytes(b) = e;
+        Ok(b)
     }
 
     /// Authenticated media first, the legacy route only on 400, 401 or 404 (§3.2).

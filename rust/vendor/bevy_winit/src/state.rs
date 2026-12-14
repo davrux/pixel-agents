@@ -48,6 +48,62 @@ use crate::{
     WinitSettings, WinitUserEvent, WINIT_WINDOWS,
 };
 
+/// pixel-agents: how soon a timed wake must be armed for a pointer that only moves (or enters or
+/// leaves the window) to wait for it instead of waking the app at once: one period of the client's
+/// 30 Hz grid plus its 4 ms lateness, rounded up (`pa-world-render/src/pace.rs`).
+#[cfg(not(target_arch = "wasm32"))]
+const POINTER_WAKE_HORIZON: core::time::Duration = core::time::Duration::from_millis(40);
+/// pixel-agents: the same for keys, buttons, the wheel and touch: one frame at the client's 60 Hz
+/// motion cap plus the 4 ms lateness, rounded up. A pressed key or button puts the client in that
+/// tier, so while one is held every input lands on a frame of the cap and none draws faster.
+#[cfg(not(target_arch = "wasm32"))]
+const INPUT_WAKE_HORIZON: core::time::Duration = core::time::Duration::from_millis(21);
+
+/// pixel-agents: the shortest gap between two updates that a repaint the app asked for itself (egui's
+/// `RequestRedraw` and `WakeUp`) may cause: one period of the client's 30 Hz grid. egui asks for one
+/// after every pointer movement it sees, so without it a pointer over the window drew at the
+/// pointer's rate however the pointer's own events were held back. While something moves the
+/// client's 60 Hz wakes are armed closer than that and egui's repaints ride on them.
+#[cfg(not(target_arch = "wasm32"))]
+const APP_WAKE_MIN_GAP: core::time::Duration = core::time::Duration::from_micros(33_333);
+
+/// pixel-agents: how long input of this kind may wait for an armed wake (`None`: it wakes the app
+/// at once, as everything but input does — a resize, focus, a close request).
+#[cfg(not(target_arch = "wasm32"))]
+fn input_wake_horizon(event: &WindowEvent) -> Option<core::time::Duration> {
+    match event {
+        // `AxisMotion` is the raw valuators of the same pointer movement (X11 sends it beside every
+        // `CursorMoved`).
+        WindowEvent::CursorMoved { .. }
+        | WindowEvent::CursorEntered { .. }
+        | WindowEvent::CursorLeft { .. }
+        | WindowEvent::AxisMotion { .. } => Some(POINTER_WAKE_HORIZON),
+        WindowEvent::KeyboardInput { .. }
+        | WindowEvent::ModifiersChanged(_)
+        | WindowEvent::Ime(_)
+        | WindowEvent::MouseInput { .. }
+        | WindowEvent::MouseWheel { .. }
+        | WindowEvent::Touch(_)
+        | WindowEvent::PinchGesture { .. }
+        | WindowEvent::PanGesture { .. }
+        | WindowEvent::RotationGesture { .. }
+        | WindowEvent::DoubleTapGesture { .. }
+        | WindowEvent::TouchpadPressure { .. } => Some(INPUT_WAKE_HORIZON),
+        _ => None,
+    }
+}
+
+/// pixel-agents: whether input that may wait `horizon` is drawn by the wake already armed for
+/// `scheduled` (reactive mode only), so that it need not run an update of its own. The event is
+/// applied either way; what waits is the update that reads it.
+#[cfg(not(target_arch = "wasm32"))]
+fn input_waits(horizon: Option<core::time::Duration>, reactive: bool, scheduled: Option<Instant>, now: Instant) -> bool {
+    match (horizon, scheduled) {
+        (Some(h), Some(at)) if reactive => at > now && at.duration_since(now) <= h,
+        _ => false,
+    }
+}
+
 /// Persistent state that is used to run the [`App`] according to the current
 /// [`UpdateMode`].
 pub(crate) struct WinitAppRunnerState {
@@ -101,6 +157,12 @@ pub(crate) struct WinitAppRunnerState {
     >,
     /// time at which next tick is scheduled to run when `update_mode` is [`UpdateMode::Reactive`]
     scheduled_tick_start: Option<Instant>,
+    /// pixel-agents: when the app last updated, and the wake a repaint the app asked for was put
+    /// off to (`app_wakes_now`).
+    #[cfg_attr(target_arch = "wasm32", allow(dead_code))]
+    last_update_at: Option<Instant>,
+    #[cfg_attr(target_arch = "wasm32", allow(dead_code))]
+    deferred_wake: Option<Instant>,
 }
 
 impl WinitAppRunnerState {
@@ -129,6 +191,30 @@ impl WinitAppRunnerState {
             pending_modifiers: Vec::new(),
             windows_system_state,
             scheduled_tick_start: None,
+            last_update_at: None,
+            deferred_wake: None,
+        }
+    }
+
+    /// pixel-agents: whether a repaint the app asked for itself runs an update now. In reactive mode
+    /// it waits for a timed wake armed within `POINTER_WAKE_HORIZON`, like a pointer that moves, else
+    /// for the end of `APP_WAKE_MIN_GAP` after the last update (armed in `redraw_requested`): it
+    /// draws on the 30 Hz grid, or on the 60 Hz one while something moves, never faster.
+    #[cfg(not(target_arch = "wasm32"))]
+    fn app_wakes_now(&mut self) -> bool {
+        if !matches!(self.update_mode, UpdateMode::Reactive { .. }) {
+            return true;
+        }
+        let now = Instant::now();
+        if input_waits(Some(POINTER_WAKE_HORIZON), true, self.scheduled_tick_start, now) {
+            return false;
+        }
+        match self.last_update_at.and_then(|t| t.checked_add(APP_WAKE_MIN_GAP)) {
+            Some(at) if at > now => {
+                self.deferred_wake = Some(self.deferred_wake.map_or(at, |d| d.min(at)));
+                false
+            }
+            _ => true,
         }
     }
 
@@ -193,7 +279,15 @@ impl ApplicationHandler<WinitUserEvent> for WinitAppRunnerState {
     }
 
     fn user_event(&mut self, event_loop: &ActiveEventLoop, event: WinitUserEvent) {
-        self.user_event_received = true;
+        // pixel-agents: egui's zero-delay repaint arrives as a `WakeUp` (`app_wakes_now`).
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            self.user_event_received |= !matches!(event, WinitUserEvent::WakeUp) || self.app_wakes_now();
+        }
+        #[cfg(target_arch = "wasm32")]
+        {
+            self.user_event_received = true;
+        }
 
         match event {
             WinitUserEvent::WakeUp => {
@@ -216,15 +310,19 @@ impl ApplicationHandler<WinitUserEvent> for WinitAppRunnerState {
     ) {
         // pixel-agents: a RedrawRequested in reactive mode is the echo of the redraw this loop asked
         // for itself, not new input; counting it ran a second update 2-3 ms after every wake.
+        // pixel-agents: input waits for a timed wake armed soon enough to draw it (`input_waits`):
+        // a mouse reports 125-1000 positions a second, and in reactive mode each one ran an update
+        // and drew a frame.
         #[cfg(not(target_arch = "wasm32"))]
         {
-            let echo = matches!(event, WindowEvent::RedrawRequested)
-                && matches!(self.update_mode, UpdateMode::Reactive { .. });
+            let reactive = matches!(self.update_mode, UpdateMode::Reactive { .. });
+            let echo = matches!(event, WindowEvent::RedrawRequested) && reactive;
+            let waits = input_waits(input_wake_horizon(&event), reactive, self.scheduled_tick_start, Instant::now());
             if echo && self.app_redraw_message {
                 self.app_redraw_message = false;
-                self.window_event_received = true;
+                self.window_event_received |= self.app_wakes_now();
             } else {
-                self.window_event_received |= !echo;
+                self.window_event_received |= !(echo || waits);
             }
         }
         #[cfg(target_arch = "wasm32")]
@@ -769,6 +867,20 @@ impl WinitAppRunnerState {
             }
         }
 
+        // pixel-agents: a repaint the app asked for and `app_wakes_now` put off wakes the loop at the
+        // latest when its gap is over (sooner if a wake is armed sooner).
+        #[cfg(not(target_arch = "wasm32"))]
+        if let (Some(at), UpdateMode::Reactive { .. }) = (self.deferred_wake, update_mode) {
+            let sooner = match event_loop.control_flow() {
+                ControlFlow::WaitUntil(t) => at < t,
+                ControlFlow::Wait => true,
+                ControlFlow::Poll => false,
+            };
+            if sooner {
+                event_loop.set_control_flow(ControlFlow::WaitUntil(at));
+            }
+        }
+
         if self.redraw_requested && self.lifecycle != AppLifecycle::Suspended {
             WINIT_WINDOWS.with_borrow(|winit_windows| {
                 for window in winit_windows.windows.values() {
@@ -811,6 +923,8 @@ impl WinitAppRunnerState {
 
     fn run_app_update(&mut self) {
         self.reset_on_update();
+        self.last_update_at = Some(Instant::now());
+        self.deferred_wake = None;
 
         self.forward_bevy_events();
 
@@ -1135,6 +1249,29 @@ mod tests {
     use bevy_app::Update;
 
     use super::*;
+
+    /// pixel-agents: input waits only for an armed wake in the future and within its horizon.
+    #[cfg(not(target_arch = "wasm32"))]
+    #[test]
+    fn input_waits_for_an_armed_wake_within_its_horizon() {
+        use core::time::Duration;
+        let now = Instant::now();
+        let at = |ms| Some(now + Duration::from_millis(ms));
+        let (pointer, input) = (Some(POINTER_WAKE_HORIZON), Some(INPUT_WAKE_HORIZON));
+        // A pointer that only moves waits for the 30 Hz grid, keys and buttons for the 60 Hz one.
+        assert!(input_waits(pointer, true, at(37), now));
+        assert!(!input_waits(input, true, at(37), now));
+        assert!(input_waits(input, true, at(20), now));
+        // An idle wake 100 ms away is too far for either: the input wakes the app at once.
+        assert!(!input_waits(pointer, true, at(100), now));
+        // Not in continuous mode, never without an armed wake, never for a wake already due.
+        assert!(!input_waits(input, false, at(5), now));
+        assert!(!input_waits(input, true, None, now));
+        assert!(!input_waits(input, true, Some(now), now));
+        // Only input has a horizon: a resize or a close request wakes at once.
+        assert!(input_wake_horizon(&WindowEvent::CloseRequested).is_none());
+        assert!(input_wake_horizon(&WindowEvent::Focused(true)).is_none());
+    }
 
     #[test]
     fn test_react_to_scale_factor_change_with_changed_scale_factor() {

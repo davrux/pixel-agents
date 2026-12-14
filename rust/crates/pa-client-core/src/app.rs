@@ -156,7 +156,9 @@ fn desktop_signout(a: &ServerAccess) {
 }
 
 /// Re-exec this binary. `signed_out` drops the development sign-in variables, so the new process
-/// shows the sign-in screen instead of signing straight back in.
+/// shows the sign-in screen instead of signing straight back in, and the bench's hooks
+/// (`pa-client/src/stats.rs`, `probe.rs`), which would otherwise sign Matrix back in, keep a
+/// signed-out window focused and walking, or open rooms in it.
 #[cfg(not(target_arch = "wasm32"))]
 fn restart(signed_out: bool) -> ! {
     match restart_target() {
@@ -164,7 +166,16 @@ fn restart(signed_out: bool) -> ! {
             let mut cmd = std::process::Command::new(exe);
             cmd.args(std::env::args_os().skip(1));
             if signed_out {
-                for k in ["PIXEL_RS_TOKEN", "PIXEL_RS_USER", "PIXEL_RS_PASSWORD", "PIXEL_RS_TOTP"] {
+                for k in [
+                    "PIXEL_RS_TOKEN",
+                    "PIXEL_RS_USER",
+                    "PIXEL_RS_PASSWORD",
+                    "PIXEL_RS_TOTP",
+                    "PIXEL_RS_MATRIX_LOGIN",
+                    "PIXEL_RS_STATS",
+                    "PIXEL_RS_ACTIVE",
+                    "PIXEL_RS_USE",
+                ] {
                     cmd.env_remove(k);
                 }
             }

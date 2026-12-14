@@ -615,7 +615,17 @@ impl RoomVm {
         let vm = self.clone();
         crate::rt::spawn(async move {
             let _guard = guard;
-            while let Ok(users) = recv.recv().await {
+            loop {
+                // Ends with the receiver, not at the next notification after it: the task holds
+                // the room (its timeline included), and a room nobody types in would otherwise
+                // stay alive for good after it was closed.
+                let users = tokio::select! {
+                    r = recv.recv() => match r {
+                        Ok(users) => users,
+                        Err(_) => break,
+                    },
+                    _ = tx.closed() => break,
+                };
                 let names = vm.typing_names(&users).await;
                 if tx.send(names).is_err() {
                     break;
@@ -692,7 +702,14 @@ impl RoomVm {
         let (tx, rx) = tokio::sync::mpsc::unbounded_channel();
         let mut people = self.people_stream();
         crate::rt::spawn(async move {
-            while let Some(p) = people.recv().await {
+            loop {
+                let p = tokio::select! {
+                    p = people.recv() => match p {
+                        Some(p) => p,
+                        None => break,
+                    },
+                    _ = tx.closed() => break,
+                };
                 if tx.send(p.readers).is_err() {
                     break;
                 }
@@ -722,9 +739,14 @@ impl RoomVm {
             let client = vm.inner.client.sdk().clone();
             let _ = poke_tx.send(());
             loop {
+                // `tx.closed()` ends the task with its receiver. Neither of the other two ever
+                // closes while the room lives (the receipt handler holds a poke sender, and the
+                // rows come from this room's own mirror), so without it a closed room stayed alive,
+                // timeline and all, until the next receipt or message arrived in it.
                 tokio::select! {
                     p = poke.recv() => if p.is_none() { break },
                     r = rows.recv() => if r.is_none() { break },
+                    _ = tx.closed() => break,
                 }
                 // One recompute for everything that is already queued.
                 while poke.try_recv().is_ok() {}
@@ -1256,5 +1278,46 @@ impl Inner {
 
     fn map_last(&self, m: &Mirror, ctx: &Ctx) -> Option<EventVm> {
         self.map_at(m, m.items.len() - 1, ctx)
+    }
+}
+
+#[cfg(all(test, not(target_family = "wasm")))]
+mod tests {
+    //! A room that was closed is released: the tasks behind its streams end with their receivers,
+    //! not at the next event that happens to arrive in it. They hold the room, its timeline
+    //! included, so a room nobody writes or types in stayed in memory for good after a visit.
+    use std::sync::Arc;
+    use std::time::Duration;
+
+    use matrix_sdk::ruma::room_id;
+    use matrix_sdk::test_utils::mocks::MatrixMockServer;
+
+    use super::RoomVm;
+    use crate::session::{MatrixClient, SdkNames};
+
+    #[tokio::test(flavor = "multi_thread")]
+    async fn closing_a_room_releases_it_without_another_event() {
+        let server = MatrixMockServer::new().await;
+        let sdk = server.client_builder().build().await;
+        let room = room_id!("!room:localhost");
+        server.mock_room_state_encryption().plain().mount().await;
+        server.sync_joined_room(&sdk, room.to_owned()).await;
+        let client = MatrixClient::from_parts(sdk, "tester", &server.server().uri(), Arc::new(SdkNames));
+
+        let vm = RoomVm::open(&client, room.as_str()).await.unwrap();
+        let streams = (vm.typing(), vm.people_stream(), vm.readers_stream());
+        tokio::time::sleep(Duration::from_millis(200)).await;
+        assert!(Arc::strong_count(&vm.inner) > 1, "the streams hold the room while they are read");
+        vm.close().await;
+        drop(streams);
+        let end = std::time::Instant::now() + Duration::from_secs(5);
+        while Arc::strong_count(&vm.inner) > 1 {
+            assert!(
+                std::time::Instant::now() < end,
+                "{} handles still hold the closed room",
+                Arc::strong_count(&vm.inner)
+            );
+            tokio::time::sleep(Duration::from_millis(20)).await;
+        }
     }
 }

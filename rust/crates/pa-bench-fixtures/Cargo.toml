@@ -28,3 +28,7 @@ tokio = { workspace = true, features = ["time", "io-util", "sync"] }
 rustls = { version = "0.23.46", default-features = false, features = ["aws-lc-rs", "std", "tls12"] }
 tokio-rustls = { version = "0.26.6", default-features = false, features = ["aws-lc-rs", "tls12"] }
 rcgen = { version = "0.14.10", default-features = false, features = ["crypto", "pem", "aws_lc_rs"] }
+# The real account of the homeserver fixture (`--profile real`): signed device keys, and the pictures it serves.
+# Both are versions already in the lock file (matrix-sdk's own), so the graph gains no crate.
+vodozemac = "0.11.2"
+image = { version = "0.25", default-features = false, features = ["png"] }

@@ -382,16 +382,19 @@ pub fn lightbox(ctx: &egui::Context, chat: &mut Chat, media: &mut MediaStore) {
                 }
             }
             if c_save {
-                let src = key.strip_prefix("full:").unwrap_or(&key).to_owned();
+                // `full:<mxc>` is a room's picture (the address is all there is); `view:<key>` is a
+                // message's, found again by its key because an encrypted one needs its `file`.
+                let room_mxc = key.strip_prefix("full:");
+                let plain = room_mxc.or_else(|| key.strip_prefix("view:")).unwrap_or(&key);
                 let content = pa_matrix::model::attach::FileContent {
                     msgtype: "m.image".into(),
                     body: name.clone(),
                     mimetype: String::new(),
                     size: 0.0,
-                    url: Some(src.clone()).filter(|s| s.starts_with("mxc://") && key.starts_with("full:")),
+                    url: room_mxc.filter(|s| s.starts_with("mxc://")).map(str::to_owned),
                     file: None,
                 };
-                let content = find_image_file(chat, &key).unwrap_or(content);
+                let content = find_image_file(chat, plain).unwrap_or(content);
                 chat.saves.push(SaveRequest { key: format!("save:{key}"), name: pa_matrix::model::attach::sanitize_filename(&name, "image") });
                 chat.send(MatrixCommand::FetchFile { key: format!("save:{key}"), content });
             }
