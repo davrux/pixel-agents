@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# Bakes the colour emoji the original client's chrome shows into PNGs for the Rust client
-# (rust/crates/pa-client/assets/emoji + pa-client-core/src/emoji_table.rs). Run again after a new
-# emoji appears in rust/crates/**; extra emoji can be given as arguments.
+# Bakes every emoji into PNGs for the Rust client, drawn as the original client's browser draws them
+# (rust/crates/pa-client/assets/emoji + pa-client-core/src/emoji_table.rs): the ones the chrome
+# names, and all the others, because a channel name or a chat line holds whatever its author typed.
+# Run again after a new emoji appears in rust/crates/**, or after the machine's colour emoji font
+# gained characters; extra emoji can be given as arguments.
 #   scripts/rust-emoji.sh [emoji ...]
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

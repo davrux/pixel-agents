@@ -129,18 +129,34 @@ enum Part {
     Emoji(char),
 }
 
+/// The key of `ch`'s colour form (`ch` + U+FE0F), if one is baked: `emoji.mts` files it under a
+/// private-use alias, because the character itself may also be a text symbol (✉ against ✉️).
+fn colour_form(ch: char) -> Option<char> {
+    let cp = ch as u32;
+    // Emoji live in U+00A9..U+3299 and U+1F000..U+1FAFF; nothing else has an alias.
+    if !(0xa9..0x3300).contains(&cp) && !(0x1f000..0x1fb00).contains(&cp) {
+        return None;
+    }
+    char::from_u32(0xf0000 | (cp & 0xffff)).filter(|a| has(*a))
+}
+
 fn split(text: &str) -> Vec<Part> {
     let mut parts = Vec::new();
     let mut run = String::new();
-    for ch in text.chars() {
+    let mut chars = text.chars().peekable();
+    while let Some(ch) = chars.next() {
         if ch == '\u{fe0f}' {
             continue;
         }
-        if has(ch) {
+        // The variation selector asks for the colour picture of a character that is a text symbol
+        // without it. Text a server sends carries it wherever its author picked an emoji.
+        let wants_colour = chars.peek() == Some(&'\u{fe0f}');
+        let picture = if wants_colour { colour_form(ch) } else { None }.or_else(|| has(ch).then_some(ch));
+        if let Some(pic) = picture {
             if !run.is_empty() {
                 parts.push(Part::Text(std::mem::take(&mut run)));
             }
-            parts.push(Part::Emoji(ch));
+            parts.push(Part::Emoji(pic));
         } else {
             run.push(ch);
         }
@@ -245,4 +261,49 @@ pub fn paint_text_dim(painter: &Painter, x: f32, cy: f32, text: &str, font: &Fon
         }
     }
     cx - x
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn pictures(text: &str) -> Vec<u32> {
+        split(text)
+            .into_iter()
+            .filter_map(|p| match p {
+                Part::Emoji(c) => Some(c as u32),
+                Part::Text(_) => None,
+            })
+            .collect()
+    }
+
+    /// A name a server sends holds whatever its author typed. Each of these was egui's replacement
+    /// square (no font here carries it) until every emoji was baked.
+    #[test]
+    fn an_emoji_the_chrome_never_names_is_still_a_picture() {
+        for ch in ['\u{1f3db}', '\u{1f5c2}', '\u{1f6cb}', '\u{26c8}', '\u{1f9a6}', '\u{1f3fd}', '\u{1f1e9}'] {
+            assert_eq!(pictures(&format!("Office {ch}")), [ch as u32], "U+{:X}", ch as u32);
+        }
+    }
+
+    /// `X` + U+FE0F is the colour picture, `X` alone the text symbol: two different keys.
+    #[test]
+    fn the_variation_selector_picks_the_colour_form() {
+        assert_eq!(pictures("mail \u{2709}\u{fe0f}"), [0xf2709]);
+        assert_eq!(pictures("mail \u{2709}"), [0x2709]);
+        assert_eq!(pictures("\u{1f3d7}\u{fe0f}"), [0xff3d7]);
+        // A character with no colour form keeps its own picture, and plain text stays text.
+        assert_eq!(pictures("\u{1f442}\u{fe0f}"), [0x1f442]);
+        assert!(pictures("Office o").is_empty());
+        // The alias is derived for emoji only: a private-use character is not mistaken for one.
+        assert_eq!(colour_form('\u{f5bc}'), None);
+    }
+
+    /// Every picture decodes (the table is generated, and a truncated file would be a blank icon).
+    #[test]
+    fn every_baked_picture_decodes() {
+        for e in EMOJI {
+            assert!(decode(e.3).is_some(), "U+{:X}", e.0);
+        }
+    }
 }
