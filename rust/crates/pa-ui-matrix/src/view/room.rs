@@ -691,7 +691,7 @@ fn timeline(
                     Item::Header(i) => {
                         let r = &rows[*i];
                         paint::row(ui, full_w, 46.0);
-                        let mxc = tl.readers.values().flatten().find(|x| x.user_id == r.sender).and_then(|x| x.avatar_mxc.clone());
+                        let mxc = tl.avatars.get(&r.sender).cloned();
                         paint::avatar(ui, media, &mut chat.out, pos2(x, y), paint::Av::ROW, &r.sender, &r.sender_name, mxc.as_deref());
                         let av = Rect::from_min_size(pos2(x, y), Vec2::splat(46.0));
                         let nm = paint::ellipsize(ui, &r.sender_name, 20.0, cw - 56.0 - 80.0);

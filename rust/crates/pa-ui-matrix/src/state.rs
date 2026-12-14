@@ -424,6 +424,8 @@ pub struct Timeline {
     pub typing: Vec<String>,
     /// Readers per event id.
     pub readers: HashMap<String, Vec<ReaderVm>>,
+    /// The picture of every member the room knows one for: user id → `mxc://`.
+    pub avatars: HashMap<String, String>,
     /// Rows were prepended since the view last drew (keep the reader's place).
     pub prepended: bool,
     /// The service answered the open (a reset arrived).
@@ -717,7 +719,7 @@ impl Chat {
                 out.push(Candidate {
                     user_id: r.sender.clone(),
                     name: r.sender_name.clone(),
-                    avatar_mxc: None,
+                    avatar_mxc: tl.avatars.get(&r.sender).cloned(),
                 });
             }
         }
@@ -897,6 +899,11 @@ impl Chat {
             MatrixEvent::Readers { key, readers } => {
                 if let Some(tl) = self.timelines.get_mut(&key) {
                     tl.readers = readers;
+                }
+            }
+            MatrixEvent::Avatars { key, avatars } => {
+                if let Some(tl) = self.timelines.get_mut(&key) {
+                    tl.avatars = avatars;
                 }
             }
             MatrixEvent::Threads { room_id, threads } => {
@@ -1523,6 +1530,32 @@ pub(crate) mod tests {
         c.submit();
         assert!(matches!(&c.out[0], MatrixCommand::Edit { event_id, .. } if event_id == "$e"));
         assert_eq!(c.composer.text, "draft");
+    }
+
+    #[test]
+    fn a_sender_gets_the_picture_the_room_knows_and_not_a_readers() {
+        // Our own receipts are never among the readers, so a picture looked up there is a
+        // picture we never get for ourselves.
+        let mut c = Chat {
+            phase: Phase::Ready {
+                user_id: "@me:hs".into(),
+                device_id: "D".into(),
+            },
+            ..Chat::default()
+        };
+        c.open_room("!a");
+        c.sync_open();
+        let k = RoomKey::room("!a");
+        let avatars: HashMap<String, String> =
+            [("@me:hs".to_owned(), "mxc://hs/me".to_owned()), ("@al:hs".to_owned(), "mxc://hs/al".to_owned())].into();
+        c.apply(MatrixEvent::Avatars { key: k.clone(), avatars });
+        c.apply(MatrixEvent::Readers { key: k.clone(), readers: HashMap::new() });
+        let tl = c.timeline().expect("the open room");
+        assert_eq!(tl.avatars.get("@me:hs").map(String::as_str), Some("mxc://hs/me"));
+        assert_eq!(tl.avatars.get("@al:hs").map(String::as_str), Some("mxc://hs/al"));
+        // For a timeline that is not open the pictures go nowhere.
+        c.apply(MatrixEvent::Avatars { key: RoomKey::room("!b"), avatars: HashMap::new() });
+        assert_eq!(c.timeline().map(|t| t.avatars.len()), Some(2));
     }
 
     #[test]

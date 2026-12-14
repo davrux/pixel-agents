@@ -396,6 +396,14 @@ pub enum MatrixEvent {
         /// Event id → readers.
         readers: HashMap<String, Vec<ReaderVm>>,
     },
+    /// The picture of every member a room knows one for (MATRIX-44): senders are drawn from this,
+    /// ourselves included, and whoever has left.
+    Avatars {
+        /// Which timeline.
+        key: RoomKey,
+        /// User id → `mxc://`.
+        avatars: HashMap<String, String>,
+    },
     /// The threads of a room.
     Threads {
         /// The room.
@@ -1294,15 +1302,24 @@ impl Actor {
                     emit(&o, MatrixEvent::Typing { key: kk.clone(), names });
                 }
             }));
-            let mut readers = vm.readers_stream();
+            let mut people = vm.people_stream();
             let (o, kk) = (out.clone(), k.clone());
             tasks.push(crate::rt::spawn(async move {
-                while let Some(readers) = readers.recv().await {
+                // Both every time: an `Open` of a room that is already open rebuilds the host's view
+                // from what arrives next, and a picture held back as "unchanged" would never come.
+                while let Some(p) = people.recv().await {
                     emit(
                         &o,
                         MatrixEvent::Readers {
                             key: kk.clone(),
-                            readers,
+                            readers: p.readers,
+                        },
+                    );
+                    emit(
+                        &o,
+                        MatrixEvent::Avatars {
+                            key: kk.clone(),
+                            avatars: p.avatars,
                         },
                     );
                 }
