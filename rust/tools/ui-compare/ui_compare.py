@@ -49,8 +49,22 @@ LOGS = OUT / "logs"
 ADMIN_TOKEN = "uicompare12"
 LOGIN, PASSWORD = "shots", "nativepass-12345"
 VIEWPORT = (1600, 900)
-# Where the Rust window goes: monitor DP-9, floating, nowhere near the screens the user works on.
-MONITOR = "DP-9"
+# Where the Rust window goes: the one monitor PIXEL_BENCH_MONITOR names (the variable of scripts/rust-bench.sh:
+# a connector name, or a part of the monitor's description such as its serial, because Hyprland renames
+# connectors when a monitor is plugged in again), floating, nowhere near the screens the user works on.
+# There is no default: unset, or matching no single monitor, the Rust half starts nothing.
+MONITOR = os.environ.get("PIXEL_BENCH_MONITOR", "")
+
+
+def monitor() -> dict | None:
+    """The monitor MONITOR names, if exactly one does."""
+    if not MONITOR:
+        return None
+    try:
+        found = [m for m in json.loads(hypr("monitors", "-j")) if m["name"] == MONITOR or MONITOR in m.get("description", "")]
+    except (OSError, ValueError):
+        return None
+    return found[0] if len(found) == 1 else None
 WINDOW_AT = (5600, 270)
 
 # When the extra pictures of a dynamic shot are taken, in seconds after the shot (the reference takes the same).
@@ -390,11 +404,11 @@ def hypr_client(pid: int) -> dict | None:
 
 
 def place_window(pid: int, secs: float = 60.0) -> bool:
-    """Floating, on DP-9's active workspace, exactly the reference viewport. Hyprland 0.57 (Lua
+    """Floating, on that monitor's active workspace, exactly the reference viewport. Hyprland 0.57 (Lua
     dispatchers); the window is found by PID, never by class or title."""
-    mon = next((m for m in json.loads(hypr("monitors", "-j")) if m["name"] == MONITOR), None)
+    mon = monitor()
     if mon is None:
-        say(f"no monitor {MONITOR}: the Rust window cannot be placed away from the user's screens")
+        say(f"no single monitor for PIXEL_BENCH_MONITOR={MONITOR!r}: the Rust window cannot be placed away from the user's screens")
         return False
     ws = mon["activeWorkspace"]["id"]
     end = time.time() + secs
@@ -643,7 +657,7 @@ def run_rust_session(rec: Recipes, sname: str, shots: list[str], base: Path, por
         cli = spawn([str(binaries["client"])], env=cenv, cwd=REPO, log=clog)
         placed = place_window(cli.pid)
         if not placed:
-            reasons["*"] = "the window could not be placed on DP-9 at 1600x900"
+            reasons["*"] = "the window could not be placed on the PIXEL_BENCH_MONITOR monitor at 1600x900"
         end = time.time() + total + 40
         while cli.poll() is None and time.time() < end:
             time.sleep(0.3)
@@ -940,6 +954,10 @@ def main() -> int:
     do_ref = not (only_rust or only_cmp)
     do_rust = not (only_ref or only_cmp)
 
+    if do_rust and monitor() is None:
+        say(f"no single monitor for PIXEL_BENCH_MONITOR={MONITOR!r}: set it to the monitor the Rust window may open on "
+            "(a connector name or a part of its description, see `hyprctl monitors`); nothing was started")
+        return 1
     if a.build and do_rust:
         say("cargo build -p pa-client -p pa-server (debug)")
         env = dict(os.environ, PATH=f"{Path.home() / '.cargo/bin'}:{os.environ['PATH']}")

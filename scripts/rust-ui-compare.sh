@@ -44,7 +44,9 @@
 # Rust side. rust/tools/ui-compare/recipes.json has one entry per shot: the `session` it shares a client
 # start with, probe `steps` that bring pa-client into the same state, how to `crop` the window to the
 # surface the reference photographed, and `dynamic` for shots with animation. The tool runs pa-client
-# (debug build) floating at 1600x900 on monitor DP-9 (Hyprland, found by PID) with PIXEL_RS_PROBE, then
+# (debug build) floating at 1600x900 on the monitor PIXEL_BENCH_MONITOR names (Hyprland; a connector name or a
+# part of the monitor's description such as its serial; unset, the Rust half starts nothing; the window is
+# found by PID) with PIXEL_RS_PROBE, then
 # crops rust/target/ui-compare/rust/<shot>.png out of <shot>.window.png. The crop rectangle comes from
 # <shot>.dump.json, which the probe step `dump` writes: every text, rectangle, image and area egui drew
 # that frame (see rust/crates/pa-client/src/probe_dump.rs), so the Rust surface is found by what it drew

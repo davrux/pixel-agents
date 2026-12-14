@@ -61,7 +61,7 @@ screenshots, walk, open/close panels, chat, travel, measure CPU, reload, sign ou
 `target/ui-compare/`; usage in the script's header). One world feeds both clients: a fresh Node server with no
 agents, joined once per zone by the account `shots`, is the seed (pets off in it); the Phaser bundle runs against
 a copy in headless Chromium (`native/tools/ui-compare/shots/*.mts`, 1600x900, scale 1) and `pa-client` (debug
-build) runs against the Rust server on another copy, floating at 1600x900 on DP-9 with
+build) runs against the Rust server on another copy, floating at 1600x900 on the monitor `PIXEL_BENCH_MONITOR` names, with
 `WINIT_X11_SCALE_FACTOR=1` (XWayland would otherwise scale it by this desktop's Xft.dpi). Each shot has a recipe in
 `tools/ui-compare/recipes.json` (probe steps, how to crop, `dynamic` for animation); the surface's rectangle on the
 Rust side comes from the `dump` probe step, which writes every text, rectangle, image and egui area of that frame
