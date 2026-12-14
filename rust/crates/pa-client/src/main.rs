@@ -23,6 +23,8 @@ mod perf;
 mod probe;
 #[cfg(not(target_arch = "wasm32"))]
 mod probe_dump;
+#[cfg(not(target_arch = "wasm32"))]
+mod stats;
 
 use bevy::prelude::*;
 use bevy::window::WindowResolution;
@@ -118,6 +120,8 @@ fn main() {
     app.insert_resource(boot)
         .add_plugins((boot::BootPlugin, probe::ProbePlugin));
     app.add_plugins(perf::PerfPlugin);
+    #[cfg(not(target_arch = "wasm32"))]
+    app.add_plugins(stats::StatsPlugin);
     // After EguiPlugin (above): it rewrites the shader that plugin registered.
     #[cfg(not(target_arch = "wasm32"))]
     app.add_plugins(gamma::GammaCompositingPlugin);

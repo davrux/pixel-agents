@@ -1,0 +1,30 @@
+[package]
+name = "pa-bench-fixtures"
+description = "Fixture Mumble and Matrix servers on loopback for scripts/rust-bench.sh (the daily scenario). Nothing depends on this crate."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# Two programs, each its own process, so the memory and CPU of a fixture are never counted as the
+# client's. Built next to pa-client by the bench (`cargo build --release -p pa-bench-fixtures`);
+# no crate of the client or the server depends on this one, so its dependencies (rcgen, the
+# Mumble framing) stay out of their graph.
+
+[[bin]]
+name = "bench-homeserver"
+path = "src/bin/homeserver.rs"
+
+[[bin]]
+name = "bench-murmur"
+path = "src/bin/murmur.rs"
+
+[dependencies]
+pa-mumble.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["time", "io-util", "sync"] }
+# aws-lc-rs only, like pa-mumble: one TLS provider in the tree.
+rustls = { version = "0.23.46", default-features = false, features = ["aws-lc-rs", "std", "tls12"] }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["aws-lc-rs", "tls12"] }
+rcgen = { version = "0.14.10", default-features = false, features = ["crypto", "pem", "aws_lc_rs"] }

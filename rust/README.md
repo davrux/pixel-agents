@@ -206,6 +206,27 @@ requested delay into `pace.rs` instead is the next saving and is not built. Unve
 `pace.rs` change (shared code) and the vendored `bevy_winit` (the change is cfg'd out on wasm); the
 wasm target is not installed here.
 
+**The bench** (`scripts/rust-bench.sh`, engine in `tools/bench/`, replaces the lost `bench-rs.sh`; usage in the
+script's header). It builds `pa-server`, `pa-client` and the fixtures in release into `target/perf`, starts a Rust server
+on a copy of the dev world (zone uponu gets the default pet selection) and a bench account, starts the client signed in
+with all of its data below `target/perf-work`, floats its window on DP-9 at 2548x1384 without taking the focus, and
+samples `/proc` over windows: cpu of the whole process and by thread name, frames and main-schedule passes
+(the client writes them to `PIXEL_RS_STATS=<file>` once a second: `stats.rs`, no overlay), rss / pss / uss, the
+largest mappings, threads, context switches, and how busy the rest of the machine was. A window on a locked session,
+a sleeping monitor or a busy machine is marked invalid with the reason. `--gate` is three 60 s windows of the
+**daily** scenario against cpu < 2 % and rss < 200 MB: agents8 plus Mumble connected (a fixture Murmur, nobody
+talking, microphone off) and Matrix signed in and syncing (a fixture homeserver: 40 rooms, ten encrypted, 250 events
+each, a new message every 20 s), panels closed, window shown and not focused. The two fixtures are
+`crates/pa-bench-fixtures` (nothing depends on it; its own processes, so their memory is not the client's). Mumble
+reaches its server through the files the client reads (`mumble.json`, `comms-prefs.json`, `trusted-certs.json`),
+Matrix through `PIXEL_RS_MATRIX_LOGIN`, because its access token lives in the OS keyring, which a bench has none of.
+Nothing about the state is taken on trust: the client writes `mumble` and `matrix` into the stats file from its own
+models, and a window is invalid unless both held at both ends of it; `--gate` refuses any scenario that is not
+that state. `--scenario hidden` is daily on a workspace that is not shown. `--picture <dir>` takes four
+deterministic pictures (the still world, Settings open, chat open after a chat line, after a scripted walk that
+the server's own record of the figure's tile must confirm) and `--picture-compare <a> <b>` says per picture how
+many pixels differ and where; `--attach <pid>` reads a running client and touches nothing.
+
 **Server CPU and RAM** (release, `bench-rs.sh`, 30 s windows, % of one core). Five changes, each
 kept only where its number moved past the +-0.3 noise. (1) Every Bevy task pool has one thread and
 every schedule runs on the single-threaded executor (`one_thread_pools`, `SingleThreadedSchedules`

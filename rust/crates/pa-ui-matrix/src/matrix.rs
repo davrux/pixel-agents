@@ -140,6 +140,23 @@ impl MatrixUi {
     pub fn chat(&self) -> &Chat {
         &self.chat
     }
+
+    /// Signs in with a password, as the login form's Sign in does: the same command through the
+    /// same queue. For the bench (`PIXEL_RS_MATRIX_LOGIN`, `pa-client/src/stats.rs`), which has no
+    /// hands to fill the form; `false` when the form is not what the session is showing.
+    pub fn sign_in(&mut self, homeserver: &str, user: &str, password: &str) -> bool {
+        if self.chat.phase != Phase::SignedOut || self.chat.login.busy {
+            return false;
+        }
+        self.chat.login.busy = true;
+        self.chat.login.error = None;
+        self.chat.out.push(MatrixCommand::Login(pa_matrix::session::LoginRequest {
+            homeserver: homeserver.to_owned(),
+            user: user.to_owned(),
+            password: password.to_owned(),
+        }));
+        true
+    }
 }
 
 /// What the launch-time look at this device's stored login found (MATRIX-02).

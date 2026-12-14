@@ -2,7 +2,7 @@
 # by lightyear over WebSocket. See README.md for what exists and what is still the Node stack's.
 [workspace]
 resolver = "3"
-members = ["crates/pa-world", "crates/pa-proto", "crates/pa-server", "crates/pa-client", "crates/pa-race", "crates/pa-sim", "crates/pa-tiled", "crates/pa-api", "crates/pa-audio", "crates/pa-mumble", "crates/pa-matrix", "crates/pa-client-core", "crates/pa-world-render", "crates/pa-ui-social", "crates/pa-ui-panels", "crates/pa-ui-admin", "crates/pa-ui-comms", "crates/pa-ui-arcade", "crates/pa-ui-matrix", "crates/pa-mem"]
+members = ["crates/pa-world", "crates/pa-proto", "crates/pa-server", "crates/pa-client", "crates/pa-race", "crates/pa-sim", "crates/pa-tiled", "crates/pa-api", "crates/pa-audio", "crates/pa-mumble", "crates/pa-matrix", "crates/pa-client-core", "crates/pa-world-render", "crates/pa-ui-social", "crates/pa-ui-panels", "crates/pa-ui-admin", "crates/pa-ui-comms", "crates/pa-ui-arcade", "crates/pa-ui-matrix", "crates/pa-mem", "crates/pa-bench-fixtures"]
 
 [workspace.package]
 version = "0.1.0"
