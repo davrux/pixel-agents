@@ -163,6 +163,9 @@ pub fn media_view(ui: &mut Ui, chat: &mut Chat, media: &mut MediaStore, g: G, ro
                         let f = (inner.width() / sz.x).max(inner.height() / sz.y);
                         let uv = Rect::from_center_size(pos2(0.5, 0.5), vec2(inner.width() / (sz.x * f), inner.height() / (sz.y * f)));
                         ui.painter().image(p.tex.id(), inner, uv, Color32::WHITE);
+                        if resp.hovered() {
+                            paint::hot(ui, rect, 7);
+                        }
                         if resp.clicked() {
                             lightbox = Some((media.want_full_image(c, &mut chat.out), c.body.clone()));
                         }

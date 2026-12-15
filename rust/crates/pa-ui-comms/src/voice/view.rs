@@ -671,6 +671,8 @@ impl Cx<'_> {
                     0,
                     Color32::from_rgb(0x24, 0x22, 0x1f),
                 );
+            } else if resp.hovered() {
+                ui.painter().rect_filled(r, CornerRadius::same(7), tok::HOVER);
             }
             let col = if i == on {
                 Color32::WHITE
@@ -988,7 +990,8 @@ impl Cx<'_> {
             .fixed_pos(rect.min)
             .show(ui.ctx(), |ui| {
                 ui.spacing_mut().item_spacing = Vec2::ZERO;
-                let (r, _) = ui.allocate_exact_size(rect.size(), Sense::click());
+                let (r, ground) = ui.allocate_exact_size(rect.size(), Sense::click());
+                kit::no_hand(&ground);
                 over_menu = ui.rect_contains_pointer(r);
                 // `box-shadow: 0 12px 28px rgba(0,0,0,.55)`: it falls on the row's own button too.
                 ui.painter().add(

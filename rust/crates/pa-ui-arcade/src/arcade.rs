@@ -866,7 +866,7 @@ fn draw_menu(ctx: &egui::Context, arcade: &mut Arcade, out: &mut Outbox, access:
                 let extra = 2.4 * tok::REM * (1.0 + f32::from(g.multiplayer && cabinet.is_some()));
                 let w = (ui.available_width() - extra).max(8.0 * tok::REM);
                 let row = ui.allocate_ui(egui::vec2(w, 0.0), |ui| {
-                    kit::list_row(ui, false, |ui| {
+                    kit::list_row_button(ui, false, |ui| {
                         ui.label(egui::RichText::new(&g.title).strong().color(tok::TEXT_BRIGHT));
                         ui.add(egui::Label::new(egui::RichText::new(g.subtitle()).size(13.0).color(tok::MUTED)).wrap());
                     })

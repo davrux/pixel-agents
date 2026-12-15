@@ -721,7 +721,13 @@ pub fn admin_overlay(
                 resp.widget_info(|| {
                     egui::WidgetInfo::labeled(egui::WidgetType::Button, true, t.title())
                 });
-                let color = if on { tok::TEXT } else { tok::DIM };
+                let color = if on {
+                    tok::TEXT
+                } else if resp.hovered() {
+                    tok::MUTED
+                } else {
+                    tok::DIM
+                };
                 pa_client_core::emoji::paint_text(&p, r.left() + 16.0, r.top() + 10.0 + 9.5, t.title(), &font, color);
                 if on {
                     p.rect_filled(
@@ -925,7 +931,7 @@ fn adm_select(ui: &mut Ui, rect: egui::Rect, id: impl std::hash::Hash + std::fmt
     let resp = ui.interact(rect, egui::Id::new(id), egui::Sense::click());
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::ComboBox, true, shown));
     ui.painter()
-        .rect(rect, egui::CornerRadius::same(7), tok::INSET, egui::Stroke::new(2.0, tok::BORDER), egui::StrokeKind::Inside);
+        .rect(rect, egui::CornerRadius::same(7), kit::fill_for(&resp, tok::INSET), egui::Stroke::new(2.0, tok::BORDER), egui::StrokeKind::Inside);
     kit::paint_bevel(ui, rect, tok::BEVEL_TOP, tok::BEVEL_BOTTOM, 7);
     pa_client_core::emoji::paint_text(
         ui.painter(),

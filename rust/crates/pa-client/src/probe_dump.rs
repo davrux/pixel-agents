@@ -190,6 +190,7 @@ fn work(
     mut out: MessageWriter<EguiInputEvent>,
     mut commands: Commands,
     windows: Query<&Window, With<bevy::window::PrimaryWindow>>,
+    egui_out: Query<&bevy_egui::EguiOutput>,
     camera: Option<Res<pa_world_render::camera::WorldCamera>>,
     panels: Res<pa_client_core::Panels>,
 ) {
@@ -254,6 +255,9 @@ fn work(
                     "rects": seen.rects,
                     "images": seen.images,
                     "panels": panels.open_ids(),
+                    // The cursor the pass before asked the window for: a screenshot does not show
+                    // one, and "is the hand on this button" is a question of its own.
+                    "cursor": egui_out.iter().next().map(|o| format!("{:?}", o.platform_output.cursor_icon)),
                     "camera": camera.as_ref().map(|c| format!("{:?}", **c)),
                 });
                 if let Err(e) = std::fs::write(path, serde_json::to_vec(&doc).unwrap_or_default()) {

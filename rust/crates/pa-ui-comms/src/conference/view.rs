@@ -175,9 +175,7 @@ impl Look {
 fn bar_button(ui: &mut Ui, rect: Rect, icon: &str, glyph: bool, label: &str, look: Look, dim: bool, id: &str) -> egui::Response {
     let resp = ui.interact(rect, Id::new(("pa-conf-bar", id)), Sense::click());
     let (mut fill, mut top, mut bottom, mut ink) = look.colors();
-    if look == Look::Plain && resp.hovered() {
-        fill = tok::HOVER;
-    }
+    fill = kit::fill_for(&resp, fill);
     let alpha = if dim { 0.5 } else { 1.0 };
     if dim {
         let bg = tok::SURFACE;
@@ -209,7 +207,7 @@ fn bar_button(ui: &mut Ui, rect: Rect, icon: &str, glyph: bool, label: &str, loo
 fn spot_button(ui: &mut Ui, rect: Rect, icon: &str, glyph: bool, on: bool, id: &str) -> egui::Response {
     let resp = ui.interact(rect, Id::new(("pa-conf-spot", id)), Sense::click());
     let (fill, top, bottom, ink) = if on {
-        (tok::PRIMARY, tok::PRIMARY_TOP, tok::PRIMARY_BOTTOM, Color32::WHITE)
+        (kit::fill_for(&resp, tok::PRIMARY), tok::PRIMARY_TOP, tok::PRIMARY_BOTTOM, Color32::WHITE)
     } else {
         (if resp.hovered() { tok::HOVER } else { tok::INSET }, tok::BEVEL_TOP, tok::BEVEL_BOTTOM, TEXT)
     };
@@ -326,7 +324,7 @@ fn header(ui: &mut Ui, r: Rect, conf: &Conference, kind: CallKind, acts: &mut Ve
     if kind == CallKind::Area {
         let b = Rect::from_min_size(pos2(right - 38.0, r.top() + 8.0), vec2(38.0, 38.0));
         let resp = ui.interact(b, Id::new("pa-conf-min"), Sense::click());
-        look::button_paint(ui, Pen::default(), b, "\u{1F5D5}", 17.0, 7);
+        look::button_paint_fill(ui, Pen::default(), b, "\u{1F5D5}", 17.0, 7, kit::fill_for(&resp, tok::INSET));
         if resp.tip("Minimize").clicked() {
             acts.push(Act::Minimize);
         }
@@ -558,6 +556,8 @@ fn side_panel(ui: &mut Ui, r: Rect, conf: &mut Conference, call: &mut ActiveCall
         if on {
             ui.painter().rect_filled(br, CornerRadius::same(7), tok::SEGMENT_ON);
             bevel_w(ui, br, 0.0, over(Color32::WHITE, tok::SEGMENT_ON, 0.14), 2.0, over(Color32::BLACK, tok::SEGMENT_ON, 0.35), 2.0, 7);
+        } else if resp.hovered() {
+            ui.painter().rect_filled(br, CornerRadius::same(7), tok::HOVER);
         }
         let ink = if on { Color32::WHITE } else { tok::MUTED };
         let tw = look::width(ui, label, 19.0);

@@ -37,7 +37,7 @@ pub fn members(ui: &mut Ui, chat: &mut Chat, media: &mut MediaStore, g: G, room:
             s.text(ui, e, 17.0, 20.0, tok::DANGER_TOP, true);
             let r = s.row(ui, 20.0, true);
             let resp = ui.interact(r, ui.id().with("mx-retry"), egui::Sense::click());
-            paint::text(ui, r.left(), r.center().y, "Retry", 17.0, tok::LINK);
+            paint::text(ui, r.left(), r.center().y, "Retry", 17.0, if resp.hovered() { tok::TEXT } else { tok::LINK });
             retry = resp.clicked();
         } else if m.loading && m.list.is_none() {
             s.text(ui, "Loading members\u{2026}", 20.0, 20.0, tok::DIM, true);

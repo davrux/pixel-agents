@@ -5,6 +5,13 @@
 //! **Reuse these; never hand-roll a colour or a frame.** A panel that needs something new adds it
 //! here, so the look stays one look. Colours are the CSS tokens verbatim, so a canvas tint or a
 //! sprite tint names the same hex as its CSS counterpart did.
+//!
+//! **What can be pressed says so under the pointer, the same way in every menu.** Two halves:
+//! the cursor is decided here for all of them ([`HandCursor`] — nothing sets the hand per
+//! control), and a surface that is pressed paints [`fill_for`] of its resting fill instead of the
+//! fill itself; a picture gets [`HOVER_WASH`]. Where the original's stylesheet names a hover of
+//! its own (a menu row's `#37342f`, a quote's blue bar), that stays. A hand-painted control that
+//! forgets `fill_for` still gets the hand, which is the half that cannot be forgotten.
 
 use bevy_egui::egui::{
     self, Color32, CornerRadius, FontData, FontDefinitions, FontFamily, FontId, Frame, Margin, Response, RichText,
@@ -51,6 +58,8 @@ pub mod tok {
     pub const PANEL_RADIUS: u8 = 12;
     /// `.pa-btn:hover` and `.pa-hudbtn:hover`.
     pub const HOVER: Color32 = Color32::from_rgb(0x2e, 0x2b, 0x28);
+    /// `.pa-btn.pa-update:hover`: the primary red under the pointer.
+    pub const PRIMARY_HOVER: Color32 = Color32::from_rgb(0xd4, 0x20, 0x21);
     /// The caret of a bar button (`.pa-btn .caret`).
     pub const CARET: Color32 = Color32::from_rgb(0x7f, 0x85, 0x9c);
 }
@@ -67,7 +76,92 @@ const SYMBOLS2: &[u8] = include_bytes!("../../pa-client/assets/fonts/NotoSansSym
 const NOTO_MONO: &[u8] = include_bytes!("../../pa-client/assets/fonts/NotoSansMono-Regular.ttf");
 
 /// Install the font and the style on a context. Call once per context.
+/// The fill of a control while the pointer is over it. ONE rule for every button, row and chip,
+/// which is what makes a menu feel like the next one: the two resting surfaces go to
+/// `.pa-btn:hover`, the primary red to its own hover red, and any other fill a sixteenth of the
+/// way to white (the danger red, a wide button's `#292725`).
+pub fn hover_fill(fill: Color32) -> Color32 {
+    if fill == tok::INSET || fill == tok::RAISED {
+        tok::HOVER
+    } else if fill == tok::PRIMARY {
+        tok::PRIMARY_HOVER
+    } else {
+        let up = |c: u8| (f32::from(c) + (255.0 - f32::from(c)) * 0.06).round() as u8;
+        Color32::from_rgb(up(fill.r()), up(fill.g()), up(fill.b()))
+    }
+}
+
+/// `fill`, or its [`hover_fill`] while `resp` is under the pointer and may be pressed.
+pub fn fill_for(resp: &Response, fill: Color32) -> Color32 {
+    if resp.hovered() && resp.enabled() && resp.sense.senses_click() { hover_fill(fill) } else { fill }
+}
+
+/// What a picture that can be pressed (an avatar, a thumbnail) gets under the pointer: a tenth of
+/// white laid over it. A photograph needs a little more than the sixteenth [`hover_fill`] gives a
+/// flat surface before the change can be seen at all.
+pub const HOVER_WASH: Color32 = Color32::from_rgba_premultiplied(26, 26, 26, 26);
+
+fn plain_surfaces() -> egui::Id {
+    egui::Id::new("pa-kit/plain-surfaces")
+}
+
+/// Says that `resp` senses a click without being a control: a popover's own ground that keeps a
+/// click from reaching what is under it, a scrollbar's track. It keeps the arrow cursor (see
+/// [`HandCursor`]). Three kinds need no call: a surface as large as the window (recognised by
+/// size), anything that senses a drag as well (a window body, a canvas), and egui's own areas.
+pub fn no_hand(resp: &Response) {
+    let id = resp.id;
+    resp.ctx.data_mut(|d| d.get_temp_mut_or_default::<Vec<egui::Id>>(plain_surfaces()).push(id));
+}
+
+/// `cursor: pointer` for everything that can be pressed, decided in ONE place: once a pass has
+/// ended, the widget under the pointer gets the hand if it senses a click AND NOTHING ELSE, is
+/// enabled and is not a plain surface ([`no_hand`]). A cursor some widget chose itself (the text
+/// caret of a field, a resize arrow) is left alone. It was a call per control before, in two of
+/// some four hundred places, which is how a row or a picture ends up pressable under an arrow.
+///
+/// What senses a drag as well is not a button by default — a window body that swallows what is
+/// pressed on it, a paint canvas, a scrollbar's handle — so a slider, which is one, asks for the
+/// hand itself ([`hand`]). And every egui `Area` senses a click on its own ground so that it can
+/// come to the front; that ground is recognised by its id, or every panel would be one large
+/// button.
+struct HandCursor;
+
+/// The hand for a control that senses a drag as well as a click (a slider): [`HandCursor`] leaves
+/// those alone, because most of them are surfaces.
+pub fn hand(resp: &Response) {
+    if resp.hovered() && resp.enabled() {
+        resp.ctx.set_cursor_icon(egui::CursorIcon::PointingHand);
+    }
+}
+
+impl egui::Plugin for HandCursor {
+    fn debug_name(&self) -> &'static str {
+        "pa-hand-cursor"
+    }
+
+    fn output_hook(&mut self, ctx: &egui::Context, output: &mut egui::FullOutput) {
+        // Taken every pass, so the list is only ever as long as one pass's surfaces.
+        let plain = ctx.data_mut(|d| std::mem::take(d.get_temp_mut_or_default::<Vec<egui::Id>>(plain_surfaces())));
+        if output.platform_output.cursor_icon != egui::CursorIcon::Default {
+            return;
+        }
+        let screen = ctx.content_rect();
+        let hovered: Vec<egui::Id> = ctx.interaction_snapshot(|s| s.hovered.iter().copied().collect());
+        let pressable = hovered.into_iter().filter(|id| !plain.contains(id)).filter_map(|id| ctx.read_response(id)).any(|r| {
+            let backdrop = r.interact_rect.width() >= screen.width() && r.interact_rect.height() >= screen.height();
+            // `Area::show` names its own ground `<layer id>/"move"`.
+            let area_ground = r.id == r.layer_id.id.with("move");
+            r.enabled() && r.sense.senses_click() && !r.sense.senses_drag() && !backdrop && !area_ground
+        });
+        if pressable {
+            output.platform_output.cursor_icon = egui::CursorIcon::PointingHand;
+        }
+    }
+}
+
 pub fn install(ctx: &egui::Context) {
+    ctx.add_plugin(HandCursor);
     let mut fonts = FontDefinitions::default();
     fonts
         .font_data
@@ -240,14 +334,27 @@ fn button_sized(ui: &mut Ui, label: impl Into<WidgetText>, tone: Tone, wide: boo
         Tone::Primary => (tok::PRIMARY, tok::PRIMARY_TOP, tok::PRIMARY_BOTTOM),
         Tone::Danger => (tok::DANGER, tok::DANGER_TOP, tok::DANGER_BOTTOM),
     };
+    // The ground is painted here rather than by the button, into a slot reserved under its label:
+    // egui does not let a button with a fill of its own follow the pointer.
+    let ground = ui.painter().add(egui::Shape::Noop);
     let mut b = egui::Button::new(label.into().color(tok::TEXT_BRIGHT))
-        .fill(fill)
-        .stroke(Stroke::new(tok::BORDER_W, tok::BORDER))
+        .fill(Color32::TRANSPARENT)
+        .stroke(Stroke::NONE)
         .corner_radius(CornerRadius::same(tok::BUTTON_RADIUS));
     if wide {
         b = b.min_size(Vec2::new(ui.available_width(), 0.0));
     }
     let r = ui.add(b);
+    ui.painter().set(
+        ground,
+        egui::epaint::RectShape::new(
+            r.rect,
+            CornerRadius::same(tok::BUTTON_RADIUS),
+            fill_for(&r, fill),
+            Stroke::new(tok::BORDER_W, tok::BORDER),
+            egui::StrokeKind::Inside,
+        ),
+    );
     paint_bevel(ui, r.rect, top, bottom, tok::BUTTON_RADIUS);
     r
 }
@@ -332,18 +439,41 @@ pub fn menu_row(ui: &mut Ui, label: &str, hint: Option<&str>) -> Response {
     resp
 }
 
-/// `.pa-list-row`: a selectable row in a list.
+/// `.pa-list-row`: a row of a list that only shows something. It senses no click, so it neither
+/// lights up nor turns the cursor into a hand — a row that does nothing when pressed must not
+/// look as if it did.
 pub fn list_row(ui: &mut Ui, selected: bool, add: impl FnOnce(&mut Ui)) -> Response {
+    list_row_sense(ui, selected, Sense::hover(), add)
+}
+
+/// `.pa-list-row` that is pressed as a whole: the row is the button.
+pub fn list_row_button(ui: &mut Ui, selected: bool, add: impl FnOnce(&mut Ui)) -> Response {
+    list_row_sense(ui, selected, Sense::click(), add)
+}
+
+fn list_row_sense(ui: &mut Ui, selected: bool, sense: Sense, add: impl FnOnce(&mut Ui)) -> Response {
+    let fill = if selected { tok::SEGMENT_ON } else { tok::INSET };
+    // Painted into a slot under the content once the row's size is known, so it can follow the pointer.
+    let ground = ui.painter().add(egui::Shape::Noop);
     let fr = Frame::new()
-        .fill(if selected { tok::SEGMENT_ON } else { tok::INSET })
-        .stroke(Stroke::new(tok::BORDER_W, tok::BORDER))
-        .corner_radius(CornerRadius::same(tok::BUTTON_RADIUS))
+        .stroke(Stroke::new(tok::BORDER_W, Color32::TRANSPARENT))
         .inner_margin(Margin::symmetric(8, 5))
         .show(ui, |ui| {
             ui.set_width(ui.available_width());
             add(ui)
         });
-    fr.response.interact(Sense::click())
+    let resp = fr.response.interact(sense);
+    ui.painter().set(
+        ground,
+        egui::epaint::RectShape::new(
+            resp.rect,
+            CornerRadius::same(tok::BUTTON_RADIUS),
+            if selected { fill } else { fill_for(&resp, fill) },
+            Stroke::new(tok::BORDER_W, tok::BORDER),
+            egui::StrokeKind::Inside,
+        ),
+    );
+    resp
 }
 
 /// The frame of a `.pa-panel`: surface, 2 px border, panel radius and bevel, drop shadow.
@@ -868,6 +998,9 @@ pub fn pa_scroll_k_with<R>(
     let below = egui::Rect::from_min_max(egui::pos2(bar.left(), tr.bottom()), egui::pos2(bar.right(), down.top()));
     let r_above = ui.interact(above, id.with("above"), Sense::click());
     let r_below = ui.interact(below, id.with("below"), Sense::click());
+    // A browser's scrollbar keeps the arrow.
+    no_hand(&r_above);
+    no_hand(&r_below);
     let dt = ui.input(|i| i.stable_dt).min(0.1);
     let before = off;
     if r_thumb.drag_started() {
@@ -1026,7 +1159,7 @@ pub fn pa_menurow(ui: &mut Ui, label: &str, sub: Option<&str>, here: bool, dange
     ui.painter().rect(
         rect,
         CornerRadius::same(radius),
-        fill,
+        fill_for(&resp, fill),
         Stroke::new(tok::BORDER_W, tok::BORDER),
         egui::StrokeKind::Inside,
     );
@@ -1155,7 +1288,7 @@ pub fn button_at_look_dy(ui: &mut Ui, rect: egui::Rect, label: &str, look: Look,
     // painter (`Visuals::disabled_alpha`, .5 like `#pa-avatar button:disabled`), so fill, border,
     // bevel and text all fade together. The text used to be faded once more by hand, which left
     // the label at a quarter of its colour on a half-faded button.
-    ui.painter().rect(rect, CornerRadius::same(look.radius), fill, Stroke::new(tok::BORDER_W, tok::BORDER), egui::StrokeKind::Inside);
+    ui.painter().rect(rect, CornerRadius::same(look.radius), fill_for(&resp, fill), Stroke::new(tok::BORDER_W, tok::BORDER), egui::StrokeKind::Inside);
     paint_bevel(ui, rect, top, bottom, look.radius);
     let font = FontId::proportional(look.size);
     let tw = crate::emoji::text_width(ui.painter(), label, &font, text);
@@ -1176,7 +1309,7 @@ pub fn pa_chip(ui: &mut Ui, label: &str, on: bool) -> Response {
         (tok::INSET, tok::BEVEL_TOP, tok::BEVEL_BOTTOM, tok::MUTED)
     };
     let radius = (0.4 * tok::REM) as u8;
-    ui.painter().rect(rect, CornerRadius::same(radius), fill, Stroke::new(tok::BORDER_W, tok::BORDER), egui::StrokeKind::Inside);
+    ui.painter().rect(rect, CornerRadius::same(radius), fill_for(&resp, fill), Stroke::new(tok::BORDER_W, tok::BORDER), egui::StrokeKind::Inside);
     paint_bevel(ui, rect, top, bottom, radius);
     crate::emoji::paint_text(ui.painter(), rect.left() + tok::BORDER_W + 0.75 * tok::REM, rect.center().y, label, &font, text);
     resp
@@ -1397,6 +1530,7 @@ pub fn accent_checkbox(ui: &mut Ui, rect: egui::Rect, on: &mut bool) -> Response
 /// it, a 16 px round thumb. `rect` is the control's 16 px high box; `value` runs 0..1.
 pub fn chrome_range(ui: &mut Ui, rect: egui::Rect, value: &mut f32) -> Response {
     let mut resp = ui.interact(rect, ui.id().with(("range", rect.min.x as i32, rect.min.y as i32)), Sense::click_and_drag());
+    hand(&resp);
     let travel = rect.width() - 16.0;
     if let Some(pos) = resp.interact_pointer_pos()
         && (resp.dragged() || resp.clicked())
@@ -1466,6 +1600,9 @@ pub fn seg_at(ui: &mut Ui, rect: egui::Rect, labels: &[&str], on: usize) -> Opti
             // inset 0 2px 0 rgba(255,255,255,.14), inset 0 -2px 0 rgba(0,0,0,.35)
             ui.painter().rect_filled(egui::Rect::from_min_size(r.min + Vec2::new(3.0, 0.0), Vec2::new(r.width() - 6.0, 2.0)), 0, Color32::from_rgb(0x53, 0x50, 0x4c));
             ui.painter().rect_filled(egui::Rect::from_min_size(egui::pos2(r.left() + 3.0, r.bottom() - 2.0), Vec2::new(r.width() - 6.0, 2.0)), 0, Color32::from_rgb(0x24, 0x22, 0x1f));
+        } else if resp.hovered() {
+            // A segment that can be chosen shows it under the pointer, as every other control does.
+            ui.painter().rect_filled(r, CornerRadius::same(7), tok::HOVER);
         }
         let col = if i == on { Color32::WHITE } else { tok::MUTED };
         let tw = crate::emoji::text_width(ui.painter(), l, &font, col);
@@ -1760,4 +1897,167 @@ pub fn modal_foot(ui: &mut Ui, buttons: &[(&str, Tone)]) -> Option<usize> {
         x += widths[i] + 12.0;
     }
     pressed
+}
+
+#[cfg(test)]
+mod hover_tests {
+    use super::*;
+    use egui::{CursorIcon, Pos2, Rect};
+
+    /// Three passes with the pointer at `at`, each drawing `add`; the cursor the last one asks the
+    /// window for. Three, because egui hit-tests against the widgets of the pass BEFORE, and an
+    /// area spends its first pass finding its size with nothing in it interactive.
+    fn cursor_over(at: Pos2, add: impl Fn(&mut Ui)) -> CursorIcon {
+        let ctx = egui::Context::default();
+        ctx.add_plugin(HandCursor);
+        let input = || egui::RawInput {
+            screen_rect: Some(Rect::from_min_size(Pos2::ZERO, Vec2::new(800.0, 600.0))),
+            events: vec![egui::Event::PointerMoved(at)],
+            ..Default::default()
+        };
+        pass(&ctx, input(), &add);
+        pass(&ctx, input(), &add);
+        pass(&ctx, input(), &add)
+    }
+
+    /// One pass; egui insists that the font texture it hands out is taken or cleared.
+    fn pass(ctx: &egui::Context, input: egui::RawInput, add: &impl Fn(&mut Ui)) -> CursorIcon {
+        let mut out = ctx.run_ui(input, |ui| add(ui));
+        out.textures_delta.clear();
+        out.platform_output.cursor_icon
+    }
+
+    fn square() -> Rect {
+        Rect::from_min_size(Pos2::new(100.0, 100.0), Vec2::splat(40.0))
+    }
+
+    const ON: Pos2 = Pos2::new(120.0, 120.0);
+    const OFF: Pos2 = Pos2::new(400.0, 400.0);
+
+    #[test]
+    fn whatever_senses_a_click_gets_the_hand() {
+        let button = |ui: &mut Ui| {
+            ui.interact(square(), ui.id().with("b"), Sense::click());
+        };
+        assert_eq!(cursor_over(ON, button), CursorIcon::PointingHand);
+        assert_eq!(cursor_over(OFF, button), CursorIcon::Default);
+    }
+
+    #[test]
+    fn what_only_senses_hover_or_is_disabled_keeps_the_arrow() {
+        assert_eq!(
+            cursor_over(ON, |ui| {
+                ui.interact(square(), ui.id().with("h"), Sense::hover());
+            }),
+            CursorIcon::Default
+        );
+        assert_eq!(
+            cursor_over(ON, |ui| {
+                ui.add_enabled_ui(false, |ui| {
+                    ui.interact(square(), ui.id().with("d"), Sense::click());
+                });
+            }),
+            CursorIcon::Default
+        );
+    }
+
+    #[test]
+    fn a_plain_surface_keeps_the_arrow_marked_or_as_large_as_the_window() {
+        assert_eq!(
+            cursor_over(ON, |ui| {
+                no_hand(&ui.interact(square(), ui.id().with("ground"), Sense::click()));
+            }),
+            CursorIcon::Default
+        );
+        assert_eq!(
+            cursor_over(ON, |ui| {
+                ui.interact(ui.ctx().content_rect(), ui.id().with("backdrop"), Sense::click());
+            }),
+            CursorIcon::Default
+        );
+        // …and a button on such a surface is still a button.
+        assert_eq!(
+            cursor_over(ON, |ui| {
+                no_hand(&ui.interact(Rect::from_min_size(Pos2::ZERO, Vec2::splat(300.0)), ui.id().with("body"), Sense::click()));
+                ui.interact(square(), ui.id().with("b"), Sense::click());
+            }),
+            CursorIcon::PointingHand
+        );
+    }
+
+    #[test]
+    fn what_senses_a_drag_too_is_a_surface_unless_it_asks() {
+        let body = |ui: &mut Ui| ui.interact(square(), ui.id().with("body"), Sense::click_and_drag());
+        assert_eq!(
+            cursor_over(ON, |ui| {
+                body(ui);
+            }),
+            CursorIcon::Default
+        );
+        assert_eq!(cursor_over(ON, |ui| hand(&body(ui))), CursorIcon::PointingHand);
+        // A button on a body: egui reports both as hovered, and the button decides.
+        assert_eq!(
+            cursor_over(ON, |ui| {
+                ui.interact(Rect::from_min_size(Pos2::ZERO, Vec2::splat(300.0)), ui.id().with("body"), Sense::click_and_drag());
+                ui.interact(square(), ui.id().with("b"), Sense::click());
+            }),
+            CursorIcon::PointingHand
+        );
+    }
+
+    /// Every panel of the client is an `egui::Area`, and an area senses a click on its own ground.
+    #[test]
+    fn the_ground_of_an_area_is_not_a_button_and_a_button_in_it_is() {
+        let panel = |button: bool| {
+            move |ui: &mut Ui| {
+                egui::Area::new(egui::Id::new("panel")).fixed_pos(Pos2::new(80.0, 80.0)).show(ui.ctx(), |ui| {
+                    let (rect, _) = ui.allocate_exact_size(Vec2::splat(200.0), Sense::hover());
+                    if button {
+                        ui.interact(Rect::from_min_size(rect.min + Vec2::splat(20.0), Vec2::splat(40.0)), ui.id().with("b"), Sense::click());
+                    }
+                });
+            }
+        };
+        assert_eq!(cursor_over(ON, panel(false)), CursorIcon::Default);
+        assert_eq!(cursor_over(ON, panel(true)), CursorIcon::PointingHand);
+        // …and beside the button, still on the panel, it is the arrow again.
+        assert_eq!(cursor_over(Pos2::new(250.0, 250.0), panel(true)), CursorIcon::Default);
+    }
+
+    #[test]
+    fn a_cursor_a_widget_chose_itself_is_left_alone() {
+        assert_eq!(
+            cursor_over(ON, |ui| {
+                let r = ui.interact(square(), ui.id().with("field"), Sense::click());
+                if r.hovered() {
+                    ui.ctx().set_cursor_icon(CursorIcon::Text);
+                }
+            }),
+            CursorIcon::Text
+        );
+    }
+
+    #[test]
+    fn the_plain_list_does_not_outlive_its_pass() {
+        let ctx = egui::Context::default();
+        ctx.add_plugin(HandCursor);
+        for _ in 0..3 {
+            pass(&ctx, egui::RawInput::default(), &|ui: &mut Ui| {
+                no_hand(&ui.interact(square(), ui.id().with("body"), Sense::click()));
+            });
+        }
+        assert!(ctx.data_mut(|d| d.get_temp_mut_or_default::<Vec<egui::Id>>(plain_surfaces()).is_empty()));
+    }
+
+    #[test]
+    fn one_rule_lifts_every_fill() {
+        assert_eq!(hover_fill(tok::INSET), tok::HOVER);
+        assert_eq!(hover_fill(tok::RAISED), tok::HOVER);
+        assert_eq!(hover_fill(tok::PRIMARY), tok::PRIMARY_HOVER);
+        // Any other fill gets lighter, never darker and never the same.
+        for c in [tok::DANGER, tok::SEGMENT_ON, tok::DEEP_INSET, Color32::from_rgb(0x29, 0x27, 0x25)] {
+            let h = hover_fill(c);
+            assert!(h.r() > c.r() && h.g() > c.g() && h.b() > c.b(), "{c:?} -> {h:?}");
+        }
+    }
 }

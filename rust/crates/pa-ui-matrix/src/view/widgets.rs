@@ -112,7 +112,6 @@ pub fn group_label(ui: &mut Ui, text: &str) {
 /// A text link (house link colour).
 pub fn link(ui: &mut Ui, text: &str) -> Response {
     ui.add(egui::Label::new(RichText::new(text).color(tok::LINK).underline()).sense(Sense::click()))
-        .on_hover_cursor(egui::CursorIcon::PointingHand)
 }
 
 /// A flat icon button (`◀`, `🧵`, `🖼`, `ℹ️`…) with its tooltip.

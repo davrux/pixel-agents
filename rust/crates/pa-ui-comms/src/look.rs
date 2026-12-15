@@ -78,7 +78,7 @@ pub fn button(ui: &mut Ui, pen: Pen, rect: Rect, label: &str, size: f32, lit: bo
     } else {
         (tok::INSET, tok::BEVEL_TOP, tok::BEVEL_BOTTOM, BTN_TEXT)
     };
-    ui.painter().rect(rect, CornerRadius::same(radius), pen.c(fill), Stroke::new(tok::BORDER_W, pen.c(tok::BORDER)), StrokeKind::Inside);
+    ui.painter().rect(rect, CornerRadius::same(radius), pen.c(kit::fill_for(&resp, fill)), Stroke::new(tok::BORDER_W, pen.c(tok::BORDER)), StrokeKind::Inside);
     kit::paint_bevel(ui, rect, pen.c(top), pen.c(bottom), radius);
     let font = FontId::proportional(size);
     let tw = emoji::text_width(ui.painter(), label, &font, ink);
@@ -89,7 +89,12 @@ pub fn button(ui: &mut Ui, pen: Pen, rect: Rect, label: &str, size: f32, lit: bo
 
 /// [`button`] without the hit area: what a hidden-until-hovered control paints.
 pub fn button_paint(ui: &Ui, pen: Pen, rect: Rect, label: &str, size: f32, radius: u8) {
-    ui.painter().rect(rect, CornerRadius::same(radius), pen.c(tok::INSET), Stroke::new(tok::BORDER_W, pen.c(tok::BORDER)), StrokeKind::Inside);
+    button_paint_fill(ui, pen, rect, label, size, radius, tok::INSET);
+}
+
+/// [`button_paint`] on `fill` — the caller senses the press and hands in `kit::fill_for` of it.
+pub fn button_paint_fill(ui: &Ui, pen: Pen, rect: Rect, label: &str, size: f32, radius: u8, fill: Color32) {
+    ui.painter().rect(rect, CornerRadius::same(radius), pen.c(fill), Stroke::new(tok::BORDER_W, pen.c(tok::BORDER)), StrokeKind::Inside);
     kit::paint_bevel(ui, rect, pen.c(tok::BEVEL_TOP), pen.c(tok::BEVEL_BOTTOM), radius);
     let font = FontId::proportional(size);
     let tw = emoji::text_width(ui.painter(), label, &font, BTN_TEXT);
@@ -150,7 +155,7 @@ pub fn select_ex(
         (false, false) => half(c),
         (false, true) => Pen { off: true }.faded(c, 0.2),
     };
-    ui.painter().rect(rect, CornerRadius::same(7), fade(tok::INSET), Stroke::new(tok::BORDER_W, fade(tok::BORDER)), StrokeKind::Inside);
+    ui.painter().rect(rect, CornerRadius::same(7), fade(kit::fill_for(&resp, tok::INSET)), Stroke::new(tok::BORDER_W, fade(tok::BORDER)), StrokeKind::Inside);
     if bevel {
         kit::paint_bevel(ui, rect, fade(tok::BEVEL_TOP), fade(tok::INSET), 7);
     }
@@ -196,6 +201,9 @@ pub fn range(ui: &mut Ui, pen: Pen, rect: Rect, id: impl std::hash::Hash + std::
         ui.id().with(("look-range", id)),
         if pen.off { Sense::hover() } else { Sense::click_and_drag() },
     );
+    if !pen.off {
+        kit::hand(&resp);
+    }
     // Chrome's track is 7.42 px high on a pixel boundary (six solid rows and a 71 % row each side)
     // and runs 1 px in from the box at both ends; the thumb is 14 px.
     let rect = Rect::from_min_max(rect.min + vec2(1.0, 0.0), rect.max - vec2(1.0, 0.0));
@@ -262,7 +270,7 @@ pub fn switch(ui: &mut Ui, rect: Rect, on: bool) -> Response {
         (Color32::from_rgb(0x30, 0x2d, 0x2a), Color32::from_rgb(0x42, 0x3f, 0x3b), Color32::from_rgb(0x14, 0x13, 0x12), 2.0)
     };
     let _ = depth;
-    ui.painter().rect(rect, CornerRadius::same(20), fill, Stroke::new(tok::BORDER_W, tok::BORDER), StrokeKind::Inside);
+    ui.painter().rect(rect, CornerRadius::same(20), kit::fill_for(&resp, fill), Stroke::new(tok::BORDER_W, tok::BORDER), StrokeKind::Inside);
     kit::paint_bevel(ui, rect, top, bottom, 20);
     let r = 12.5;
     let cx = if on { rect.left() + tok::BORDER_W + 32.0 + r } else { rect.left() + tok::BORDER_W + 1.0 + r };

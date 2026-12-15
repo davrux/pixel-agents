@@ -693,7 +693,7 @@ fn css_button(
     ui.painter().rect(
         rect,
         CornerRadius::same(radius),
-        look.fill,
+        kit::fill_for(&r, look.fill),
         Stroke::new(tok::BORDER_W, tok::BORDER),
         egui::StrokeKind::Inside,
     );

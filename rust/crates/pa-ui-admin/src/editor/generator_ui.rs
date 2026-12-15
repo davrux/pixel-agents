@@ -65,6 +65,8 @@ fn seg_button(ui: &mut egui::Ui, rect: Rect, label: &str, on: bool, drop: f32) -
             Color32::from_rgb(36, 34, 31),
             9,
         );
+    } else if resp.hovered() {
+        ui.painter().rect_filled(rect, CornerRadius::same(7), tok::HOVER);
     }
     text_c(ui, rect.translate(Vec2::new(0.0, drop)), label, 19.0, if on { Color32::WHITE } else { tok::MUTED });
     resp
@@ -92,6 +94,9 @@ fn swatch(
             Color32::WHITE,
         ),
         None => text_c(ui, rect.translate(Vec2::new(1.0, 0.0)), "\u{2205}", 16.0, tok::DIM),
+    }
+    if resp.hovered() {
+        ui.painter().rect_filled(rect, radius, kit::HOVER_WASH);
     }
     if on {
         ui.painter().rect_stroke(rect, radius, Stroke::new(2.0, PICKED), egui::StrokeKind::Inside);

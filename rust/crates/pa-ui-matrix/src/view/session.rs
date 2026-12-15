@@ -61,8 +61,8 @@ pub fn strip(ui: &mut Ui, chat: &mut Chat, media: &mut MediaStore, g: G) {
         let w = paint::width(ui, st::RETRY_NOW, 17.0);
         let r = Rect::from_min_size(pos2(x, cy - 10.0), vec2(w, 20.0));
         let resp = ui.interact(r, ui.id().with("mx-retry"), Sense::click());
-        paint::text(ui, x, cy, st::RETRY_NOW, 17.0, tok::LINK);
-        if resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
+        paint::text(ui, x, cy, st::RETRY_NOW, 17.0, if resp.hovered() { tok::TEXT } else { tok::LINK });
+        if resp.clicked() {
             chat.send(MatrixCommand::RetryNow);
         }
         x += w + gap;
@@ -78,7 +78,10 @@ pub fn strip(ui: &mut Ui, chat: &mut Chat, media: &mut MediaStore, g: G) {
     } else {
         format!("{user_id} \u{2014} change your picture")
     };
-    if r.on_hover_text(tip).on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
+    if r.hovered() && !busy {
+        paint::hot(ui, av_r, paint::Av::ME.radius);
+    }
+    if r.on_hover_text(tip).clicked() {
         chat.pick_avatar();
     }
     x += 34.0 + gap;

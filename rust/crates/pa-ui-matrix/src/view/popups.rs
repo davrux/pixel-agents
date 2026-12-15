@@ -374,7 +374,6 @@ fn emoji_picker(ctx: &egui::Context, chat: &mut Chat, recents: &mut Recents, pan
                                         let cell = ui.interact(rect, ui.id().with(("pa-mx-emoji-b", index)), Sense::click());
                                         let cell = if name.is_empty() { cell } else { cell.on_hover_text(name) };
                                         if cell.hovered() {
-                                            ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
                                             ui.painter().rect(rect, CornerRadius::same(7), tok::SEGMENT_ON, Stroke::new(tok::BORDER_W, tok::BORDER), egui::StrokeKind::Inside);
                                         }
                                         if focused {
@@ -553,7 +552,7 @@ pub fn lightbox(ctx: &egui::Context, chat: &mut Chat, media: &mut MediaStore) {
         .order(egui::Order::Foreground)
         .fixed_pos(rect.min)
         .show(ctx, |ui| {
-            ui.allocate_rect(rect, Sense::click());
+            kit::no_hand(&ui.allocate_rect(rect, Sense::click()));
             let p = ui.painter().clone();
             p.rect(rect, CornerRadius::same(12), tok::SURFACE, Stroke::new(tok::BORDER_W, tok::BORDER), egui::StrokeKind::Inside);
             kit::paint_bevel(ui, rect, tok::BEVEL_TOP, tok::BEVEL_BOTTOM, 12);

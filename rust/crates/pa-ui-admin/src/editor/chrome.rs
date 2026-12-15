@@ -188,7 +188,7 @@ pub fn select(ui: &mut Ui, rect: Rect, id: egui::Id, shown: &str, options: &[(St
     ui.painter().rect(
         rect,
         CornerRadius::same(tok::BUTTON_RADIUS),
-        tok::INSET,
+        kit::fill_for(&resp, tok::INSET),
         Stroke::new(tok::BORDER_W, tok::BORDER),
         egui::StrokeKind::Inside,
     );

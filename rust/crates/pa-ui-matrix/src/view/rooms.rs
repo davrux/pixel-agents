@@ -160,6 +160,9 @@ fn room_row(
     let here = chat.nav.room() == Some(r.room_id.as_str());
     let (py, px, rg) = row_pad(g);
     let (rect, resp) = paint::row_sense(ui, w, 2.0 * py + 46.0 + 1.0, Sense::click());
+    if resp.hovered() && !here {
+        paint::row_hot(ui, rect);
+    }
     paint::hairline(ui, rect);
     let left = rect.left() + px;
     let mut right = rect.right() - px;
@@ -196,7 +199,7 @@ fn room_row(
     if show_prev {
         paint::text(ui, x, pcy, &paint::ellipsize(ui, &r.preview, 16.0, maxw), 16.0, tok::DIM);
     }
-    resp.on_hover_cursor(egui::CursorIcon::PointingHand)
+    resp
 }
 
 /// A list row's padding: vertical, horizontal and the gap between its parts (`.pa-list-row`;

@@ -133,6 +133,9 @@ pub fn thumb_box(ui: &mut Ui, tex: &Textures, f: &Frame, size: Vec2, selected: O
         p.rect_filled(rect, 0.0, DEEP_INSET);
         p.rect_stroke(rect, 0.0, Stroke::new(BORDER_WIDTH, BORDER), egui::StrokeKind::Inside);
         paint_frame(ui, tex, f, rect.shrink(pad), Color32::WHITE);
+        if resp.hovered() {
+            p.rect_filled(rect.shrink(pad), 0.0, pa_client_core::kit::HOVER_WASH);
+        }
         if let Some(c) = selected {
             p.rect_stroke(rect.expand(2.0), 0.0, Stroke::new(2.0, c), egui::StrokeKind::Outside);
         }

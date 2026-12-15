@@ -532,9 +532,6 @@ fn big_button(ui: &mut egui::Ui, rect: Rect, enabled: bool, label: &str, id: egu
     let tw = pa_client_core::emoji::text_width(ui.painter(), label, &f, text);
     pa_client_core::emoji::paint_text(ui.painter(), (rect.center().x - tw / 2.0).floor(), rect.center().y, label, &f, text);
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, enabled, label));
-    if enabled && resp.hovered() {
-        ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
-    }
     resp
 }
 
@@ -820,9 +817,6 @@ fn draw_boot(mut contexts: EguiContexts, phase: Res<AppPhase>, mut boot: ResMut<
                             // text-decoration: underline
                             let uy = r.center().y + 0.5 * f.size * 0.5 + 3.0;
                             painter.hline(tx..=tx + tw, uy.round() + 0.5, Stroke::new(1.0, color));
-                            if on && resp.hovered() {
-                                ctx.set_cursor_icon(egui::CursorIcon::PointingHand);
-                            }
                             if resp.clicked() && on {
                                 match kind {
                                     0 if b.screen == Screen::Totp => to_signin = true,

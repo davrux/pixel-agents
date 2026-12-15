@@ -438,7 +438,7 @@ mod native {
         ui.painter().rect(
             rect,
             CornerRadius::same(7),
-            fade(fill, faded),
+            fade(kit::fill_for(&resp, fill), faded),
             Stroke::new(tok::BORDER_W, fade(tok::BORDER, faded)),
             StrokeKind::Inside,
         );
@@ -654,7 +654,7 @@ mod native {
             emoji::paint_text(&p, lx, y + 8.0, s, &font, tok::LINK);
             p.hline(lx..=lx + sw, y + 15.0, Stroke::new(1.0, tok::LINK));
             let r = ui.interact(Rect::from_min_size(pos2(lx, y), vec2(sw, 16.0)), ui.id().with("tt-suggest"), Sense::click());
-            if r.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
+            if r.clicked() {
                 st.url = s.clone();
             }
             y += 16.0;

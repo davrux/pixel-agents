@@ -182,6 +182,12 @@ pub fn avatar_faded(
     }
 }
 
+/// What a picture that can be pressed gets under the pointer: [`kit::HOVER_WASH`] over the picture,
+/// inside its 2 px border. `radius` is the outer corner radius.
+pub fn hot(ui: &Ui, rect: Rect, radius: u8) {
+    ui.painter().rect_filled(rect.shrink(2.0), CornerRadius::same(radius.saturating_sub(2)), kit::HOVER_WASH);
+}
+
 /// A `.pa-b` of `rect`.
 pub fn button(ui: &mut Ui, rect: Rect, label: &str, tone: Tone, size: f32) -> Response {
     let look = kit::Look { size, ..kit::Look::PA_B_17 };
@@ -215,6 +221,15 @@ pub fn row(ui: &mut Ui, w: f32, h: f32) -> Rect {
 /// A row that senses `sense`.
 pub fn row_sense(ui: &mut Ui, w: f32, h: f32, sense: Sense) -> (Rect, Response) {
     ui.allocate_exact_size(vec2(w, h), sense)
+}
+
+/// The ground of a list row that can be pressed, under the pointer: `.pa-btn:hover` at six tenths
+/// over the window's surface, which is how far the first native client lifts a row — a whole row
+/// at the full hover colour reads as selected.
+pub fn row_hot(ui: &Ui, rect: Rect) {
+    let mix = |a: u8, b: u8| (f32::from(b) + (f32::from(a) - f32::from(b)) * 0.6).round() as u8;
+    let (h, s) = (tok::HOVER, tok::SURFACE);
+    ui.painter().rect_filled(rect, 0, Color32::from_rgb(mix(h.r(), s.r()), mix(h.g(), s.g()), mix(h.b(), s.b())));
 }
 
 /// `.grouplbl`: .72 rem, 1 px letter spacing, upper case, dim (or `color`), 15 px high.

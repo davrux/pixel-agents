@@ -358,11 +358,15 @@ fn subhead(
     if let (Some(row), false) = (row, in_thread) {
         let r = Rect::from_min_size(pos2(x, head.top() + pady + 1.0), Vec2::splat(38.0));
         paint::avatar(ui, media, &mut chat.out, r.min, paint::Av::HEAD, &row.room_id, &row.name, row.avatar_mxc.as_deref());
-        if let Some(mxc) = &row.avatar_mxc
-            && ui.interact(r, ui.id().with("mx-head-av"), Sense::click()).on_hover_text("View this chat\u{2019}s picture").clicked()
-        {
-            let k = media.want_full(mxc, &mut chat.out);
-            chat.lightbox = Some((k, format!("{}.png", row.name)));
+        if let Some(mxc) = &row.avatar_mxc {
+            let hit = ui.interact(r, ui.id().with("mx-head-av"), Sense::click());
+            if hit.hovered() {
+                paint::hot(ui, r, paint::Av::HEAD.radius);
+            }
+            if hit.on_hover_text("View this chat\u{2019}s picture").clicked() {
+                let k = media.want_full(mxc, &mut chat.out);
+                chat.lightbox = Some((k, format!("{}.png", row.name)));
+            }
         }
         x += 38.0 + gap;
     } else if in_thread {
@@ -438,9 +442,10 @@ fn draw_rail(ui: &mut Ui, chat: &mut Chat, media: &mut MediaStore, g: G, r: Rect
             if invites > 0 {
                 let rr = paint::row(ui, w, 46.0 + gap);
                 let sq = Rect::from_min_size(pos2(rr.left() + pad_l, rr.top()), Vec2::splat(46.0));
+                let hit = ui.interact(sq, ui.id().with("mx-rail-inv"), Sense::click());
                 ui.painter().rect_filled(sq, CornerRadius::same(7), tok::BORDER);
                 let inner = sq.shrink(2.0);
-                ui.painter().rect_filled(inner, CornerRadius::same(5), tok::PRIMARY);
+                ui.painter().rect_filled(inner, CornerRadius::same(5), pa_client_core::kit::fill_for(&hit, tok::PRIMARY));
                 pa_client_core::kit::paint_bevel(ui, inner, tok::PRIMARY_TOP, tok::PRIMARY_BOTTOM, 5);
                 paint::text(ui, sq.center().x - paint::width(ui, "\u{f2709}", 20.0) / 2.0, sq.center().y, "\u{f2709}", 20.0, Color32::WHITE);
                 let n = if invites > 9 { "9+".to_owned() } else { invites.to_string() };
@@ -452,7 +457,7 @@ fn draw_rail(ui: &mut Ui, chat: &mut Chat, media: &mut MediaStore, g: G, r: Rect
                 ui.painter().rect_filled(badge, CornerRadius::same(10), tok::TEXT);
                 pa_client_core::kit::paint_bold(ui.painter(), badge.center().x - tw / 2.0, badge.center().y - 0.5, &n, &sans, tok::BORDER);
                 let tip = if invites == 1 { "1 invitation \u{2014} show".to_owned() } else { format!("{invites} invitations \u{2014} show") };
-                if ui.interact(sq, ui.id().with("mx-rail-inv"), Sense::click()).on_hover_text(tip).clicked() {
+                if hit.on_hover_text(tip).clicked() {
                     chat.nav.go_root();
                 }
             }
@@ -461,7 +466,10 @@ fn draw_rail(ui: &mut Ui, chat: &mut Chat, media: &mut MediaStore, g: G, r: Rect
                 let rr = paint::row(ui, w, 46.0 + gap);
                 let sq = Rect::from_min_size(pos2(rr.left() + pad_l, rr.top()), Vec2::splat(46.0));
                 let lit = here || rm.unread > 0;
-                let fade = (!lit).then_some((tok::DEEP_INSET, 0.72));
+                let hit = ui.interact(sq, ui.id().with(("mx-rail", &rm.room_id)), Sense::click());
+                // `.mx-rail-b:hover{opacity:1}`: a room that is neither open nor unread is faded
+                // until the pointer is on it.
+                let fade = (!lit && !hit.hovered()).then_some((tok::DEEP_INSET, 0.72));
                 paint::avatar_faded(ui, media, &mut chat.out, sq.min, paint::Av::RAIL, &rm.room_id, &rm.name, rm.avatar_mxc.as_deref(), fade);
                 if here && chat.pin_bottom {
                     ui.scroll_to_rect(sq, None);
@@ -480,7 +488,10 @@ fn draw_rail(ui: &mut Ui, chat: &mut Chat, media: &mut MediaStore, g: G, r: Rect
                     paint::dot(ui, at, 12.0, c);
                 }
                 let tip = if rm.unread > 0 { format!("{} \u{2014} {} unread", rm.name, rm.unread) } else { rm.name.clone() };
-                if ui.interact(sq, ui.id().with(("mx-rail", &rm.room_id)), Sense::click()).on_hover_text(tip).clicked() && !here {
+                if hit.hovered() && !here {
+                    paint::hot(ui, sq, paint::Av::RAIL.radius);
+                }
+                if hit.on_hover_text(tip).clicked() && !here {
                     chat.open_room(&rm.room_id);
                 }
             }
@@ -656,8 +667,9 @@ fn timeline(
                         match &top {
                             TopState::More => {
                                 let w = paint::width(ui, tt::LOAD_EARLIER, 16.0);
-                                paint::text(ui, mid - w / 2.0, cy, tt::LOAD_EARLIER, 16.0, tok::DIM);
-                                if ui.interact(Rect::from_center_size(pos2(mid, cy), vec2(cw, h)), ui.id().with("mx-more"), Sense::click()).clicked() {
+                                let hit = ui.interact(Rect::from_center_size(pos2(mid, cy), vec2(cw, h)), ui.id().with("mx-more"), Sense::click());
+                                paint::text(ui, mid - w / 2.0, cy, tt::LOAD_EARLIER, 16.0, if hit.hovered() { tok::MUTED } else { tok::DIM });
+                                if hit.clicked() {
                                     tl.loading = true;
                                     chat.out.push(MatrixCommand::Paginate(key.clone()));
                                 }
@@ -674,8 +686,9 @@ fn timeline(
                                 let s = format!("Could not load messages. {e}");
                                 paint::text(ui, x, cy, &paint::ellipsize(ui, &s, 16.0, cw - 60.0), 16.0, Color32::from_rgb(0xf6, 0xcd, 0xd4));
                                 let rw = paint::width(ui, "Retry", 16.0);
-                                paint::text(ui, x + cw - rw, cy, "Retry", 16.0, tok::LINK);
-                                if ui.interact(Rect::from_min_size(pos2(x + cw - rw, r.top()), vec2(rw, h)), ui.id().with("mx-retry"), Sense::click()).clicked() {
+                                let hit = ui.interact(Rect::from_min_size(pos2(x + cw - rw, r.top()), vec2(rw, h)), ui.id().with("mx-retry"), Sense::click());
+                                paint::text(ui, x + cw - rw, cy, "Retry", 16.0, if hit.hovered() { tok::TEXT } else { tok::LINK });
+                                if hit.clicked() {
                                     tl.error.clear();
                                     tl.loading = true;
                                     chat.out.push(MatrixCommand::Paginate(key.clone()));
@@ -701,6 +714,9 @@ fn timeline(
                         paint::text(ui, x + 56.0 + nw + 10.0, y + 23.0, &rel, 15.6, tok::DIM);
                         let time_r = Rect::from_min_size(pos2(x + 56.0 + nw + 10.0, y + 15.0), vec2(paint::width(ui, &rel, 15.6), 16.0));
                         let who = ui.interact(av.union(name_r), ui.id().with(("mx-who", i)), Sense::click());
+                        if who.hovered() {
+                            paint::hot(ui, av, paint::Av::ROW.radius);
+                        }
                         if who.clicked() {
                             acts.push(Act::User(r.sender.clone(), [name_r.left(), name_r.bottom()]));
                         }
@@ -991,7 +1007,12 @@ fn draw_row(
             let rr = Rect::from_min_size(pos2(rx, cy), vec2(bw, 31.5));
             let tip = format!("{} reacted with {}", re.sender_names.join(", "), re.key);
             let resp = ui.interact(rr, ui.id().with(("mx-react", r.key(), &re.key)), Sense::click()).on_hover_text(tip);
-            let (fill, ink) = if re.mine { (tok::PRIMARY, Color32::WHITE) } else { (tok::SEGMENT_ON, tok::MUTED) };
+            let (fill, ink) = if re.mine {
+                (kit::fill_for(&resp, tok::PRIMARY), Color32::WHITE)
+            } else {
+                // `.mx-react:hover{color:#f1efec}`
+                (tok::SEGMENT_ON, if resp.hovered() { tok::TEXT } else { tok::MUTED })
+            };
             let fill = if re.pending { fill.gamma_multiply(0.6) } else { fill };
             paint::boxed(ui, rr, fill, 12);
             if re.mine {
@@ -1075,7 +1096,6 @@ fn draw_row(
     }
     for (hr, link) in hits {
         let resp = ui.interact(hr, ui.id().with(("mx-link", r.key(), hr.min.x as i32, hr.min.y as i32)), Sense::click());
-        let resp = resp.on_hover_cursor(egui::CursorIcon::PointingHand);
         if resp.clicked() {
             if let Some(why) = link.strip_prefix("retry:") {
                 let _ = why;
