@@ -10,8 +10,8 @@
 //! any thread other than the one that made it panics instead of racing. That is the rule above,
 //! enforced.
 
-use tray_icon::menu::{CheckMenuItem, Menu, MenuEvent, MenuId, MenuItem, PredefinedMenuItem};
 use send_wrapper::SendWrapper;
+use tray_icon::menu::{CheckMenuItem, Menu, MenuEvent, MenuId, MenuItem, PredefinedMenuItem};
 use tray_icon::{Icon, MouseButton, MouseButtonState, TrayIcon, TrayIconBuilder, TrayIconEvent};
 
 use super::{TrayEvent, TrayItem, tooltip, tray_images};

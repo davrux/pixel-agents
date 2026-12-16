@@ -66,24 +66,31 @@ pub fn release_file_pages() -> Released {
 }
 
 /// The mappings of `/proc/self/smaps` text that are safe to drop: a file path, permissions exactly
-/// `r-xp` or `r--p`, and `Anonymous` and `Private_Dirty` both 0 kB.
+/// `r-xp` or `r--p`, and `Anonymous`, `Private_Dirty` and `Swap` all 0 kB (a missing field counts
+/// as not zero).
 ///
-/// The two zero conditions are the crash guard. The executable's RELRO mapping (`.data.rel.ro`,
-/// `.got`) is `r--p` after relocation but holds relocated copy-on-write pages; `MADV_DONTNEED`
-/// reverts them to the unrelocated file contents and the process dies. Those pages are counted
-/// as `Anonymous`/`Private_Dirty`, which is exactly what excludes them. Never weaken either.
+/// The three zero conditions are the crash guard. A RELRO mapping (`.data.rel.ro`, `.got`, the
+/// relocated `.dynamic`) is `r--p` after relocation but holds relocated copy-on-write pages;
+/// `MADV_DONTNEED` reverts them to the unrelocated file contents and the process dies. While
+/// those pages are resident they count as `Anonymous`/`Private_Dirty`; once they are swapped out
+/// they count as neither, only as `Swap`, and `MADV_DONTNEED` would drop the swap entry. That gap
+/// was a real crash (2026-12-15): after five idle hours libva-drm's relocated `.dynamic` was in
+/// zram, was dropped, and the next `dlopen` faulted inside the loader reading its SONAME through
+/// the unrelocated `DT_STRTAB`. Never weaken any of the three.
 pub fn select_clean_file_mappings(smaps: &str) -> Vec<(usize, usize)> {
     struct Cur {
         range: (usize, usize),
         ok_header: bool,
         anon: Option<u64>,
         dirty: Option<u64>,
+        swap: Option<u64>,
     }
     fn finish(c: Option<Cur>, out: &mut Vec<(usize, usize)>) {
         if let Some(c) = c
             && c.ok_header
             && c.anon == Some(0)
             && c.dirty == Some(0)
+            && c.swap == Some(0)
         {
             out.push(c.range);
         }
@@ -110,6 +117,7 @@ pub fn select_clean_file_mappings(smaps: &str) -> Vec<(usize, usize)> {
                 ok_header: path.starts_with('/') && (perms == "r-xp" || perms == "r--p"),
                 anon: None,
                 dirty: None,
+                swap: None,
             });
         } else if let Some(c) = cur.as_mut() {
             let kb = |rest: &str| {
@@ -121,6 +129,8 @@ pub fn select_clean_file_mappings(smaps: &str) -> Vec<(usize, usize)> {
                 c.anon = kb(rest);
             } else if let Some(rest) = line.strip_prefix("Private_Dirty:") {
                 c.dirty = kb(rest);
+            } else if let Some(rest) = line.strip_prefix("Swap:") {
+                c.swap = kb(rest);
             }
         }
     }
@@ -267,9 +277,9 @@ mod linux {
         };
         let mut r = Released::default();
         for (start, len) in select_clean_file_mappings(&text) {
-            // SAFETY: the mapping is private, file-backed, read-only and has no anonymous or
-            // dirty page (checked by select_clean_file_mappings), so MADV_DONTNEED discards only
-            // pages the kernel can re-read from the file with identical contents.
+            // SAFETY: the mapping is private, file-backed, read-only and has no anonymous, dirty
+            // or swapped-out page (checked by select_clean_file_mappings), so MADV_DONTNEED
+            // discards only pages the kernel can re-read from the file with identical contents.
             let rc = unsafe { libc::madvise(start as *mut libc::c_void, len, libc::MADV_DONTNEED) };
             if rc == 0 {
                 r.mappings += 1;
@@ -292,36 +302,54 @@ Size:               1024 kB
 Rss:                 800 kB
 Anonymous:             0 kB
 Private_Dirty:         0 kB
+Swap:                  0 kB
 VmFlags: rd ex mr mw me dw
 55d000200000-55d000300000 r--p 00200000 fd:01 100 /usr/bin/app
 Size:               1024 kB
 Anonymous:            16 kB
 Private_Dirty:        16 kB
+Swap:                  0 kB
 55d000400000-55d000500000 r--p 00300000 fd:01 100 /usr/bin/app
 Anonymous:             0 kB
 Private_Dirty:         4 kB
+Swap:                  0 kB
 55d000600000-55d000700000 rw-p 00400000 fd:01 100 /usr/bin/app
 Anonymous:             0 kB
 Private_Dirty:         0 kB
+Swap:                  0 kB
 7f0000000000-7f0000010000 r--s 00000000 fd:01 200 /usr/share/x.cache
 Anonymous:             0 kB
 Private_Dirty:         0 kB
+Swap:                  0 kB
 7ffc00000000-7ffc00004000 r--p 00000000 00:00 0 [vvar]
 Anonymous:             0 kB
 Private_Dirty:         0 kB
+Swap:                  0 kB
 7ffc00004000-7ffc00006000 r-xp 00000000 00:00 0 [vdso]
 Anonymous:             0 kB
 Private_Dirty:         0 kB
+Swap:                  0 kB
 55d001000000-55d001100000 rw-p 00000000 00:00 0 [heap]
 Anonymous:          1000 kB
 Private_Dirty:      1000 kB
+Swap:                  0 kB
 7f1000000000-7f1000100000 rw-p 00000000 00:00 0
 Anonymous:           100 kB
 Private_Dirty:       100 kB
+Swap:                  0 kB
 7f2000000000-7f2000100000 r--p 00000000 00:00 0
 Anonymous:             0 kB
 Private_Dirty:         0 kB
+Swap:                  0 kB
 7f3000000000-7f3000002000 r-xp 00000000 fd:01 300 /usr/lib/libc.so.6 (deleted)
+Anonymous:             0 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+7f4000000000-7f4000001000 r--p 00003000 fd:01 400 /usr/lib/libva-drm.so.2
+Anonymous:             0 kB
+Private_Dirty:         0 kB
+Swap:                  4 kB
+7f5000000000-7f5000001000 r--p 00000000 fd:01 500 /usr/lib/libnoswapline.so
 Anonymous:             0 kB
 Private_Dirty:         0 kB
 ";
