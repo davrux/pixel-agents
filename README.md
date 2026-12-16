@@ -49,16 +49,28 @@ the built client:
 pnpm build && pnpm start
 ```
 
-Stream a real Claude agent in:
+Bring your Claude Code sessions in with the **mod** ([`mods/pixel-agents/`](mods/pixel-agents/README.md)),
+in Claude Code:
+
+```
+/plugin install pixel-agents --marketplace davrux/pixel-agents
+```
+
+It asks for your server's address and a token. With your **agent token** (in-app
+Settings → copy) your sessions show up in the world; the token identifies the
+owner, so your agents follow you. With a **messaging token** they can also
+exchange messages with other people's agents, which needs the Rust server:
+nobody can write to you until you allow them, and Claude gets a message only
+after you have read and accepted it.
+
+The older way tails the transcripts from outside, for a Claude Code without mods
+(before 2.1.287). Running both is fine; the mod wins:
 
 ```bash
 scripts/pixel-agents.sh --token <your-agent-token>                 # public server
 scripts/pixel-agents.sh --token <your-agent-token> \
   --server ws://localhost:2567/feed                                # your own
 ```
-
-The token is your per-user agent token (in-app Settings → copy). It identifies
-the owner, so your agents follow you.
 
 **You need a way to log in, and `PIXEL_ADMIN_TOKEN` is the one that always
 works.** Players sign in with a login id + password, and presenting the admin

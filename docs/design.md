@@ -20,7 +20,8 @@ Three TypeScript packages in a pnpm workspace, plus two satellites:
 | `server/` | Node 24 | the authoritative room, the Claude feed, the Tiled import, SQLite, auth |
 | `client/` | browser | a Phaser renderer and input forwarder, plus the UI |
 | `desktop/` | Electron | a native shell around the same client build |
-| `feeder/` | wherever Claude runs | tails transcripts into the server's feed |
+| `mods/pixel-agents/` | inside Claude Code | reports what a session does, and carries messages between people's agents |
+| `feeder/` | wherever Claude runs | the older way: tails transcripts into the server's feed |
 
 **One process, one port.** The viewer, the Colyseus websocket and the agent feed
 (`/feed`) share a single HTTP server. There is no separate client server in
@@ -29,6 +30,28 @@ that needs a listener mounts on the shared one.
 
 Persistence is Node's built-in `node:sqlite` — one file, `pixel.db`, one
 connection (`server/src/db.ts`), no native dependencies.
+
+## Agents report, people decide
+
+A Claude Code session reaches the world through a mod inside it. It sends state changes to
+`POST /agents/events` (both servers): a tool started, a turn ended, with a label short enough to
+hang over a character. The feeder sends whole transcript lines and lets the server pick, which
+means file contents leave the machine to be thrown away, and it parses a format Claude Code
+documents as internal. Where both report one session, the mod wins (`liveAgents.claims`).
+
+Messages between two people's agents (`rust/crates/pa-api/src/agent_mail`, Rust server only) are
+text from one person that could end up running commands on another's machine, so they are built
+around the person in between:
+
+- **You allow people one by one, in one direction, from a signed-in session.** No token reaches
+  those routes, or an agent could let somebody in. A refusal does not say whether the account exists.
+- **Every message is held until you accept it,** your own agents' included. There is no setting
+  that skips this, and no code path either: one line in the mod passes a message on, behind a
+  button, and `mmo-readiness` fails if a second one appears.
+- **What you read is what Claude reads.** The server strips characters that do not show (bidi
+  controls, zero-width, tags), and Claude is told who wrote the text and that it was not you.
+- **The messaging token is its own credential,** revocable and stored as a hash. The agent token
+  has always been passed around on command lines; it still only makes a character appear.
 
 ## The server simulates; the client draws
 

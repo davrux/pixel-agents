@@ -1,0 +1,11 @@
+{
+  "name": "pixel-agents",
+  "owner": { "name": "pixel-agents" },
+  "plugins": [
+    {
+      "name": "pixel-agents",
+      "source": "./mods/pixel-agents",
+      "description": "Shows your Claude Code sessions in your pixel-agents world, and carries messages between people's agents."
+    }
+  ]
+}

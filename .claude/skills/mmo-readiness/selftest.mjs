@@ -145,6 +145,27 @@ const SECURITY_CASES = [
     'agent token',
   ],
   [
+    "a mod's report that names its own owner",
+    'server/src/ingest/agentEvents.ts',
+    'const owner = agentOwner(req.headers.authorization);',
+    'const owner = String(req.body.owner);',
+    'POST /agents/events',
+  ],
+  [
+    'letting somebody write to you with a token an agent holds',
+    'rust/crates/pa-api/src/agent_mail/mod.rs',
+    'async fn allow(State(state): St, Viewer(u): Viewer, body: Bytes)',
+    'async fn allow(State(state): St, headers: HeaderMap, body: Bytes)',
+    '/account/agents/allow',
+  ],
+  [
+    'a message that starts a turn when it arrives',
+    'mods/pixel-agents/hooks/register.tsx',
+    'await update($, inbox, () => list)',
+    'await update($, inbox, () => list)\n        for (const m of list) await settle($, m, true)',
+    'without the person accepting it',
+  ],
+  [
     // The crash of 2026-12-02: a feed socket nobody listened to for errors, so `ws` refusing an
     // oversized frame became an uncaught exception. Moving the listener below the unauthorized
     // branch is the subtler half — a caller with no token then still reaches a deaf socket.

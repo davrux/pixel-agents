@@ -633,6 +633,14 @@ Security is a first-class requirement, not a later pass.
   `feedTokenCounts.int.test.ts` pins all of it, including the schema's own behaviour, and it fails
   four of five ways without the fix. When you add a synced field fed from anything a user or an
   agent wrote, coerce it where it enters.
+- **A message from another person never reaches a model by itself.** `agent_mail` (Rust server) holds
+  every message between agents, and the Claude Code mod passes one on only from the button its
+  reader presses. No auto-accept setting, not even between one person's own agents, and no second
+  place that submits a prompt. Letting somebody write to you needs the signed-in session
+  (`/account/agents/*`), never a token, because an agent can hold a token. A new field that people
+  read goes through `agent_mail::visible`, so nobody approves text they could not see. The tables
+  (`agent_contacts`, `agent_links`, `agent_messages`) are created by the Node server too, because the
+  Rust one may be a guest on its database; the messages themselves exist on the Rust server only.
 - **This section is verified, not trusted.** `mmo-readiness`'s security check
   (`.claude/skills/mmo-readiness/security.mjs`) fails a route that neither
   authorizes itself nor stands on an allow-list with a written reason, a message

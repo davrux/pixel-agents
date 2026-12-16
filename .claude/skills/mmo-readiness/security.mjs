@@ -262,6 +262,8 @@ const AUTH_PRIMITIVES = [
   'can(',
   'may(',
   'verifyPassword(',
+  // The owner behind an agent's bearer token (ingest/agentEvents.ts).
+  'agentOwner(',
 ];
 const hasGate = (body) => AUTH_PRIMITIVES.some((p) => body.includes(p));
 
@@ -629,6 +631,36 @@ if (!/define\(WORLD_ROOM,\s*SimRoom,\s*\{[^}]*authRequired:\s*true/.test(indexSr
 const feed = read('server/src/ingest/feedServer.ts');
 if (!/getByAgentToken\(/.test(feed)) bad("the feed does not resolve its owner from the agent token — an agent's identity would be self-declared");
 else pass("the feed resolves an agent's owner from the per-user agent token");
+
+// The mod's reports, the feed's successor: the same rule, on a route. An owner taken from the body
+// would let anybody put characters into the world under somebody else's name.
+const reports = read('server/src/ingest/agentEvents.ts');
+if (!/getByAgentToken\(/.test(reports) || !/const owner = agentOwner\(req\.headers\.authorization\)/.test(reports)) {
+  bad("POST /agents/events does not resolve the agent's owner from the bearer token");
+} else pass("the mod's reports resolve an agent's owner from the bearer token");
+
+// Messages between people's agents (rust/crates/pa-api/src/agent_mail, mods/pixel-agents). Two
+// promises, each lost by one careless line: only a signed-in PERSON lets somebody write to them (no
+// token an agent can hold), and no message reaches Claude without that person pressing the button.
+const mail = read('rust/crates/pa-api/src/agent_mail/mod.rs') + read('rust/crates/pa-api/src/agent_mail/stream.rs');
+const mailRoutes = [...mail.matchAll(/\.route\("(\/[^"]+)", (?:get|post)\((?:\w+::)?(\w+)\)\)/g)];
+const openMail = mailRoutes.filter(([, path, fn]) => {
+  const at = mail.search(new RegExp(String.raw`\basync fn ${fn}\(`));
+  const src = at < 0 ? '' : mail.slice(at, at + mail.slice(at).search(/\n}\n/));
+  return !(path.startsWith('/account/') ? /Viewer\(\w+\): Viewer/ : /\bmessenger\(&state, &headers\)\.await/).test(src);
+});
+if (!mailRoutes.length) bad('agent messages: no routes found, so their gates are unchecked');
+else if (openMail.length) bad(`agent messages: a route without its gate: ${openMail.map(([, p]) => p).join(', ')}`);
+else pass(`all ${mailRoutes.length} agent-message routes are gated; consent needs a session, not a token`);
+
+const mod = read('mods/pixel-agents/hooks/register.tsx');
+const settle = /\nasync function settle\([\s\S]*?\n}\n/.exec(mod)?.[0] ?? '';
+const intoPrompt = [...mod.matchAll(/\$\.(?:prompt\.(?:submit|fill|suggest)|session\.append|model\.\w+|agent\.\w+)/g)].length;
+const decisions = [...mod.matchAll(/(?<!function )\bsettle\(/g)].length;
+const pressed = [...mod.matchAll(/onPress=\{\(\) => settle\(/g)].length;
+if (intoPrompt !== 1 || !/if \(isMine && give\) await \$\.prompt\.submit\(/.test(settle) || decisions !== pressed) {
+  bad('the Claude Code mod can pass a message to Claude without the person accepting it');
+} else pass('the mod gives Claude a message only from the button the person presses');
 
 // A WebSocket this server accepts itself (not through Colyseus, whose transport listens on its
 // own) must have an 'error' listener BEFORE its connection handler can return. `ws` reports every
