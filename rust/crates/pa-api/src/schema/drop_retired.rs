@@ -10,6 +10,9 @@ use rusqlite::Connection;
 
 pub const LIVE_TABLES: &[&str] = &[
     "_migrations",
+    "agent_contacts",
+    "agent_links",
+    "agent_messages",
     "arcade_cabinet_games",
     "arcade_saves",
     "assets",

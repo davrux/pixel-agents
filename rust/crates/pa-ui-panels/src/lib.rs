@@ -6,6 +6,7 @@
 //! Panel ids this crate draws: `"settings"`, `"race-setup"`, `"race-records"`. Panel ids it opens
 //! for others: `"avatar-creator"` and `"avatar-editor"` (Settings → Your avatar).
 
+pub mod agent_mail;
 pub mod avatars;
 pub mod dialogs;
 pub mod helmet;

@@ -44,6 +44,7 @@ const { meetingRoomStore } = await import('./meetingRoomStore.js');
 const { arcadeSaves } = await import('./arcadeSaveStore.js');
 const { oauthIdentityStore } = await import('./oidc/identityStore.js');
 const { totpStore } = await import('./totpStore.js');
+await import('./ingest/agentEvents.js');
 const { PREF_KINDS, USER_CHILD_TABLES } = await import('./schema/tables.js');
 const { DEFAULT_ZONE } = await import('@pixel/shared');
 const { Direction } = await import('@pixel/shared/office/types.js');
@@ -54,7 +55,7 @@ const zones = new ZoneStore();
  * Columns that name an account. A table carrying one of these either cascades or is excused
  * below — the check is by NAME because that is what a table added next year will use.
  */
-const ACCOUNT_COLUMNS = ['user_id', 'owner_id', 'from_user', 'uploaded_by'];
+const ACCOUNT_COLUMNS = ['user_id', 'owner_id', 'from_user', 'uploaded_by', 'allowed_id'];
 
 /** Tables allowed to hold an account column without a cascading foreign key, each with why. */
 const NOT_CASCADED: Record<string, string> = {
@@ -139,6 +140,15 @@ test('deleting an account leaves nothing of it behind, in any table', () => {
   meetingRoomStore.create(id, 60_000, { label: 'Mine' });
   oauthIdentityStore.link('oidc', `subject-of-${id}`, id);
   totpStore.beginEnrolment(id);
+  // Written by the Rust server only (agent_mail/store.rs), so spelled out here. The last two are
+  // the OTHER side: the bystander allowed the victim and has a message from them waiting.
+  db.prepare('INSERT INTO agent_links VALUES(?, ?, 0)').run(id, 'hash');
+  const contact = db.prepare('INSERT INTO agent_contacts VALUES(?, ?, 0)');
+  const message = db.prepare('INSERT INTO agent_messages VALUES(?, ?, ?, ?, NULL, ?, 0)');
+  contact.run(id, other);
+  message.run('m1', id, other, 'a', 'hi');
+  contact.run(other, id);
+  message.run('m2', other, id, 'a', 'hi');
   // And one for the bystander, so this proves a DELETE aimed at one account, not a truncate.
   appStore.setCharPref(other, 'char_4');
   const bystanderSession = appStore.createSession(other);
@@ -165,6 +175,10 @@ test('deleting an account leaves nothing of it behind, in any table', () => {
     Object.fromEntries(USER_CHILD_TABLES.map((s) => [s.table, 0])),
     'rows survived the account they belong to',
   );
+  for (const [table, column] of [['agent_contacts', 'allowed_id'], ['agent_messages', 'from_user']]) {
+    const r = db.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE ${column} = ?`).get(id) as { n: number };
+    assert.equal(Number(r.n), 0, `${table}.${column} still names the deleted account`);
+  }
   // Reading through the stores agrees with reading the tables.
   assert.equal(appStore.getSession(session), undefined, 'a session outliving its account is a live credential');
   assert.equal(appStore.getPlayerSpot(id, DEFAULT_ZONE), null);

@@ -70,6 +70,7 @@ try {
   /* no .env present */
 }
 import { SimRoom } from './rooms/SimRoom.js';
+import { registerAgentEvents } from './ingest/agentEvents.js';
 import { attachFeedServer } from './ingest/feedServer.js';
 import { startMockDriver } from './ingest/mockDriver.js';
 
@@ -297,6 +298,10 @@ async function main(): Promise<void> {
   // no pixel-agents account required — so they're registered here, before the
   // login gate, same as /arcade/catalog above.
   registerMeetingRoomApi(app, clientDist);
+
+  // What a Claude Code session is doing, from the mod inside it. It has no session here, only its
+  // owner's token, which the route checks itself — the POST counterpart of /feed.
+  registerAgentEvents(app);
 
   // Login + cookie-session gate (whenever there is any way to log in at all).
   if (LOGIN_ENABLED) {

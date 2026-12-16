@@ -209,6 +209,62 @@ pub const USER_CHILD_TABLES: &[ChildTable] = &[
         indexes: None,
         require_type: None,
     },
+    ChildTable {
+        table: "agent_contacts",
+        column: "user_id",
+        holds: "whose agents may send messages to this user's agents (the owner allows each person)",
+        ddl: "
+      CREATE TABLE IF NOT EXISTS agent_contacts (
+        user_id TEXT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+        -- The person being ALLOWED. One direction only: user_id lets allowed_id write to them.
+        allowed_id TEXT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+        created_at INTEGER NOT NULL,
+        PRIMARY KEY (user_id, allowed_id)
+      )",
+        indexes: Some(
+            "
+      CREATE INDEX IF NOT EXISTS agent_contacts_allowed ON agent_contacts(allowed_id);
+    ",
+        ),
+        require_type: None,
+    },
+    ChildTable {
+        table: "agent_links",
+        column: "user_id",
+        holds: "the hashed messaging token of this user's Claude Code mod",
+        ddl: "
+      CREATE TABLE IF NOT EXISTS agent_links (
+        user_id TEXT PRIMARY KEY REFERENCES users(user_id) ON DELETE CASCADE,
+        -- SHA-256 of a random 256-bit token, shown once. A new one replaces (revokes) the old.
+        token_hash TEXT NOT NULL UNIQUE,
+        created_at INTEGER NOT NULL
+      )",
+        indexes: None,
+        require_type: None,
+    },
+    ChildTable {
+        table: "agent_messages",
+        column: "user_id",
+        holds: "messages waiting for this user to accept or dismiss them",
+        ddl: "
+      CREATE TABLE IF NOT EXISTS agent_messages (
+        id TEXT PRIMARY KEY,
+        -- The recipient. A row is deleted the moment they accept or dismiss it.
+        user_id TEXT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+        from_user TEXT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+        from_agent TEXT NOT NULL,
+        to_agent TEXT,
+        text TEXT NOT NULL,
+        created_at INTEGER NOT NULL
+      )",
+        indexes: Some(
+            "
+      CREATE INDEX IF NOT EXISTS agent_messages_to ON agent_messages(user_id, created_at);
+      CREATE INDEX IF NOT EXISTS agent_messages_from ON agent_messages(from_user);
+    ",
+        ),
+        require_type: None,
+    },
 ];
 
 /// The kinds stored in `user_prefs` (`PREF_KINDS`).

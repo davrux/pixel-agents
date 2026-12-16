@@ -47,6 +47,9 @@ import type { DatabaseSync } from 'node:sqlite';
  */
 export const LIVE_TABLES: readonly string[] = [
   '_migrations',
+  'agent_contacts',
+  'agent_links',
+  'agent_messages',
   'arcade_cabinet_games',
   'arcade_saves',
   'assets',

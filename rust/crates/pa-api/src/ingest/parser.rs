@@ -39,6 +39,13 @@ pub enum AgentEvent {
     ToolsClear {
         id: u64,
     },
+    /// The session waits on its person: an approval, a question.
+    Permission {
+        id: u64,
+    },
+    PermissionClear {
+        id: u64,
+    },
     #[serde(rename_all = "camelCase")]
     SubagentStart {
         id: u64,
@@ -89,10 +96,10 @@ pub struct ParseState {
 pub const SUBAGENT_TOOLS: [&str; 2] = ["Task", "Agent"];
 const MAX_TEAM_NAME: usize = 32;
 /// Bounds on ids that become map keys, so a transcript cannot grow a parse state without bound.
-const MAX_TOOL_ID: usize = 128;
-const MAX_ACTIVE_TOOLS: usize = 256;
+pub(super) const MAX_TOOL_ID: usize = 128;
+pub(super) const MAX_ACTIVE_TOOLS: usize = 256;
 
-fn trunc(s: &str, n: usize) -> String {
+pub(super) fn trunc(s: &str, n: usize) -> String {
     if s.encode_utf16().count() > n {
         let mut out: String = s.chars().take(n - 1).collect();
         out.push('…');

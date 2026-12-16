@@ -49,6 +49,11 @@ const KEEP_TABLES = new Set([
   // Two-factor enrolment. Wiping it would silently turn 2FA OFF for every account while their
   // passwords survive — a reset of the world must not be a downgrade of anybody's login.
   'user_totp',
+  // Whom each account allows to message its agents, its messaging token, and the messages still
+  // waiting for its answer. Consent between people, not a fact about the world.
+  'agent_contacts',
+  'agent_links',
+  'agent_messages',
 ]);
 
 /** Asset rows that survive: a user's own avatar belongs to their account, the

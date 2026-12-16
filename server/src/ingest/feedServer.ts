@@ -7,6 +7,8 @@ import { isSubagentToolName } from '@pixel/shared/office/toolUtils.js';
 
 import { director } from '../sim/director.js';
 import { userStore } from '../userStore.js';
+import { liveAgents } from './agentEvents.js';
+import { nextAgentId } from './agentIds.js';
 import { newParseState, parseLine, type ParseState } from './transcriptParser.js';
 
 /**
@@ -54,8 +56,6 @@ function b64urlDecode(s: string): string {
   }
 }
 
-let nextAgentId = 1;
-
 /** Text-idle fallback: a turn that used NO tools never emits `turn_duration`,
  *  so without this a settled text-only (typically final) turn would keep showing
  *  its last state until new lines arrive. Safe to keep short — such a turn is over
@@ -89,6 +89,17 @@ interface FeedConn {
   idled: Set<number>;
   /** the agent cap has been reported once for this connection */
   capWarned?: boolean;
+}
+
+/** Remove a session's agent from the world and forget everything kept about it. */
+function dropSession(conn: FeedConn, session: string): void {
+  const id = conn.sessions.get(session);
+  if (id === undefined) return;
+  director.apply({ t: 'removed', id });
+  conn.sessions.delete(session);
+  conn.parsers.delete(id);
+  conn.lastActivity.delete(id);
+  conn.idled.delete(id);
 }
 
 /** Live connections, scanned by the inactivity timer. */
@@ -181,6 +192,13 @@ export function attachFeedServer(
       if (typeof msg.s !== 'string' || !msg.s || msg.s.length > MAX_SESSION_KEY_LEN) return;
       if (!Array.isArray(msg.ls)) return;
 
+      // The Claude Code mod speaks for this session (agentEvents.ts): it knows more than the
+      // transcript does, and one session must not be two characters.
+      if (liveAgents.claims(conn.user, msg.s)) {
+        dropSession(conn, msg.s);
+        return;
+      }
+
       let agentId = conn.sessions.get(msg.s);
       if (agentId === undefined) {
         // One character per session key, and a feed may not mint them without
@@ -192,7 +210,7 @@ export function attachFeedServer(
           }
           return;
         }
-        agentId = nextAgentId++;
+        agentId = nextAgentId();
         conn.sessions.set(msg.s, agentId);
         conn.parsers.set(agentId, newParseState());
         director.apply({ t: 'created', id: agentId, label: conn.user });
@@ -238,6 +256,10 @@ export function attachFeedServer(
     const now = Date.now();
     for (const conn of conns) {
       for (const [sessionId, agentId] of [...conn.sessions]) {
+        if (liveAgents.claims(conn.user, sessionId)) {
+          dropSession(conn, sessionId);
+          continue;
+        }
         const st = conn.parsers.get(agentId);
         if (st && st.activeToolNames.size > 0) continue; // a tool is still running
         const last = conn.lastActivity.get(agentId) ?? 0;
@@ -246,11 +268,7 @@ export function attachFeedServer(
         // and forget the session so a resumed one mints a fresh agent. Runs even
         // when already idled (a closed session is exactly the idled case).
         if (now - last >= SESSION_CLOSED_AFTER_MS) {
-          director.apply({ t: 'removed', id: agentId });
-          conn.sessions.delete(sessionId);
-          conn.parsers.delete(agentId);
-          conn.lastActivity.delete(agentId);
-          conn.idled.delete(agentId);
+          dropSession(conn, sessionId);
           continue;
         }
 

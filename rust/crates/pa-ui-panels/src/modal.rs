@@ -25,6 +25,10 @@ pub enum Tag {
     SsoDisconnect,
     SaveTemplate,
     ChangeServer,
+    AgentLinkNew,
+    AgentUnlink,
+    /// The new messaging token, shown once.
+    AgentLinkToken(String),
 }
 
 /// One form field (`FormField`).

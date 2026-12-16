@@ -10,6 +10,7 @@
 //! [`bus::ControlEvent`]s, and feeds and reads the shared handles documented on [`ApiState`].
 
 pub mod admin_api;
+pub mod agent_mail;
 pub mod app_store;
 pub mod arcade;
 pub mod art;
@@ -150,6 +151,7 @@ pub struct ApiState {
     pub arcade: arcade::ArcadeLobby,
     pub presence: presence::Presence,
     pub feed: ingest::FeedHub,
+    pub agent_mail: agent_mail::AgentMail,
     pub oidc_pending: oidc::pending::Pending,
     pub discovery: oidc::DiscoveryCache,
     pub file_art: art::api::FileArtCache,
@@ -204,6 +206,7 @@ impl ApiState {
             arcade: arcade::ArcadeLobby::default(),
             presence: presence::Presence::default(),
             feed: ingest::FeedHub::default(),
+            agent_mail: agent_mail::AgentMail::default(),
             oidc_pending: oidc::pending::Pending::default(),
             discovery: oidc::DiscoveryCache::default(),
             file_art: art::api::FileArtCache::default(),
@@ -247,6 +250,7 @@ pub fn router(state: Arc<ApiState>) -> Router {
         .merge(arcade::api::routes())
         .merge(admin_api::routes())
         .merge(ingest::routes())
+        .merge(agent_mail::routes())
         .merge(gated)
         .with_state(state)
 }

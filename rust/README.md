@@ -92,7 +92,7 @@ ownerless zone.
 | `pa-sim` | the simulation: engine, FSM, pets' behaviour tree, poses, tables | `shared/src/office` |
 | `pa-race` | race, karts, helmets, championship tables | `shared/src/office/race*` |
 | `pa-tiled` | Tiled import, furniture props, atlas bake, zone push | `server/src/tiled` |
-| `pa-api` | HTTP: auth, OIDC, admin, art, feed, TV, arcade, prefs, stores | `server/src/*Api.ts`, stores |
+| `pa-api` | HTTP: auth, OIDC, admin, art, feed, reports and messages of the Claude Code mod (`agent_mail`, which the Node server does not have), TV, arcade, prefs, stores | `server/src/*Api.ts`, stores |
 | `pa-proto` | lightyear protocol: replicated pawn components, join messages, channels | `shared/src/schema`, `protocol.ts` |
 | `pa-server` | headless Bevy + lightyear + axum; one room per zone | `server/src/index.ts`, `SimRoom.ts` |
 | `pa-client-core` | the contract between client areas: `ServerMsg`/`Outbox`, credentialed HTTP, the house kit and shared widgets, `Panels`, `ViewerSettings`, sound, app control (reload / sign-out / remembered zone), world-click claims, the desktop's audio engine | `net/`, `ui/kit`, `sound.ts` |

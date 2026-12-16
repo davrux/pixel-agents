@@ -179,6 +179,7 @@ pub struct SettingsUi {
     sso_get: Option<Pending>,
     sso_op: Option<(SsoOp, Pending)>,
     pub linking: Option<Linking>,
+    pub mail: crate::agent_mail::AgentMailUi,
     /// For the egui pass: a URL to open in the system browser, text to put on the clipboard.
     open_url: Option<String>,
     copy: Option<String>,
@@ -355,7 +356,8 @@ fn settings_net(
     }
     ui.was_open = open;
     let logged_in = !viewer.user_id.is_empty();
-    if ui.want_sync && open {
+    let sync = ui.want_sync && open;
+    if sync {
         ui.want_sync = false;
         if logged_in {
             if ui.totp_get.is_none() {
@@ -372,6 +374,10 @@ fn settings_net(
     }
     if let Some(r) = http::take(&mut ui.sso_get) {
         ui.sso = r.ok().filter(Reply::ok).and_then(|r| SsoStatus::parse(&r.body));
+    }
+    crate::agent_mail::net(&mut ui.mail, &access, &mut modals, sync && logged_in);
+    if let Some(token) = crate::agent_mail::copied(&mut modals) {
+        ui.copy = Some(token);
     }
     let refresh = |ui: &mut SettingsUi| ui.want_sync = true;
 
@@ -1026,7 +1032,12 @@ fn draw_settings(
         );
         let _ = w;
 
-        // 10. Desktop: updates and server
+        // 10. Agent messages (not in the original: it belongs to the Claude Code mod)
+        if logged_in {
+            crate::agent_mail::draw(ui, &mut st.mail, &mut modals);
+        }
+
+        // 11. Desktop: updates and server
         #[cfg(not(target_arch = "wasm32"))]
         {
             ui.add_space(23.0);

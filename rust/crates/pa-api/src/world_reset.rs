@@ -12,7 +12,16 @@ use rusqlite::Connection;
 use crate::db::vacuum_backup;
 
 /// Tables whose contents survive the wipe.
-pub const KEEP_TABLES: &[&str] = &["users", "_migrations", "user_prefs", "oauth_identities", "user_totp"];
+pub const KEEP_TABLES: &[&str] = &[
+    "users",
+    "_migrations",
+    "user_prefs",
+    "oauth_identities",
+    "user_totp",
+    "agent_contacts",
+    "agent_links",
+    "agent_messages",
+];
 const KEEP_ASSET_TYPE: &str = "playerAvatar";
 const MARKER: &str = "world_reset";
 

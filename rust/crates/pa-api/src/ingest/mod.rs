@@ -7,7 +7,12 @@
 //! parsed [`AgentEvent`]s go to the world through [`FeedHub`], labelled with the owner's user id.
 //!
 //! The feed REPORTS, it does not decide: nothing here is a behaviour tree.
+//!
+//! [`live`] is its successor: `POST /agents/events` from the Claude Code mod (`mods/pixel-agents`),
+//! which sends what happened instead of transcript lines. A session the mod reports is ignored
+//! here, so running both never shows one agent twice.
 
+pub mod live;
 pub mod parser;
 
 pub use parser::{AgentEvent, ParseState, agent_count, parse_line};
@@ -51,6 +56,8 @@ pub struct FeedHub {
     tx: mpsc::Sender<FeedEvent>,
     rx: Mutex<Option<mpsc::Receiver<FeedEvent>>>,
     next_id: AtomicU64,
+    /// Sessions reported by the mod.
+    pub live: live::LiveAgents,
 }
 
 impl Default for FeedHub {
@@ -60,6 +67,7 @@ impl Default for FeedHub {
             tx,
             rx: Mutex::new(Some(rx)),
             next_id: AtomicU64::new(1),
+            live: live::LiveAgents::default(),
         }
     }
 }
@@ -86,7 +94,7 @@ impl FeedHub {
 }
 
 pub fn routes() -> Router<Arc<ApiState>> {
-    Router::new().route("/feed", get(feed))
+    Router::new().route("/feed", get(feed)).merge(live::routes())
 }
 
 /// `decodeProtocols`: `u.<b64url user>`, `t.<b64url token>`.
@@ -144,6 +152,16 @@ async fn feed(State(state): State<Arc<ApiState>>, headers: HeaderMap, ws: WebSoc
     .into_response()
 }
 
+/// How long a quiet session keeps its character.
+fn session_ttl() -> Duration {
+    Duration::from_millis(
+        std::env::var("PIXEL_FEED_SESSION_TTL_MS")
+            .ok()
+            .and_then(|v| v.parse().ok())
+            .unwrap_or(600_000),
+    )
+}
+
 struct Agent {
     id: u64,
     parser: ParseState,
@@ -154,12 +172,7 @@ struct Agent {
 async fn run_conn(state: Arc<ApiState>, owner: String, mut socket: WebSocket) {
     tracing::info!("[feed] client connected: {owner}");
     let hub = &state.feed;
-    let session_ttl = Duration::from_millis(
-        std::env::var("PIXEL_FEED_SESSION_TTL_MS")
-            .ok()
-            .and_then(|v| v.parse().ok())
-            .unwrap_or(600_000),
-    );
+    let session_ttl = session_ttl();
     let mut sessions: HashMap<String, Agent> = HashMap::new();
     let mut cap_warned = false;
     let mut tick = tokio::time::interval(Duration::from_secs(1));
@@ -182,6 +195,13 @@ async fn run_conn(state: Arc<ApiState>, owner: String, mut socket: WebSocket) {
                 let Ok(Value::Object(m)) = serde_json::from_str::<Value>(&text) else { continue };
                 let Some(s) = m.get("s").and_then(Value::as_str).filter(|s| !s.is_empty() && s.len() <= MAX_SESSION_KEY_LEN) else { continue };
                 let Some(lines) = m.get("ls").and_then(Value::as_array) else { continue };
+                // The mod speaks for this session: it knows more than the transcript does.
+                if hub.live.claims(&owner, s) {
+                    if let Some(a) = sessions.remove(s) {
+                        hub.send(&owner, AgentEvent::Removed { id: a.id });
+                    }
+                    continue;
+                }
                 if !sessions.contains_key(s) {
                     if sessions.len() >= MAX_AGENTS_PER_FEED {
                         if !cap_warned {
@@ -214,7 +234,11 @@ async fn run_conn(state: Arc<ApiState>, owner: String, mut socket: WebSocket) {
             }
             _ = tick.tick() => {
                 // Inactivity → idle (not a turn end), and a long-quiet session despawns.
-                sessions.retain(|_, a| {
+                sessions.retain(|s, a| {
+                    if hub.live.claims(&owner, s) {
+                        hub.send(&owner, AgentEvent::Removed { id: a.id });
+                        return false;
+                    }
                     if !a.parser.active_tool_names.is_empty() {
                         return true;
                     }
