@@ -70,8 +70,8 @@ export function applyEvent(os: OfficeState, ev: AgentEvent, activity: Map<number
       break;
     }
 
+    // The bubble alone says it: written into the activity too, it would outlive the answer.
     case 'permission':
-      activity.set(ev.id, 'Needs approval');
       os.showPermissionBubble(ev.id);
       break;
 

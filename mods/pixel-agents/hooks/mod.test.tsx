@@ -155,6 +155,8 @@ test('what the world is told: states and labels, no command, no path', { options
   await $.tool.call({ tool: 'Bash', command: 'ls', agentId: 'sub' })
   await $.session.state({ status: 'waiting', waitingFor: 'permission prompt' })
   await $.session.state({ status: 'busy' })
+  await $.session.state({ status: 'waiting', waitingFor: 'dialog open' })
+  await $.session.state({ status: 'idle' })
   const events = s.sent.filter(r => r.path === '/agents/events').flatMap(r => r.body.e)
   expect(events.map((e: any) => e.t)).toEqual([
     'start', 'prompt', 'toolStart', 'toolDone', 'toolStart', 'toolDone', 'waiting', 'resumed',

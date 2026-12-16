@@ -93,7 +93,8 @@ export const register: Register = (on, options) => {
   })
 
   on('session.state', ($, e, next) => {
-    const waits = e.status === 'waiting'
+    // A dialog the person opened themselves (/plugin, /config) is `waiting` too.
+    const waits = e.status === 'waiting' && e.waitingFor !== 'dialog open'
     if (waits !== isWaiting) {
       isWaiting = waits
       aside(report($, { t: waits ? 'waiting' : 'resumed' }))

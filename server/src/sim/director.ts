@@ -101,6 +101,7 @@ export class AgentDirector extends EventEmitter {
         if (a) {
           a.activeTools.set(ev.toolId, { status: ev.status, toolName: ev.toolName });
           a.status = 'active';
+          a.permission = false; // as in applyEvent: work going on means it was answered
         }
         break;
       }
@@ -109,7 +110,11 @@ export class AgentDirector extends EventEmitter {
         break;
       }
       case 'toolsClear': {
-        this.agents.get(ev.id)?.activeTools.clear();
+        const a = this.agents.get(ev.id);
+        if (a) {
+          a.activeTools.clear();
+          a.permission = false;
+        }
         break;
       }
       case 'permission': {

@@ -73,10 +73,8 @@ pub fn apply_event(os: &mut OfficeState, ev: &AgentEvent, activity: &mut HashMap
             os.set_agent_tool(*id, None);
             os.clear_permission_bubble(*id);
         }
-        AgentEvent::Permission { id } => {
-            activity.insert(*id, "Needs approval".to_owned());
-            os.show_permission_bubble(*id);
-        }
+        // The bubble alone says it: written into the activity too, it would outlive the answer.
+        AgentEvent::Permission { id } => os.show_permission_bubble(*id),
         AgentEvent::PermissionClear { id } => {
             os.clear_permission_bubble(*id);
             let subs: Vec<i32> = os

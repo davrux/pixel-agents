@@ -74,7 +74,7 @@ export class CharacterSync extends PawnSync {
   @type('string') teamName = '';
   @type('string') agentName = '';
   @type('boolean') isTeamLead = false;
-  /** Latest human-readable activity (tool status / 'Needs approval' / ''). */
+  /** Latest human-readable activity (tool status or ''). */
   @type('string') activity = '';
   @type('uint32') inputTokens = 0;
   @type('uint32') outputTokens = 0;

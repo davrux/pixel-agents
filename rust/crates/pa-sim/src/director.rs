@@ -99,6 +99,7 @@ impl AgentDirector {
                     a.active_tools
                         .insert(tool_id.clone(), (status.clone(), tool_name.clone()));
                     a.active = true;
+                    a.permission = false; // as in apply_event: work going on means it was answered
                 }
             }
             AgentEvent::ToolDone { id, tool_id } => {
@@ -109,6 +110,7 @@ impl AgentDirector {
             AgentEvent::ToolsClear { id } => {
                 if let Some(a) = self.agents.get_mut(id) {
                     a.active_tools.clear();
+                    a.permission = false;
                 }
             }
             AgentEvent::Permission { id } => {

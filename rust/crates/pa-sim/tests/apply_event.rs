@@ -65,9 +65,13 @@ fn an_agent_lifecycle_mutates_the_world() {
 
     apply_event(&mut os, &ev(json!({ "t": "permission", "id": 7 })), &mut activity);
     assert_eq!(os.get_character(7).unwrap().bubble_type, Some(Bubble::Permission));
-    assert_eq!(activity.get(&7).map(String::as_str), Some("Needs approval"));
     apply_event(&mut os, &ev(json!({ "t": "permissionClear", "id": 7 })), &mut activity);
     assert_eq!(os.get_character(7).unwrap().bubble_type, None);
+    assert_eq!(
+        activity.get(&7).map(String::as_str),
+        Some("Reading foo.ts"),
+        "once answered, it shows its work again"
+    );
 
     apply_event(&mut os, &ev(json!({ "t": "toolsClear", "id": 7 })), &mut activity);
     assert_eq!(os.get_character(7).unwrap().current_tool, None);
@@ -201,4 +205,20 @@ fn the_director_keeps_the_registry_a_late_viewer_is_replayed_from() {
     );
     assert_eq!(d.set_owner_zone("", "foyer"), None);
     assert_eq!(d.zone_for_owner("ann"), "foyer");
+}
+
+#[test]
+fn a_room_opened_later_does_not_replay_a_prompt_that_is_over() {
+    let mut d = AgentDirector::new();
+    d.apply(&ev(json!({ "t": "created", "id": 7, "label": "ann" })));
+    for over in [
+        json!({ "t": "permissionClear", "id": 7 }),
+        json!({ "t": "toolsClear", "id": 7 }),
+        json!({ "t": "toolStart", "id": 7, "toolId": "t2", "status": "Running command" }),
+    ] {
+        d.apply(&ev(json!({ "t": "permission", "id": 7 })));
+        assert!(d.get(7).unwrap().permission);
+        d.apply(&ev(over.clone()));
+        assert!(!d.get(7).unwrap().permission, "{over}");
+    }
 }

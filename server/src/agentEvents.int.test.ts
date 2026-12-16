@@ -9,6 +9,7 @@ import type { AddressInfo } from 'node:net';
 import test from 'node:test';
 
 import type { AgentEvent } from '@pixel/shared';
+import { OfficeState } from '@pixel/shared/office/engine/index.js';
 import { setProviderCapabilities } from '@pixel/shared/office/toolUtils.js';
 import express from 'express';
 import { WebSocket } from 'ws';
@@ -16,6 +17,7 @@ import { WebSocket } from 'ws';
 import { db } from './db.js';
 import { LiveAgents, registerAgentEvents, SILENT_AFTER_MS } from './ingest/agentEvents.js';
 import { attachFeedServer } from './ingest/feedServer.js';
+import { applyEvent } from './sim/applyEvent.js';
 import { director } from './sim/director.js';
 import { userStore } from './userStore.js';
 
@@ -131,4 +133,34 @@ test('the route takes the owner from the token, and the mod wins over the transc
     http.closeAllConnections();
     http.close();
   }
+});
+
+test('once a prompt is answered, the agent shows its work again', () => {
+  const os = new OfficeState();
+  const activity = new Map<number, string>();
+  const go = (ev: AgentEvent) => applyEvent(os, ev, activity);
+  go({ t: 'created', id: 7, label: 'ann' });
+  go({ t: 'toolStart', id: 7, toolId: 't1', status: 'Running command', toolName: 'Bash' });
+  go({ t: 'permission', id: 7 });
+  assert.equal(os.characters.get(7)?.bubbleType, 'permission');
+  go({ t: 'permissionClear', id: 7 });
+  assert.equal(os.characters.get(7)?.bubbleType, null);
+  assert.equal(activity.get(7), 'Running command');
+});
+
+test('a room opened later does not replay a prompt that is over', () => {
+  const flag = () => director.snapshot().find((a) => a.id === 9001)?.permission;
+  const over: AgentEvent[] = [
+    { t: 'permissionClear', id: 9001 },
+    { t: 'toolsClear', id: 9001 },
+    { t: 'toolStart', id: 9001, toolId: 't2', status: 'Running command', toolName: 'Bash' },
+  ];
+  director.apply({ t: 'created', id: 9001, label: 'ann' });
+  for (const ev of over) {
+    director.apply({ t: 'permission', id: 9001 });
+    assert.equal(flag(), true);
+    director.apply(ev);
+    assert.equal(flag(), false, ev.t);
+  }
+  director.apply({ t: 'removed', id: 9001 });
 });
