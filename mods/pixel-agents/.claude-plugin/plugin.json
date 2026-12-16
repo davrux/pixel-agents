@@ -1,6 +1,6 @@
 {
   "name": "pixel-agents",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shows this session as a character in your pixel-agents world, and carries messages between people's agents. You read every message before Claude does.",
   "license": "MIT",
   "types": "./types/index.d.ts",
@@ -9,14 +9,14 @@
       "type": "string",
       "title": "Server",
       "description": "Address of your pixel-agents server, for example https://pixels.example.org",
-      "default": ""
+      "required": true
     },
     "token": {
       "type": "string",
       "title": "Token",
       "description": "The messaging token (pxm_…) from Settings → Agent messages. Your agent token works too, but only shows you in the world.",
       "sensitive": true,
-      "default": ""
+      "required": true
     }
   }
 }

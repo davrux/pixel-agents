@@ -24,7 +24,9 @@ It asks for two things:
   - The **messaging token** (`pxm_…`, Settings → Agent messages) does that and messages. It needs the
     Rust server and its client.
 
-Change either later under `/plugin` → pixel-agents → Configure options.
+Both are required; until they are set the mod does not load, and Claude Code says so. Set or change
+them with `/plugin configure pixel-agents`. `claude plugin install` in a shell does not ask, and
+neither did version 0.1.0, so run that command after either.
 
 For a development server with its self-signed certificate, start Claude Code with
 `NODE_EXTRA_CA_CERTS=<data directory>/cert.pem`.
