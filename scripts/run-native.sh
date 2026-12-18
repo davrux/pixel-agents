@@ -3,7 +3,7 @@
 #
 # Usage: scripts/run-native.sh [options] [-- client-args…]
 #
-#   scripts/run-native.sh                     # build if needed, open the window
+#   scripts/run-native.sh                     # build what changed, open the window
 #   scripts/run-native.sh --smoke             # headless: an isolated server, 30 s, a PNG of the world
 #   scripts/run-native.sh --smoke --seconds 10 --port 2790
 #
@@ -38,13 +38,14 @@ while [ $# -gt 0 ]; do
 done
 
 bin=target/release/pixel-agents-native
-if [ ! -x "$bin" ]; then
-  echo "building the release binary first…" >&2
-  # The call engine is part of the build and links the prebuilt libwebrtc, which a cargo build never
-  # downloads: this fetches it once (hash-pinned) and does nothing when it is in place.
-  scripts/fetch-webrtc.sh
-  cargo build --release -p pa-app
-fi
+# Always ask cargo, never just "is there a binary": it rebuilds only what changed and is a no-op
+# otherwise. Checking for existence alone kept a two-week-old binary running after the fix for the
+# crash it then had (2026-12-17), because nothing ever rebuilt it.
+# The call engine is part of the build and links the prebuilt libwebrtc, which a cargo build never
+# downloads: this fetches it once (hash-pinned) and does nothing when it is in place.
+scripts/fetch-webrtc.sh
+[ -x "$bin" ] || echo "building the release binary first…" >&2
+cargo build --release -p pa-app # set -e: a failed build never starts the old binary
 
 if [ "$smoke" = 1 ]; then
   SMOKE_SECONDS="$seconds" SKIP_CORRUPT=1 BIN="$PWD/$bin" exec scripts/smoke.sh "$port"
