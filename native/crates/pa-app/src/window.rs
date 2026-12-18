@@ -192,6 +192,8 @@ pub struct App {
     pub(crate) win: Option<Running>,
     pub(crate) code: u8,
     pub(crate) quit: bool,
+    /// [`App::on_exit`] has run: it installs a downloaded update, so it must not run twice.
+    exited: bool,
     /// Test-only record of the quit steps that ran.
     #[cfg(test)]
     pub(crate) shutdown_log: Vec<&'static str>,
@@ -274,11 +276,13 @@ pub fn run(gl: bool, perf: bool) -> u8 {
         guard,
     );
     app.hud.perf = perf || crate::perf::env_wants_overlay();
-    if let Err(e) = event_loop.run_app(&mut app) {
+    let ran = event_loop.run_app(&mut app);
+    // Normally a no-op: `exiting` already did it, while the display connection was still open.
+    app.on_exit();
+    if let Err(e) = ran {
         crate::say(&format!("event loop: {e}"));
         return exit::RENDER;
     }
-    app.on_exit();
     app.code
 }
 
@@ -364,6 +368,7 @@ impl App {
             win: None,
             code: exit::OK,
             quit: false,
+            exited: false,
             #[cfg(test)]
             shutdown_log: Vec::new(),
             subsystems: crate::exec::AppSubsystems::with_outbox(subsystem_out),
@@ -493,6 +498,9 @@ impl App {
     }
 
     fn on_exit(&mut self) {
+        if std::mem::replace(&mut self.exited, true) {
+            return;
+        }
         // An exit that no quit path announced still shuts the services down (SHELL-08).
         if !self.shell.quitting() {
             self.quit_app();
@@ -802,6 +810,17 @@ impl ApplicationHandler<Wake> for App {
 
     fn user_event(&mut self, el: &ActiveEventLoop, _: Wake) {
         self.wake_cycle(el);
+    }
+
+    /// The last call with the event loop alive, and therefore the last moment the window state
+    /// may be dropped. `run_app` consumes the loop, so after it returns the Wayland connection is
+    /// closed — but `egui_winit::State` holds a smithay clipboard built on that display as a
+    /// BORROWED pointer, and dropping it joins a worker that destroys its proxies on it. Doing
+    /// that after the loop is gone was a segfault inside `wl_proxy_destroy` on every quit that
+    /// reached it (2026-12-17). So the exit work runs here, and `Running` goes with it.
+    fn exiting(&mut self, _: &ActiveEventLoop) {
+        self.on_exit();
+        self.win = None;
     }
 
     fn new_events(&mut self, el: &ActiveEventLoop, cause: winit::event::StartCause) {
