@@ -26,6 +26,7 @@ pub mod compat;
 pub mod content;
 pub mod counts;
 pub mod events;
+pub mod mark_all;
 pub mod media_cache;
 pub mod ops;
 pub mod own_avatar;

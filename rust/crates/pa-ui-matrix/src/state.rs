@@ -978,6 +978,7 @@ impl Chat {
             | MatrixEvent::Members { .. }
             | MatrixEvent::Invited { .. }
             | MatrixEvent::Left { .. }
+            | MatrixEvent::AllMarkedRead { .. }
             | MatrixEvent::RoomMeta { .. }
             | MatrixEvent::AvatarSet(_)
             | MatrixEvent::OwnAvatar(_) => {}
@@ -991,6 +992,10 @@ impl Chat {
                 self.login.error = Some(message);
             }
             "Discover" => {}
+            "MarkAllRead" => {
+                self.manage.read_all_busy = false;
+                self.manage.read_all_error = Some(message);
+            }
             "Unlock" => {
                 self.enc.unlock_busy = false;
                 self.enc.unlock_error = Some(message);

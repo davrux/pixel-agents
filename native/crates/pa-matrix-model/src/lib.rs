@@ -9,6 +9,7 @@
 //! | [`room_list`] | [`RoomList::subscribe`], previews, badge, order | MATRIX-36, 38, 42, 45 |
 //! | [`room_vm`] | [`RoomVm`]: timeline rows, send, reply, edit, react, redact, upload, typing, receipts | MATRIX-53..55, 61..63, 71..73, 80, 81 |
 //! | [`counts`] | [`CountsHub`]: the server's thread counts (a counters-only `/sync`), receipts sent | MATRIX-45, 83 |
+//! | [`mark_all`] | [`mark_all::mark_all_read`]: one unthreaded receipt per unread joined room | MATRIX-104 |
 //! | [`own_avatar`] | [`OwnAvatar`]: our own picture | MATRIX-44 |
 //! | [`threads`] | [`ThreadsVm`]: the two-request threads list, summaries, thread unread | MATRIX-80..83 |
 //! | [`media_cache`] | [`MediaCache`]: bounded LRU download cache | MATRIX-74 |
@@ -23,6 +24,7 @@ pub mod compat;
 pub mod content;
 pub mod counts;
 pub mod events;
+pub mod mark_all;
 pub mod media_cache;
 pub mod own_avatar;
 pub mod readers;

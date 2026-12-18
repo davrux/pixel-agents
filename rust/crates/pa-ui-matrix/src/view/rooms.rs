@@ -20,14 +20,37 @@ pub fn rooms(ui: &mut Ui, chat: &mut Chat, media: &mut MediaStore, g: G) {
     ui.add_space(top);
     // `.pa-seg`: the two tabs, 51 px, then a .85 rem margin under it.
     let r = paint::row(ui, g.w, 51.0);
-    let seg = Rect::from_min_size(pos2(side, r.top()), vec2(w, 51.0));
+    // `✓ Read all` beside the tabs while a joined room has something unread.
+    let read_all = chat.read_all_offered();
+    let label = if chat.manage.read_all_busy { "Marking\u{2026}" } else { "\u{2713} Read all" };
+    let bw = if read_all { paint::button_w(ui, "\u{2713} Read all").max(paint::button_w(ui, "Marking\u{2026}")) } else { 0.0 };
+    let seg_w = if read_all { (w - bw - 10.0).max(0.0) } else { w };
+    let seg = Rect::from_min_size(pos2(side, r.top()), vec2(seg_w, 51.0));
+    if read_all {
+        let b = Rect::from_min_size(pos2(side + seg_w + 10.0, r.top() + 5.5), vec2(bw, 40.0));
+        let busy = chat.manage.read_all_busy;
+        let resp = ui
+            .add_enabled_ui(!busy, |ui| paint::button(ui, b, label, Tone::Plain, 17.0))
+            .inner
+            .on_hover_text("Mark all messages as read");
+        if resp.clicked() {
+            chat.mark_all_read();
+        }
+    }
     let people = format!("People ({})", v.people);
     let groups = format!("Groups ({})", v.groups);
     let on = usize::from(chat.tab == Tab::Groups);
     if let Some(i) = kit::seg_at(ui, seg, &[&people, &groups], on) {
         chat.tab = if i == 0 { Tab::People } else { Tab::Groups };
     }
-    ui.add_space(gap + 17.0);
+    if let Some(e) = chat.manage.read_all_error.clone() {
+        ui.add_space(4.0);
+        let r = paint::row(ui, g.w, 16.0);
+        paint::text(ui, side + 3.0, r.center().y, &paint::ellipsize(ui, &e, 14.0, w - 6.0), 14.0, tok::DANGER_TOP);
+        ui.add_space(gap + 1.0);
+    } else {
+        ui.add_space(gap + 17.0);
+    }
     let r = paint::row(ui, g.w, 39.0);
     let filter = Rect::from_min_size(pos2(side, r.top()), vec2(w, 39.0));
     if chat.probe_focus_filter {

@@ -170,6 +170,13 @@ export function injectMatrixSkin(): void {
 
 #pa-mx .pa-input,#pa-mx .mx-input{width:100%}
 #pa-mx .pa-seg,#pa-mx .mx-filter{flex:0 0 auto}
+/* The tabs and "✓ Read all" share a row: the tabs take what the button leaves.
+   Under #pa-mx because the rule above outranks a class-only selector; the tabs'
+   own bottom margin moves to the row so the button lines up with them. */
+#pa-mx .mx-rooms-head{display:flex;align-items:stretch;gap:0.5rem;flex:0 0 auto;margin-bottom:0.85rem}
+#pa-mx .mx-rooms-head .pa-seg{flex:1 1 auto;min-width:0;margin-bottom:0}
+#pa-mx .mx-rooms-head .seg{white-space:nowrap}
+#pa-mx .mx-rooms-head .mx-readall{flex:0 0 auto;white-space:nowrap}
 
 #pa-mx-top{
   display:flex;align-items:center;gap:0.5rem;padding:0.4rem 0.6rem;overflow:hidden;

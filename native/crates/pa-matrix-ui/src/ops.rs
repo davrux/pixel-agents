@@ -122,6 +122,13 @@ impl Ops {
         Ok(out)
     }
 
+    /// MATRIX-104: marks every unread joined room read; returns how many rooms stayed unread.
+    pub async fn mark_all_read(&self, hub: &pa_matrix_model::CountsHub) -> u32 {
+        pa_matrix_model::mark_all::mark_all_read(&self.client, hub)
+            .await
+            .failed
+    }
+
     /// MATRIX-84: invite.
     pub async fn invite(&self, room: &str, user: &str) -> Result<(), String> {
         let s = Surface::InviteSend;

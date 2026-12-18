@@ -293,6 +293,9 @@ pub enum MatrixCommand {
     },
     /// Leave a room (MATRIX-84) → [`MatrixEvent::Left`].
     Leave(String),
+    /// Mark every joined room that the list shows as unread (threads included) as read →
+    /// [`MatrixEvent::AllMarkedRead`].
+    MarkAllRead,
     /// Topic and history visibility of a room (MATRIX-86) → [`MatrixEvent::RoomMeta`].
     LoadRoomMeta(String),
     /// Upload and set the profile picture (MATRIX-78) → [`MatrixEvent::AvatarSet`] and, on
@@ -500,6 +503,13 @@ pub enum MatrixEvent {
         /// `Err`: the display-ready text for a toast.
         result: Result<(), String>,
     },
+    /// [`MatrixCommand::MarkAllRead`] finished.
+    AllMarkedRead {
+        /// Rooms whose receipt the server accepted.
+        marked: u32,
+        /// Rooms that stay unread.
+        failed: u32,
+    },
     /// Topic and history visibility; `None` when the room is not known.
     RoomMeta {
         /// The room.
@@ -642,6 +652,8 @@ struct Live {
     media: MediaCache,
     threads: ThreadsVm,
     own_avatar: Arc<OwnAvatar>,
+    /// The room list as last emitted: what "unread" means for [`MatrixCommand::MarkAllRead`].
+    rows: Arc<std::sync::Mutex<Vec<RoomRowVm>>>,
     tasks: Vec<JoinHandle<()>>,
 }
 
@@ -729,6 +741,8 @@ impl Actor {
         let out = self.out.clone();
         let own_avatar = OwnAvatar::new();
         let (own, c2) = (own_avatar.clone(), client.clone());
+        let latest: Arc<std::sync::Mutex<Vec<RoomRowVm>>> = Arc::default();
+        let l2 = latest.clone();
         let task = crate::rt::spawn(async move {
             // The own picture is looked up until a source has one (the member events arrive with
             // the room list), then left alone; a picture set this run is reported by `SetAvatar`.
@@ -736,6 +750,7 @@ impl Actor {
             while let Some(list) = rows.recv().await {
                 let total = list.iter().map(|r| r.unread).sum();
                 let highlight = list.iter().map(|r| r.highlight).sum();
+                *l2.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = list.clone();
                 emit(&out, MatrixEvent::Rooms(list));
                 emit(&out, MatrixEvent::Unread { total, highlight });
                 if avatar.is_none()
@@ -752,6 +767,7 @@ impl Actor {
             media,
             threads,
             own_avatar,
+            rows: latest,
             tasks: vec![task],
         });
     }
@@ -1005,6 +1021,31 @@ impl Actor {
                     if let Err(e) = vm.upload(&name, &mime, bytes, Some(progress)).await {
                         failed(&out, "Upload", e);
                     }
+                });
+            }
+            MatrixCommand::MarkAllRead => {
+                let Some(live) = &self.live else {
+                    return failed(&out, "MarkAllRead", "Signed out.");
+                };
+                let (client, hub) = (live.client.clone(), live.hub.clone());
+                // The list's own unread logic: joined rooms with a count or a highlight.
+                let pending: Vec<String> = live
+                    .rows
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner)
+                    .iter()
+                    .filter(|r| !r.is_invite && (r.unread > 0 || r.highlight > 0))
+                    .map(|r| r.room_id.clone())
+                    .collect();
+                crate::rt::spawn(async move {
+                    let o = crate::model::mark_all::mark_all_read(client.sdk(), Some(&hub), &pending).await;
+                    emit(
+                        &out,
+                        MatrixEvent::AllMarkedRead {
+                            marked: o.marked,
+                            failed: o.failed,
+                        },
+                    );
                 });
             }
             MatrixCommand::LoadThreads(room_id) => {

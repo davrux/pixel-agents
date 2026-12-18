@@ -185,6 +185,10 @@ export class MatrixUI {
 
   // ---- rooms view ----
   private roomsSegEl!: HTMLDivElement;
+  /** "Mark all read": shown only while a joined room has something unread. */
+  private readAllBtn!: HTMLButtonElement;
+  private readAllErrEl!: HTMLDivElement;
+  private readAllBusy = false;
   private roomsFilterInput!: HTMLInputElement;
   private roomsListEl!: HTMLDivElement;
   private roomsTab: RoomsTab = 'people';
@@ -1267,9 +1271,22 @@ export class MatrixUI {
     const section = document.createElement('section');
     section.dataset.view = 'rooms';
 
+    const head = document.createElement('div');
+    head.className = 'mx-rooms-head';
     this.roomsSegEl = document.createElement('div');
     this.roomsSegEl.className = 'pa-seg';
-    section.appendChild(this.roomsSegEl);
+    this.readAllBtn = document.createElement('button');
+    this.readAllBtn.className = 'pa-b mx-readall';
+    this.readAllBtn.textContent = '✓ Read all';
+    this.readAllBtn.title = 'Mark all messages as read, in every room and thread';
+    this.readAllBtn.setAttribute('aria-label', 'Mark all messages as read');
+    this.readAllBtn.addEventListener('click', () => void this.handleMarkAllRead());
+    head.append(this.roomsSegEl, this.readAllBtn);
+    section.appendChild(head);
+    this.readAllErrEl = document.createElement('div');
+    this.readAllErrEl.className = 'mx-err';
+    this.readAllErrEl.style.display = 'none';
+    section.appendChild(this.readAllErrEl);
 
     this.roomsFilterInput = document.createElement('input');
     this.roomsFilterInput.className = 'pa-input mx-filter';
@@ -1306,6 +1323,30 @@ export class MatrixUI {
 
     this.sections.set('rooms', section);
     this.root.appendChild(section);
+  }
+
+  /** The rooms list's "✓ Read all". The badges clear as the receipts land (the
+   *  store zeroes each room's counts once the server has its receipt); what is
+   *  left to say here is only a refusal, since a room that could not be marked
+   *  simply stays unread. */
+  private async handleMarkAllRead(): Promise<void> {
+    if (!this.store || this.readAllBusy) return;
+    this.readAllBusy = true;
+    this.readAllErrEl.style.display = 'none';
+    this.readAllBtn.textContent = 'Marking…';
+    this.renderRoomsView();
+    try {
+      const { failed } = await this.store.markAllRead();
+      if (failed > 0) {
+        this.readAllErrEl.textContent =
+          failed === 1 ? 'One room could not be marked as read.' : `${failed} rooms could not be marked as read.`;
+        this.readAllErrEl.style.display = '';
+      }
+    } finally {
+      this.readAllBusy = false;
+      this.readAllBtn.textContent = '✓ Read all';
+      this.renderRoomsView();
+    }
   }
 
   private classify(rooms: MxRoom[]): { people: MxRoom[]; groups: MxRoom[]; invites: MxRoom[] } {
@@ -1363,6 +1404,12 @@ export class MatrixUI {
     };
     this.roomsSegEl.appendChild(mkSeg('people', 'People', people.length));
     this.roomsSegEl.appendChild(mkSeg('groups', 'Groups', groups.length));
+    // Across BOTH tabs: the action reads every room, so it is offered whenever
+    // anything anywhere is unread, not only in the tab on screen. Invitations
+    // are not rooms you can read yet.
+    const anyUnread = all.some((r) => r.membership !== 'invite' && (r.unread > 0 || r.highlight > 0));
+    this.readAllBtn.style.display = anyUnread || this.readAllBusy ? '' : 'none';
+    this.readAllBtn.disabled = this.readAllBusy;
 
     const term = this.roomsFilterText;
     const pool = this.roomsTab === 'people' ? people : groups;

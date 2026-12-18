@@ -102,6 +102,19 @@ pub struct Manage {
     pub own_avatar: Option<String>,
     /// The profile picture upload runs.
     pub avatar_busy: bool,
+    /// "Mark all read" runs.
+    pub read_all_busy: bool,
+    /// The line under the tabs when "Mark all read" left rooms unread.
+    pub read_all_error: Option<String>,
+}
+
+/// The line under the room list's tabs after "Mark all read" left `failed` rooms unread.
+pub fn read_all_failure(failed: u32) -> String {
+    if failed == 1 {
+        "One room could not be marked as read.".to_owned()
+    } else {
+        format!("{failed} rooms could not be marked as read.")
+    }
 }
 
 /// The history-visibility fact of the info view (matrix.md 3.10): icon, headline, sentence, notes.
@@ -218,6 +231,22 @@ impl Chat {
             room_id: room.to_owned(),
             user_id: user,
         });
+    }
+
+    /// "\u{2713} Read all" is offered: a JOINED room has something unread, in either tab (the list's
+    /// own counts, threads included; an invitation is nothing to read yet), or it is running.
+    pub fn read_all_offered(&self) -> bool {
+        self.manage.read_all_busy || self.rooms.iter().any(|r| !r.is_invite && (r.unread > 0 || r.highlight > 0))
+    }
+
+    /// `✓ Read all`: one command for every room; the badges clear as the receipts land.
+    pub fn mark_all_read(&mut self) {
+        if self.manage.read_all_busy {
+            return;
+        }
+        self.manage.read_all_busy = true;
+        self.manage.read_all_error = None;
+        self.send(MatrixCommand::MarkAllRead);
     }
 
     /// `Leave` in the confirmation.
@@ -454,6 +483,10 @@ impl Chat {
                 }
                 Err(e) => self.toast(e.clone()),
             },
+            MatrixEvent::AllMarkedRead { failed, .. } => {
+                self.manage.read_all_busy = false;
+                self.manage.read_all_error = (*failed > 0).then(|| read_all_failure(*failed));
+            }
             MatrixEvent::RoomMeta { room_id, meta } => {
                 self.manage.meta.insert(room_id.clone(), meta.clone());
             }
@@ -575,6 +608,35 @@ mod tests {
             result: Ok(()),
         });
         assert_eq!(c.nav.top().view, View::Rooms);
+    }
+
+    #[test]
+    fn read_all_is_offered_for_unread_joined_rooms_only_and_sends_one_command() {
+        let mut c = ready();
+        assert!(!c.read_all_offered());
+        let mut invite = crate::state::tests::row("!i:x.y", "Bob", false, true, 0);
+        invite.unread = 3;
+        let quiet = crate::state::tests::row("!q:x.y", "Quiet", false, false, 0);
+        c.rooms = vec![invite, quiet];
+        assert!(!c.read_all_offered(), "an invitation and a read room offer nothing");
+        let mut loud = crate::state::tests::row("!g:x.y", "Group", false, false, 0);
+        loud.unread = 2;
+        c.rooms.push(loud);
+        assert!(c.read_all_offered());
+        c.mark_all_read();
+        c.mark_all_read();
+        assert!(matches!(c.out.as_slice(), [MatrixCommand::MarkAllRead]), "busy: sent once");
+        assert!(c.manage.read_all_busy);
+        c.rooms.clear();
+        assert!(c.read_all_offered(), "stays while it runs");
+        c.apply(MatrixEvent::AllMarkedRead { marked: 1, failed: 0 });
+        assert!(!c.read_all_offered());
+        assert!(c.manage.read_all_error.is_none());
+        c.mark_all_read();
+        c.apply(MatrixEvent::AllMarkedRead { marked: 0, failed: 2 });
+        assert!(!c.manage.read_all_busy);
+        assert_eq!(c.manage.read_all_error.as_deref(), Some("2 rooms could not be marked as read."));
+        assert_eq!(read_all_failure(1), "One room could not be marked as read.");
     }
 
     #[test]

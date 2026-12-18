@@ -235,6 +235,8 @@ mod real {
         GroupCreated(Result<String, String>),
         /// A room joined.
         Joined(Result<String, String>),
+        /// "Read all" finished: how many rooms stayed unread.
+        ReadAllDone(u32),
         /// The info view's facts.
         Meta(String, Option<RoomMeta>),
     }
@@ -258,6 +260,8 @@ mod real {
         /// request that is dropped leaves a room that reads `No messages yet` for good.
         pub(crate) pending_open: Option<(String, Option<String>)>,
         ops: Option<Ops>,
+        /// The session's counts hub, which "Read all" updates alongside the room list.
+        counts: Option<Arc<pa_matrix_model::CountsHub>>,
         /// The account the room says the viewer is, before a session runs under it.
         known: Option<String>,
         leave_pending: Option<(String, pa_kit::dialogs::Outcome)>,
@@ -312,6 +316,7 @@ mod real {
                 generation: 0,
                 pending_open: None,
                 ops: None,
+                counts: None,
                 known: None,
                 leave_pending: None,
                 redact_pending: None,
@@ -760,6 +765,7 @@ mod real {
                     let i = panel.set_signed_in(false);
                     panel.strip.status = ConnStatus::SignedOut;
                     self.matrix.ops = None;
+                    self.matrix.counts = None;
                     self.matrix.threads = None;
                     self.matrix.vm = None;
                     self.matrix_drop_media();
@@ -804,6 +810,7 @@ mod real {
                                     .with_counts(hub.clone()),
                             );
                         }
+                        self.matrix.counts = Some(hub.clone());
                         let mut rx = RoomList::subscribe_with(&c, hub);
                         self.rt.spawn(async move {
                             while let Some(rows) = rx.recv().await {
@@ -839,6 +846,7 @@ mod real {
                     let i = panel.set_signed_in(false);
                     panel.strip.status = ConnStatus::SignedOut;
                     self.matrix.ops = None;
+                    self.matrix.counts = None;
                     self.matrix.threads = None;
                     self.matrix.vm = None;
                     self.matrix_drop_media();
@@ -1077,6 +1085,7 @@ mod real {
                 OpAnswer::ChatStarted(r) => p.chat_started(r),
                 OpAnswer::GroupCreated(r) => p.group_created(r),
                 OpAnswer::Joined(r) => p.join_done(r),
+                OpAnswer::ReadAllDone(n) => p.mark_all_read_done(n),
                 OpAnswer::Meta(room, m) => p.set_room_meta(&room, m),
             }
         }
@@ -1259,6 +1268,15 @@ mod real {
                     PanelIntent::JoinRoom { input } => {
                         self.spawn_op(move |ops| async move {
                             OpAnswer::Joined(ops.join(&input).await)
+                        });
+                    }
+                    PanelIntent::MarkAllRead => {
+                        let Some(hub) = self.matrix.counts.clone() else {
+                            self.matrix.panel.mark_all_read_done(0);
+                            continue;
+                        };
+                        self.spawn_op(move |ops| async move {
+                            OpAnswer::ReadAllDone(ops.mark_all_read(&hub).await)
                         });
                     }
                     PanelIntent::LoadMeta { room_id } => {

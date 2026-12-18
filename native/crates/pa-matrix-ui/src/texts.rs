@@ -24,6 +24,22 @@ pub const NEW_CHAT: &str = "\u{271a} New chat";
 pub const NEW_GROUP: &str = "\u{229e} New group";
 /// `⇥ Join room`.
 pub const JOIN_ROOM: &str = "\u{21e5} Join room";
+/// `✓ Read all`: the room list's "mark every room read" button (MATRIX-104).
+pub const READ_ALL: &str = "\u{2713} Read all";
+/// While it runs.
+pub const READ_ALL_BUSY: &str = "Marking\u{2026}";
+/// Its tooltip and accessible name.
+pub const READ_ALL_NAME: &str = "Mark all messages as read";
+/// One room refused.
+pub const READ_ALL_ONE_FAILED: &str = "One room could not be marked as read.";
+/// `N rooms could not be marked as read.`
+pub fn read_all_failed(n: u32) -> String {
+    if n == 1 {
+        READ_ALL_ONE_FAILED.to_owned()
+    } else {
+        format!("{n} rooms could not be marked as read.")
+    }
+}
 /// An empty tab.
 pub const NO_ROOMS_YET: &str = "No rooms yet.";
 /// `Invitation` (one).

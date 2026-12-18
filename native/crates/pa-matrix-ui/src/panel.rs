@@ -102,6 +102,13 @@ pub(crate) struct JoinState {
     pub busy: bool,
 }
 
+/// The room list's "Read all" (MATRIX-104).
+#[derive(Debug, Default)]
+pub(crate) struct ReadAllState {
+    pub busy: bool,
+    pub err: String,
+}
+
 /// A toast in flight.
 #[derive(Debug, Clone)]
 pub(crate) struct Toast {
@@ -158,6 +165,7 @@ pub struct MatrixPanel {
     pub(crate) dm: DmState,
     pub(crate) group: GroupState,
     pub(crate) join: JoinState,
+    pub(crate) read_all: ReadAllState,
     pub(crate) toast: Option<Toast>,
     pub(crate) card: Option<UserCard>,
     pub(crate) thread_rows: HashMap<String, Vec<EventVm>>,
@@ -248,6 +256,7 @@ impl MatrixPanel {
             dm: DmState::default(),
             group: GroupState::default(),
             join: JoinState::default(),
+            read_all: ReadAllState::default(),
             toast: None,
             card: None,
             thread_rows: HashMap::new(),
@@ -373,6 +382,7 @@ impl MatrixPanel {
         self.dm = DmState::default();
         self.group = GroupState::default();
         self.join = JoinState::default();
+        self.read_all = ReadAllState::default();
         self.card = None;
         self.thread_rows.clear();
         self.last_persisted = None;
@@ -705,6 +715,21 @@ impl MatrixPanel {
             }
             Err(e) => self.join.err = e,
         }
+    }
+
+    /// Whether no "Read all" is running (for tests and the host).
+    pub fn read_all_idle(&self) -> bool {
+        !self.read_all.busy
+    }
+
+    /// `Mark all read` finished (MATRIX-104): only a refusal is said, the badges clear by themselves.
+    pub fn mark_all_read_done(&mut self, failed: u32) {
+        self.read_all.busy = false;
+        self.read_all.err = if failed == 0 {
+            String::new()
+        } else {
+            crate::texts::read_all_failed(failed)
+        };
     }
 
     /// The profile picture was set (MATRIX-78): a toast either way.

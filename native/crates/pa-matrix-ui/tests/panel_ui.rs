@@ -1484,3 +1484,72 @@ fn matrix_99_a_hidden_window_asks_for_no_redraws() {
             .any(|i| matches!(i, Intent::Kit(pa_kit::KitIntent::RepaintAfter(_))))
     );
 }
+
+// ---- MATRIX-104: Read all --------------------------------------------------------------------
+
+const READ_ALL: &str = "Mark all messages as read";
+
+fn quiet(mut rows: Vec<RoomRowVm>) -> Vec<RoomRowVm> {
+    for r in &mut rows {
+        r.unread = 0;
+        r.highlight = 0;
+    }
+    rows
+}
+
+#[test]
+fn matrix_104_read_all_is_hidden_without_unread_joined_rooms() {
+    // Nothing unread, and an invitation whose count does not make it a room to read.
+    let mut rows = quiet(ts_rows());
+    for r in rows.iter_mut().filter(|r| r.membership == Membership::Invite) {
+        r.unread = 3;
+    }
+    let mut h = harness(600.0, signed_in_panel(rows));
+    h.run();
+    assert!(!has(&h, READ_ALL));
+}
+
+#[test]
+fn matrix_104_read_all_is_offered_for_unread_in_either_tab_and_asks_once() {
+    let mut rows = quiet(ts_rows());
+    // Unread only in the tab that is NOT on screen (People is the default).
+    let g = rows
+        .iter_mut()
+        .find(|r| r.membership == Membership::Join && !r.is_dm)
+        .unwrap();
+    g.unread = 2;
+    let mut h = harness(600.0, signed_in_panel(rows));
+    h.run();
+    okr(&h, Role::Button, READ_ALL);
+    take(&mut h);
+    h.query_all_by_role_and_label(Role::Button, READ_ALL)
+        .next()
+        .unwrap()
+        .click();
+    h.run();
+    assert_eq!(take(&mut h), vec![Intent::MarkAllRead]);
+    // While it runs the button says so, is disabled and asks no more.
+    assert!(!h.state().panel.read_all_idle());
+    h.run();
+    assert!(take(&mut h).is_empty());
+}
+
+#[test]
+fn matrix_104_a_refusal_is_said_once_and_success_says_nothing() {
+    let mut rows = quiet(ts_rows());
+    rows.iter_mut()
+        .find(|r| r.membership == Membership::Join)
+        .unwrap()
+        .unread = 1;
+    let mut h = harness(600.0, signed_in_panel(rows));
+    h.run();
+    h.state_mut().panel.mark_all_read_done(1);
+    h.run();
+    ok(&h, "One room could not be marked as read.");
+    h.state_mut().panel.mark_all_read_done(3);
+    h.run();
+    ok(&h, "3 rooms could not be marked as read.");
+    h.state_mut().panel.mark_all_read_done(0);
+    h.run();
+    assert!(!has(&h, "3 rooms could not be marked as read."));
+}

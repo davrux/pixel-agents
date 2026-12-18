@@ -949,6 +949,21 @@ IDs. Each item names the source; §3 holds the exact payloads, §4 the ordering,
   `parseInt` (`"5abc"` → 5) and kept only for 1…999 999. `m.emote` rows show `* <body>` without
   the sender's name in front (the group header names the sender). Reproduce as is; the spoiler
   case is the one an owner may want changed (§8.4).
+- **MATRIX-104 — Mark all read** (store.ts `markAllRead`/`markRoomAllRead`, MatrixUI.ts
+  `handleMarkAllRead`). The room list's head row carries `✓ Read all` (tooltip and accessible name
+  `Mark all messages as read`) beside the People/Groups tabs. It is offered only while a **joined**
+  room (either tab; invitations excluded) has `unread > 0` or `highlight > 0` by the list's own
+  counts, threads summed in; while it runs it reads `Marking…` and is disabled. For every such room
+  it sends **one unthreaded** `m.read` receipt (no `thread_id`; spec v1.4 / MSC3771 acknowledges the
+  main timeline and every thread, loaded or not) on the room's newest event that has a server id —
+  the main timeline's newest and every known thread's newest compared by `origin_server_ts` — and
+  moves `m.fully_read` to the **main** timeline's newest (best effort, failure ignored). At most 4
+  rooms are in flight. A refused room stays unread and is counted; only failures are said, in the
+  panel's error box: `One room could not be marked as read.` / `N rooms could not be marked as
+  read.`. After a room's receipt succeeds, and only if its newest event is still the acknowledged
+  one, its local unread state (main and threads) is cleared as the per-room path does (MATRIX-53),
+  and the server's thread counts of the marked rooms are fetched again so the badge of a thread
+  that was never loaded goes away too (DEV-MXM-05). Works for rooms that are not open.
 
 ---
 

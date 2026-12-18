@@ -294,18 +294,58 @@ impl MatrixPanel {
                 let people = format!("People ({})", model.people);
                 let groups = format!("Groups ({})", model.groups);
                 let sel = usize::from(self.tab == Tab::Groups);
-                if let Some(i) = seg_sized(
-                    ui,
-                    &[people.as_str(), groups.as_str()],
-                    sel,
-                    19.0,
-                    37.0,
-                    &[],
-                ) {
+                // `.mx-rooms-head`: the tabs take what `✓ Read all` leaves, which is offered while
+                // any joined room (in either tab) has something unread. Invitations are not rooms
+                // you can read yet.
+                let any_unread = self.rooms.iter().any(|r| {
+                    r.membership == Membership::Join && (r.unread > 0 || r.highlight > 0)
+                });
+                let show_read_all = any_unread || self.read_all.busy;
+                let (btn_w, btn_gap) = if show_read_all { (116.0, 8.0) } else { (0.0, 0.0) };
+                let head = ui.available_rect_before_wrap();
+                let seg_rect = Rect::from_min_size(
+                    head.min,
+                    vec2((head.width() - btn_w - btn_gap).max(40.0), head.height()),
+                );
+                let picked = ui
+                    .scope_builder(egui::UiBuilder::new().max_rect(seg_rect), |ui| {
+                        seg_sized(
+                            ui,
+                            &[people.as_str(), groups.as_str()],
+                            sel,
+                            19.0,
+                            37.0,
+                            &[],
+                        )
+                    })
+                    .inner;
+                if let Some(i) = picked {
                     self.tab = if i == 0 { Tab::People } else { Tab::Groups };
+                }
+                if show_read_all {
+                    let seg_h = 37.0 + 2.0 * (4.0 + BORDER_WIDTH);
+                    let r = Rect::from_min_size(
+                        egui::pos2(head.right() - btn_w, head.top()),
+                        vec2(btn_w, seg_h),
+                    );
+                    let busy = self.read_all.busy;
+                    let label = if busy { texts::READ_ALL_BUSY } else { texts::READ_ALL };
+                    let resp = bevel_button(ui, r, label, ButtonKind::Normal, 17.0, !busy);
+                    resp.widget_info(|| {
+                        WidgetInfo::labeled(Role::Button, !busy, texts::READ_ALL_NAME)
+                    });
+                    if resp.on_hover_text(texts::READ_ALL_NAME).clicked() && !busy {
+                        self.read_all.busy = true;
+                        self.read_all.err.clear();
+                        out.push(Intent::MarkAllRead);
+                    }
                 }
                 // `.pa-seg{margin-bottom:0.85rem}` and the gap.
                 ui.add_space(17.0 + gap);
+                if !self.read_all.err.is_empty() {
+                    crate::chrome::err_box(ui, &self.read_all.err);
+                    ui.add_space(gap);
+                }
                 let field = TextField {
                     placeholder: texts::FILTER_PLACEHOLDER.to_owned(),
                     max_utf16: None,

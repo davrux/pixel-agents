@@ -92,6 +92,8 @@ pub enum Intent {
         /// The raw input.
         input: String,
     },
+    /// `✓ Read all` -> `Ops::mark_all_read` -> [`crate::MatrixPanel::mark_all_read_done`].
+    MarkAllRead,
     /// The info view opened -> `Ops::room_meta` -> [`crate::MatrixPanel::set_room_meta`].
     LoadMeta {
         /// The room.

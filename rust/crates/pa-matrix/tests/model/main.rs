@@ -5,6 +5,7 @@
 mod actions;
 mod common;
 mod counts;
+mod mark_all;
 mod media_cache;
 mod ops;
 mod pure_fixtures;

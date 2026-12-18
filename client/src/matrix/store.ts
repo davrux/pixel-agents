@@ -86,6 +86,9 @@ import { toHtml } from './markdown.js';
 import { findMentions, type MentionCandidate } from './mentions.js';
 
 const READ_DEBOUNCE_MS = 1000;
+/** Rooms "Mark all read" acknowledges at once: enough that a long list is quick,
+ *  few enough that it does not run into the homeserver's rate limit. */
+const MARK_ALL_READ_PARALLEL = 4;
 
 /** How long one m.typing advertisement lives server-side, and (well before
  *  that) how often a still-typing composer refreshes it. The gap between the
@@ -234,6 +237,29 @@ function isEditRelation(ev: MatrixEvent): boolean {
 function isThreadReply(ev: MatrixEvent): boolean {
   const root = ev.threadRootId;
   return root !== undefined && root !== ev.getId();
+}
+
+/** The newest event of `events` the server has (a local echo has no real id
+ *  and cannot be acknowledged). */
+function newestSentIn(events: readonly MatrixEvent[]): MatrixEvent | undefined {
+  for (let i = events.length - 1; i >= 0; i--) {
+    const ev = events[i]!;
+    const id = ev.getId();
+    if (id && !id.startsWith('~') && !ev.status) return ev;
+  }
+  return undefined;
+}
+
+/** The newest event a room has, the main timeline and every loaded thread
+ *  compared — `Room.getLastLiveEvent`'s rule, minus the local echoes it would
+ *  return. By timestamp, as the SDK does: stream order is not visible here. */
+function newestSentEvent(room: Room): MatrixEvent | undefined {
+  let best = newestSentIn(room.getLiveTimeline().getEvents());
+  for (const thread of room.getThreads()) {
+    const ev = newestSentIn(thread.events);
+    if (ev && (!best || ev.getTs() > best.getTs())) best = ev;
+  }
+  return best;
 }
 
 /** The event this one replies to, or undefined when it isn't a reply. */
@@ -1652,6 +1678,84 @@ export class MatrixStore {
   markThreadRead(roomId: string, rootId: string): void {
     const room = this.client?.getRoom(roomId);
     if (room?.getThread(rootId)) this.sendReadUpTo(room, rootId);
+  }
+
+  /**
+   * Mark every joined room read, threads included — the room list's "Mark all read".
+   *
+   * One UNTHREADED receipt per room (spec v1.4, MSC3771): without a `thread_id`
+   * a receipt acknowledges everything up to its event across the main timeline
+   * AND every thread, so a room needs one request rather than one per thread,
+   * and a thread whose replies were never loaded into this client is covered
+   * too. The per-room path above sends threaded receipts instead because it
+   * reads one context at a time; this one reads them all at once, which is
+   * exactly what an unthreaded receipt says. Element's "Mark as read" is the
+   * same request.
+   *
+   * Only rooms the list shows as unread are touched (a receipt for a room with
+   * nothing new would be a request for nothing), a few at a time so a long list
+   * does not run into the homeserver's rate limit, and a refusal leaves that
+   * room unread rather than pretending — the count that comes back is what the
+   * list tells the reader.
+   */
+  async markAllRead(): Promise<{ marked: number; failed: number }> {
+    const client = this.client;
+    if (!client) return { marked: 0, failed: 0 };
+    const { Total, Highlight } = sdk.NotificationCountType;
+    const pending = client
+      .getRooms()
+      .filter(
+        (r) =>
+          r.getMyMembership() === 'join' &&
+          (r.getUnreadNotificationCount(Total) > 0 || r.getUnreadNotificationCount(Highlight) > 0),
+      );
+    let marked = 0;
+    let failed = 0;
+    const worker = async (): Promise<void> => {
+      for (let room = pending.shift(); room; room = pending.shift()) {
+        if (this.client !== client) return;
+        if (await this.markRoomAllRead(client, room)) marked++;
+        else failed++;
+      }
+    };
+    await Promise.all(Array.from({ length: MARK_ALL_READ_PARALLEL }, worker));
+    return { marked, failed };
+  }
+
+  /** One room of {@link markAllRead}: true once the server has the receipt. */
+  private async markRoomAllRead(client: MatrixClient, room: Room): Promise<boolean> {
+    const target = newestSentEvent(room);
+    if (!target) return false;
+    const targetId = target.getId()!;
+    try {
+      await client.sendReadReceipt(target, sdk.ReceiptType.Read, true);
+    } catch {
+      return false;
+    }
+    // The fully-read marker is the MAIN timeline's (there is none per thread),
+    // so it goes to the newest event there, which may be older than the target.
+    const mainLast = newestSentIn(room.getLiveTimeline().getEvents());
+    if (mainLast) void client.setRoomReadMarkers(room.roomId, mainLast.getId()!).catch(() => {});
+    // The local counts, for the reason `clearLocalUnread` gives: in an encrypted
+    // room the SDK counts decrypted replies itself and only a sync saying zero
+    // overwrites that. Only while the target is still the newest event — a
+    // message that arrived during the request is unread, and its count stays.
+    if (this.client === client && newestSentEvent(room)?.getId() === targetId) {
+      const { Total, Highlight } = sdk.NotificationCountType;
+      if (room.getRoomUnreadNotificationCount(Total) > 0) room.setUnreadNotificationCount(Total, 0);
+      if (room.getRoomUnreadNotificationCount(Highlight) > 0) room.setUnreadNotificationCount(Highlight, 0);
+      for (const thread of room.getThreads()) {
+        for (const type of [Total, Highlight]) {
+          if (room.getThreadUnreadNotificationCount(thread.id, type) > 0) {
+            room.setThreadUnreadNotificationCount(thread.id, type, 0);
+          }
+        }
+      }
+      // Threads with no `Thread` object here (never loaded) are only in the
+      // SDK's private map; this is its public way to zero them.
+      if (room.getUnreadNotificationCount(Total) > 0) room.resetThreadUnreadNotificationCountFromSync();
+    }
+    return true;
   }
 
   /**
