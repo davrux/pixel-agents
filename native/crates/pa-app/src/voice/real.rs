@@ -278,6 +278,18 @@ fn now_ms() -> u64 {
     crate::exec::monotonic_ms() as u64
 }
 
+/// Both clocks the voice model reads: monotonic for the alerts, wall for the activity log's
+/// timestamps (see [`pa_voice_ui::Now`]).
+fn now() -> pa_voice_ui::Now {
+    let wall_ms = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| u64::try_from(d.as_millis()).unwrap_or(u64::MAX));
+    pa_voice_ui::Now {
+        mono_ms: now_ms(),
+        wall_ms,
+    }
+}
+
 impl App {
     fn voice_settings_path(&self) -> PathBuf {
         self.paths.data_dir.join(pa_mumble::settings::SETTINGS_FILE)
@@ -537,7 +549,7 @@ impl App {
             }
             _ => {}
         }
-        let intents = self.voice.model.on_event(ev, now_ms());
+        let intents = self.voice.model.on_event(ev, now());
         self.run_voice_intents(intents);
         if let Some(r) = &mut self.win {
             r.ui_dirty = true;
@@ -677,7 +689,11 @@ impl App {
             password_stored: self.voice.password_stored,
             passphrase_stored: self.voice.passphrase_stored,
             suggestion: self.voice.suggestion.as_ref(),
-            utc_offset_min: 0,
+            // The activity log's HH:MM is local, like the original's `toLocaleTimeString`.
+            utc_offset_min: jiff::tz::TimeZone::system()
+                .to_offset(jiff::Timestamp::now())
+                .seconds()
+                / 60,
         };
         let mut out = Vec::new();
         let panel = &mut self.voice.panel;
@@ -705,7 +721,7 @@ impl App {
     /// Executes what the panel (or the model) asked.
     pub(crate) fn run_voice_intents(&mut self, intents: Vec<Intent>) {
         for i in intents {
-            self.voice.model.on_intent(&i, now_ms());
+            self.voice.model.on_intent(&i, now());
             let h = self.voice.handle.clone();
             match i {
                 Intent::Kit(k) => self.run_kit(k),

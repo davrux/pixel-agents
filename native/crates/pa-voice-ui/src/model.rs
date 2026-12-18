@@ -2,7 +2,8 @@
 //! service's events into the activity log, the join/leave alerts and the `voiceChannel` report
 //! (mumble.md 4.4, 4.6, 4.7, MUMBLE-50), and records the own toggles at the press (4.5).
 //!
-//! Pure and clock-free: every method takes `now_ms`. Events arrive in the order the service sends
+//! Pure and clock-free: every method takes the time ([`Now`], or `now_ms` where only the alerts
+//! look at it). Events arrive in the order the service sends
 //! them: `UserChanged`/`UserRemoved` BEFORE the roster that includes them, so the roster held here
 //! is the one from before the change and names channels as they were at that moment.
 
@@ -41,6 +42,30 @@ impl ChannelReporter {
     /// The room (re)connected: re-send the last value only if non-empty.
     pub fn on_room_connected(&self) -> Option<String> {
         (!self.last.is_empty()).then(|| self.last.clone())
+    }
+}
+
+/// The moment an event is folded in, on both clocks the model reads.
+///
+/// They are two on purpose. The alerts' coalescing window and the deadline the app's frame
+/// scheduler waits for are MONOTONIC (a wall clock that steps back would hold an alert), while an
+/// activity row is a timestamp a person reads and so is WALL time. Passing one number for both put
+/// process uptime into the log, and every row read 1970-01-01.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Now {
+    /// Monotonic milliseconds, the clock of [`VoiceModel::poll_alerts`] and the alert deadline.
+    pub mono_ms: u64,
+    /// Milliseconds since the Unix epoch, the activity log's timestamps.
+    pub wall_ms: u64,
+}
+
+impl Now {
+    /// Both clocks at `ms` (tests, where the two need not differ).
+    pub fn at(ms: u64) -> Self {
+        Self {
+            mono_ms: ms,
+            wall_ms: ms,
+        }
     }
 }
 
@@ -83,7 +108,7 @@ impl VoiceModel {
     }
 
     /// Folds one service event in; returns what the app must do (the `voiceChannel` message).
-    pub fn on_event(&mut self, ev: MumbleEvent, now_ms: u64) -> Vec<Intent> {
+    pub fn on_event(&mut self, ev: MumbleEvent, now: Now) -> Vec<Intent> {
         let mut out = Vec::new();
         match ev {
             MumbleEvent::State(s) => {
@@ -111,15 +136,15 @@ impl VoiceModel {
                 }
             }
             MumbleEvent::Roster(r) => self.roster = r,
-            MumbleEvent::UserChanged { before, after } => self.user_changed(before, after, now_ms),
+            MumbleEvent::UserChanged { before, after } => self.user_changed(before, after, now),
             MumbleEvent::UserRemoved(u) => {
                 if self.connected() && u.session != self.roster.me {
                     if u.channel == self.my_channel {
                         let on = self.alerts_on();
-                        self.alerts.queue(&u.name, false, on, now_ms);
+                        self.alerts.queue(&u.name, false, on, now.mono_ms);
                     }
                     self.log
-                        .push(now_ms, &u.name, ActivityKind::Left, None, None, false);
+                        .push(now.wall_ms, &u.name, ActivityKind::Left, None, None, false);
                 }
             }
             MumbleEvent::Text { .. }
@@ -131,7 +156,7 @@ impl VoiceModel {
         out
     }
 
-    fn user_changed(&mut self, before: Option<pa_mumble::User>, after: pa_mumble::User, now: u64) {
+    fn user_changed(&mut self, before: Option<pa_mumble::User>, after: pa_mumble::User, now: Now) {
         if !self.connected() {
             return;
         }
@@ -146,23 +171,30 @@ impl VoiceModel {
             }
         } else if before.as_ref().map(|b| b.channel) != Some(after.channel) {
             if after.channel == self.my_channel {
-                self.alerts.queue(&after.name, true, alerts_on, now);
+                self.alerts.queue(&after.name, true, alerts_on, now.mono_ms);
             } else if before
                 .as_ref()
                 .is_some_and(|b| b.channel == self.my_channel)
             {
-                self.alerts.queue(&after.name, false, alerts_on, now);
+                self.alerts
+                    .queue(&after.name, false, alerts_on, now.mono_ms);
             }
             if before.is_none() {
-                self.log
-                    .push(now, &after.name, ActivityKind::Joined, None, None, false);
+                self.log.push(
+                    now.wall_ms,
+                    &after.name,
+                    ActivityKind::Joined,
+                    None,
+                    None,
+                    false,
+                );
             }
         }
         if switched && let Some(b) = &before {
             let from = channel_name(&self.roster, b.channel);
             let to = channel_name(&self.roster, after.channel);
             self.log.push(
-                now,
+                now.wall_ms,
                 &after.name,
                 ActivityKind::Moved,
                 Some(from),
@@ -171,7 +203,14 @@ impl VoiceModel {
             );
         }
         if let Some(b) = &before {
-            audio_toggles(&mut self.log, now, b, &after, is_me, self.my_channel);
+            audio_toggles(
+                &mut self.log,
+                now.wall_ms,
+                b,
+                &after,
+                is_me,
+                self.my_channel,
+            );
         }
     }
 
@@ -192,7 +231,7 @@ impl VoiceModel {
 
     /// Keeps the local bookkeeping the panel's own intents imply: the own toggle logged at the
     /// press (4.5) and the local volume and mute maps. Call it for every intent the app executes.
-    pub fn on_intent(&mut self, intent: &Intent, now_ms: u64) {
+    pub fn on_intent(&mut self, intent: &Intent, now: Now) {
         let (deafened, connected) = self
             .state
             .as_ref()
@@ -215,7 +254,7 @@ impl VoiceModel {
                     ActivityKind::Muted
                 };
                 // Turning the mic on while deafened logs 'undeafened' with the unmute implied.
-                self.log.push(now_ms, &me, kind, None, None, false);
+                self.log.push(now.wall_ms, &me, kind, None, None, false);
             }
             Intent::Deaf(on) if connected => {
                 let kind = if *on {
@@ -223,7 +262,7 @@ impl VoiceModel {
                 } else {
                     ActivityKind::Undeafened
                 };
-                self.log.push(now_ms, &me, kind, None, None, false);
+                self.log.push(now.wall_ms, &me, kind, None, None, false);
             }
             Intent::UserVolume(name, v) => {
                 self.user_volumes.insert(name.clone(), *v);

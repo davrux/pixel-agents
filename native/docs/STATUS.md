@@ -152,7 +152,7 @@ because no window can be opened.
 - Two HUD buttons at bottom-left of the smoke PNG draw as tofu boxes (DEV-APP-8 lists emoji as known;
   the cause was not traced).
 - Mumble: join/leave notifications are sent silent and tagged (TS: audible, untagged); the own mute
-  toggle from tray, hotkey, top bar and M key is not logged; activity-log times are UTC; the volume
+  toggle from tray, hotkey, top bar and M key is not logged; the volume
   dropdown has a 175 % step that the TS lacks (and a test pins the wrong table); channel and user row
   tooltips are missing; Super cannot be recorded as a hotkey on Linux/Windows.
 - The window opens at 1400x813 with a 480x320 minimum; the spec says 1280x800, no minimum, and the

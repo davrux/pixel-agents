@@ -27,7 +27,7 @@ pub use activity::{ActivityEntry, ActivityKind, ActivityLog, format_full, format
 pub use alerts::{AlertQueue, Notification};
 pub use audio_panel::{AudioSettings, AudioSettingsPanel, AudioView, key as audio_key};
 pub use hotkey::{HotkeyRecorder, RecorderMods, RecorderOutcome, accelerator_from_key, key_name};
-pub use model::{ChannelReporter, VoiceModel};
+pub use model::{ChannelReporter, Now, VoiceModel};
 pub use mumble_panel::{
     DockPrefs, MumblePanel, MumblePanelState, MumbleView, Suggestion, Tab, available,
     boost_readout, status_line,
