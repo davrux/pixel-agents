@@ -668,3 +668,96 @@ async fn feed_survives_an_oversized_frame() {
     assert!(open.is_err(), "a valid feeder was closed: {open:?}");
     server.abort();
 }
+
+/// The `expires` column of a session row, or `None` once it is gone.
+fn session_expires(st: &crate::ApiState, sid: &str) -> Option<i64> {
+    use rusqlite::OptionalExtension;
+    st.auth
+        .db()
+        .lock()
+        .query_row("SELECT expires FROM sessions WHERE sid = ?1", [sid], |r| r.get(0))
+        .optional()
+        .unwrap()
+}
+
+fn set_session_expires(st: &crate::ApiState, sid: &str, at: i64) {
+    st.auth
+        .db()
+        .lock()
+        .execute("UPDATE sessions SET expires = ?1 WHERE sid = ?2", rusqlite::params![at, sid])
+        .unwrap();
+}
+
+#[tokio::test]
+async fn a_used_session_slides_and_an_unused_one_still_expires() {
+    use crate::auth::SESSION_TTL_MS;
+    use crate::db::now_ms;
+    const DAY: i64 = 24 * 60 * 60 * 1000;
+    let st = state();
+    let sid = user(&st, "ann", false);
+
+    // More than half its life left: used, but not rewritten (no write per request).
+    let marker = now_ms() + SESSION_TTL_MS - 1000;
+    set_session_expires(&st, &sid, marker);
+    assert!(st.auth.session_user(&sid).is_some());
+    assert_eq!(session_expires(&st, &sid), Some(marker));
+
+    // Six days after sign-in: used, so pushed out to a full TTL again.
+    set_session_expires(&st, &sid, now_ms() + DAY);
+    let t0 = now_ms();
+    assert!(st.auth.session_user(&sid).is_some());
+    assert!(session_expires(&st, &sid).unwrap() >= t0 + SESSION_TTL_MS);
+
+    // The other store's lookup is the same rule (one function, `auth::live_session`).
+    set_session_expires(&st, &sid, now_ms() + DAY);
+    assert_eq!(st.app.session_user_id(&sid).as_deref(), Some("ann"));
+    assert!(session_expires(&st, &sid).unwrap() > now_ms() + SESSION_TTL_MS - 60_000);
+
+    // Not used in time: gone, and use cannot revive it.
+    set_session_expires(&st, &sid, now_ms() - 1);
+    assert!(st.auth.session_user(&sid).is_none());
+    assert_eq!(session_expires(&st, &sid), None);
+}
+
+#[tokio::test]
+async fn a_signed_in_navigation_re_sends_the_cookie_and_nothing_else_does() {
+    let st = state();
+    let sid = user(&st, "ann", false);
+    let set_cookie = |r: &Res| {
+        r.headers
+            .get_all(axum::http::header::SET_COOKIE)
+            .iter()
+            .filter_map(|v| v.to_str().ok().map(str::to_owned))
+            .find(|c| c.starts_with("pixel_stream_sid="))
+    };
+
+    // Any route behind `require_session` (the page `/` is one, in pa-server); the gate decides.
+    const GATED: &str = "/art/character/char_0";
+    let nav = send(
+        &st,
+        req("GET", GATED, Some(&sid))
+            .header("accept", "text/html")
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    let c = set_cookie(&nav).expect("a page load re-sends the cookie");
+    assert!(c.starts_with(&format!("pixel_stream_sid={sid};")), "the same session: {c}");
+    assert!(c.contains(&format!("Max-Age={}", crate::auth::COOKIE_MAX_AGE_SECS)), "{c}");
+    assert!(crate::auth::COOKIE_MAX_AGE_SECS * 1000 > crate::auth::SESSION_TTL_MS, "the row decides");
+
+    let api = send(&st, empty("GET", GATED, Some(&sid))).await;
+    assert_ne!(api.status, StatusCode::UNAUTHORIZED);
+    assert_eq!(set_cookie(&api), None, "no Set-Cookie on a programmatic fetch");
+
+    let bearer = send(
+        &st,
+        req("GET", GATED, None)
+            .header("authorization", format!("Bearer {sid}"))
+            .header("accept", "text/html")
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(set_cookie(&bearer), None, "a bearer never becomes a browser cookie");
+}

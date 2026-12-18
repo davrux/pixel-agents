@@ -86,7 +86,7 @@ IDs are stable. Section 3 gives the exact contract for each.
 | HTTP-16 | Reauth after a rejected token: clear token, show sign-in, reload. |
 | HTTP-17 | Sign-out: best-effort `POST /desktop/signout`, always clear the local token, show sign-in, reload. |
 | HTTP-18 | Change server: confirm, best-effort signout, clear token AND server URL, reload (returns to the connection screen). |
-| HTTP-19 | Session lifetime: server session is 7 days from creation, not sliding; no refresh call exists. |
+| HTTP-19 | Session lifetime: server session is 7 days from its LAST USE — sliding since 2026-12-18 (any authenticated HTTP call or join past half-life renews it server-side); no refresh call exists or is needed, the token itself never changes. |
 | HTTP-20 | The server's GET gate: what a native client sees without / with a bearer (401 JSON for non-HTML requests). |
 | HTTP-21 | `sets.json`: fetched once per run, shared by two loaders, a failure is not cached. |
 | HTTP-22 | Tileset art: baked sheets, furniture atlas manifest + image, ref images, with the exact cache policy and the atlas size cross-check. |
@@ -104,7 +104,7 @@ IDs are stable. Section 3 gives the exact contract for each.
 | HTTP-34 | Server-gone recovery: after the socket closes with a code other than 1000 and not the kick code, poll `/health` every 2 s (first after 1.5 s), then reload the app. |
 | HTTP-35 | Zone selection inputs to the join (`zone` slug validation, last-zone memory, one-shot `arrive`). |
 | HTTP-36 | Protocol-version gate input: the `protocol` number the room sends after join; mismatch handling is client UI but is triggered by data on this path. |
-| HTTP-37 | Session revocation: every server-side event that kills the bearer (own password change, admin password reset, disable, delete, signout, 7-day expiry) and what the client sees for each, including the misleading "An admin kicked you" card after the user's OWN password change. |
+| HTTP-37 | Session revocation: every server-side event that kills the bearer (own password change, admin password reset, disable, delete, signout, 7 days without use) and what the client sees for each, including the misleading "An admin kicked you" card after the user's OWN password change. |
 | HTTP-38 | Client-bundle resources (`fonts/`, `sounds/`, `charparts/`, `deepfilter/`, `mediapipe/`, `jsdos/`, `emulatorjs/`) are never fetched from the server by the desktop client; the native client bundles what it needs. |
 | HTTP-39 | Loading-phase request ordering: atlas (and with it `sets.json`), effect and vehicle sheets start BEFORE the join; tilesets after the layout message; ref images after that; character/pet/avatar sheets on their messages; 15 s deadline. |
 | HTTP-40 | URLs pointing at the server that are SHOWN to the user (meeting-room share link) are built from the server origin; the Electron client builds them from `location.origin` and therefore hands out `app://bundle/meet/<slug>` (bug, not parity). |
@@ -423,7 +423,7 @@ The button and the "or sign in with a password" separator are hidden in the TOTP
    waiting look (inputs disabled) until that sleep ends, i.e. for up to `intervalMs`; then it
    re-enables and re-probes `/auth/oauth/config` to restore the button label. If the user
    had already finished at the provider, the session the callback parked on the pairing is
-   never collected: a live but orphaned `sessions` row exists until its 7-day expiry
+   never collected: a live but orphaned `sessions` row exists until its 7-day expiry (nobody uses it, so it never slides)
    (harmless, nobody holds the sid).
 6. On success the token goes through the same storage path as the password flow.
 
@@ -615,7 +615,7 @@ out at its next request or join, except where a kick closes the socket.
 | Admin deletes the account (`DELETE /admin/users/:id`) / `/delete` command | `adminApi.ts:180-194`, `accountCommands.ts:84-88` | sessions deleted by `ON DELETE CASCADE`, kick 4100 | as above; sign-in answers `Invalid login id or password.` |
 | `/kick` command (NOT a revocation, listed to tell it apart) | `accountCommands.ts:107-112` | kick 4100 only; the session stays valid | kick card; Reload rejoins with the same token |
 | Sign-out (`POST /desktop/signout`) | `auth.ts:572-576` | none (see above) | sign-in screen |
-| 7 days after the token was issued | `appStore.ts:22,134-143` | none; an open socket keeps working until it closes | next HTTP call 401 / next join `unauthorized` -> reauth |
+| 7 days after the token was last USED (sliding: use past half-life renews it, `appStore.getSession`) | `appStore.ts` `SESSION_TTL_MS`, `getSession` | none; an open socket keeps working until it closes | next HTTP call 401 / next join `unauthorized` -> reauth |
 
 An expired or revoked token in the MIDDLE of a session (socket still open) therefore shows up
 first as failing art/TV/settings calls (each caller handles its own 401, mostly by logging or

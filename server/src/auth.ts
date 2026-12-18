@@ -31,7 +31,16 @@ import { totpStore } from './totpStore.js';
 import { issueMfaTicket, mfaTicketUser, noteMfaTicketFail, consumeMfaTicket } from './mfaTickets.js';
 
 const VIEWER_COOKIE = 'pixel_stream_sid';
-const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+/**
+ * How long the BROWSER keeps the cookie — deliberately not the session's lifetime. The session row
+ * decides (`appStore.SESSION_TTL_MS`, sliding), and a cookie that outlives its row is an inert
+ * string. The two used to be equal, which is what a sliding session cannot have: the row is
+ * renewed by whatever the viewer does (a room join over a WebSocket among them, which cannot set
+ * a cookie), so a cookie pinned to the first seven days would be dropped by the browser while its
+ * session was still alive. 400 days is the most Chrome honours (RFC 6265bis caps it there); the
+ * gate re-sends the cookie on every page load, so the browser's clock restarts with each visit.
+ */
+const COOKIE_MAX_AGE_SEC = 400 * 24 * 60 * 60;
 
 function parseCookies(header: string | undefined): Record<string, string> {
   const out: Record<string, string> = {};
@@ -106,11 +115,7 @@ export function setSessionCookie(
   opts: { append?: boolean } = {},
 ): string {
   const sid = appStore.createSession(userId);
-  // Add Secure on HTTPS (direct TLS or behind a TLS-terminating proxy) so the
-  // session cookie can never ride an accidental plain-http request. Omitted on
-  // plain-http (local dev) so login still works there.
-  const secure = req.secure || req.headers['x-forwarded-proto'] === 'https';
-  const cookie = `${VIEWER_COOKIE}=${sid}; Path=/; Max-Age=${SESSION_TTL_MS / 1000}; HttpOnly; SameSite=Lax${secure ? '; Secure' : ''}`;
+  const cookie = sessionCookie(req, sid);
   if (opts.append) {
     const existing = res.getHeader('Set-Cookie');
     const before = typeof existing === 'string' ? [existing] : Array.isArray(existing) ? existing.map(String) : [];
@@ -119,6 +124,16 @@ export function setSessionCookie(
     res.setHeader('Set-Cookie', cookie);
   }
   return sid;
+}
+
+/** The one definition of the session cookie's attributes, for a fresh sign-in and for the refresh
+ *  the gate sends on a page load. */
+function sessionCookie(req: Request, sid: string): string {
+  // Add Secure on HTTPS (direct TLS or behind a TLS-terminating proxy) so the
+  // session cookie can never ride an accidental plain-http request. Omitted on
+  // plain-http (local dev) so login still works there.
+  const secure = req.secure || req.headers['x-forwarded-proto'] === 'https';
+  return `${VIEWER_COOKIE}=${sid}; Path=/; Max-Age=${COOKIE_MAX_AGE_SEC}; HttpOnly; SameSite=Lax${secure ? '; Secure' : ''}`;
 }
 
 /** The shared chrome both auth pages are served with: one stylesheet, one form
@@ -540,7 +555,7 @@ export function registerAuth(app: Express, adminToken: string | null): void {
 
   // Desktop token issuance: same credentials as /login, but returns the opaque
   // session sid as a bearer token instead of setting a cookie (no Set-Cookie, no
-  // cookie required). The token IS a live session row (createSession, 7-day TTL).
+  // cookie required). The token IS a live session row (createSession, sliding 7-day TTL).
   app.post('/desktop/token', express.json(), (req: Request, res: Response) => {
     const result = verifyCredentials((req.body ?? {}) as Record<string, unknown>, adminToken);
     if ('error' in result) return void res.status(result.status ?? 401).json({ error: result.error });
@@ -677,6 +692,13 @@ export function registerAuth(app: Express, adminToken: string | null): void {
         res.status(401).json({ error: 'unauthorized' });
       }
       return;
+    }
+    // A signed-in page load re-sends the cookie, so the browser's 400-day clock restarts with each
+    // visit and only the session row's sliding TTL ever ends a session. Navigations only: they are
+    // rare, where tagging every asset and API response would put a Set-Cookie on cacheable bytes.
+    if (needsAuth && req.headers.accept?.includes('text/html')) {
+      const sid = parseCookies(req.headers.cookie)[VIEWER_COOKIE];
+      if (sid && userIdFromCookie(req.headers.cookie)) res.append('Set-Cookie', sessionCookie(req, sid));
     }
     next();
   });

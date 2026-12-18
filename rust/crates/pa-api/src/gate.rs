@@ -18,7 +18,7 @@ use axum::response::{Html, IntoResponse, Redirect, Response};
 use serde_json::json;
 
 use crate::ApiState;
-use crate::auth::{SESSION_COOKIE, SESSION_TTL_MS, User};
+use crate::auth::{COOKIE_MAX_AGE_SECS, SESSION_COOKIE, SESSION_TTL_MS, User};
 
 /// `parseCookies(...)[pixel_stream_sid]` (values are URI-decoded, as Express does).
 pub fn cookie_sid(headers: &HeaderMap) -> Option<String> {
@@ -47,6 +47,13 @@ pub fn bearer(headers: &HeaderMap) -> Option<String> {
 
 /// The signed-in account, by cookie first and then bearer. Runs the lookup on the blocking pool.
 pub async fn request_user(state: &Arc<ApiState>, headers: &HeaderMap) -> Option<User> {
+    request_session(state, headers).await.map(|(u, _)| u)
+}
+
+/// [`request_user`], plus the cookie's sid when it was the COOKIE that signed the request in —
+/// what the gate needs to re-send that cookie, and never a bearer (that would turn a desktop token
+/// into a browser cookie).
+async fn request_session(state: &Arc<ApiState>, headers: &HeaderMap) -> Option<(User, Option<String>)> {
     let cookie = cookie_sid(headers);
     let bearer = bearer(headers);
     if cookie.is_none() && bearer.is_none() {
@@ -55,8 +62,8 @@ pub async fn request_user(state: &Arc<ApiState>, headers: &HeaderMap) -> Option<
     let st = state.clone();
     tokio::task::spawn_blocking(move || {
         cookie
-            .and_then(|sid| st.auth.session_user(&sid))
-            .or_else(|| bearer.and_then(|sid| st.auth.session_user(&sid)))
+            .and_then(|sid| st.auth.session_user(&sid).map(|u| (u, Some(sid))))
+            .or_else(|| bearer.and_then(|sid| st.auth.session_user(&sid)).map(|u| (u, None)))
     })
     .await
     .ok()
@@ -144,18 +151,22 @@ pub async fn require_session(State(state): State<Arc<ApiState>>, mut req: Reques
     if req.method() == axum::http::Method::GET && is_public_get(req.uri().path()) {
         return next.run(req).await;
     }
-    match request_user(&state, req.headers()).await {
-        Some(u) => {
+    match request_session(&state, req.headers()).await {
+        Some((u, cookie)) => {
+            // A signed-in page load re-sends the cookie, so the browser's 400-day clock restarts
+            // with each visit and only the row's sliding TTL ever ends a session. Navigations
+            // only: a Set-Cookie on every asset and API response would sit on cacheable bytes.
+            let refresh = cookie.filter(|_| req.method() == axum::http::Method::GET && wants_html(req.headers()));
+            let refresh = refresh.map(|sid| session_cookie(req.headers(), &sid));
             req.extensions_mut().insert(u);
-            next.run(req).await
+            let mut res = next.run(req).await;
+            if let Some(c) = refresh {
+                res.headers_mut().append(header::SET_COOKIE, c);
+            }
+            res
         }
         None => {
-            let wants_html = req
-                .headers()
-                .get(header::ACCEPT)
-                .and_then(|v| v.to_str().ok())
-                .is_some_and(|a| a.contains("text/html"));
-            if req.method() == axum::http::Method::GET && wants_html {
+            if req.method() == axum::http::Method::GET && wants_html(req.headers()) {
                 let st = state.clone();
                 let (auto, page) = tokio::task::spawn_blocking(move || {
                     let p = crate::oidc::presentation(&st);
@@ -173,12 +184,20 @@ pub async fn require_session(State(state): State<Arc<ApiState>>, mut req: Reques
     }
 }
 
-/// The session cookie, `Secure` when the request came in over TLS (here: via the proxy).
+/// A navigation, as opposed to a programmatic fetch.
+fn wants_html(headers: &HeaderMap) -> bool {
+    headers
+        .get(header::ACCEPT)
+        .and_then(|v| v.to_str().ok())
+        .is_some_and(|a| a.contains("text/html"))
+}
+
+/// The session cookie, `Secure` when the request came in over TLS (here: via the proxy). Its
+/// lifetime is the browser's ([`COOKIE_MAX_AGE_SECS`]), not the session's: the row decides.
 pub fn session_cookie(headers: &HeaderMap, sid: &str) -> HeaderValue {
     let secure = headers.get("x-forwarded-proto").and_then(|v| v.to_str().ok()) == Some("https");
     let c = format!(
-        "{SESSION_COOKIE}={sid}; Path=/; Max-Age={}; HttpOnly; SameSite=Lax{}",
-        SESSION_TTL_MS / 1000,
+        "{SESSION_COOKIE}={sid}; Path=/; Max-Age={COOKIE_MAX_AGE_SECS}; HttpOnly; SameSite=Lax{}",
         if secure { "; Secure" } else { "" }
     );
     HeaderValue::from_str(&c).expect("cookie is ASCII")

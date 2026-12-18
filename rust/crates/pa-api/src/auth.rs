@@ -35,7 +35,44 @@ use crate::totp::{
 use crate::user_store::{MIN_PASSWORD_LEN, Role, UserStore, is_valid_password};
 
 pub const SESSION_COOKIE: &str = "pixel_stream_sid";
+/// How long a session lives WITHOUT USE — sliding, as in `appStore.ts`: a session used once less
+/// than [`SESSION_RENEW_BELOW_MS`] remains is pushed out to a full TTL again, so a weekly user is
+/// never signed out and an abandoned session still dies a week after its last use.
 pub const SESSION_TTL_MS: i64 = 7 * 24 * 60 * 60 * 1000;
+/// Renew only past half-life: one write per session every 3.5 days, not one per request.
+const SESSION_RENEW_BELOW_MS: i64 = SESSION_TTL_MS / 2;
+/// How long the BROWSER keeps the cookie, deliberately not the session's lifetime: the row decides,
+/// and a cookie that outlives it is inert. Equal lifetimes cannot work with a sliding session — a
+/// room join renews the row but cannot set a cookie — so the browser would drop a live session.
+/// 400 days is Chrome's cap; the gate re-sends the cookie on every page load (`auth.ts`).
+pub const COOKIE_MAX_AGE_SECS: i64 = 400 * 24 * 60 * 60;
+
+/// `getSession`: the account id of a live session, or `None` when it is missing or expired (an
+/// expired row is deleted here). Using a session past its half-life renews it. The one lookup both
+/// stores use, so the renewal rule cannot exist in one and not the other.
+pub(crate) fn live_session(db: &rusqlite::Connection, sid: &str) -> Option<String> {
+    if sid.is_empty() || sid.len() > 128 {
+        return None;
+    }
+    let (user_id, expires): (String, i64) = db
+        .query_row("SELECT user_id, expires FROM sessions WHERE sid = ?1", [sid], |r| {
+            Ok((r.get(0)?, r.get(1)?))
+        })
+        .optional()
+        .ok()??;
+    let now = now_ms();
+    if now > expires {
+        let _ = db.execute("DELETE FROM sessions WHERE sid = ?1", [sid]);
+        return None;
+    }
+    if expires - now < SESSION_RENEW_BELOW_MS {
+        let _ = db.execute(
+            "UPDATE sessions SET expires = ?1 WHERE sid = ?2",
+            params![now + SESSION_TTL_MS, sid],
+        );
+    }
+    Some(user_id)
+}
 
 const MAX_LOGIN_FAILS: u32 = 10;
 const LOGIN_FAIL_WINDOW: Duration = Duration::from_secs(60);
@@ -128,21 +165,7 @@ impl Auth {
     /// The account behind a session id, if the session is live and the account exists and is
     /// enabled (`getSession` + the disabled check of `userIdFromCookie`).
     pub fn session_user(&self, sid: &str) -> Option<User> {
-        if sid.is_empty() || sid.len() > 128 {
-            return None;
-        }
-        let db = self.db.lock();
-        let (user_id, expires): (String, i64) = db
-            .query_row("SELECT user_id, expires FROM sessions WHERE sid = ?1", [sid], |r| {
-                Ok((r.get(0)?, r.get(1)?))
-            })
-            .optional()
-            .ok()??;
-        if now_ms() > expires {
-            let _ = db.execute("DELETE FROM sessions WHERE sid = ?1", [sid]);
-            return None;
-        }
-        drop(db);
+        let user_id = live_session(&self.db.lock(), sid)?;
         self.user(&user_id)
     }
 

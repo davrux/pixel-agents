@@ -19,7 +19,17 @@ import { DEFAULT_KART_SPEC, KART_SPECS } from '@pixel/shared/office/race/kartSpe
 import { PREF_KINDS, userChildDdl } from './schema/tables.js';
 import { migrateUserBlobs } from './schema/migrateUserBlobs.js';
 
-const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
+/**
+ * How long a session lives WITHOUT USE. It slides: a session that is used once less than
+ * {@link SESSION_RENEW_BELOW_MS} remains is pushed out to a full TTL again, so somebody who opens
+ * the world at least once a week is never signed out, and an abandoned session still dies a week
+ * after its last use. It used to be absolute — seven days from sign-in, however active the week
+ * was — which signed every daily user out once a week, and the desktop app (which deletes a
+ * rejected token) back to a full sign-in, second factor included.
+ */
+export const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
+/** Renew only past half-life: one write per session every 3.5 days, not one per request. */
+const SESSION_RENEW_BELOW_MS = SESSION_TTL_MS / 2;
 const CLEANUP_INTERVAL_MS = 60 * 60 * 1000; // hourly
 
 /**
@@ -128,16 +138,22 @@ class AppStore {
     return sid;
   }
 
-  /** Live session for a sid, or undefined if missing/expired (lazy-deleted). */
+  /** Live session for a sid, or undefined if missing/expired (lazy-deleted). Using a session past
+   *  its half-life renews it (see {@link SESSION_TTL_MS}) — every caller resolves through here, so
+   *  a page load, an HTTP call and a room join all count as use, cookie and bearer alike. */
   getSession(sid: string | undefined): { userId: string } | undefined {
     if (!sid) return undefined;
     const r = this.db.prepare('SELECT user_id, expires FROM sessions WHERE sid = ?').get(sid) as
       | { user_id: string; expires: number }
       | undefined;
     if (!r) return undefined;
-    if (Date.now() > r.expires) {
+    const now = Date.now();
+    if (now > r.expires) {
       this.db.prepare('DELETE FROM sessions WHERE sid = ?').run(sid);
       return undefined;
+    }
+    if (r.expires - now < SESSION_RENEW_BELOW_MS) {
+      this.db.prepare('UPDATE sessions SET expires = ? WHERE sid = ?').run(now + SESSION_TTL_MS, sid);
     }
     return { userId: r.user_id };
   }

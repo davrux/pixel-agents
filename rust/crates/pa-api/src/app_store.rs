@@ -15,7 +15,7 @@ use crate::prefs;
 use crate::schema::pref_kinds;
 use crate::text::random_b64url;
 
-pub const SESSION_TTL_MS: i64 = 7 * 24 * 60 * 60 * 1000;
+pub use crate::auth::SESSION_TTL_MS;
 
 /// One stored asset row: the metadata that belongs in JSON, and the sheet that does not.
 #[derive(Clone, Debug, PartialEq)]
@@ -95,23 +95,9 @@ impl AppStore {
         Ok(sid)
     }
 
-    /// The account of a live session (expired ones are deleted lazily).
+    /// The account of a live session (expired ones are deleted lazily, used ones slide).
     pub fn session_user_id(&self, sid: &str) -> Option<String> {
-        if sid.is_empty() || sid.len() > 128 {
-            return None;
-        }
-        let db = self.db.lock();
-        let (user_id, expires): (String, i64) = db
-            .query_row("SELECT user_id, expires FROM sessions WHERE sid = ?1", [sid], |r| {
-                Ok((r.get(0)?, r.get(1)?))
-            })
-            .optional()
-            .ok()??;
-        if now_ms() > expires {
-            let _ = db.execute("DELETE FROM sessions WHERE sid = ?1", [sid]);
-            return None;
-        }
-        Some(user_id)
+        crate::auth::live_session(&self.db.lock(), sid)
     }
 
     pub fn delete_session(&self, sid: &str) {
