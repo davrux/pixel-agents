@@ -57,7 +57,8 @@ pub struct Released {
 
 /// Drops the clean, private, file-backed pages of this process (`MADV_DONTNEED`); they are read
 /// again from the page cache on the next touch. Only mappings that cannot lose data are chosen,
-/// see [`select_clean_file_mappings`].
+/// see [`select_clean_file_mappings`], and none that overlaps a loaded object's `PT_GNU_RELRO`
+/// segment, see [`without_ranges`].
 pub fn release_file_pages() -> Released {
     #[cfg(all(target_os = "linux", target_env = "gnu"))]
     return linux::release_file_pages();
@@ -136,6 +137,31 @@ pub fn select_clean_file_mappings(smaps: &str) -> Vec<(usize, usize)> {
     }
     finish(cur, &mut out);
     out
+}
+
+/// `mappings` without every one that overlaps a range of `keep` (both as `(start, len)`).
+///
+/// This is the second, structural half of the crash guard, and it exists because the first half
+/// failed twice. [`select_clean_file_mappings`] infers "not relocated" from three smaps counters;
+/// on 2026-12-15 two of them missed swapped-out pages (libva-drm, inside the loader), and on
+/// 2026-12-17 a build without the third did the same to libfontconfig's GOT, so `FcPatternCreate`
+/// called `malloc` through a slot that read 0. The loader, by contrast, KNOWS where every
+/// object's RELRO segment lies (`dl_iterate_phdr`, `PT_GNU_RELRO`), so those ranges are excluded
+/// whatever the counters say. A relocated page anywhere else would need a text relocation, which
+/// position-independent code (every shared library, and a PIE executable) does not have.
+pub fn without_ranges(
+    mappings: Vec<(usize, usize)>,
+    keep: &[(usize, usize)],
+) -> Vec<(usize, usize)> {
+    mappings
+        .into_iter()
+        .filter(|&(start, len)| {
+            let end = start.saturating_add(len);
+            !keep
+                .iter()
+                .any(|&(k, klen)| start < k.saturating_add(klen) && k < end)
+        })
+        .collect()
 }
 
 #[derive(Default)]
@@ -245,7 +271,7 @@ fn upkeep_loop(shared: &(Mutex<UpkeepState>, Condvar)) {
 #[cfg(all(target_os = "linux", target_env = "gnu"))]
 #[allow(unsafe_code)]
 mod linux {
-    use super::{DISABLE_THP, Released, select_clean_file_mappings};
+    use super::{DISABLE_THP, Released, select_clean_file_mappings, without_ranges};
 
     pub(super) fn early_process_setup() {
         // SAFETY: mallopt only sets allocator tunables and takes plain integers.
@@ -271,15 +297,76 @@ mod linux {
         unsafe { libc::malloc_trim(0) };
     }
 
+    /// Every loaded object's `PT_GNU_RELRO` segment, widened to whole pages. `None` when the
+    /// loader reports none at all: the executable itself always has one (Rust links with
+    /// `-z relro`), so an empty answer means the evidence is broken, and the pass is skipped.
+    ///
+    /// Queried AFTER smaps is read, so an object loaded in between is either absent from the
+    /// smaps text (never released) or present here (excluded). What remains is an object that
+    /// is unloaded and another loaded at the same address between this call and the `madvise`.
+    pub(crate) fn relro_ranges() -> Option<Vec<(usize, usize)>> {
+        struct Acc {
+            page: usize,
+            out: Vec<(usize, usize)>,
+        }
+        unsafe extern "C" fn each(
+            info: *mut libc::dl_phdr_info,
+            _size: libc::size_t,
+            data: *mut libc::c_void,
+        ) -> libc::c_int {
+            // SAFETY: `data` is the `Acc` passed below, alive and exclusively ours for the call;
+            // `info` and its program headers are valid for the duration of the callback.
+            let (acc, info) = unsafe { (&mut *data.cast::<Acc>(), &*info) };
+            if info.dlpi_phdr.is_null() {
+                return 0;
+            }
+            // SAFETY: as above, `dlpi_phnum` headers start at `dlpi_phdr`.
+            let phdrs =
+                unsafe { std::slice::from_raw_parts(info.dlpi_phdr, info.dlpi_phnum.into()) };
+            for ph in phdrs.iter().filter(|ph| ph.p_type == libc::PT_GNU_RELRO) {
+                let start = (info.dlpi_addr as usize).wrapping_add(ph.p_vaddr as usize);
+                let end = start.saturating_add(ph.p_memsz as usize);
+                let lo = start & !(acc.page - 1);
+                let hi = end.saturating_add(acc.page - 1) & !(acc.page - 1);
+                if acc.out.len() < acc.out.capacity() {
+                    acc.out.push((lo, hi - lo));
+                } else {
+                    // Out of room: stop, and the caller refuses rather than guess.
+                    acc.out.clear();
+                    return 1;
+                }
+            }
+            0
+        }
+        // SAFETY: sysconf takes a plain integer.
+        let page = match unsafe { libc::sysconf(libc::_SC_PAGESIZE) } {
+            p if p > 0 && (p as usize).is_power_of_two() => p as usize,
+            _ => return None,
+        };
+        // Reserved up front: the callback runs under the loader lock and should not grow it.
+        let mut acc = Acc {
+            page,
+            out: Vec::with_capacity(4096),
+        };
+        // SAFETY: the callback only reads the loader's headers and writes into `acc`.
+        unsafe { libc::dl_iterate_phdr(Some(each), (&raw mut acc).cast()) };
+        (!acc.out.is_empty()).then_some(acc.out)
+    }
+
     pub(super) fn release_file_pages() -> Released {
         let Ok(text) = std::fs::read_to_string("/proc/self/smaps") else {
             return Released::default();
         };
+        let Some(relro) = relro_ranges() else {
+            tracing::debug!("pa-mem: the loader reported no RELRO segment; nothing released");
+            return Released::default();
+        };
         let mut r = Released::default();
-        for (start, len) in select_clean_file_mappings(&text) {
-            // SAFETY: the mapping is private, file-backed, read-only and has no anonymous, dirty
-            // or swapped-out page (checked by select_clean_file_mappings), so MADV_DONTNEED
-            // discards only pages the kernel can re-read from the file with identical contents.
+        for (start, len) in without_ranges(select_clean_file_mappings(&text), &relro) {
+            // SAFETY: the mapping is private, file-backed, read-only, has no anonymous, dirty
+            // or swapped-out page (checked by select_clean_file_mappings) and overlaps no
+            // loaded object's RELRO segment (without_ranges), so MADV_DONTNEED discards only
+            // pages the kernel can re-read from the file with identical contents.
             let rc = unsafe { libc::madvise(start as *mut libc::c_void, len, libc::MADV_DONTNEED) };
             if rc == 0 {
                 r.mappings += 1;
@@ -360,6 +447,56 @@ Private_Dirty:         0 kB
             select_clean_file_mappings(SMAPS),
             vec![(0x55d000000000, 0x100000), (0x7f3000000000, 0x2000)]
         );
+    }
+
+    #[test]
+    fn a_mapping_touching_a_kept_range_is_dropped() {
+        let maps = vec![
+            (0x1000, 0x1000),
+            (0x2000, 0x3000),
+            (0x5000, 0x1000),
+            (0x8000, 0x1000),
+        ];
+        // Keep [0x3000, 0x3001) and [0x5fff, 0x6000): the second and third mappings overlap.
+        let keep = [(0x3000, 1), (0x5fff, 1)];
+        assert_eq!(
+            without_ranges(maps.clone(), &keep),
+            vec![(0x1000, 0x1000), (0x8000, 0x1000)]
+        );
+        // Adjacent is not overlapping.
+        assert_eq!(without_ranges(maps.clone(), &[(0x7000, 0x1000)]), maps);
+        assert_eq!(without_ranges(maps.clone(), &[]), maps);
+    }
+
+    /// The live process: the loader names RELRO segments, at least one of them is an `r--p` file
+    /// mapping (the shape the counters alone have to judge), and nothing selected overlaps one.
+    #[cfg(all(target_os = "linux", target_env = "gnu"))]
+    #[test]
+    fn nothing_released_overlaps_a_relro_segment() {
+        let relro = linux::relro_ranges().expect("the test binary has a RELRO segment");
+        let smaps = std::fs::read_to_string("/proc/self/smaps").unwrap();
+        let overlaps = |s: usize, l: usize| relro.iter().any(|&(k, kl)| s < k + kl && k < s + l);
+        let relro_file_ro = smaps.lines().filter(|l| {
+            let mut it = l.split_whitespace();
+            let (Some(range), Some(perms)) = (it.next(), it.next()) else {
+                return false;
+            };
+            let Some((a, b)) = range.split_once('-') else {
+                return false;
+            };
+            let (Ok(a), Ok(b)) = (usize::from_str_radix(a, 16), usize::from_str_radix(b, 16))
+            else {
+                return false;
+            };
+            perms == "r--p" && it.nth(3).is_some_and(|p| p.starts_with('/')) && overlaps(a, b - a)
+        });
+        assert!(
+            relro_file_ro.count() > 0,
+            "no RELRO segment maps to an r--p file mapping"
+        );
+        for (s, l) in without_ranges(select_clean_file_mappings(&smaps), &relro) {
+            assert!(!overlaps(s, l), "{s:#x}+{l:#x} overlaps a RELRO segment");
+        }
     }
 
     #[test]
